@@ -1,0 +1,121 @@
+{
+	"nelson_1": {
+		"gente": true,
+		"rosto": "nelson",
+		"perguntas": [
+			"QUEM",
+			"QUER",
+			"DOCUMENTO"
+		],
+		"abrir": {},
+		"nao_abrir": {},
+		"evidencia_cam1": true
+	},
+	"cracha_azul": {
+		"gente": false,
+		"rosto": "cracha",
+		"perguntas": [
+			"QUEM",
+			"CRACHA",
+			"ADEMAR"
+		],
+		"abrir": {
+			"passos": 1,
+			"anomalia": "sala_cracha_azul",
+			"fala": "ADEMAR_PORTAO"
+		},
+		"nao_abrir": {},
+		"mente": true
+	},
+	"davi_voz": {
+		"gente": false,
+		"rosto": "davi",
+		"perguntas": [
+			"MAE",
+			"ANOS",
+			"QUER"
+		],
+		"abrir": {
+			"passos": 2,
+			"marcas": "maos_pequenas"
+		},
+		"nao_abrir": {
+			"batidas": 3
+		}
+	},
+	"nelson_2": {
+		"gente": true,
+		"rosto": "nelson_medo",
+		"perguntas": [
+			"QUEM",
+			"JANELA"
+		],
+		"abrir": {
+			"arquivo": "NELSON_VIVO"
+		},
+		"nao_abrir": {
+			"arquivo": "NELSON_CHAPEU",
+			"chapeu": 35
+		}
+	},
+	"padeiro": {
+		"gente": true,
+		"rosto": "padeiro",
+		"perguntas": [
+			"QUEM",
+			"QUER",
+			"MORREU"
+		],
+		"abrir": {
+			"passos": -1
+		},
+		"nao_abrir": {}
+	},
+	"moca": {
+		"gente": false,
+		"rosto": "moca",
+		"perguntas": [
+			"QUEM",
+			"CARRO",
+			"QUER"
+		],
+		"abrir": {
+			"passos": 1,
+			"batidas": 3
+		},
+		"nao_abrir": {}
+	},
+	"celia_porta": {
+		"gente": false,
+		"rosto": "celia_porta",
+		"perguntas": [
+			"QUEM",
+			"DAVI",
+			"QUER"
+		],
+		"abrir": {
+			"passos": 1,
+			"anomalia": "sala_porta_frente",
+			"fala": "ADEMAR_PORTAO"
+		},
+		"nao_abrir": {}
+	},
+	"onze": {
+		"gente": true,
+		"rosto": "onze",
+		"perguntas": [
+			"QUEM",
+			"CRACHA",
+			"ADEMAR"
+		],
+		"abrir": {
+			"passos": -1
+		},
+		"nao_abrir": {}
+	},
+	"comum": {
+		"tempo": 25,
+		"perguntas_max": 3,
+		"espiar": 15
+	}
+}

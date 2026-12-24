@@ -1,0 +1,423 @@
+# História e roteiro: Rua dos Ciprestes, 14
+
+> Aqui fica a história inteira, do passado da casa ao último quadro. **As seções 10 e seguintes trazem o que mudou em
+> 23 e 24-12-2026 e valem mais que o texto acima delas.**
+
+---
+
+## 0. Em uma frase
+
+Uma benzedeira passou a vida **vigiando uma coisa que mora debaixo do quarto dela**. Ela morreu na cadeira, olhando.
+A **Véu – Saneamento Espiritual** manda você para limpar a casa em 3 noites, mas a limpeza é, na verdade, uma
+**mudança de casa**: a coisa precisa de alguém olhando para ela, e o próximo é quem está olhando as câmeras.
+**"Quem vigia, é vigiado."**
+
+---
+
+## 1. As regras do mundo (nunca mudam)
+
+1. **O Inquilino só existe enquanto é visto.** Quando alguém olha para ele, fica quieto no fundo do poço e "paga":
+   proteção, sorte, as curas da benzedeira. **Quando ninguém olha, ele sobe pela casa procurando olhos.** Cada
+   anomalia é ele (ou o que ele usa) se mostrando para ser visto.
+2. **Ele olha de volta.** Guarda a imagem de cada vigia, sempre **de costas**, do jeito que a gente não se vê. São as
+   fotos pregadas nas vigas do porão.
+3. **No nascer do sol do 3º dia ele escolhe** quem estiver olhando como novo vigia. Quem é escolhido leva ele junto
+   para casa e passa a vigiar até morrer.
+4. **A Véu não destrói nada: ela muda as coisas de casa.** O vigia é o destino. Os casos fecham com o carimbo
+   "TRANSFERÊNCIA CONCLUÍDA". Os Lavadores limpam de verdade o que *sobra*, mas não o principal.
+5. **Os Lavadores são vigias que não aguentaram.** Sem rosto, sem voz, servem à Véu. Ninguém sabe ao certo quantos
+   são. "Entram quatro, saem quatro" é uma regra que a Véu escreveu para você não contar.
+6. **A casa quer voltar a ser a foto.** O quarto da Vó ficou parado no Natal de 1979. Muitas anomalias do CAM 6 são
+   o quarto "voltando" a ser como na foto.
+
+---
+
+## 2. Linha do tempo (o que aconteceu antes do jogo)
+
+| Quando | O quê |
+|---|---|
+| antes de 1920 | A chácara dos ciprestes tem um **poço velho** que ninguém usa. Os mais velhos dizem que "o poço olha". |
+| **1920** | Joaquim Faria constrói o casarão **em cima do poço**. O porão é cavado em volta dele; o **alçapão do quarto principal** dá direto na boca do poço. |
+| 1921 | Nasce **Albertina**. |
+| 1927 | Coisas na casa. **Rosa Faria**, benzedeira, mãe da Albertina, faz o acordo: toda noite, da **cadeira de balanço**, ela olha o alçapão até o sol nascer. As curas dela começam a dar certo. |
+| **1951** | Rosa morre na cadeira, às **03:33**, de olhos abertos. Albertina (30) senta no lugar dela na noite seguinte. |
+| 1960 | Nasce **Célia**. |
+| 1975 | **Seu Olavo**, marido da Albertina, desce ao porão para "acabar com essa loucura": tampa a boca do poço com tábuas e prega o alçapão **por dentro**. É achado morto lá embaixo, de olhos abertos, com as tábuas arrombadas **de baixo para cima**. Laudo: queda. Tiram o corpo pelo respiro do porão, do lado de fora, que depois é cimentado. Desde então ninguém entrou lá, e mesmo assim as fotos nas vigas continuaram aumentando. |
+| **Dez 1979** | Natal. **Célia (19) tira a foto** da mãe na cadeira, no quarto. No verso escreve um recado. Albertina escreve a lápis, embaixo: *"não pode parar de olhar pra ele"*. Célia vai embora no ano seguinte. |
+| 1990 | Nasce **Davi**, filho da Célia. |
+| **11-11-1998** | Albertina morre na cadeira, às **03:33**, olhando o tapete. **Davi (8)**, que passava férias com a avó, encontra de manhã. Velório na sala; **os olhos não fecharam**. |
+| Os 40 dias | A cadeira balança sozinha; a geladeira amanhece aberta; Davi vê "**a vó comprida**" no corredor. Célia leva o filho embora e liga para um anúncio dos classificados: *"VÉU – Saneamento Espiritual. Discrição. Desde 1961."* |
+| 14-12-1998 | A Véu manda o **Vigia 12 (Jair)**. Ele aguenta duas noites. Na terceira (16→17), some. Na ficha: "pediu transferência". O caso é reiniciado. |
+| **21-12-1998, 23:50** | **Você chega.** Noite 1 = 21→22. Noite 2 = 22→23. **Noite 3 = 23→24: amanhece na véspera de Natal**, como na foto. O letreiro das câmeras mostra 22, 23 e 24-12-1998 (o relógio já passou da meia-noite). |
+
+---
+
+## 3. Personagens
+
+| Quem | Quem é | Voz e jeito | Arco |
+|---|---|---|---|
+| **Vigia 13** (você) | Contratado da Véu; nunca tem nome nem rosto. Assina o livro de ponto com "13". | Não fala. | Do "só olhar" ao entender que **olhar é o preço**. |
+| **Seu Ademar** | Supervisor do caso, 60 e poucos anos. Já foi o **Vigia 4**. | Rádio, voz rouca, paternal, piadas curtas. Diz "Treze" e "os meninos" (os Lavadores). | Parece aliado. Na Noite 3 pede, quase implorando, que você **olhe no nascer do sol**. Ele sabe. |
+| **A Rezadeira (Dona Zefa)** | Comanda o ritual da Véu de dia. | Só aparece nas câmeras de dia, em acelerado; deixa bilhetes. | Ela sabe o que a Véu faz e não concorda. O bilhete dela: *"O sal não segura ele. Segura você."* |
+| **Os Lavadores** | A equipe encapuzada: capa cinza, máscara de pano lisa, boca costurada. | Não falam. Murmúrio no microfone. | São vigias antigos. Na Noite 3 **saem cinco**: o quinto é o Doze. |
+| **Célia** | Filha da Albertina, 38, a cliente. Mora na capital. | Secretária eletrônica: cansada, culpada, educada. | Pede "só que acabe". No fim, acena para a câmera. |
+| **Davi** | Neto, 8 anos. Achou a avó morta. | Aparece em recados da mãe, desenhos e na voz no fim. | Desenha você antes de te conhecer. |
+| **Dona Albertina** | A benzedeira. Vigiou 47 anos. | Só em fotos, no diário e como **"ela"**. | Morta, a forma dela é usada pelo Inquilino: **alta demais, cabeça tombada**. No final verdadeiro, descansa. |
+| **Seu Nelson** | Vizinho da frente, 71 anos. Gente de verdade. | Interfone: educado, insone. | Avisa na Noite 1; pede abrigo na Noite 3. |
+| **Rosa** e **Olavo** | A primeira vigia; o marido que tentou fechar o alçapão. | Só em fotos e evidências. | Mostram que ninguém escapou até agora. |
+| **Jair, o Vigia 12** | Seu antecessor, que "pediu transferência". | Bilhete, voz no rádio na Noite 2. | Virou Lavador. Deixou o aviso que leva ao final verdadeiro. |
+| **O Inquilino** | A coisa do poço. | Nunca fala. Nunca aparece de frente, até o fim. | Quer olhos. Só isso. |
+
+---
+
+## 4. A foto de 1979 (o objeto central)
+
+**A foto que o jogador encontra** é um retrato da casa antigamente.
+
+![A foto nas três noites e o verso](referencias/historia/00_foto_1979_folha.jpg)
+
+- **O que é:** a foto que a Célia tirou no Natal de 1979. A mãe na cadeira de balanço, no quarto. A Véu põe a foto na
+  pasta do caso: *"Registro da família, entregue pela cliente."*
+- **Onde aparece:** no **prólogo** (é a primeira imagem do jogo depois da tela preta) e depois **presa com clipe na
+  pasta, em cima da mesa da guarita**. Dá para pegar a qualquer momento, virar e dar zoom.
+- **O quarto do CAM 6 é a foto vista do alto do canto**: mesma cama com colcha de renda, mesma janela de renda,
+  cortina pesada, abajur de pé, cadeira de balanço no tapete, quadrinhos, mesinha de flores, retrato grande e
+  arandela. A diferença é que passaram 19 anos: mofo, papel de parede descolando, flores secas, retrato coberto
+  de luto e **a cadeira vazia**.
+- **A frase do Ademar:** *"Tudo naquele quarto tem que continuar como está na foto... Menos ela, claro."*
+- **A foto muda a cada noite:**
+
+| Noite | Na foto |
+|---|---|
+| 1 | Normal. Com zoom, quem prestar atenção acha **um rosto atrás da renda da janela**, olhando para dentro (é a **evidência 12**). |
+| 2 | Ela está **transparente**, sumindo, como numa exposição longa. |
+| 3 | **Ela saiu da foto.** Só sobra um borrão na cadeira, e o rosto da janela está mais nítido. Até as 03:00 ela só é vista de relance; depois, anda pela casa. |
+| Final verdadeiro | A cadeira está vazia; ela está **de pé ao lado, de olhos fechados**, em paz (imagem a gerar). |
+
+- **O verso:** recado da Célia em caneta azul (*"Mãe na cadeira dela. Natal de 79. Não quis sair do quarto nem pra
+  ceia. — Célia"*), carimbo do laboratório (*Foto Íris · Dez 1979 · nº 0217*, inventado) e, a lápis, na letra
+  tremida da Albertina: ***"não pode parar de olhar pra ele"***.
+- **Anomalia "1979"** (Interferência, Noite 3): o CAM 6 mostra o quarto **exatamente como na foto**: luz quente,
+  flores vivas, retrato descoberto, ela viva na cadeira. A data do letreiro vira **24-12-1979** e ela **levanta os
+  olhos para a câmera**.
+
+Arquivos: `referencias/historia/foto_1979_frente.webp` (sprite com fundo transparente), `foto_1979_verso.webp`,
+`foto_1979_noite2_sumindo.webp`, `foto_1979_noite3_ela_saiu.webp`, `prologo_mesa.jpg` (a cena do prólogo).
+
+---
+
+## 5. Roteiro, etapa por etapa
+
+> As falas são a base para os textos e legendas. O tom do Ademar: curto, de rádio, com humor cansado.
+
+### 5.1 Prólogo: "A pasta" (23:50, ~2 min)
+
+1. **Tela preta.** Chuva fina. Ônibus indo embora. Passos no paralelepípedo, o portão de ferro, a porta da guarita.
+   Uma lâmpada acende (**cor**: a guarita é o único lugar com cor).
+2. **A mesa:** a pasta parda da Véu (*O.S. 0413/98 · Rua dos Ciprestes, 14 · Serviço: limpeza espiritual, 3 dias · Equipe:
+   1 supervisor, 1 rezadeira, 4 lavadores, 1 vigia (13)*), o Manual, a planta e **a foto presa com clipe**.
+3. **Rádio:**
+   - *"Treze? Ademar. Chegou bem? Senta, a cadeira range mas aguenta."*
+   - *"São três dias de limpeza. De dia a Zefa reza a casa; de noite a gente segura ela do jeito que tá."*
+   - *"Na pasta tem tudo: a ordem de serviço, o Manual, a planta. E uma foto. Foi a filha da falecida que entregou."*
+4. **O jogador toca na foto:** ela enche a tela, com o som de papel. Dá para dar zoom e **virar** (o verso).
+   - *"É o quarto dela. Tá igualzinho até hoje. Ela não deixava ninguém mexer em nada."*
+   - *"Grava bem essa foto, Treze. Tudo naquele quarto tem que continuar como está."* (pausa) *"...Menos ela, claro."*
+5. **O monitor liga em 00:00.** A primeira imagem é o **CAM 6**: o mesmo quarto da foto, visto do alto, com a cadeira vazia.
+   - *"Viu? Igualzinho."*
+   - *"Teu serviço é olhar. Mudou alguma coisa, você aperta o botão e os meninos resolvem. Você é o olho, eles são as mãos."*
+   - *"Ah, e o Doze pediu transferência. Ninguém pergunta do Doze."*
+6. **A van** encosta na CAM 1. Quatro capuzes sentados, imóveis. Começa o tutorial.
+
+### 5.2 Noite 1: "Chegada" (21→22/12)
+
+| Hora | O que acontece |
+|---|---|
+| 00:00 | Tutorial: trocar câmera, reportar, ver os Lavadores entrarem e o SINAL PERDIDO. Primeiras anomalias óbvias. |
+| 01:00 | **Secretária eletrônica, Célia:** *"Boa noite, aqui é a Célia, a filha. Só queria saber se... se tá tudo bem. O Davi não quis dormir hoje. Ele perguntou se o moço da guarita tá com frio. Eu não falei pra ele de guarita nenhuma."* |
+| 01:20 | O livro de visitas do velório aparece na Sala (E2). |
+| 01:40 | O interfone: **Seu Nelson**, o vizinho. *"Se ela chamar o senhor pelo nome, não responde."* |
+| 02:00 | Libera o **infravermelho**. Ademar: *"Liga o infravermelho onde tiver escuro. O que não aparece no infravermelho não tá lá. Não reporta."* |
+| 03:00 | **A Hora Morta:** todas as câmeras apagam por 6 s; quando voltam, duas coisas mudaram. Ademar: *"Isso é normal. Normal."* |
+| 03:33 | No CAM 6, a cadeira de balanço está balançando sozinha. **03:33 é a hora da casa:** toda noite acontece algo nesse minuto. |
+| 04:00 | O telefone toca três vezes e para (prepara a regra 5 da Noite 2). |
+| 05:00 | No CAM 6, o **pano de luto cai do retrato grande**: é a Rosa, com o rosto riscado (evidência). |
+| 06:00 | Sol. Ademar: *"Primeira noite fechada. Não sai da guarita antes de clarear de vez."* Laudo da noite. |
+
+**Evidências da Noite 1:** E1 · o retrato da Rosa, rosto riscado (CAM 6) · E2 · o livro de visitas do velório
+aberto na Sala, com a última assinatura, de um mês depois: *"Vigia 12. 16-12-98. Eu entrei."* (CAM 2) · E3 · **doze risquinhos de unha** no rodapé do
+Corredor, de dentro do quarto para fora (CAM 4) · E4 · na CAM 0, **um bilhete colado nas costas da sua
+cadeira**, que de dentro você não vê: *"NÃO OLHE NO NASCER DO SOL. — 12"*.
+
+### 5.3 Dia 1: "Limpeza 1/3" (~1–2 min)
+
+- **Câmeras de dia, em acelerado:** a Rezadeira e os Lavadores levam os espelhos embora cobertos com
+  lençol, fazem linhas de sal nas portas e **viram a cadeira de balanço para a parede** ("para ninguém mais vigiar dali").
+- **Laudo do dia** (Véu) e um **bilhete da Rezadeira** deixado na guarita: *"O sal não segura ele. Segura você."*
+- Abre o **Quarto do Davi (CAM 5)**.
+
+### 5.4 Noite 2: "Ela acorda" (22→23/12)
+
+| Hora | O que acontece |
+|---|---|
+| 00:00 | A foto da pasta: **ela está ficando transparente**. Novo: microfone, quarto do Davi, uma regra que mente. |
+| 01:30 | Um homem de **crachá azul** no portão diz que é supervisor (regra 3 alterada). Não é o Ademar: o Ademar nunca sai do rádio. |
+| 02:00 | A CAM 0 mostra **alguém que não é você na sua cadeira** (regra 6). |
+| 02:15 | **Os de fora:** bandidos pulam o muro. Se você demora, a casa pega eles; um bate no seu vidro: *"Abre, pelo amor de Deus, tem uma velha lá dentro!"* |
+| 03:12 | O rádio sai da música e entra **uma voz: o Doze.** *"...desliga... desliga tudo antes do sol... ela não pode me ver..."* (regra 4: se ouvir voz, desligue). |
+| 03:33 | No CAM 6, **a cadeira, que a Rezadeira virou para a parede, está de volta como na foto**, virada para o tapete. |
+| 04:00 | **Queda de energia:** religar o quadro de luz na ordem certa enquanto batem no vidro. |
+| 04:40 | No CAM 6, **ela em pé no tapete**, alta demais. |
+| 05:00 | **Célia:** *"Moço, desculpa ligar de madrugada. O Davi não para de desenhar você. Você de costas, numa cadeira. E alguém atrás."* |
+| 06:00 | Sol. Ademar está mais quieto. |
+
+**Evidências da Noite 2:** E5 · **o desenho do Davi:** a casa, a guarita, um homem de costas e uma velha comprida
+atrás dele (CAM 5) · E6 · **o diário da Vó** aberto na cadeira: *"1951. Mamãe morreu olhando. Agora sou eu."* (CAM 6)
+· E7 · **a geladeira aberta: potes com etiquetas dos dias da semana**, *"ela cozinhava pra ele"* (CAM 3) · E8 · a voz
+do Doze no rádio (gravar evidência pelo rádio da guarita).
+
+### 5.5 Dia 2: "Limpeza 2/3"
+
+- A equipe **acha o alçapão e o diário**. Laudo: *"Alçapão: pregado. Pregos do lado de dentro."*
+  Os Lavadores forçam a tampa, instalam a câmera do porão e fecham de novo. A cadeira fica num círculo de sal.
+- Ademar soa estranho: *"Amanhã é a última, Treze. Amanhã você só precisa olhar. Só isso."*
+- Abre o **Porão (CAM 7)**.
+
+### 5.6 Noite 3: "O Inquilino" (23→24/12, véspera de Natal)
+
+| Hora | O que acontece |
+|---|---|
+| 00:00 | **A foto: ela saiu.** Ela não está mais na cadeira da foto. No Manual, à mão, riscando a regra 2: **"ELES NUNCA FORAM QUATRO."** E uma regra 8, impressa: *"No nascer do sol do último dia, olhe para o monitor até o fim."* É mentira. |
+| 01:00 | **Interferência "1979":** o CAM 6 vira a foto: luz quente, flores vivas, ela viva na cadeira. Data **24-12-1979**. Ela levanta os olhos para a câmera. |
+| 02:00 | O interfone: *"Tio, deixa eu entrar, tá frio."* Não é o Davi. |
+| 02:20 | **Saem três** Lavadores. O quarto fica parado num canto, olhando para a câmera. |
+| 03:00 | **A cadeira vira para a câmera.** A partir daqui **ela anda pela casa** em direção à guarita. |
+| 03:33 | O relógio de todas as câmeras trava em 03:33. Quando volta, ela está um cômodo mais perto. |
+| 03:50 | Por 6 s, a CAM 0 mostra a sua cadeira vazia. Você está sentado nela. |
+| 04:05 | O interfone: **Seu Nelson**, apavorado, pede abrigo. Este é gente. |
+| 04:30 | **Saíram cinco** Lavadores. Na CAM 1, o quinto tem o **crachá 12** por baixo da capa. |
+| 05:30 | **A casa acorda:** anomalias em ritmo acelerado até o sol. |
+| 05:50 | Ademar: *"Treze, escuta. Quando o sol nascer você vai ter vontade de olhar. Olha. É só isso que a gente pede."* |
+| 05:59 | **A escolha** (finais, seção 6). O relógio desacelera: esse minuto dura 25 s reais. |
+
+**Evidências da Noite 3:** E9 · **as fotos pregadas nas vigas do porão:** Rosa, Albertina, Olavo, o Doze e **você**,
+todos **de costas** (a sua tem a hora de agora) (CAM 7) · E10 · **a boca do poço** com as tábuas que o Olavo pregou,
+arrombadas de baixo para cima (CAM 7) · E11 · **o crachá 12** no quinto Lavador (CAM 1) · E12 · **o rosto na
+janela da foto de 1979** (zoom na foto da guarita): *"ele estava olhando desde sempre"* (pode ser registrada em qualquer noite; vai ficando
+mais nítida).
+
+As evidências ficam salvas mesmo se a noite for perdida, e as noites podem ser rejogadas.
+
+Com as 12, o **Arquivo** monta a última página do diário da Albertina: *"Se um dia ninguém olhar no nascer do sol,
+ele morre de fome. Eu nunca tive coragem. Davi, me perdoa."*
+
+---
+
+## 6. Os finais
+
+| Final | Como chega | O que mostra |
+|---|---|---|
+| **Contaminado** (game over) | Ela passa tempo demais no vidro da guarita | As telas morrem uma a uma e a CAM 0 liga sozinha: você na cadeira, de costas. A cada falha da fita ela está mais perto: no vidro, na porta, atrás de você, com as mãos nos seus ombros. Ela vira o rosto para a câmera. A tela apaga, e o reflexo no vidro mostra ela logo atrás da sua cabeça. Você cai de cara na mesa. Na sua frente está a foto de 1979, com duas pessoas a mais sentadas ao lado da Vó: Rosa e Olavo. |
+| **Transferência** (final normal) | Sobrevive às 3 noites e **olha** no nascer do sol | 06:00, véspera de Natal. Ademar: *"Acabou, Treze. Feliz Natal."* De dia, a família volta: Célia acena para a câmera; **Davi não acena, olha para a guarita.** Corte: uma câmera nova, *"CAM 1 · CASA DO VIGIA 13"*, e lá dentro **você numa cadeira de balanço, olhando para um tapete**. Carimbo: **TRANSFERÊNCIA CONCLUÍDA.** *"Quem vigia, é vigiado."* |
+| **Lavado** (final secreto) | Às 05:59, quando a CAM 0 mostra alguém sentado na sua cadeira, você **reporta a própria guarita** | Os Lavadores vêm até você; CAM 0: SINAL PERDIDO. De dia, na CAM 1, **seis** capuzes entram na van. Ficha: *"Vigia 13: transferido para a equipe."* |
+| **Olhos Fechados** (final verdadeiro) | Com as **12 evidências**, às 05:59 aparece no quadro de luz **"Desligar tudo"** | **Tela preta por 60 segundos**, só som: a casa vem até a guarita, batem no vidro, o celular vibra, Ademar manda religar (*"É uma ordem, Treze!"*), a voz dela pede *"olha pra mim, meu filho"*, Davi chora na porta. **Tocar na tela = abrir os olhos** (cai no final Transferência). Se aguentar: 06:00, passarinhos, silêncio. A foto de 1979: **a cadeira vazia e ela de pé ao lado, de olhos fechados.** As fotos do porão caem. Carimbo: **CASO ENCERRADO. NINGUÉM VIGIANDO.** |
+
+**Por que esse final verdadeiro:** o jogo inteiro é *olhar*. O final verdadeiro é **parar de olhar**, no celular,
+com a tela apagada e só o som e a vibração: o momento mais difícil do jogo, e o mais lembrado.
+
+---
+
+## 7. O que conta a história (canais)
+
+Rádio (Ademar) · secretária eletrônica (Célia) · **a foto de 1979** · laudos dos Lavadores · Manual com regras que
+mentem · bilhetes (Rezadeira, Doze) · **12 evidências** no Arquivo · câmeras de dia em acelerado · o desenho do Davi.
+
+---
+
+## 8. Mudanças em relação à versão 0.2
+
+- **Ela morreu na cadeira** (antes era na cama). A cama agora é a da foto, com colcha de renda.
+- O alçapão fica **debaixo do tapete, na frente da cadeira**: ela vigiava o alçapão de frente.
+- Entraram: **a foto de 1979**, a Rosa e o Olavo, o **Doze (Jair)**, a Rezadeira com nome, a **lista das 12
+  evidências**, as datas (a Noite 3 amanhece na véspera de Natal), as falas e **4 finais** (eram 3; entraram
+  *Lavado* e *Olhos Fechados*, e o antigo "Quem vigia, é vigiado" virou o final *Transferência*).
+
+## 9. Mudanças da versão 0.4
+
+Ao juntar tudo num texto só, apareceram contradições. Ficou assim:
+
+- **Olavo** fechou o poço por cima e pregou o alçapão por dentro. O corpo saiu pelo respiro do porão, cimentado depois.
+- **O livro de visitas** é do velório (12-11), mas a assinatura do Doze é de 16-12, a noite em que ele sumiu: ele assinou lá dentro, depois de entrar.
+- **As câmeras do Doze** amanheceram arrancadas das paredes. Por isso a equipe instala outras na manhã de 21-12.
+- **O espelho do Corredor não saiu da parede.** Os Lavadores levam um só; o laudo do primeiro dia conta isso.
+- **"Ela" e o Inquilino são a mesma coisa:** ele usa o corpo da dona Albertina. O laudo do segundo dia diz, e o capítulo do poço repete.
+- **A entrada do porão por fora** (o respiro) está cimentada; por dentro, o alçapão está pregado.
+- **Quem conta a saída** ("Quando clarear, não olha") é a Onze. Ela vem sempre na Noite 3, até o jogador ouvi-la uma vez.
+- **O bilhete do Doze** fica nas costas da sua cadeira, que é o que a CAM 0 consegue mostrar.
+- **Na Noite 3** ela sai da foto às 00:00, mas só começa a andar às 03:00.
+- **As regras que mentem:** na Noite 2, a exceção do crachá azul; na Noite 3, a regra 2 e a nova regra 8.
+- **Entraram:** Seu Nelson, a hora 03:33, a CAM 0 com alguém na sua cadeira e a cadeira vazia.
+- Os bandidos passaram para as 02:15, para não encostar na voz do Doze.
+
+## 10. Mudanças de 23-12-2026, depois de jogar
+
+**Os agentes têm número, e a história começa de manhã.** A Véu manda agentes para casas com atividade anormal, um por
+lugar: um hotel, uma escola, um hospital fechado. Ninguém usa nome em serviço, porque "nome, ela aprende; e depois
+chama". O Ademar foi o Quatro. O jogo abre em **21-12-1998, às 08:37**: os Lavadores sobem a escada e instalam as
+câmeras, você fica na guarita dizendo se a imagem chega. A do quarto da Vó teve de ser posta três vezes, e na última
+imagem não há mais ninguém no quarto, mas a cadeira balança. *"...Quem ficou aí no quarto? Os meninos já tão todos na
+van."* Só depois vem a chegada das 23:50.
+
+**A história é contada aos poucos.** Duas ou três conversas do Ademar por noite, de 18 (a Véu, os outros agentes, por
+que número, a Rosa, o Doze, o porão, o Olavo, os Lavadores que já foram vigias, o que ele guarda no quarto dos fundos),
+e a aba **História** do Arquivo, com 9 capítulos que abrem conforme as noites, as evidências e os finais.
+
+**Os horários deste roteiro viraram faixas.** Cada partida sorteia o que acontece e quando. As 12 evidências aparecem
+sempre, em hora sorteada. Fixos: 03:33 (o que acontece nela é sorteado), a saída dela do quarto, 05:30, 05:50 e 05:59.
+
+**A Mancha saiu do jogo.** Quem mede a casa é **ela, na janela da guarita**: fim da rua, poste, portão, a três passos,
+no vidro. Quanto mais coisa errada nos cômodos, mais perto. No vidro corre o tempo para perder.
+
+**Contaminado (a derrota)** não tem susto de tela cheia. Você assiste pela CAM 0 a ela chegar até a sua cadeira, cai de
+cara na mesa, e a última coisa que vê é a foto de 1979, com **duas pessoas a mais** sentadas ao lado da Vó: Rosa e Olavo.
+A câmera fantasma mostra os mesmos dois quando a Vó aparece sentada na cadeira de balanço do quarto.
+
+**A câmera fantasma** mostra quem ficou. Reporte como **Fantasma**; Presença também vale.
+
+| Quem | Onde |
+|---|---|
+| **Albertina** | na cadeira de balanço, balançando; sentada na cama do Davi |
+| **Rosa**, a mãe | na cozinha, mexendo no fogão e no bule; no jardim; na roca da sala |
+| **Olavo**, o marido | no baú do quarto; na poltrona, vendo televisão |
+| **Uma menina de outro tempo**, sem nome | no cavalinho e no pneu da árvore; ao lado da cama do Davi |
+| **A família**, posando para um retrato; **o cortejo** do enterro | na sala; na frente da casa |
+| **O Doze** | no corredor; na CAM 0 da Noite 3, de guarda atrás de você |
+| **Quatro vigias** | em volta do poço, no porão |
+
+O Davi está vivo, na capital, e nunca aparece como fantasma.
+
+**Mais gente no portão**, sorteada: 
+
+| Visita | O que é | Como descobrir |
+|---|---|---|
+| **Tião**, o padeiro | gente viva; entrega o pão que a Albertina deixou pago, e o pão some | sabe do enterro |
+| **Marta**, a moça do carro | morta na estrada; tenta usar o telefone todo dia | não há carro nenhum atrás dela |
+| **"Célia"** | não é a Célia; quer só a cadeira | não sabe quem é o Davi |
+| **A Onze** | agente da Véu, viva; largou o posto numa escola | o crachá dela também mostra a pessoa de costas; ela avisa: *"Quando clarear, fecha o olho"* |
+
+Abrir para gente viva faz ela recuar um passo; abrir para quem não é gente traz ela para mais perto.
+
+## 11. Mudanças de 23-12-2026 à tarde
+
+**Cada noite dura 20 minutos, e o relógio só mostra a hora.** Ninguém sabe quanto falta para a próxima. A única exceção é
+**03:33**: o relógio trava ali, com os minutos à vista, porque é a hora da casa.
+
+**A Noite 1 engana.** Até as 3 da manhã tudo ainda tem explicação: um objeto fora do lugar, uma luz que falha, um quadro
+torto, um ladrão de verdade. Às 3 a casa para de fingir, e a ficha de reporte ganha os tipos que não têm explicação.
+
+**O que aparece, fica.** Nenhuma aparição se mexe, avança na câmera ou some sozinha. Ela está ali, parada, até alguém
+reportar e a equipe limpar. Só se mexem os móveis, as lâmpadas e os brinquedos.
+
+**Casa vazia chama ladrão.** Eles são gente viva e entram pela Frente. Passam de cômodo em cômodo, parados em cada um, e
+a polícia leva quem for reportado como **Invasor**. Quem ninguém denuncia, a casa pega. São sete roubos:
+
+| Por onde ele passa | Onde o corpo aparece | O que a equipe escreve |
+|---|---|---|
+| Frente e Sala (sempre na Noite 1) | no sofá, com um paninho de crochê no rosto | *"O paninho no rosto foi posto com cuidado."* |
+| Frente e Sala, dois homens | preso no teto do Corredor | *"Não havia nada prendendo ele no teto."* |
+| Frente e Cozinha | no chão, com dezesseis facas fincadas em volta | *"Nele, nenhuma."* |
+| Frente, Corredor e Quarto da Vó | dobrado dentro do baú | *"O baú é menor que ele."* |
+| Frente e Corredor | dentro do guarda-roupa do Davi | *"O guarda-roupa tinha sido trancado por fora."* |
+| Frente e Sala | no gramado, entre doze velas acesas | *"As doze velas eram da casa."* |
+| Frente, Sala e Quarto da Vó, dois homens (Noite 3) | de cabeça para baixo no poço | *"Do outro lado também puxavam."* |
+
+## 12. Mudanças de 24-12-2026
+
+**Trinta e cinco cenas contam a história.** São cinco por cômodo. Cada uma é um instante do que aconteceu ali, ou do que
+está para acontecer, parado na frente da câmera até alguém reportar. O laudo do dia seguinte dá o fato em uma ou duas
+frases. Vem uma na primeira noite, três na segunda e quatro na terceira, e a casa escolhe primeiro as que você ainda não viu.
+
+- **Noite 1: a pergunta.** Uma árvore de Natal de 1979, um espelho coberto, pratos em volta de um tapete, relógios parados em 03:33, um poço no gramado.
+- **Noite 2: quem viveu e morreu aqui.** Rosa benze e morre na cadeira; Olavo corta as tábuas e sai de casa num lençol; Davi acha a avó.
+- **Noite 3: as respostas, e o seu lugar.** O trato, a comida, o caixão vazio, o caminho do Doze e, no fim, você.
+
+### Frente (CAM 1)
+
+| O que aparece | De quando é | O que conta |
+|---|---|---|
+| Um poço de pedra no meio do gramado | 1920 | O poço é mais velho que a casa. Em 1920 construíram o casarão em cima dele. |
+| Seis pessoas doentes em fila, esperando na porta | por volta de 1935 | As rezas da Rosa curavam de verdade, e vinha gente de longe. De noite ela não atendia: tinha de olhar o alçapão. |
+| Um corpo enrolado num lençol, ao lado de um buraco | 1975 | Em 1975 o Olavo, marido da Albertina, foi achado morto no porão. Tiraram o corpo por fora, pelo respiro, e cimentaram a abertura. |
+| Um vigia de costas, com a mão na maçaneta da porta | 17-12-1998 | Na terceira noite o Doze largou a guarita e entrou na casa. Ninguém o viu sair. |
+| Uma porta em pé no gramado, com uma cadeira na frente | hoje, na casa do Ademar | O Ademar foi o Vigia 4. A coisa que ele transferiu mora no quarto dos fundos da casa dele, e toda noite ele senta na frente da porta com o rádio ligado. |
+
+### Sala (CAM 2)
+
+| O que aparece | De quando é | O que conta |
+|---|---|---|
+| Uma árvore de Natal acesa na sala | 24-12-1979 | O Natal de 1979 foi o último da Célia na casa. A mãe não saiu do quarto nem para a ceia. Foi nessa noite que a filha tirou a foto. |
+| Uma mulher benzendo um homem de olhos vendados | por volta de 1935 | Rosa, a mãe da Albertina, era benzedeira. As curas começaram depois do acordo com a coisa do poço. |
+| Ela no caixão, com uma moeda em cima de cada olho | 12-11-1998 | No velório, na sala, os olhos da Albertina não fecharam de jeito nenhum. |
+| Cinco câmeras arrancadas no chão, viradas para você | 17-12-1998 | Na manhã em que o Doze sumiu, as câmeras dele estavam todas arrancadas. As de hoje são novas por isso. |
+| Um caixote com o número 13, e dedos saindo pelas frestas | 24-12-1998 | A Véu nunca destruiu nada desde 1961: muda as coisas de casa em casa, e o destino é o vigia. |
+
+### Cozinha (CAM 3)
+
+| O que aparece | De quando é | O que conta |
+|---|---|---|
+| Sete relógios na mesa, todos parados em 03:33 | 1951 e 1998 | 03:33 é a hora da casa: a Rosa morreu às 03:33 em 1951, e a Albertina às 03:33 em 1998. |
+| Um homem com um martelo, e tábuas em cima da mesa | 1975 | Em 1975 o Olavo quis acabar com aquilo: cortou tábuas para tampar o poço e desceu. |
+| Um menino tomando café, e a avó de pé atrás dele | novembro de 1998 | Nas semanas depois do enterro, a avó continuou cuidando do Davi. Foi quando a mãe levou o menino embora. |
+| Um encapuzado costurando a boca de um vigia | 17-12-1998 | Os Lavadores já foram vigias. O Doze não pediu transferência: virou um deles, e a boca é costurada com a linha da Véu. |
+| A sua cadeira dentro de um círculo de sal | hoje | A Dona Zefa, que reza a casa de dia, avisou: o sal não prende a coisa, prende quem vigia. |
+
+### Corredor (CAM 4)
+
+| O que aparece | De quando é | O que conta |
+|---|---|---|
+| O espelho coberto com um pano preto | 12-11-1998 | No velório cobriram os espelhos da casa, como é costume. Faz quarenta dias. |
+| Mãos, pés e cabeças de madeira pendurados no teto | por volta de 1940 | Quem a Rosa curava deixava uma peça da parte curada, como nas salas de milagres. O preço era outro: olhos. |
+| Uma mulher ao telefone, e outra alta demais atrás dela | dezembro de 1998 | Dali a Célia ligou para o anúncio da Véu: "Saneamento Espiritual. Discrição. Desde 1961." |
+| Um vigia sentado no chão, tapando os olhos | 17-12-1998 | O Doze entendeu a saída: não olhar no nascer do sol. Quase conseguiu. |
+| Quatro pessoas de costas em fila, e um lugar vazio | 1927 a 1998 | São os quatro das fotos pregadas no porão, na mesma ordem e do mesmo jeito: de costas. A quinta foto é do jogador. |
+
+### Quarto do Davi (CAM 5)
+
+| O que aparece | De quando é | O que conta |
+|---|---|---|
+| O coelho numa cadeirinha de balanço, vigiando um tapete | 1998 | Alguém da família sempre tem de olhar. O Davi estava sendo preparado sem saber: por isso a última página do diário pede perdão a ele. |
+| Três desenhos: em cada um, a avó é mais alta | novembro de 1998 | Depois do enterro o Davi via "a vó comprida", e a cada semana ela crescia. |
+| Uma cabana de lençol com um menino dentro, e a avó do lado | novembro de 1998 | O Davi se salvou porque não olhou. É a pista do final verdadeiro: fechar os olhos. |
+| Uma casinha igual a esta, com um boneco na guarita | hoje | Quem vigia é vigiado. A coisa olha para a guarita do mesmo jeito que o vigia olha para a casa. |
+| Um encapuzado sentado no chão, com o trenzinho na frente | hoje | Cada Lavador já foi um vigia, com nome e família. É o que acontece com quem não aguenta. |
+
+### Quarto da Vó (CAM 6)
+
+| O que aparece | De quando é | O que conta |
+|---|---|---|
+| Pilhas de pratos em volta do tapete | 1951 a 1998 | A Albertina dava de comer ao que mora debaixo do quarto, todas as noites. |
+| Uma mulher morta na cadeira, e a filha de pé ao lado | 1951 | Rosa morreu vigiando em 1951, às 03:33. Na noite seguinte a Albertina sentou no lugar dela, por quarenta e sete anos. |
+| Alguém coberto na cadeira, e um menino sentado no chão | 11-11-1998 | Foi o Davi, de 8 anos, que achou a avó de manhã. Os olhos dela já não fechavam. |
+| Um homem entrando no alçapão com um martelo | 1975 | Em 1975 o Olavo desceu para tampar o poço e pregou o alçapão pelo lado de dentro. |
+| Um vigia sentado na cadeira da Vó, olhando o alçapão | 24-12-1998 | O final normal do jogo: quem olha no nascer do sol herda a cadeira e passa a vigiar até morrer. |
+
+### Porão (CAM 7)
+
+| O que aparece | De quando é | O que conta |
+|---|---|---|
+| Uma mulher de mãos dadas com um braço que sai do poço | 1927 | Em 1927 a Rosa fez o trato: toda noite alguém da família olha para ele, e em troca as rezas dela funcionam. |
+| Um homem morto encostado no poço, de olhos abertos | 1975 | O Olavo foi achado morto no porão em 1975. O laudo disse que foi queda. As tábuas estavam arrombadas de baixo para cima. |
+| Uma panela descendo numa corda, e duas mãos esperando | 1951 a 1998 | A Albertina cozinhava para ele e descia a comida pelo alçapão. É a resposta dos pratos em volta do tapete. |
+| O caixão dela saindo do poço, aberto e vazio | novembro de 1998 | A mulher comprida é a coisa do poço usando o corpo da dona Albertina. |
+| Uma capa de Lavador num manequim, com o número 13 | 24-12-1998 | Quem não aguenta a última noite vira Lavador, como o Doze. O lugar do Treze já está pronto. |
+
+### A foto, inteira
+
+Na foto de 1979 que cai na sua frente quando você perde, a avó não está sozinha. **Rosa, a mãe dela, e Olavo, o marido,
+estão sentados um de cada lado**, em cadeiras do mesmo quarto. Os dois já tinham morrido quando a Célia bateu a foto.
+
+Na noite em que o quarto volta a ser o de 1979 e a avó aparece na cadeira, a câmera comum mostra só ela. **A câmera fantasma
+mostra os outros dois ao lado, nos mesmos lugares da foto.** Nada no jogo avisa.
+
+Outras quatro cenas também escondem alguém da câmera comum: a árvore de Natal, os pratos em volta do tapete, a cadeira
+dentro do círculo de sal e a porta em pé no gramado.

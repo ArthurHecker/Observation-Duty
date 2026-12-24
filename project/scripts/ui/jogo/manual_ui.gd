@@ -1,0 +1,127 @@
+class_name ManualUI
+extends Control
+## O Manual do Vigia: livreto datilografado, com o que foi acrescentado e riscado à mão. Duas folhas: as regras e o que reportar.
+
+signal fechou
+
+
+static func novo(noite: int, db: Dados, tipos: Array) -> ManualUI:
+	var m := ManualUI.new()
+	Tema.cheio(m)
+	var v := ColorRect.new()
+	v.color = Color(0, 0, 0, 0.72)
+	Tema.cheio(v)
+	v.gui_input.connect(func(e): if e is InputEventMouseButton and e.pressed: m.fechou.emit())
+	m.add_child(v)
+	var p := PanelContainer.new()
+	var st := Tema.caixa(Tema.PAPEL, Color(0.6, 0.55, 0.45), 14, 1, 54)
+	st.shadow_color = Color(0, 0, 0, 0.6)
+	st.shadow_size = 30
+	p.add_theme_stylebox_override("panel", st)
+	var c1 := Tema.coluna(20)
+	var c2 := Tema.coluna(20)
+	c1.custom_minimum_size.x = 690
+	c2.custom_minimum_size.x = 690
+	var k := 0
+	for r in db.regras:
+		if not r.noites.has(str(noite)):
+			continue
+		var alvo: VBoxContainer = c1 if k < 4 else c2
+		k += 1
+		var t := Tema.texto("%d. %s" % [int(r.n), tr_s("REGRA_%d" % int(r.n))], 680, 32, Tema.TINTA, "maq")
+		if int(r.get("extra", 0)) == noite:
+			t.text += " " + tr_s("REGRA_%d_EXTRA" % int(r.n))
+		alvo.add_child(t)
+		if int(r.get("riscada", 0)) == noite:
+			t.modulate.a = 0.55
+			t.draw.connect(func(): _risca(t))
+			var mao := Tema.rotulo(tr_s("REGRA_2_MAO"), 60, Color(0.10, 0.09, 0.10), "lapis")
+			mao.rotation = -0.03
+			alvo.add_child(mao)
+	var jan := Tema.texto(tr_s("MANUAL_JANELA"), 680, 46, Color(0.10, 0.09, 0.10), "lapis")      # de quem sentou aqui antes
+	c2.add_child(jan)
+	c2.add_child(Tema.texto(tr_s("MANUAL_PORTAO"), 680, 46, Color(0.10, 0.09, 0.10), "lapis"))
+	var regras := Tema.linha(60, [c1, c2])
+	var folha := _o_que_reportar(tipos)
+	folha.visible = false
+	var tit := Tema.coluna(2, [Tema.rotulo(tr_s("MANUAL_TIT"), 50, Tema.TINTA, "velha"), Tema.rotulo(tr_s("MANUAL_SUB"), 24, Color(0.42, 0.37, 0.30), "maq")])
+	var esp := Control.new()
+	esp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var abas := []
+	for q in [["MANUAL_REGRAS", regras], ["MANUAL_TIPOS", folha]]:
+		var b := _aba(tr_s(q[0]))
+		b.pressed.connect(func():
+			Sfx.toca("papel", 0.5)
+			for z in abas:
+				z[1].visible = z[0] == b
+				_marca_aba(z[0], z[0] == b))
+		abas.append([b, q[1]])
+	_marca_aba(abas[0][0], true)
+	_marca_aba(abas[1][0], false)
+	p.add_child(Tema.coluna(24, [Tema.linha(18, [tit, esp, abas[0][0], abas[1][0]]), regras, folha]))
+	m.add_child(p)
+	var x := BotaoIc.novo("x", "", Vector2(120, 110), func(): m.fechou.emit())
+	m.add_child(x)
+	m.resized.connect(func():
+		p.reset_size()
+		p.position = (m.size - p.size) / 2
+		x.position = Vector2(m.size.x - 150, 30))
+	p.resized.connect(func(): p.position = (m.size - p.size) / 2)
+	m.tree_entered.connect(func(): Legenda.rodape = true)        # quem estiver falando vai para baixo do papel
+	m.tree_exiting.connect(func(): Legenda.rodape = false)
+	return m
+
+
+## A folha dos tipos: o desenho do botão, o nome e o que entra nele. Só mostra os que já estão no painel.
+static func _o_que_reportar(tipos: Array) -> Control:
+	var l := Tema.linha(60, [])
+	var meio := ceili((tipos.size() + 1) / 2.0)
+	for q in 2:
+		var c := Tema.coluna(10 if tipos.size() > 14 else 18)
+		c.custom_minimum_size.x = 690
+		for t in (tipos.slice(0, meio) if q == 0 else tipos.slice(meio)):
+			var tx := Tema.coluna(0, [Tema.rotulo(tr_s("TIPO_" + t), 32, Tema.TINTA, "maqb"), Tema.texto(tr_s("TIPO_EXP_" + t), 600, 26, Color(0.30, 0.26, 0.21), "maq")])
+			c.add_child(Tema.linha(22, [Icone.novo(t, 56, Tema.TINTA), tx]))
+		if q == 1:                                                    # de quem sentou aqui antes
+			c.add_child(Tema.texto(tr_s("MANUAL_DICA"), 680, 44, Color(0.10, 0.09, 0.10), "lapis"))
+		l.add_child(c)
+	return l
+
+
+static func _aba(tx: String) -> Button:
+	var b := Toque.new()
+	b.text = tx
+	b.focus_mode = Control.FOCUS_NONE
+	b.custom_minimum_size = Vector2(0, 84)
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	b.add_theme_font_override("font", Tema.fonte("maqb"))
+	b.add_theme_font_size_override("font_size", 30)
+	for k in ["font_color", "font_hover_color", "font_pressed_color"]:
+		b.add_theme_color_override(k, Tema.TINTA)
+	return b
+
+
+## A folha aberta tem a aba da cor do papel; a outra fica mais escura, atrás.
+static func _marca_aba(b: Button, aberta: bool) -> void:
+	for k in ["normal", "hover", "pressed"]:
+		var s := Tema.caixa(Color("f6f1e6") if aberta else Color("cfc6b3"), Color(0.45, 0.40, 0.32), 10, 3 if aberta else 1)
+		s.content_margin_left = 26
+		s.content_margin_right = 26
+		b.add_theme_stylebox_override(k, s)
+
+
+## Risca à mão cada linha do texto, até onde ela realmente vai.
+static func _risca(t: Label) -> void:
+	var fim := {}
+	var alt := float(t.get_line_height())
+	for i in t.text.length():
+		var r := t.get_character_bounds(i)
+		if r.size.x > 0.0:
+			var l := floori((r.position.y + r.size.y * 0.5) / alt)
+			fim[l] = maxf(fim.get(l, 0.0), r.end.x)
+	for l in fim:
+		t.draw_line(Vector2(-6, alt * (l + 0.56)), Vector2(fim[l] + 10.0, alt * (l + 0.47)), Color(0.05, 0.05, 0.06), 4.0, true)
+
+
+static func tr_s(k: String) -> String:
+	return TranslationServer.translate(k)

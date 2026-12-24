@@ -1,0 +1,198 @@
+class_name Posto
+extends Control
+## O posto do vigia, visto da cadeira: a tela grande no meio, quatro telinhas de cada lado, ao vivo, e o painel de botões embaixo.
+## "perto" vai de 0 (sentado, vendo tudo) a 1 (debruçado na tela: só a câmera aberta).
+
+const IMG := Vector2(2400, 1800)                 # a imagem do posto: num celular comprido aparece só a faixa do meio
+const ARTE := "res://assets/guarita/"
+const ORDEM := ["guarita", "frente", "sala", "cozinha", "corredor", "davi", "vo", "porao"]
+var sim: NightSim
+var perto := 0.0
+var quer := 0.0
+var tela := Rect2(519, 449, 1362, 766)          # a tela grande, em pontos da imagem
+var painel := Rect2(479, 1268, 1442, 150)       # a faixa de botões
+var minis := {}                                  # cômodo → MonitorCam pequena
+var sem_lampada := 0.0
+var _lugar := {}                                 # cômodo → Rect2 na imagem
+var _vivas: Array = []
+var _apagadas := {}                              # cômodo → aviso na telinha de uma câmera que ainda não foi instalada
+var _fundo: TextureRect
+var _mat: ShaderMaterial
+var _marca: Control
+var _vez := 0
+var _t := 0.0
+var _pisca := 1.0
+var _dedo_em := ""
+var _aberta := ""                                # a câmera que está com a moldura
+
+
+func _ready() -> void:
+	Tema.cheio(self)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var d: Variant = Dados.le("res://data/guarita.json")
+	var m: Dictionary = d.get("monitor", {}) if d is Dictionary else {}
+	if m.has("tela"):
+		tela = _pontos(m.tela)
+		painel = _pontos(m.painel)
+	for i in ORDEM.size():
+		var x := 0.0288 if i < 4 else 0.8398
+		var y := 0.2053 + 0.1512 * (i % 4)
+		_lugar[ORDEM[i]] = _pontos(m.minis[i]) if m.has("minis") else _pontos([x, y, x + 0.1314, y + 0.0986])
+	_fundo = TextureRect.new()
+	_fundo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_fundo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fundo.texture = _tex("monitor")
+	_mat = ShaderMaterial.new()
+	_mat.shader = preload("res://shaders/guarita.gdshader")
+	_mat.set_shader_parameter("escuro", _tex("monitor_escuro"))
+	_mat.set_shader_parameter("grao", 0.012)
+	_fundo.material = _mat
+	add_child(_fundo)
+	for c in ORDEM:
+		if not sim.cameras.has(c):
+			var l := Tema.rotulo(tr("J_SEM_CAM"), 20, Color(0.62, 0.62, 0.60, 0.55), "cam")
+			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			add_child(l)
+			_apagadas[c] = l
+			continue
+		if not Placas.existe(c):
+			continue
+		var q := MonitorCam.new()
+		q.mini = true
+		q.noite = sim.noite
+		q.fps = 5.0
+		q.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(q)
+		minis[c] = q
+		_vivas.append(c)
+	_marca = Control.new()
+	_marca.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	Tema.cheio(_marca)
+	_marca.draw.connect(_desenha_marca)
+	add_child(_marca)
+	perto = 1.0 if Settings.pega("tela_perto") else 0.0
+	quer = perto
+
+
+func _tex(n: String) -> Texture2D:
+	return load(ARTE + n + ".webp") if ResourceLoader.exists(ARTE + n + ".webp") else null
+
+
+static func _pontos(q: Array) -> Rect2:
+	return Rect2(q[0] * IMG.x, q[1] * IMG.y, (q[2] - q[0]) * IMG.x, (q[3] - q[1]) * IMG.y)
+
+
+## Abre as telinhas (as placas já estão na memória).
+func liga() -> void:
+	for c in minis:
+		minis[c].mostra(c, false)
+
+
+# ── onde fica cada coisa ──
+func _sentado() -> Rect2:
+	var k := minf(maxf(size.x / IMG.x, size.y / IMG.y), (size.y - 26.0) / (painel.end.y - tela.position.y))
+	var sobra := size.y - (painel.end.y - tela.position.y) * k
+	var y := maxf(minf(74.0, sobra - 12.0), sobra / 2.0) - tela.position.y * k          # em cima cabe a tira dos Lavadores
+	if IMG.y * k >= size.y:
+		y = clampf(y, size.y - IMG.y * k, 0.0)
+	return Rect2(Vector2((size.x - IMG.x * k) / 2.0, y), IMG * k)
+
+
+func _debrucado() -> Rect2:
+	var s := Tema.seguro(self)
+	var k := minf(size.x - maxf(s.x, s.z) * 2 - 174.0 * 2, size.y * 16.0 / 9.0) / tela.size.x
+	return Rect2(size / 2 - tela.get_center() * k, IMG * k)
+
+
+## A imagem inteira do posto, na tela do jogo.
+func quadro() -> Rect2:
+	var a := _sentado()
+	var b := _debrucado()
+	var f := smoothstep(0.0, 1.0, perto)
+	var k := exp(lerpf(log(a.size.x), log(b.size.x), f)) / IMG.x
+	var ka := a.size.x / IMG.x
+	var u := (k - ka) / (b.size.x / IMG.x - ka) if absf(b.size.x / IMG.x - ka) > 0.0001 else f     # o centro anda junto com o tamanho: a tela não escorrega
+	var c := (a.position + tela.get_center() * ka).lerp(size / 2, u)
+	return Rect2(c - tela.get_center() * k, IMG * k)
+
+
+func ret(r: Rect2) -> Rect2:
+	var q := quadro()
+	var k := q.size.x / IMG.x
+	return Rect2(q.position + r.position * k, r.size * k)
+
+
+func andando() -> bool:
+	return perto != quer
+
+
+func chega(p: bool) -> void:
+	quer = 1.0 if p else 0.0
+	if bool(Settings.pega("tela_perto")) != p:
+		Settings.poe("tela_perto", p)
+
+
+## Que telinha está debaixo do dedo ("" = nenhuma). O alvo vai até a etiqueta.
+func em(p: Vector2) -> String:
+	if perto > 0.5:
+		return ""
+	for c in minis:
+		var r: Rect2 = _lugar[c]
+		if ret(r.grow_individual(26, 22, 26, 44)).has_point(p):
+			return c
+	return ""
+
+
+func arruma() -> void:
+	var q := quadro()
+	_fundo.position = q.position
+	_fundo.size = q.size
+	for c in minis:
+		var r := ret(_lugar[c])
+		minis[c].position = r.position
+		minis[c].size = r.size
+	for c in _apagadas:
+		var r2 := ret(_lugar[c])
+		_apagadas[c].position = r2.position
+		_apagadas[c].size = r2.size
+		_apagadas[c].visible = perto < 0.5
+	_marca.queue_redraw()
+
+
+func _desenha_marca() -> void:
+	if perto >= 0.98 or sim.guarita.queda:
+		return
+	for c in minis:
+		var aberta: bool = c == sim.camera
+		if not aberta and c != _dedo_em:
+			continue
+		var r := ret(_lugar[c].grow(9.0))
+		var st := Tema.caixa(Color.TRANSPARENT, Color(0.96, 0.95, 0.92, 0.95 if aberta else 0.40), 16, 4 if aberta else 2)
+		_marca.draw_style_box(st, r)
+
+
+## Uma telinha por quadro: nenhuma custa nada, e todas ficam vivas.
+func passo(dt: float, cena: CenaCam, ativo: bool) -> void:
+	_t += dt
+	perto = move_toward(perto, quer, dt / 0.30)
+	for c in minis:
+		minis[c].set_process(ativo)
+	if ativo and not _vivas.is_empty():
+		_vez = (_vez + 1) % _vivas.size()
+		var c: String = _vivas[_vez]
+		minis[c].atualiza(cena.estado(sim, c, true))
+	if not visible:
+		return
+	var no := em(get_global_mouse_position()) if not DisplayServer.is_touchscreen_available() else ""
+	var ab: String = "" if sim.guarita.queda else sim.camera
+	if no != _dedo_em or ab != _aberta:
+		_dedo_em = no
+		_aberta = ab
+		_marca.queue_redraw()
+	var g: float = sim.cerco.valor() / 100.0
+	_pisca = move_toward(_pisca, GuaritaUI.lampada(sim, sem_lampada, _t, g), dt * 9.0)
+	_mat.set_shader_parameter("lampada", _pisca)
+	_mat.set_shader_parameter("cor", GuaritaUI.cor(sim, g))
+	_mat.set_shader_parameter("t", _t)

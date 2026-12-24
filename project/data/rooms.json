@@ -1,0 +1,187 @@
+{
+	"ordem": [
+		"guarita",
+		"frente",
+		"sala",
+		"cozinha",
+		"corredor",
+		"davi",
+		"vo",
+		"porao"
+	],
+	"comodos": {
+		"guarita": {
+			"cam": 0,
+			"vizinhos": [],
+			"ida": 0,
+			"trecho": 0,
+			"pai": "",
+			"ela_nao": []
+		},
+		"frente": {
+			"cam": 1,
+			"vizinhos": [
+				"sala",
+				"guarita"
+			],
+			"ida": 3,
+			"trecho": 11.1,
+			"pai": "van",
+			"ela_nao": [
+				"frente_bandidos",
+				"frente_comprida",
+				"frente_janela_acesa",
+				"frente_ladrao_morto"
+			]
+		},
+		"sala": {
+			"cam": 2,
+			"vizinhos": [
+				"frente",
+				"corredor",
+				"cozinha"
+			],
+			"ida": 6,
+			"trecho": 7.6,
+			"pai": "frente",
+			"ela_nao": [
+				"davi_coelho_fora",
+				"sala_bandidos",
+				"sala_cadeira_a_mais",
+				"sala_casaco",
+				"sala_croche",
+				"sala_ladrao_sofa",
+				"sala_ladrao_tv",
+				"sala_mulher_sofa",
+				"sala_porta_frente",
+				"sala_sofa_virado",
+				"sala_tapete",
+				"sala_tres_lencois"
+			]
+		},
+		"cozinha": {
+			"cam": 3,
+			"vizinhos": [
+				"sala"
+			],
+			"ida": 8,
+			"trecho": 1.6,
+			"pai": "sala",
+			"ela_nao": [
+				"coz_agachado",
+				"coz_armarios",
+				"coz_cabeca",
+				"coz_cadeiras_voam",
+				"coz_facas",
+				"coz_fuligem",
+				"coz_gavetas",
+				"coz_geladeira_anda",
+				"coz_grita",
+				"coz_ladrao",
+				"coz_pratos_voam",
+				"coz_sangue_pia"
+			]
+		},
+		"corredor": {
+			"cam": 4,
+			"vizinhos": [
+				"sala",
+				"vo",
+				"davi"
+			],
+			"ida": 9,
+			"trecho": 7.2,
+			"pai": "sala",
+			"ela_nao": [
+				"cor_agua",
+				"cor_arrasto",
+				"cor_bola",
+				"cor_buraco",
+				"cor_cadeira_rodas",
+				"cor_comprida",
+				"cor_fila",
+				"cor_ladrao",
+				"cor_ladrao_teto",
+				"cor_lampada",
+				"cor_mesa_voa",
+				"cor_parede_rosto",
+				"cor_passadeira",
+				"cor_ponte",
+				"cor_telefone",
+				"cor_teto",
+				"cor_velas",
+				"cor_vulto",
+				"davi_coelho_fora"
+			]
+		},
+		"davi": {
+			"cam": 5,
+			"vizinhos": [
+				"corredor"
+			],
+			"ida": 11,
+			"trecho": 1.6,
+			"pai": "corredor",
+			"ela_nao": [
+				"davi_cama_voa",
+				"davi_guarda_porta",
+				"davi_ladrao_armario",
+				"davi_lousa",
+				"davi_maos_cama"
+			]
+		},
+		"vo": {
+			"cam": 6,
+			"vizinhos": [
+				"corredor",
+				"porao"
+			],
+			"ida": 11,
+			"trecho": 1.6,
+			"pai": "corredor",
+			"ela_nao": []
+		},
+		"porao": {
+			"cam": 7,
+			"vizinhos": [
+				"vo"
+			],
+			"ida": 14,
+			"trecho": 1.6,
+			"pai": "vo",
+			"ela_nao": []
+		}
+	},
+	"portas": {
+		"frente": {
+			"frente": [
+				"porta_frente",
+				"frente_porta"
+			],
+			"sala": [
+				"porta",
+				"sala_porta_frente"
+			]
+		},
+		"vo": {
+			"corredor": [
+				"porta_vo",
+				"cor_porta_vo"
+			],
+			"vo": [
+				"porta",
+				"vo_porta"
+			]
+		},
+		"davi": {
+			"corredor": [
+				"porta_davi",
+				""
+			],
+			"davi": [
+				"porta",
+				"davi_porta_fecha"
+			]
+		}
+	}
+}

@@ -1,0 +1,25 @@
+# Prints do jogo original: só para estudo, não vão para o repositório público
+docs/referencias/observation_duty/
+# Godot (binário + modelos de exportação), baixado por tools/setup_godot.sh
+/engine/
+# Saídas: exportações, renders intermediários, ambientes de voz, marcos
+/build/
+# Cache do Godot (recriado ao importar)
+project/.godot/
+# Gerados a partir de localization/translations.csv ao importar
+project/localization/*.translation
+# Modelo de build do Android instalado pelo editor
+/project/android/
+# Chaves de assinatura Android: NUNCA versionar
+*.keystore
+*.jks
+export_credentials.cfg
+# Anotações internas de trabalho e o serviço da prévia: ficam só na máquina
+/docs/PROMPT_FINAL.md
+/docs/PROGRESSO.md
+/docs/RELATORIO.md
+/docs/GDD.md
+/deploy/*.modelo
+# Sistema
+.DS_Store
+__pycache__/

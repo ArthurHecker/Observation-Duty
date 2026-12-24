@@ -1,0 +1,564 @@
+{
+	"vo_cadeira_balanca": {
+		"tipo": "vaivem",
+		"amp": 8.6,
+		"periodo": 2.5,
+		"entrada": 5.0,
+		"som": "mic_range",
+		"fantasma": {
+			"fig": "vo_balanca",
+			"modo": "balanca",
+			"livre": true,
+			"noites": {
+				"2": "vo_costas"
+			}
+		}
+	},
+	"vo_abajur": {
+		"tipo": "luz",
+		"pesos": {
+			"lamp": 0.0
+		},
+		"sem_arte": true
+	},
+	"vo_ela_sentada": {
+		"tipo": "recorte",
+		"q": -1
+	},
+	"vo_ela_em_pe": {
+		"tipo": "recorte",
+		"q": -1
+	},
+	"vo_calor": {
+		"tipo": "calor",
+		"sem_arte": true
+	},
+	"vo_alcapao_aberto": {
+		"tipo": "sequencia",
+		"dura": 6.0
+	},
+	"sala_luz_respira": {
+		"tipo": "luz",
+		"onda": {
+			"lamp": [
+				0.1,
+				1.05,
+				4.2
+			]
+		},
+		"sem_arte": true
+	},
+	"sala_relogio": {
+		"tipo": "passos",
+		"cada": 0.8,
+		"som": "mic_relogio"
+	},
+	"sala_bandidos": {
+		"tipo": "recorte",
+		"varia": true
+	},
+	"sala_cracha_azul": {
+		"tipo": "recorte",
+		"q": -1
+	},
+	"sala_velorio": {
+		"tipo": "recorte",
+		"q": -1
+	},
+	"coz_gavetas": {
+		"tipo": "sequencia",
+		"dura": 7.0
+	},
+	"coz_mastigar": {
+		"tipo": "som",
+		"sem_arte": true,
+		"som": "mic_mastiga"
+	},
+	"coz_agachado": {
+		"tipo": "recorte",
+		"q": -1
+	},
+	"cor_vulto": {
+		"tipo": "passos"
+	},
+	"cor_lampada": {
+		"tipo": "pendulo_luz",
+		"amp": 20.0,
+		"periodo": 2.9,
+		"som": "mic_corrente"
+	},
+	"cor_passos": {
+		"tipo": "som",
+		"sem_arte": true,
+		"som": "mic_passos"
+	},
+	"cor_frio": {
+		"tipo": "calor",
+		"sem_arte": true
+	},
+	"cor_teto": {
+		"tipo": "recorte",
+		"q": -1
+	},
+	"davi_cavalinho": {
+		"tipo": "vaivem",
+		"amp": 11.0,
+		"periodo": 1.7,
+		"entrada": 5.0,
+		"som": "mic_cavalinho",
+		"fantasma": {
+			"fig": "davi_cavalo",
+			"modo": "balanca",
+			"livre": true
+		}
+	},
+	"davi_mao": {
+		"tipo": "recorte",
+		"q": -1,
+		"som": "mic_unhas"
+	},
+	"davi_caixinha": {
+		"tipo": "recorte",
+		"som": "mic_caixinha"
+	},
+	"sala_radio": {
+		"tipo": "recorte",
+		"som": "mic_reza"
+	},
+	"davi_luz": {
+		"tipo": "luz",
+		"pesos": {
+			"lamp": 0.0
+		},
+		"sem_arte": true
+	},
+	"frente_balanco": {
+		"tipo": "vaivem",
+		"amp": 24.0,
+		"periodo": 2.8,
+		"entrada": 6.0,
+		"som": "mic_corda",
+		"fantasma": {
+			"fig": "frente_pneu",
+			"modo": "balanca",
+			"livre": true
+		}
+	},
+	"frente_portao": {
+		"tipo": "vaivem_q",
+		"ciclo": 5.5
+	},
+	"frente_janela_acesa": {
+		"tipo": "recorte",
+		"varia": true
+	},
+	"frente_poste": {
+		"tipo": "luz",
+		"pesos": {
+			"lamp": 0.0
+		},
+		"sem_arte": true
+	},
+	"por_respira": {
+		"tipo": "som",
+		"sem_arte": true,
+		"som": "mic_poco"
+	},
+	"por_fotos_cairam": {
+		"tipo": "passos"
+	},
+	"por_inquilino": {
+		"tipo": "recorte",
+		"varia": true
+	},
+	"fim_vidro": {
+		"tipo": "funde"
+	},
+	"fim_porta": {
+		"tipo": "funde"
+	},
+	"fim_entra": {
+		"tipo": "funde"
+	},
+	"fim_atras": {
+		"tipo": "funde"
+	},
+	"fim_maos": {
+		"tipo": "funde"
+	},
+	"fim_vira": {
+		"tipo": "funde"
+	},
+	"gua_ela_3": {
+		"tipo": "funde"
+	},
+	"gua_ela_4": {
+		"tipo": "funde"
+	},
+	"gua_ela_5": {
+		"tipo": "funde"
+	},
+	"gua_ela_6": {
+		"tipo": "funde"
+	},
+	"guarita_outro": {
+		"tipo": "recorte",
+		"q": -1
+	},
+	"guarita_vazia": {
+		"tipo": "recorte"
+	},
+	"guarita_inclina": {
+		"tipo": "recorte"
+	},
+	"guarita_porta": {
+		"tipo": "recorte"
+	},
+	"guarita_telas": {
+		"tipo": "recorte"
+	},
+	"frente_porta": {
+		"tipo": "aberta"
+	},
+	"vo_porta": {
+		"tipo": "aberta"
+	},
+	"davi_porta_fecha": {
+		"tipo": "aberta"
+	},
+	"coz_cadeiras_voam": {
+		"tipo": "flutua"
+	},
+	"coz_pratos_voam": {
+		"tipo": "flutua",
+		"passo": 1.2,
+		"vai_e_volta": true
+	},
+	"cor_mesa_voa": {
+		"tipo": "flutua"
+	},
+	"davi_cama_voa": {
+		"tipo": "flutua",
+		"passo": 1.8
+	},
+	"davi_pipa": {
+		"tipo": "flutua",
+		"passo": 1.7,
+		"vai_e_volta": true
+	},
+	"sala_poltrona_voa": {
+		"tipo": "flutua",
+		"passo": 1.7
+	},
+	"vo_cadeira_voa": {
+		"tipo": "flutua"
+	},
+	"por_balde": {
+		"tipo": "flutua",
+		"passo": 1.3
+	},
+	"frente_banco_voa": {
+		"tipo": "flutua",
+		"passo": 1.6
+	},
+	"cor_cadeira_rodas": {
+		"tipo": "passos",
+		"fantasma": {
+			"fig": "cor_rodas",
+			"modo": "passos",
+			"livre": true
+		}
+	},
+	"cor_bola": {
+		"tipo": "passos"
+	},
+	"frente_anao": {
+		"tipo": "passos"
+	},
+	"davi_trem": {
+		"tipo": "passos",
+		"cada": 0.55,
+		"som": "mic_trem"
+	},
+	"sala_roca": {
+		"tipo": "passos",
+		"cada": 0.14,
+		"som": "mic_roca",
+		"fantasma": {
+			"fig": "sala_roca",
+			"modo": "encara"
+		}
+	},
+	"sala_tv": {
+		"tipo": "passos",
+		"cada": 0.22,
+		"som": "mic_chiado",
+		"fantasma": {
+			"fig": "sala_poltrona",
+			"modo": "encara",
+			"quadros": [
+				2,
+				1
+			],
+			"livre": true
+		}
+	},
+	"sala_tv_rosto": {
+		"tipo": "recorte",
+		"q": -1,
+		"som": "mic_chiado",
+		"fantasma": {
+			"fig": "sala_poltrona",
+			"modo": "encara",
+			"quadros": [
+				2,
+				1
+			],
+			"livre": true
+		}
+	},
+	"vo_lampada": {
+		"tipo": "pendulo_luz",
+		"amp": 7.0,
+		"periodo": 2.6,
+		"som": "mic_corrente"
+	},
+	"coz_luz": {
+		"tipo": "luz",
+		"pesos": {
+			"lamp": 0.0
+		},
+		"sem_arte": true
+	},
+	"cor_luz": {
+		"tipo": "luz",
+		"pesos": {
+			"lamp": 0.0
+		},
+		"sem_arte": true
+	},
+	"por_luz": {
+		"tipo": "luz",
+		"onda": {
+			"lamp": [
+				0.02,
+				1.1,
+				2.6
+			]
+		},
+		"sem_arte": true
+	},
+	"casa_olha": {
+		"tipo": "recorte"
+	},
+	"casa_balanca": {
+		"tipo": "vaivem",
+		"amp": 5.0,
+		"periodo": 3.2,
+		"entrada": 3.0
+	},
+	"sala_choro": {
+		"tipo": "som",
+		"sem_arte": true,
+		"som": "mic_choro"
+	},
+	"vo_reza": {
+		"tipo": "som",
+		"sem_arte": true,
+		"som": "mic_reza"
+	},
+	"davi_canta": {
+		"tipo": "som",
+		"sem_arte": true,
+		"som": "mic_canta"
+	},
+	"int_repete": {
+		"tipo": "camera",
+		"modo": "repete",
+		"sem_arte": true
+	},
+	"int_gira": {
+		"tipo": "camera",
+		"modo": "gira",
+		"sem_arte": true
+	},
+	"int_rosto_lente": {
+		"tipo": "camera",
+		"modo": "rosto",
+		"sem_arte": true
+	},
+	"int_dia": {
+		"tipo": "camera",
+		"modo": "dia",
+		"sem_arte": true
+	},
+	"ela_anda": {
+		"tipo": "ela_anda",
+		"sem_arte": true
+	},
+	"lav_quarto": {
+		"tipo": "ator",
+		"sem_arte": true
+	},
+	"vo_fant_olavo": {
+		"tipo": "fantasma",
+		"sem_arte": true,
+		"fantasma": {
+			"fig": "vo_olavo",
+			"modo": "encara",
+			"livre": true
+		}
+	},
+	"sala_fant_olavo": {
+		"tipo": "fantasma",
+		"sem_arte": true,
+		"fantasma": {
+			"fig": "sala_poltrona",
+			"modo": "encara",
+			"quadros": [
+				0,
+				1
+			],
+			"livre": true
+		}
+	},
+	"coz_fant_rosa": {
+		"tipo": "fantasma",
+		"sem_arte": true,
+		"fantasma": {
+			"fig": "coz_rosa",
+			"modo": "encara"
+		}
+	},
+	"frente_fant_rosa": {
+		"tipo": "fantasma",
+		"sem_arte": true,
+		"fantasma": {
+			"fig": "frente_rosa",
+			"modo": "encara"
+		}
+	},
+	"frente_fant_cortejo": {
+		"tipo": "fantasma",
+		"sem_arte": true,
+		"fantasma": {
+			"fig": "frente_cortejo",
+			"modo": "parado"
+		}
+	},
+	"sala_fant_familia": {
+		"tipo": "fantasma",
+		"sem_arte": true,
+		"fantasma": {
+			"fig": "sala_familia",
+			"modo": "encara"
+		}
+	},
+	"cor_fant_doze": {
+		"tipo": "fantasma",
+		"sem_arte": true,
+		"fantasma": {
+			"fig": "cor_doze",
+			"modo": "passos"
+		}
+	},
+	"davi_fant_vo": {
+		"tipo": "fantasma",
+		"sem_arte": true,
+		"fantasma": {
+			"fig": "davi_vo",
+			"modo": "encara",
+			"livre": true
+		}
+	},
+	"davi_fant_menina": {
+		"tipo": "fantasma",
+		"sem_arte": true,
+		"fantasma": {
+			"fig": "davi_menina",
+			"modo": "encara"
+		}
+	},
+	"por_fant_vigias": {
+		"tipo": "fantasma",
+		"sem_arte": true,
+		"fantasma": {
+			"fig": "por_vigias",
+			"modo": "encara"
+		}
+	},
+	"vo_cadeira_volta": {
+		"tipo": "recorte",
+		"fantasma": {
+			"fig": "vo_balanca",
+			"modo": "encara",
+			"quadros": [
+				4,
+				13
+			],
+			"livre": true
+		}
+	},
+	"vo_cadeira_camera": {
+		"tipo": "recorte",
+		"fantasma": {
+			"fig": "vo_camera",
+			"modo": "parado",
+			"livre": true
+		}
+	},
+	"coz_fogao": {
+		"tipo": "recorte",
+		"fantasma": {
+			"fig": "coz_rosa",
+			"modo": "encara"
+		}
+	},
+	"coz_bule": {
+		"tipo": "recorte",
+		"fantasma": {
+			"fig": "coz_rosa",
+			"modo": "encara"
+		}
+	},
+	"sala_natal": {
+		"tipo": "recorte",
+		"fantasma": {
+			"fig": "sala_celia79",
+			"modo": "encara",
+			"livre": true
+		}
+	},
+	"coz_sal_cadeira": {
+		"tipo": "recorte",
+		"fantasma": {
+			"fig": "coz_voce",
+			"modo": "encara",
+			"livre": true
+		}
+	},
+	"vo_pratos": {
+		"tipo": "recorte",
+		"fantasma": {
+			"fig": "vo_braco",
+			"modo": "encara",
+			"livre": true
+		}
+	},
+	"frente_porta_fundos": {
+		"tipo": "recorte",
+		"fantasma": {
+			"fig": "frente_ademar",
+			"modo": "encara",
+			"livre": true
+		}
+	},
+	"vo_1979": {
+		"tipo": "recorte",
+		"fantasma": {
+			"fig": "vo_dois",
+			"modo": "encara",
+			"livre": true
+		}
+	}
+}

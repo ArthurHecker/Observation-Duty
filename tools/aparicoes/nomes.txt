@@ -1,0 +1,285 @@
+# id | o que se vê (é o título da página na pasta Aparicoes) | onde marcar, só quando a conta sozinha erra (x0,y0,x1,y1 de 0 a 1; de quatro em quatro)
+frente_portao | O portão abre e fecha sozinho
+frente_poste | A luz do poste morre
+frente_vulto_rua | Alguém parado na rua, olhando para a guarita
+frente_pegadas | Pegadas molhadas de um pé só
+frente_janela_acesa | A janela acende e uma sombra passa atrás da cortina
+frente_balanco | O pneu da árvore balança sozinho
+frente_van_vazia | A van está sem ninguém dentro
+frente_bandidos | Dois homens pulando a grade
+frente_anao | O anão do jardim mudou de lugar
+frente_sangue | Rastro de sangue do portão até a porta
+frente_cruzes | Doze cruzes fincadas no jardim
+frente_cova | Uma cova aberta no gramado
+frente_velas | Doze velas acesas no jardim
+frente_pneu | O pneu parado no alto, fora do prumo
+frente_banco_alguem | Alguém sentado no banco da varanda
+frente_escrito | Escreveram no lençol do varal
+frente_arvore | Alguém de cabeça para baixo na árvore
+frente_varal | Alguém atrás do lençol do varal
+frente_farol | Os faróis da van acendem sozinhos
+frente_banco_voa | O banco da varanda flutua
+frente_botas | Doze pares de botas enfileirados no gramado
+frente_gatos | Gatos de pedra por todo o jardim, olhando para a câmera
+frente_machado | O machado cravado na porta | 0.138,0.330,0.242,0.565,0.712,0.768,0.822,0.898
+sala_poltrona_camera | A poltrona virou para a câmera
+sala_relogio | O relógio anda para trás
+sala_porta_frente | A porta da frente aberta
+sala_radio | O rádio velho ligou sozinho | 0.700,0.380,0.750,0.500
+sala_cadeira_a_mais | Uma cadeira a mais na sala
+sala_luz_respira | A luz sobe e desce, como uma respiração | 0.480,0.090,0.510,0.160
+sala_mulher_sofa | Uma mulher de costas no sofá | 0.510,0.230,0.670,0.640
+sala_croche | As toalhinhas de crochê sumiram
+sala_retratos | Os retratos virados para a parede
+sala_louca | A louça do armário de boca para baixo
+sala_livro_visitas | O livro de visitas do velório na mesinha
+sala_velorio | A sala volta à noite do velório | 0.280,0.170,0.760,0.780
+coz_geladeira | A geladeira aberta
+coz_cadeira_meio | Uma cadeira no meio da cozinha
+coz_mesa_posta | A mesa posta para alguém
+coz_fogao | O fogão a lenha aceso
+coz_filtro | O filtro de barro sumiu
+coz_bule | O bule mudou de lugar
+coz_agachado | Alguém agachado na frente da geladeira
+coz_rosto_janela | Uma mulher de cabelo comprido do lado de fora da janela
+coz_gavetas | As gavetas abrem uma a uma
+coz_faca | A faca cravada na mesa
+coz_mastigar | Barulho de alguém mastigando
+coz_potes | Os sete potes dentro da geladeira aberta
+coz_cadeiras_voam | As quatro cadeiras no ar
+coz_armarios | Todos os armários abertos | 0.570,0.330,0.870,0.840
+coz_sangue_pia | A pia transborda sangue
+coz_fuligem | O contorno queimado de uma pessoa na parede
+coz_facas | Facas cravadas na porta, no contorno de alguém
+coz_pratos_voam | A louça gira em volta da lâmpada
+coz_pinguim | O pinguim saiu de cima da geladeira
+coz_folhinhas | A parede coberta de folhinhas do dia 24
+coz_ratos | Ratos na mesa e no chão | 0.380,0.410,0.650,0.980
+coz_maos_mesa | Mãos saindo de baixo da toalha
+coz_mulher_fogao | Uma mulher parada no fogão
+coz_cabeca | Uma cabeça de boi em cima da mesa
+coz_garrafas | As garrafas em fila até a porta
+coz_geladeira_anda | A geladeira atravessou a cozinha
+coz_luz | A lâmpada da cozinha falha | 0.450,0.130,0.490,0.200
+cor_vulto | Um vulto no fundo do corredor, mais perto a cada olhada
+cor_porta_vo | A porta do Quarto da Vó aberta
+cor_crucifixo | O crucifixo de cabeça para baixo
+cor_maos | Marcas de mãos na parede
+cor_quadro | Um quadro sumiu da parede
+cor_riscos | Doze riscos na parede
+cor_lampada | A lâmpada balança sozinha | 0.485,0.04,0.565,0.28
+cor_passadeira | A passadeira enrugada
+cor_passos | Barulho de passos no corredor
+cor_teto | Ela no teto do corredor
+cor_frio | Um corpo gelado parado no corredor
+cor_sangue_porta | Sangue por baixo da porta da Vó
+cor_arrasto | Rastro de alguém arrastado
+cor_cadeira_rodas | Uma cadeira de rodas anda sozinha
+cor_mesa_voa | A mesinha do telefone flutua | 0.40,0.32,0.58,0.79
+cor_telefone | O telefone no chão, fora do gancho
+cor_quadros | As pessoas sumiram dos retratos
+cor_espelho | Um rosto no espelho, e ninguém no corredor
+cor_parede_rosto | Alguém empurra a parede por dentro
+cor_bola | Uma bola rola sozinha
+cor_escrito | Palavras escritas na parede
+cor_velas | Velas acesas dos dois lados do corredor
+cor_fila | Cinco pessoas de luto com o rosto na parede
+cor_garras | Marcas de garra na parede
+cor_agua | O corredor alagado
+cor_luz | A luz do corredor falha
+davi_coelho | O coelho de pelúcia virou para a câmera
+davi_caixinha | A caixinha de música abre e toca sozinha
+davi_mao | Uma mão comprida sai de baixo da cama
+davi_cavalinho | O cavalinho balança sozinho
+davi_guarda_roupa | O guarda-roupa aberto
+davi_cama | Alguém comprido demais deitado na cama
+davi_cubos | Os cubos formam um recado
+davi_luz | A luz do quarto do Davi apaga | 0.490,0.110,0.520,0.190
+davi_desenho | Um desenho novo na parede
+davi_cama_voa | A cama flutua | 0.280,0.170,0.580,0.840
+davi_brinquedos | Os brinquedos em roda
+davi_lousa | A lousa com uma conta que não estava lá
+davi_garranchos | A parede coberta de garranchos
+davi_janela | Alguém com a testa no vidro da janela
+davi_trem | O trenzinho anda sozinho
+davi_guarda_porta | O guarda-roupa na frente da porta | 0.050,0.160,0.990,0.840
+davi_lencol | O lençol de pé, com alguém embaixo
+davi_pipa | A pipa voa dentro do quarto
+davi_cama_terra | A cama coberta de terra
+davi_coelho_fora | O coelho de pelúcia rasgado no chão
+vo_cadeira_balanca | A cadeira de balanço se mexe sozinha
+vo_abajur | O abajur apagou
+vo_cortina | A cortina aberta
+vo_flores | As flores secas voltaram a viver
+vo_chinelos | Os chinelos sumiram
+vo_chinelos_porta | Os chinelos na porta, apontando para fora
+vo_tapete | O tapete dobrado, com o alçapão à vista
+vo_pano_luto | O pano de luto caiu do retrato
+vo_ela_sentada | Ela sentada na cadeira
+vo_ela_em_pe | Ela em pé no tapete
+vo_ela_cama | Ela deitada na cama
+vo_mancha_rosto | Uma mancha com forma de rosto na parede
+vo_escrito | Uma frase escrita na parede
+vo_cadeira_volta | A cadeira voltou para a posição da foto, com o diário
+vo_cadeira_camera | A cadeira virou para a câmera
+vo_alcapao_aberto | O alçapão se abre
+vo_1979 | O quarto volta a ser como na foto de 1979 | 0.000,0.000,1.000,1.000
+vo_calor | Calor de um corpo na cadeira vazia
+vo_cadeira_voa | A cadeira de balanço flutua
+vo_sangue_retrato | O retrato escorre sangue | 0.560,0.210,0.670,0.480
+vo_treze | O número 13 na parede
+vo_velas | Doze velas em volta da cadeira | 0.380,0.470,0.540,0.620
+vo_maos | Mãos saindo de baixo da cama
+vo_bau | O baú atravessado na frente da porta
+vo_lampada | A lâmpada queimada acendeu e balança
+vo_quadros | Os quadros tortos
+vo_tres | Três mulheres de luto em volta da cadeira | 0.400,0.250,0.570,0.670
+vo_cabelo | Metros de cabelo saindo de baixo da cama
+vo_cruz | A cruz de cabeça para baixo
+vo_colcha_de_pe | A colcha de pé, com alguém embaixo
+vo_pegadas_parede | Pegadas subindo a parede
+por_velas | Uma vela a mais no altar
+por_tigelas | As tigelas cheias
+por_escada | A escada de pé no poço
+por_unhas | Treze riscos de unha na pedra do poço
+por_respira | Respiração dentro do poço
+por_quinta_foto | Uma quinta foto pregada na viga: você, de costas
+por_inquilino | Alguma coisa sai do poço
+por_cadeira | A cadeira da Vó no porão
+por_sangue | Sangue subindo do poço
+por_balde | O balde flutua sobre o poço
+por_roda | Cinco pessoas de luto em volta do poço | 0.420,0.130,0.860,0.860
+por_fotos_viradas | Os vigias das fotos da viga viraram de frente | 0.300,0.130,0.470,0.280
+por_mesa_virada | O altar tombado
+por_escrito | Palavras na parede do porão
+por_cavalinho | O cavalinho do Davi no porão
+por_potes | Os potes em roda no chão
+por_vulto | Um vulto parado no fundo do porão
+por_fechado | O poço fechado com tábuas e pedras
+por_pegadas | Pegadas saindo do poço
+por_luz | A luz do porão falha | 0.330,0.040,0.750,0.400
+int_repete | A imagem repete o mesmo minuto | 0.890,0.920,0.980,0.970
+int_gira | A câmera gira sozinha
+int_rosto_lente | Um rosto colado na lente
+int_dia | É dia na câmera, no meio da noite | 0.750,0.110,0.970,0.480
+ela_anda | Ela andando pela casa
+lav_quarto | Um Lavador parado no canto, olhando para a câmera | 0.740,0.330,0.910,0.730
+sala_cracha_azul | O homem do crachá azul dentro da sala
+sala_bandidos | Dois homens com lanternas na sala
+sala_tv | A televisão ligou sozinha
+sala_tv_rosto | Um rosto na televisão
+sala_poltrona_voa | A poltrona flutua
+sala_sofa_virado | O sofá de pernas para o ar
+sala_sangue_quadro | Sangue escorrendo de um retrato
+sala_marca_chao | O contorno queimado de alguém no chão
+sala_cortina_alguem | Alguém atrás da cortina
+sala_santo | A santa virou para a parede
+sala_roca | A roca gira sozinha, e o que ela fia é cabelo
+sala_casaco | O cabideiro no meio da sala, de casaco e chapéu
+sala_malas | Malas que não estavam lá
+sala_tapete | Alguém enrolado no tapete
+sala_abajur | O abajur acendeu sozinho
+sala_fios | Fios de lã atravessando a sala inteira | 0.180,0.100,1.000,0.560
+sala_pegadas | Pegadas que vêm até a câmera
+sala_tres_lencois | Três pessoas embaixo de lençóis
+sala_choro | Choro baixinho na sala
+vo_reza | Uma reza no Quarto da Vó
+davi_canta | Uma criança cantando
+vo_fant_olavo | Fantasma: Olavo sentado no baú
+sala_fant_olavo | Fantasma: Olavo na poltrona
+coz_fant_rosa | Fantasma: Rosa na cozinha
+frente_fant_rosa | Fantasma: Rosa no jardim
+frente_fant_cortejo | Fantasma: o cortejo do enterro
+sala_fant_familia | Fantasma: a família posando para o retrato
+cor_fant_doze | Fantasma: o Vigia 12 no corredor
+davi_fant_vo | Fantasma: a avó sentada na cama do Davi
+davi_fant_menina | Fantasma: uma menina de outro tempo
+por_fant_vigias | Fantasma: os quatro vigias em volta do poço
+# ── rodada 5: as que ficam paradas, as que somem, as sombras e os roubos ──
+frente_comprida | Uma mulher alta demais, por cima do muro
+frente_encapuzados | Três pessoas de saco na cabeça, no gramado
+frente_maos_terra | Braços saindo do gramado
+frente_varal_sumiu | Os lençóis do varal sumiram
+frente_sombra | Uma sombra de gente no gramado, sem ninguém
+frente_ladrao_morto | O ladrão morto no gramado, com velas em volta
+sala_sem_rosto | Um homem de terno, sem rosto | 0.620,0.270,0.790,0.780
+sala_pendente | Uma mulher saindo do teto, de cabeça para baixo
+sala_buraco | O chão quebrou, e alguém está subindo
+sala_radio_sumiu | O rádio sumiu
+sala_ladrao_tv | Um ladrão levando a televisão
+sala_ladrao_sofa | O ladrão morto no sofá, com um pano no rosto
+coz_jantar | Quatro pessoas sentadas à mesa
+coz_grita | Uma mulher de boca aberta demais
+coz_cadeira_sumiu | Uma cadeira da cozinha sumiu
+coz_sombra | A sombra de um braço comprido em cima da mesa, sem ninguém
+coz_geladeira_funda | A geladeira aberta não tem fundo
+coz_ladrao | Um ladrão de joelhos, mexendo no armário
+coz_ladrao_facas | O ladrão morto no chão, com as facas em volta
+cor_comprida | Uma mulher alta demais, curvada debaixo do teto
+cor_meninas | Duas meninas de mãos dadas, de costas
+cor_ponte | Uma mulher dobrada para trás, de mãos e pés no chão
+cor_buraco | O chão quebrou, e alguém está subindo
+cor_espelho_sumiu | O espelho sumiu da parede
+cor_botas | Botas de homem no meio do corredor
+cor_sombra | A sombra de alguém na parede, sem ninguém
+cor_ladrao | Um ladrão mexendo na gaveta do telefone
+cor_ladrao_teto | O ladrão morto, preso no teto
+davi_debaixo | Alguém debaixo da cama
+davi_olho | Um olho enorme na janela
+davi_maos_cama | Mãos saindo de debaixo da cama
+davi_cavalinho_sumiu | O cavalinho sumiu
+davi_sombra | A sombra de uma mulher curvada em cima da cama
+davi_ladrao_armario | O ladrão morto dentro do guarda-roupa
+vo_pendente | Uma mulher saindo do teto, na frente da porta
+vo_no_canto | Alguém de cara para a parede, no canto
+vo_encapuzados | Quatro pessoas de saco na cabeça em volta da cama
+vo_bau_fundo | O baú aberto não tem fundo
+vo_sombra | A sombra de quem senta na cadeira, sem ninguém
+vo_costura | A máquina de costura trabalha sozinha
+vo_ladrao | Um ladrão revirando o baú
+vo_ladrao_bau | O ladrão morto, dobrado dentro do baú
+por_no_canto | Alguém de cara para a parede, no canto
+por_ponte | Uma mulher dobrada para trás, de mãos e pés no chão
+por_grita | Uma mulher de boca aberta demais, atrás do poço
+por_barril | Um barril sumiu
+por_ladrao_poco | O ladrão morto de cabeça para baixo no poço
+ela_relance_sala | Ela, parada num canto da sala
+ela_relance_cozinha | Ela, parada num canto da cozinha
+ela_relance_corredor | Ela, parada no fundo do corredor
+ela_relance_vo | Ela, parada no quarto
+# cenas da história
+frente_poco | Um poço de pedra no meio do gramado | 0.520,0.410,0.730,0.910
+frente_fila | Seis pessoas doentes em fila, esperando na porta | 0.400,0.370,0.740,0.800
+frente_respiro | Um corpo enrolado num lençol, ao lado de um buraco | 0.395,0.630,0.725,0.920
+frente_doze | Um vigia de costas, com a mão na maçaneta da porta | 0.135,0.305,0.240,0.610
+frente_porta_fundos | Uma porta em pé no gramado, com uma cadeira na frente | 0.495,0.340,0.705,0.925
+sala_natal | Uma árvore de Natal acesa na sala | 0.545,0.470,0.790,0.990
+sala_benze | Uma mulher benzendo um homem de olhos vendados | 0.335,0.350,0.500,0.980
+sala_moedas | Ela no caixão, com uma moeda em cima de cada olho | 0.250,0.540,0.650,1.000
+sala_cameras | Cinco câmeras arrancadas no chão, viradas para você | 0.320,0.670,0.570,1.000
+sala_caixote | Um caixote com o número 13, e dedos saindo pelas frestas | 0.240,0.280,0.500,0.940
+coz_relogios | Sete relógios na mesa, todos parados em 03:33 | 0.385,0.345,0.585,0.615
+coz_tabuas | Um homem com um martelo, e tábuas em cima da mesa | 0.335,0.365,0.635,0.975
+coz_cafe | Um menino tomando café, e a avó de pé atrás dele | 0.495,0.170,0.615,0.565
+coz_boca_costurada | Um encapuzado costurando a boca de um vigia | 0.350,0.325,0.580,1.000
+coz_sal_cadeira | A sua cadeira dentro de um círculo de sal | 0.262,0.630,0.437,0.945
+cor_espelho_coberto | O espelho coberto com um pano preto
+cor_promessas | Mãos, pés e cabeças de madeira pendurados no teto
+cor_ligacao | Uma mulher ao telefone, e outra alta demais atrás dela | 0.420,0.290,0.580,0.790
+cor_doze_olhos | Um vigia sentado no chão, tapando os olhos | 0.415,0.635,0.565,0.955
+cor_quatro_costas | Quatro pessoas de costas em fila, e um lugar vazio | 0.410,0.290,0.570,0.985
+davi_cadeirinha | O coelho numa cadeirinha de balanço, vigiando um tapete | 0.520,0.570,0.740,0.820
+davi_tres_desenhos | Três desenhos: em cada um, a avó é mais alta | 0.500,0.085,0.710,0.375
+davi_cabana | Uma cabana de lençol com um menino dentro, e a avó do lado | 0.345,0.180,0.610,0.710
+davi_casinha | Uma casinha igual a esta, com um boneco na guarita | 0.515,0.590,0.770,0.875
+davi_lavador | Um encapuzado sentado no chão, com o trenzinho na frente
+vo_pratos | Pilhas de pratos em volta do tapete | 0.455,0.455,0.665,0.720
+vo_rosa_morta | Uma mulher morta na cadeira, e a filha de pé ao lado | 0.405,0.260,0.540,0.600
+vo_coberta | Alguém coberto na cadeira, e um menino sentado no chão | 0.405,0.300,0.580,0.670
+vo_olavo_desce | Um homem entrando no alçapão com um martelo | 0.485,0.450,0.625,0.750
+vo_vigia_cadeira | Um vigia sentado na cadeira da Vó, olhando o alçapão
+por_acordo | Uma mulher de mãos dadas com um braço que sai do poço | 0.405,0.325,0.615,0.755
+por_olavo | Um homem morto encostado no poço, de olhos abertos | 0.320,0.420,0.715,0.965
+por_panela | Uma panela descendo numa corda, e duas mãos esperando | 0.525,0.000,0.670,0.610
+por_caixao | O caixão dela saindo do poço, aberto e vazio | 0.355,0.105,0.730,0.900
+por_capa | Uma capa de Lavador num manequim, com o número 13

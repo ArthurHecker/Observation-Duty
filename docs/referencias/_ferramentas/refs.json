@@ -1,0 +1,124 @@
+{
+ "_cctv": ", security camera footage, high corner wide angle view, night, dim light, grainy low quality cctv, realistic photograph",
+ "itens": [
+  {
+   "id": "01_sala",
+   "w": 640,
+   "h": 448,
+   "seed": 11,
+   "p": "old brazilian living room in a modest house, floral sofa with crochet doilies, old crt television on a wooden rack, porcelain cabinet, family portraits on the wall, wall clock, empty and still"
+  },
+  {
+   "id": "02_corredor_equipe",
+   "w": 640,
+   "h": 448,
+   "seed": 7,
+   "p": "long dark narrow hallway of an old house, four tall figures in long grey hooded robes with blank white cloth masks walking in a single line, one carries a lantern, eerie, unsettling"
+  },
+  {
+   "id": "03_cozinha_geladeira",
+   "w": 640,
+   "h": 448,
+   "seed": 5,
+   "p": "old kitchen with blue wall tiles at night, the refrigerator door is wide open with cold white light spilling on the floor, nobody there, dish rack, clay water filter, table with plastic tablecloth"
+  },
+  {
+   "id": "04_quarto_vo",
+   "w": 640,
+   "h": 448,
+   "seed": 3,
+   "p": "old woman bedroom, a pale thin elderly woman in a white nightgown sitting on a wooden rocking chair facing the wall, saint statues and candles on a small altar, crochet bedspread, standing mirror, horror"
+  },
+  {
+   "id": "05_interfone",
+   "w": 512,
+   "h": 512,
+   "seed": 21,
+   "p": "black and white fisheye doorbell intercom camera, a pale bald man's face too close to the lens, wide unnatural smile with too many teeth, empty dark eyes, night, iron gate behind, uncanny, horror"
+  },
+  {
+   "id": "06_retrato_dona",
+   "w": 512,
+   "h": 512,
+   "seed": 4,
+   "p": "close-up portrait of a very old woman with milky white blind eyes, deeply wrinkled skin, grey hair in a bun, black shawl, standing in a dark doorway, uncanny stare, realistic photograph, film grain, horror"
+  },
+  {
+   "id": "07_guarita",
+   "w": 640,
+   "h": 448,
+   "seed": 9,
+   "p": "inside a small cramped security guard booth at night, old crt monitors showing grainy security camera feeds, thermos, old radio, open logbook, rotary phone, window showing an old house behind an iron gate under an orange street light, cinematic photograph, dark moody"
+  },
+  {
+   "id": "08_frente_portao",
+   "w": 640,
+   "h": 448,
+   "seed": 2,
+   "p": "front of an old brazilian suburban house behind a closed iron gate, orange sodium street light, white van parked on the street, fog, empty street"
+  },
+  {
+   "id": "09_invasores",
+   "w": 640,
+   "h": 448,
+   "seed": 13,
+   "p": "two burglars wearing black balaclavas inside a dark living room, one of them stopped and staring directly at the camera, flashlight, tension"
+  },
+  {
+   "id": "10_rosto_final",
+   "w": 512,
+   "h": 512,
+   "seed": 31,
+   "p": "extreme close-up of a distorted pale human face, black hollow eyes, mouth stretched open, skin like wax, darkness, horror, photograph, film grain"
+  },
+  {
+   "id": "03b_cozinha_geladeira",
+   "w": 640,
+   "h": 448,
+   "seed": 17,
+   "p": "pitch dark old kitchen at night lit only by the cold white light of an open refrigerator, refrigerator door wide open, light spilling across old tiled floor, blue wall tiles, empty chairs, eerie"
+  },
+  {
+   "id": "03c_cozinha_geladeira",
+   "w": 640,
+   "h": 448,
+   "seed": 42,
+   "p": "pitch dark old kitchen at night, an open refrigerator glowing, a crouching pale figure in front of the open refrigerator, light spilling on the floor, horror"
+  },
+  {
+   "id": "05b_interfone",
+   "w": 512,
+   "h": 512,
+   "seed": 8,
+   "p": "black and white security intercom camera image at night, fisheye lens, a middle-aged man in a dark coat standing too close to the camera, polite thin smile, pale waxy skin, eyes slightly too far apart, unblinking stare, iron gate behind him, realistic photograph, uncanny"
+  },
+  {
+   "id": "06b_retrato_dona",
+   "w": 512,
+   "h": 512,
+   "seed": 12,
+   "p": "very old woman with milky white blind eyes, deeply wrinkled face, grey hair in a bun, black shawl, rosary, eerie stare, close-up portrait, face in candlelight, black background, realistic photograph, 19th century, chiaroscuro, film grain"
+  },
+  {
+   "id": "07b_guarita",
+   "w": 640,
+   "h": 448,
+   "seed": 23,
+   "p": "point of view from a chair inside a tiny security guard booth at night, a desk with two small old crt monitors glowing with grainy black and white security camera images, a thermos, an old portable radio, an open notebook, a dark window above the desk, dim yellow lamp, cinematic photograph, dark moody"
+  },
+  {
+   "id": "08b_frente_portao",
+   "w": 640,
+   "h": 448,
+   "seed": 19,
+   "p": "wide view of an old single story suburban house at night behind a low wall and an iron gate, small front garden, orange sodium street light, a white van parked by the sidewalk, empty street, light fog"
+  },
+  {
+   "id": "10b_rosto_final",
+   "w": 512,
+   "h": 512,
+   "seed": 66,
+   "p": "pale woman face emerging from total darkness, hollow black eye sockets, mouth slightly open, long wet black hair, grainy black and white photograph, horror, unsettling"
+  }
+ ]
+}

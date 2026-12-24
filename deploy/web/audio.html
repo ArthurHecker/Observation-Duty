@@ -1,0 +1,51 @@
+<script>
+// Som no navegador: tudo passa pelo Web Audio desta página (window.__v13), o caminho que funciona no celular.
+// O jogo chama toca/laco/fala/para_fala. Os MP3 ficam na pasta __SOM_DIR__, com o índice em __SOM_IDX__ (postos por tools/export_web.sh).
+// iPhone: o som só abre com um toque e pode ser interrompido (ligação, troca de app), então cada toque retoma o contexto;
+// a sessão "playback" e um <audio> de silêncio em laço fazem o som sair mesmo com a chave de silencioso.
+// Diagnóstico pelo console: __v13.estado().
+(function(){
+  var DIR="__SOM_DIR__/", IDX=__SOM_IDX__, C=window.AudioContext||window.webkitAudioContext;
+  var ctx=null, sai=null, cru={}, buf={}, indo={}, lacos={}, voz=null, pedido=0, erros=[], uso={}, el=null, nTocou=0, vivos={}, cortado={};
+  function cria(){ if(ctx||!C)return; try{ctx=new C();sai=ctx.createDynamicsCompressor();sai.threshold.value=-9;sai.knee.value=8;sai.ratio.value=6;sai.attack.value=0.003;sai.release.value=0.2;sai.connect(ctx.destination)}catch(e){ctx=null;erros.push("ctx "+e)} }
+  function silencio(){
+    if(!el){ var n=4000,b=new Uint8Array(44+n),d=new DataView(b.buffer),s=function(o,t){for(var i=0;i<t.length;i++)b[o+i]=t.charCodeAt(i)};
+      s(0,"RIFF");d.setUint32(4,36+n,true);s(8,"WAVE");s(12,"fmt ");d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,8000,true);d.setUint32(28,8000,true);d.setUint16(32,1,true);d.setUint16(34,8,true);s(36,"data");d.setUint32(40,n,true);
+      for(var i=0;i<n;i++)b[44+i]=128;
+      el=document.createElement("audio");el.src=URL.createObjectURL(new Blob([b],{type:"audio/wav"}));el.loop=true;el.setAttribute("playsinline","");el.disableRemotePlayback=true }
+    if(el.paused){var p=el.play();if(p)p.catch(function(){})}
+  }
+  function baixa(id){ if(!cru[id])cru[id]=fetch(DIR+id+".mp3",{credentials:"same-origin"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.arrayBuffer()}).catch(function(e){delete cru[id];throw e}); return cru[id] }
+  function pega(id){
+    if(buf[id])return Promise.resolve(buf[id]);
+    if(!indo[id])indo[id]=baixa(id).then(function(ab){return new Promise(function(ok,nao){var t=setTimeout(function(){nao(new Error("decodificação demorou"))},12000),y=function(b){clearTimeout(t);ok(b)},n=function(e){clearTimeout(t);nao(e||new Error("decodificação"))};try{var r=ctx.decodeAudioData(ab.slice(0),y,n);if(r&&r.then)r.then(y,n)}catch(e){n(e)}})})
+      .then(function(b){buf[id]=b;delete indo[id];limpa();return b},function(e){delete indo[id];erros.push(id+": "+(e&&e.message||e));throw e});
+    return indo[id];
+  }
+  // memória do celular: das faixas longas, guarda as 6 usadas por último
+  function limpa(){ var g=Object.keys(buf).filter(function(k){return IDX[k][0]>9&&!lacos[k]}).sort(function(a,b){return (uso[a]||0)-(uso[b]||0)}); while(g.length>6)delete buf[g.shift()] }
+  function solta(id,b,vol,tom,pan){ var s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=b;s.playbackRate.value=tom||1;g.gain.value=vol;s.connect(g);if(pan&&ctx.createStereoPanner){var p=ctx.createStereoPanner();p.pan.value=Math.max(-1,Math.min(1,pan));g.connect(p);p.connect(sai)}else g.connect(sai);s.start();nTocou++;uso[id]=Date.now();s._g=g;vivos[id]=s;s.onended=function(){if(vivos[id]===s)delete vivos[id]};return s }
+  function pronto(){return ctx&&ctx.state==="running"}
+  function liga(id){ var l=lacos[id]; if(!l||l.s||!pronto())return; pega(id).then(function(b){
+      if(lacos[id]!==l||l.s||l.vol<=0)return; var s=ctx.createBufferSource();s.buffer=b;s.loop=true;s.loopStart=0.1;s.loopEnd=0.1+IDX[id][0];s.playbackRate.value=l.tom;l.g=ctx.createGain();l.g.gain.value=0;s.connect(l.g);l.g.connect(sai);s.start(0,0.1);l.s=s;uso[id]=Date.now();rampa(l,l.tempo) }).catch(function(){}) }
+  function rampa(l,t){ var p=l.g.gain,q=ctx.currentTime,v=p.value;p.cancelScheduledValues(q);p.setValueAtTime(v,q);p.linearRampToValueAtTime(l.vol,q+Math.max(0.03,t)) }
+  var V=window.__v13={
+    toca:function(id,vol,tom,pan){ if(!IDX[id]||!pronto())return; if(buf[id]){solta(id,buf[id],vol,tom,pan);return} var t=Date.now(); pega(id).then(function(b){if(pronto()&&Date.now()-t<(id.slice(0,2)==="v_"?2500:700)&&!(cortado[id]>=t))solta(id,b,vol,tom,pan)}).catch(function(){}) },
+    corta:function(pre,t){ var k; for(k in IDX)if(k.indexOf(pre)===0){ cortado[k]=Date.now(); var s=vivos[k]; if(s&&ctx){ delete vivos[k];var p=s._g.gain,q=ctx.currentTime;p.cancelScheduledValues(q);p.setValueAtTime(p.value,q);p.linearRampToValueAtTime(0,q+t);try{s.stop(q+t+0.03)}catch(e){} } } },
+    laco:function(id,vol,tempo,tom){ if(!IDX[id])return; var l=lacos[id]; if(!l){ if(vol<=0)return; l=lacos[id]={vol:0,s:null,g:null} }
+      clearTimeout(l.fim);l.vol=vol;l.tempo=tempo;l.tom=tom||1; if(l.s){l.s.playbackRate.value=l.tom;rampa(l,tempo)}else if(vol>0)liga(id);
+      if(vol<=0)l.fim=setTimeout(function(){if(lacos[id]===l){if(l.s){try{l.s.stop()}catch(e){}l.g.disconnect()}delete lacos[id]}},tempo*1000+150) },
+    fala:function(id,vol){ V.para_fala(); if(!IDX[id]||!pronto())return; var n=++pedido,t=Date.now(); pega(id).then(function(b){if(n===pedido&&Date.now()-t<1500)voz=solta(id,b,vol,1,0)}).catch(function(){}) },
+    para_fala:function(){ pedido++; if(voz){try{voz.stop()}catch(e){}voz=null} },
+    estado:function(){ return {ctx:ctx?ctx.state:"-",baixados:Object.keys(cru).length,prontos:Object.keys(buf).length,lacos:Object.keys(lacos).filter(function(k){return lacos[k].s}),tocou:nTocou,erros:erros.slice(-8)} }
+  };
+  var abriu=false;
+  function aquece(){ // decodifica os sons curtos aos poucos, para o susto não atrasar
+    if(abriu)return;abriu=true;var f=Object.keys(IDX).filter(function(k){return !IDX[k][1]&&k.slice(0,2)!=="v_"&&IDX[k][0]<9});(function vai(){var k=f.shift();if(!k)return;pega(k).catch(function(){}).then(function(){setTimeout(vai,15)})})() }
+  function toque(){ try{if(navigator.audioSession&&navigator.audioSession.type!=="playback")navigator.audioSession.type="playback"}catch(e){}
+    cria();silencio();if(!ctx)return;var ok=function(){if(ctx.state==="running"){for(var k in lacos)liga(k);aquece()}};if(ctx.state!=="running"){var p=ctx.resume();if(p&&p.then)p.then(ok,function(){})}else ok() }
+  ["pointerdown","pointerup","touchend","click","keydown"].forEach(function(e){window.addEventListener(e,toque,{capture:true,passive:true})});
+  document.addEventListener("visibilitychange",function(){ if(!ctx)return; if(document.hidden){ctx.suspend();if(el)el.pause()}else{ctx.resume().then(function(){for(var k in lacos)liga(k)},function(){});silencio()} });
+  window.addEventListener("load",function(){ var f=Object.keys(IDX).sort(function(a,b){return IDX[a][0]-IDX[b][0]});var n=0;function vai(){var k=f.shift();if(!k)return;baixa(k).catch(function(){}).then(vai)}setTimeout(function(){for(;n<3;n++)vai()},1500) });
+})();
+</script>

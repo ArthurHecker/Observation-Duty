@@ -1,0 +1,45 @@
+shader_type canvas_item;
+// O jeito mais simples de mostrar uma câmera, para o aparelho em que os outros saem pretos: uma placa por retângulo, conta curta, sem função,
+// laço nem condição que a placa de vídeo possa recusar. Quem põe os retângulos no lugar é scripts/view/cam_simples.gd.
+render_mode unshaded, blend_premul_alpha;
+
+uniform sampler2D img : filter_linear, repeat_disable;     // a placa do cômodo, ou o recorte de uma mudança: quatro luzes, uma em cada quarto
+uniform sampler2D chao : filter_linear, repeat_disable;    // a placa por baixo do recorte
+uniform vec4 lim = vec4(0.0, 0.0, 0.5, 0.5);
+uniform vec4 luz = vec4(1.0);                              // o peso de cada luz, já com a exposição da câmera
+uniform vec4 lim2 = vec4(0.0, 0.0, 0.5, 0.5);
+uniform vec4 luz2 = vec4(1.0);
+uniform vec4 ret = vec4(0.0, 0.0, 1.0, 1.0);               // o pedaço do cômodo que este retângulo cobre
+uniform vec4 onde = vec4(0.0, 0.0, 1.0, 1.0);              // e o pedaço da tela
+uniform vec4 tom = vec4(0.0987, 0.7568, 0.82, 0.0);        // piso, contraste, brilho, térmica (0 ou 1)
+uniform vec4 jeito = vec4(1.0, 0.0, 0.0, 0.0);             // quanto aparece, só onde mudou (0 ou 1), chiado, canto redondo (0 ou 1)
+uniform vec4 cor = vec4(1.0);
+uniform float t = 0.0;
+varying vec4 tinta;                                        // a cor do nó (modulate)
+
+void vertex() { tinta = COLOR; }
+
+void fragment() {
+	vec2 p = clamp(UV * 0.5, lim.xy, lim.zw);
+	vec4 v = vec4(texture(img, p).r, texture(img, p + vec2(0.5, 0.0)).r, texture(img, p + vec2(0.0, 0.5)).r, texture(img, p + vec2(0.5, 0.5)).r);
+	float l = dot(v * v, luz);
+	vec2 g = clamp(mix(ret.xy, ret.zw, UV) * 0.5, lim2.xy, lim2.zw);
+	vec4 w = vec4(texture(chao, g).r, texture(chao, g + vec2(0.5, 0.0)).r, texture(chao, g + vec2(0.0, 0.5)).r, texture(chao, g + vec2(0.5, 0.5)).r);
+	float l2 = dot(w * w, luz2);
+	float muda = clamp(abs(l - l2) / (l2 + 0.03) * 7.0 - 0.35, 0.0, 1.0);
+	float r = l / (l + 1.85);
+	float s = tom.x + tom.y * clamp(2.259 * sqrt(r) - 0.902 * r - 0.533 * r * r, 0.0, 1.0);
+	s = mix(s, 0.16 + 0.42 * s, tom.w);
+	vec2 q = mix(onde.xy, onde.zw, UV);
+	float n = fract(sin(dot(floor(q * vec2(200.0, 112.0)) + floor(t * 12.0) * vec2(1.7, 3.1), vec2(12.9898, 78.233))) * 43758.5453);
+	s = mix(s + (n - 0.5) * 0.05, 0.10 + 0.40 * n, jeito.z);
+	s *= 0.97 + 0.03 * step(0.5, fract(q.y * 120.0));
+	vec2 c = q * 2.0 - 1.0;
+	c *= c;
+	s *= 1.0 - 0.13 * (c.x + c.y);
+	c *= c;
+	c *= c;
+	float m = jeito.x * mix(1.0, muda, jeito.y) * (1.0 - jeito.w * smoothstep(0.86, 1.0, c.x + c.y));
+	m *= tinta.a;
+	COLOR = vec4(cor.rgb * tinta.rgb * s * tom.z * m, m * cor.a);
+}

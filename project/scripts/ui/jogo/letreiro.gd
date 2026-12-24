@@ -1,0 +1,123 @@
+class_name Letreiro
+extends Control
+## O letreiro da câmera: número e cômodo, hora, data e REC. Faz parte da imagem: sai numa folha pequena que o monitor (em) mistura à fita antes da curva
+## da lente, do grão e das linhas, e por isso nunca passa da borda do tubo. No jeito simples de mostrar câmera (ou sem monitor) desenha por cima, no mesmo lugar.
+
+const FOLHA := Vector2i(960, 540)
+const MARGEM := Vector2(0.078, 0.092)      # a área segura de um televisor: mais para fora, o canto redondo do tubo come a letra
+const LETRA := 0.045                       # a altura da letra, em partes da altura da imagem
+const COR := Color(0.95, 0.95, 0.94)
+
+var titulo := ""
+var data := ""
+var hora := ""                             # pode vir "HH:MM:SS": na tela só entra a hora cheia
+var rec := true
+var play := false                          # a câmera está passando uma gravação: PLAY no lugar de REC
+var extra := ""                            # IR, TÉRMICA
+var pe := 0.0                              # quanto a linha de baixo sobe, em partes da altura, para não ficar atrás da legenda
+var mon: MonitorCam                        # a câmera em que ele está escrito
+var _vp: SubViewport
+var _folha: Control
+var _t := 0.0
+var _ant := ""
+
+
+## Escreve dentro da imagem desta câmera (nulo: por cima da tela).
+func em(m: MonitorCam) -> void:
+	if m == mon:
+		return
+	if is_instance_valid(mon):
+		mon.letras(null)
+	mon = m
+	_ant = ""
+	queue_redraw()
+
+
+func _process(dt: float) -> void:
+	_t += dt
+	var dentro := is_instance_valid(mon) and mon.aceita_letras()
+	var liga := dentro and is_visible_in_tree()
+	if is_instance_valid(mon):
+		mon.letras(_papel() if liga else null)
+	var k := "%s|%s|%s|%s|%s|%s|%d|%.3f|%s|%s" % [titulo, data, so_hora(hora), extra, rec, play, int(_t * 1.4) % 2, pe, dentro, size]
+	if k == _ant or not is_visible_in_tree():
+		return
+	_ant = k
+	queue_redraw()
+	if liga:
+		_folha.queue_redraw()
+		_vp.render_target_update_mode = SubViewport.UPDATE_ONCE
+
+
+func _exit_tree() -> void:
+	if is_instance_valid(mon):
+		mon.letras(null)
+
+
+## A folha das letras: transparente, do formato da câmera.
+func _papel() -> Texture2D:
+	if _vp == null:
+		_vp = SubViewport.new()
+		_vp.size = FOLHA
+		_vp.disable_3d = true
+		_vp.transparent_bg = true
+		_vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
+		add_child(_vp)
+		_folha = Control.new()
+		_folha.size = FOLHA
+		_folha.draw.connect(func(): _pinta(_folha, Vector2(FOLHA)))
+		_vp.add_child(_folha)
+	return _vp.get_texture()
+
+
+func _draw() -> void:
+	if not (is_instance_valid(mon) and mon.aceita_letras()):
+		_pinta(self, size)
+
+
+## Só a hora cheia: "3h" ou "3 AM". Os minutos só aparecem num caso: quando o relógio trava às 03:33.
+static func so_hora(t: String) -> String:
+	if t == "03:33" or not t.contains(":"):
+		return t
+	var h := int(t.get_slice(":", 0)) % 24
+	if TranslationServer.get_locale().begins_with("pt"):
+		return "%dh" % h
+	return "%d %s" % [12 if h % 12 == 0 else h % 12, "AM" if h < 12 else "PM"]
+
+
+static func _larg(tx: String, t: int) -> float:
+	return Tema.fonte("cam").get_string_size(tx, HORIZONTAL_ALIGNMENT_LEFT, -1, t).x
+
+
+## A legenda entrou na frente da data ou do REC? Então a linha sobe para logo acima dela.
+func desvia(leg_topo: float, leg_larg: float) -> void:
+	var baixo := position.y + size.y * (1.0 - MARGEM.y)
+	var livre := size.x * (1.0 - 2.0 * MARGEM.x) - 2.0 * (_larg("22-12-1998", int(size.y * LETRA)) + 12.0)
+	pe = clampf((baixo - leg_topo + 14.0) / size.y, 0.0, 0.5) if leg_topo < baixo + 6.0 and leg_larg > livre else 0.0
+
+
+func _pinta(c: CanvasItem, q: Vector2) -> void:
+	var t := int(q.y * LETRA)
+	var m := q * MARGEM
+	var y := q.y - m.y - pe * q.y
+	_txt(c, Vector2(m.x, m.y + t * 0.75), titulo, t)
+	if extra != "":
+		_txt(c, Vector2(m.x, m.y + t * 2.1), extra, int(t * 0.80))
+	_txt(c, Vector2(m.x, y), data, t)
+	_txt(c, Vector2(q.x - m.x, m.y + t * 1.18), so_hora(hora), int(t * 1.6), true)
+	if rec or play:
+		var o := "PLAY" if play else "REC"
+		_txt(c, Vector2(q.x - m.x, y), o, t, true)
+		var x := q.x - m.x - _larg(o, t) - t * 0.75
+		if play:                                                       # triângulo parado no lugar da bolinha que pisca
+			c.draw_colored_polygon(PackedVector2Array([Vector2(x - t * 0.34, y - t * 0.74), Vector2(x + t * 0.36, y - t * 0.36), Vector2(x - t * 0.34, y + t * 0.02)]), COR)
+		elif int(_t * 1.4) % 2 == 0:
+			c.draw_circle(Vector2(x, y - t * 0.36), t * 0.34, COR, true, -1.0, true)
+
+
+func _txt(c: CanvasItem, p: Vector2, tx: String, t: int, dir := false) -> void:
+	var f := Tema.fonte("cam")
+	if dir:
+		p.x -= _larg(tx, t)
+	c.draw_string_outline(f, p, tx, HORIZONTAL_ALIGNMENT_LEFT, -1, t, maxi(3, int(t * 0.28)), Color(0, 0, 0, 0.55))          # legível também sobre teto e moldura claros
+	c.draw_string(f, p, tx, HORIZONTAL_ALIGNMENT_LEFT, -1, t, COR)

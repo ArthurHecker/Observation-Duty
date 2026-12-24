@@ -1,0 +1,302 @@
+frente_portao | Portão fechado. O cadeado estava trancado. | Gate closed. The padlock was locked.
+frente_poste | Lâmpada trocada. A antiga estava boa. | Bulb replaced. The old one was fine.
+frente_vulto_rua | Ninguém na rua. Marca de pés descalços, virada para a guarita. | No one in the street. Bare footprints, facing the booth.
+frente_pegadas | Caminho enxugado. Pegadas de um pé só. | Path dried. Footprints from one foot only.
+frente_janela_acesa | Luz apagada. Não havia ninguém para acender. | Light turned off. There was no one to turn it on.
+frente_balanco | Balanço amarrado. A corda estava quente. | Swing tied up. The rope was warm.
+frente_van_vazia | Equipe no lugar. Ninguém saiu. | Crew in place. No one left.
+frente_bandidos | (polícia) Dois fugiram a pé. Um deles não quis dizer o que viu. | (police) Two fled on foot. One wouldn't say what he saw.
+sala_poltrona_camera | Poltrona desvirada. Assento quente. | Armchair turned back. Seat warm.
+sala_relogio | Relógio acertado. Para sempre no mesmo minuto. | Clock reset. It always stops at the same minute.
+sala_porta_frente | Porta trancada. A chave estava do lado de dentro. | Door locked. The key was on the inside.
+sala_radio | Rádio tirado da tomada. Já estava. | Radio unplugged. It already was.
+sala_cadeira_a_mais | Cadeira devolvida à cozinha. Lá não faltava nenhuma. | Chair returned to the kitchen. None was missing there.
+sala_luz_respira | Lâmpada trocada. A antiga continua, dentro da caixa. | Bulb replaced. The old one keeps going, inside its box.
+sala_mulher_sofa | Ninguém no sofá. Um fio de cabelo branco, um metro e vinte. | No one on the sofa. One white hair, four feet long.
+sala_croche | Toalhinhas encontradas dentro do relógio, dobradas. | Doilies found inside the clock, folded.
+sala_retratos | Retratos desvirados. Pela poeira, um deles já estava assim há anos. | Portraits turned back. By the dust, one had been that way for years.
+sala_louca | Louça no lugar. Quarenta peças, nenhuma quebrada. | China back in place. Forty pieces, none broken.
+sala_livro_visitas | Livro recolhido. A tinta da última linha estava fresca. | Book collected. The ink on the last line was fresh.
+sala_velorio | Câmera ajustada. Cheiro de flor. | Camera adjusted. Smell of flowers.
+coz_geladeira | Geladeira fechada. Encontrado: dente de leite no congelador. | Fridge closed. Found: a baby tooth in the freezer.
+coz_cadeira_meio | Cadeira no lugar. Marcas antigas no piso, no mesmo ponto. | Chair back in place. Old marks on the floor, in the same spot.
+coz_mesa_posta | Mesa tirada. Um dos pratos estava usado. | Table cleared. One of the plates had been used.
+coz_fogao | Brasa apagada. Não há lenha na casa. | Embers put out. There's no firewood in the house.
+coz_filtro | Filtro encontrado no jardim, cheio. | Water filter found in the garden, full.
+coz_bule | Bule no lugar. Café quente. | Coffeepot back in place. Coffee hot.
+coz_agachado | Restos no chão. Comeu o pote de amanhã. | Scraps on the floor. It ate tomorrow's jar.
+coz_rosto_janela | Vidro limpo por fora. Do outro lado há um muro, a um palmo. | Glass cleaned from outside. There's a wall behind it, a hand's width away.
+coz_gavetas | Gavetas fechadas. Facas contadas: falta uma. | Drawers closed. Knives counted: one missing.
+coz_faca | Faca guardada. Não ficou furo na mesa. | Knife put away. It left no hole in the table.
+coz_mastigar | Silêncio. Ninguém à mesa. | Silence. No one at the table.
+coz_potes | Potes recolhidos. Falta a etiqueta de hoje. | Jars collected. Today's label is missing.
+cor_vulto | Ninguém. Marca de testa na parede do fundo. | No one. Forehead mark on the far wall.
+cor_porta_vo | Porta fechada. A maçaneta de dentro não gira mais. | Door closed. The inside knob no longer turns.
+cor_crucifixo | Crucifixo no lugar. O prego foi mudado. | Crucifix back in place. The nail had been moved.
+cor_maos | Parede limpa. As mais altas estão a dois metros e meio. | Wall cleaned. The highest ones are eight feet up.
+cor_quadro | Quadro encontrado debaixo da cama do menino. | Picture found under the boy's bed.
+cor_riscos | Parede lixada. Eram doze. | Wall sanded. There were twelve.
+cor_lampada | Lâmpada parada. Precisou de dois. | Lamp stopped. It took two of us.
+cor_passadeira | Passadeira esticada. | Runner straightened.
+cor_passos | Ninguém. A câmera estava úmida. | No one. The camera was damp.
+cor_teto | Teto limpo. Marcas de joelho. | Ceiling cleaned. Knee marks.
+cor_frio | Nada visível. Um dos nossos não quis passar. | Nothing visible. One of ours wouldn't walk past.
+davi_coelho | Coelho desvirado. Virou de novo na saída. | Rabbit turned back. It turned again as we left.
+davi_caixinha | Caixinha fechada. Não tem corda. | Music box closed. It has no spring.
+davi_mao | Nada debaixo da cama. Cabe um adulto. | Nothing under the bed. An adult would fit.
+davi_cavalinho | Cavalinho parado. Estava com peso. | Rocking horse stopped. There was weight on it.
+davi_guarda_roupa | Guarda-roupa fechado. A tranca fica por dentro. | Wardrobe closed. The latch is on the inside.
+davi_cama | Cama arrumada. Os pés passavam da grade. | Bed made. The feet reached past the rail.
+davi_cubos | Cubos guardados. Na caixa só havia o um e o três. | Blocks put away. The box only had the one and the three.
+davi_luz | Lâmpada acesa. Bilhete na porta: "não apaga". | Light back on. Note on the door: "don't turn it off".
+davi_desenho | Desenho recolhido. O giz estava quente. | Drawing collected. The crayon was warm.
+davi_coelho_fora | Coelho recolhido. É o terceiro hoje. | Rabbit collected. That's the third one today.
+vo_cadeira_balanca | Cadeira parada. Assento quente. | Chair stopped. Seat warm.
+vo_abajur | Abajur aceso. O interruptor estava molhado. | Lamp back on. The switch was wet.
+vo_cortina | Cortina fechada. Essa janela não abre desde 1979. | Curtain closed. That window hasn't opened since 1979.
+vo_flores | Flores trocadas pelas secas. As outras tinham orvalho. | Flowers swapped for the dry ones. The others had dew on them.
+vo_chinelos | Chinelos encontrados no corredor, virados para a guarita. | Slippers found in the hallway, facing the booth.
+vo_chinelos_porta | Chinelos no lugar. Úmidos por dentro. | Slippers back in place. Damp inside.
+vo_tapete | Tapete esticado. Não mexemos no alçapão. | Rug straightened. We didn't touch the trapdoor.
+vo_pano_luto | Retrato coberto. | Portrait covered.
+vo_ela_sentada | Cadeira vazia. Ela já tinha levantado. | Chair empty. She had already stood up.
+vo_ela_em_pe | Ninguém. Cabelo preso no teto. | No one. Hair caught on the ceiling.
+vo_ela_cama | Cama esticada. Não deite. | Bed made. Don't lie down.
+vo_mancha_rosto | Parede esfregada. Abriu os olhos na saída. | Wall scrubbed. It opened its eyes as we left.
+vo_escrito | Parede limpa. Letra de canhoto. A falecida era destra. | Wall cleaned. Left-handed writing. The dead woman was right-handed.
+vo_cadeira_volta | Cadeira virada para a parede. De novo. | Chair turned to the wall. Again.
+vo_cadeira_camera | Cadeira no lugar. Ela não está mais aqui. | Chair back in place. She isn't here anymore.
+vo_alcapao_aberto | Alçapão fechado. Precisou de todos. | Trapdoor closed. It took all of us.
+vo_1979 | Câmera ajustada. Data corrigida. | Camera adjusted. Date corrected.
+vo_calor | Cadeira vazia. Trinta e seis graus. | Chair empty. Ninety-seven degrees.
+por_velas | Velas apagadas. Oito. Eram sete. | Candles put out. Eight. There were seven.
+por_tigelas | Tigelas esvaziadas. Ainda morno. | Bowls emptied. Still warm.
+por_escada | Escada deitada. Alguém tinha subido. | Ladder laid down. Someone had climbed it.
+por_unhas | Pedra lavada. Treze riscos. | Stone washed. Thirteen scratches.
+por_respira | Poço medido. A corda acabou antes. | Well measured. The rope ran out first.
+por_quinta_foto | Foto recolhida. Estava pregada de novo na volta. | Photo collected. It was nailed up again when we came back.
+por_inquilino | Poço tampado. Ninguém olhou. | Well covered. No one looked.
+frente_anao | Anão devolvido ao canteiro. Pesava mais na volta. | Gnome put back in the flowerbed. It was heavier on the way back.
+frente_sangue | Caminho lavado. O rastro só entra. Não sai. | Path washed. The trail only goes in. It never comes out.
+frente_cruzes | Cruzes recolhidas. Doze. O buraco da próxima já estava feito. | Crosses collected. Twelve. The hole for the next one was already dug.
+frente_cova | Cova tapada. Foi cavada de dentro para fora. | Grave filled in. It had been dug from the inside out.
+frente_velas | Velas apagadas. Nenhuma tinha derretido. | Candles put out. None of them had melted.
+frente_pneu | Pneu solto. Estava parado no alto, sem ninguém segurando. | Tire let down. It was hanging up there with no one holding it.
+frente_banco_alguem | Banco vazio. A madeira estava molhada. | Bench empty. The wood was wet.
+frente_escrito | Lençol recolhido. Estava escrito dos dois lados. | Sheet taken down. It was written on both sides.
+frente_arvore | Ninguém na árvore. Galho quebrado a três metros do chão. | No one in the tree. Branch broken ten feet up.
+frente_varal | Varal vazio. Essa roupa não é da casa. | Clothesline empty. Those clothes aren't from this house.
+frente_farol | Farol apagado. A chave estava com a gente. | Headlights off. We had the key with us.
+frente_banco_voa | Banco no chão. Desceu quando pedimos por favor. | Bench on the ground. It came down when we said please.
+frente_botas | Só achamos um par, na varanda. Cheio de terra por dentro. | We only found one pair, on the porch. Full of dirt inside.
+frente_gatos | Gatos recolhidos. O do muro é o único da casa. | Cats collected. The one on the wall is the only one that belongs here.
+frente_machado | Machado devolvido ao toco. A porta foi golpeada por dentro. | Axe put back in the stump. The door had been struck from the inside.
+sala_tv | Televisão desligada. Não tem antena. | TV turned off. It has no antenna.
+sala_tv_rosto | Televisão desligada. O rosto demorou a sumir. | TV turned off. The face took a while to fade.
+sala_poltrona_voa | Poltrona no chão. Caiu quando olhamos para ela. | Armchair on the floor. It dropped when we looked at it.
+sala_sofa_virado | Sofá desvirado. O forro está arranhado, por dentro. | Sofa turned back over. The lining is scratched, from the inside.
+sala_sangue_quadro | Parede lavada. Escorria do retrato. | Wall washed. It was running from the portrait.
+sala_marca_chao | Assoalho esfregado. O contorno tem dois metros e dez. | Floor scrubbed. The outline is seven feet tall.
+sala_cortina_alguem | Cortina aberta. O vidro estava embaçado por dentro. | Curtain opened. The glass was fogged from the inside.
+sala_santo | Santa desvirada. Ela não quis olhar para a sala. | Saint turned back. She didn't want to face the room.
+sala_roca | Roca parada. O fio era cabelo. | Spinning wheel stopped. The thread was hair.
+sala_casaco | Cabideiro no lugar. Os bolsos estavam cheios de terra. | Coat rack back in place. The pockets were full of dirt.
+sala_malas | Malas recolhidas. Vazias, menos uma. Essa bate. | Suitcases collected. Empty, except one. That one knocks.
+sala_tapete | Tapete desenrolado. Não tinha ninguém. Só o peso. | Rug unrolled. There was no one. Only the weight.
+sala_abajur | Abajur apagado. Estava sem lâmpada. | Lamp turned off. It had no bulb.
+sala_fios | Lã recolhida. Os nós são de mão pequena. | Yarn collected. The knots were tied by small hands.
+sala_pegadas | Chão varrido. As pegadas chegam até a câmera e param. | Floor swept. The footprints come up to the camera and stop.
+sala_tres_lencois | Lençóis dobrados. Caíram sem ninguém dentro. | Sheets folded. They dropped with no one inside.
+coz_cadeiras_voam | Cadeiras no chão. As marcas estão no teto. | Chairs on the floor. The marks are on the ceiling.
+coz_armarios | Armários fechados. Alguém procurava o sal. | Cupboards closed. Someone was looking for the salt.
+coz_sangue_pia | Pia esvaziada. O registro da casa está fechado. | Sink drained. The water main is shut off.
+coz_fuligem | Azulejo lavado. O contorno estava morno. | Tiles washed. The outline was warm.
+coz_facas | Facas tiradas da porta. O contorno é da sua altura. | Knives pulled from the door. The outline is your height.
+coz_pratos_voam | Louça guardada. Girava sem fazer barulho. | China put away. It was spinning without a sound.
+coz_pinguim | Pinguim de volta à geladeira. Os olhos eram pintados. | Penguin back on the fridge. Its eyes used to be painted on.
+coz_folhinhas | Folhinhas recolhidas. Nenhuma tem o dia 25. | Calendars collected. None of them has a 25th.
+coz_ratos | Ratos espantados. Saíram em fila. | Rats chased off. They left in single file.
+coz_maos_mesa | Toalha levantada. Ficaram as marcas dos dedos. | Tablecloth lifted. Only the finger marks were left.
+coz_mulher_fogao | Ninguém no fogão. A colher ainda mexia. | No one at the stove. The spoon was still stirring.
+coz_cabeca | Cabeça recolhida. Fechou os olhos no caminho. | Head collected. It closed its eyes on the way out.
+coz_garrafas | Garrafas no engradado. Estavam em ordem de tamanho. Agora não estão. | Bottles back in the crate. They were in order of size. Now they aren't.
+coz_geladeira_anda | Geladeira no lugar. Andou três metros fora da tomada. | Fridge back in place. It walked ten feet, unplugged.
+coz_luz | Lâmpada apertada. Alguém tinha afrouxado. | Bulb tightened. Someone had loosened it.
+cor_sangue_porta | Assoalho lavado. Do outro lado da porta está seco. | Floor washed. It's dry on the other side of the door.
+cor_arrasto | Assoalho lavado. O rastro vai e não volta. | Floor washed. The trail goes and doesn't come back.
+cor_cadeira_rodas | Cadeira de rodas recolhida. Não é da casa. | Wheelchair collected. It isn't from this house.
+cor_mesa_voa | Mesinha no chão. O telefone tocava sem fio. | Side table on the floor. The phone was ringing with no cord.
+cor_telefone | Telefone no gancho. Ainda tinha alguém na linha. | Phone hung up. There was still someone on the line.
+cor_quadros | Retratos no lugar. Estavam todos no mesmo quadro. | Portraits restored. They were all in the same frame.
+cor_espelho | Espelho limpo. O bafo era do lado de dentro. | Mirror cleaned. The breath was on the inside.
+cor_parede_rosto | Papel alisado. A parede tem um palmo de espessura. | Wallpaper smoothed. The wall is a hand's width thick.
+cor_bola | Bola guardada. Voltou rolando duas vezes. | Ball put away. It came rolling back twice.
+cor_escrito | Parede lavada. É a letra da Vó. | Wall washed. It's Grandma's handwriting.
+cor_velas | Velas apagadas. Faziam caminho até a câmera. | Candles put out. They led up to the camera.
+cor_fila | Ninguém no corredor. Cinco marcas de testa na parede. | No one in the hallway. Five forehead marks on the wall.
+cor_garras | Parede remendada. Embaixo do papel tem mais riscos. | Wall patched. There are more scratches under the paper.
+cor_agua | Corredor enxugado. Era água de poço. | Hallway mopped. It was well water.
+cor_luz | Lâmpada trocada. É a quarta esta semana. | Bulb replaced. That's the fourth this week.
+davi_cama_voa | Cama no chão. O lençol nem amassou. | Bed on the floor. The sheet wasn't even creased.
+davi_brinquedos | Brinquedos guardados. A roda tinha um lugar vazio. | Toys put away. There was an empty spot in the circle.
+davi_lousa | Lousa apagada. A conta está certa. | Blackboard wiped. The sum is right.
+davi_garranchos | Parede lavada. Fizeram com o dedo. | Wall washed. It was done with a finger.
+davi_janela | Vidro limpo. Não há pegadas do lado de fora. | Glass cleaned. No footprints outside.
+davi_trem | Trenzinho parado. Não tem pilha. | Toy train stopped. It has no batteries.
+davi_guarda_porta | Guarda-roupa no lugar. Alguém não queria visita. | Wardrobe back in place. Someone didn't want visitors.
+davi_lencol | Lençol na cama. Riu quando puxamos. | Sheet back on the bed. It laughed when we pulled it.
+davi_pipa | Pipa na parede. A linha estava esticada. | Kite back on the wall. The string was taut.
+davi_cama_terra | Cama limpa. A terra é do fundo do poço. | Bed cleaned. The dirt is from the bottom of the well.
+vo_cadeira_voa | Cadeira no chão. Continuou balançando. | Chair on the floor. It went on rocking.
+vo_sangue_retrato | Parede lavada. O retrato está seco. | Wall washed. The portrait is dry.
+vo_treze | Parede lavada. É o seu número. | Wall washed. It's your number.
+vo_velas | Velas recolhidas. Doze, e o lugar de mais uma. | Candles collected. Twelve, and a spot for one more.
+vo_maos | Nada debaixo da cama. O assoalho está arranhado. | Nothing under the bed. The floorboards are scratched.
+vo_bau | Baú no lugar. Tranca aberta, vazio. | Trunk back in place. Lock open, empty.
+vo_lampada | Lâmpada apagada. Está queimada desde 1979. | Bulb off. It's been burned out since 1979.
+vo_quadros | Quadros endireitados. Os pregos estão firmes. | Pictures straightened. The nails are firm.
+vo_tres | Ninguém no quarto. Três pares de marcas de joelho no assoalho. | No one in the room. Three pairs of knee marks on the floor.
+vo_cabelo | Cabelo recolhido. Encheu dois sacos. | Hair collected. It filled two bags.
+vo_cruz | Cruz desvirada. O prego estava quente. | Cross turned back. The nail was hot.
+vo_colcha_de_pe | Colcha na cama. Embaixo, ninguém. Nem antes. | Bedspread back on the bed. No one under it. Not even before.
+vo_pegadas_parede | Parede lavada. As pegadas só sobem. | Wall washed. The footprints only go up.
+por_cadeira | Cadeira levada para cima. Já tinha outra lá. | Chair taken upstairs. There was already one there.
+por_sangue | Chão coberto de areia. Continuou subindo. | Floor covered with sand. It kept coming up.
+por_balde | Balde pendurado. Voltou cheio. | Bucket hung up. It came back full.
+por_roda | Ninguém em volta do poço. Todos estavam de costas para nós. | No one around the well. They all had their backs to us.
+por_fotos_viradas | Fotos desviradas. Ninguém tirou essas de frente. | Photos turned back. No one ever took them from the front.
+por_mesa_virada | Mesa em pé. Falta uma das tigelas. | Table upright. One of the bowls is missing.
+por_escrito | Parede raspada. Escreveram de baixo para cima. | Wall scraped. It was written from the bottom up.
+por_cavalinho | Cavalinho levado para o quarto. O menino nunca desceu aqui. | Rocking horse taken upstairs. The boy never came down here.
+por_potes | Potes na prateleira. Um voltou mais pesado. | Jars back on the shelf. One came back heavier.
+por_vulto | Ninguém. A pá estava suja. | No one. The shovel was dirty.
+por_fechado | Tábuas retiradas. Ele não gosta. | Boards removed. It doesn't like them.
+por_pegadas | Chão varrido. As pegadas começam na beira do poço. | Floor swept. The footprints start at the edge of the well.
+por_luz | Lâmpada trocada. Não ficamos para olhar. | Bulb replaced. We didn't stay to look.
+int_repete | Câmera ajustada. Gravava o mesmo minuto há dias. | Camera adjusted. It had been recording the same minute for days.
+int_gira | Câmera no lugar. O suporte é fixo. | Camera back in place. The mount is fixed.
+int_rosto_lente | Lente limpa. Por dentro. | Lens cleaned. From the inside.
+int_dia | Câmera ajustada. São quatro da manhã. | Camera adjusted. It's four in the morning.
+int_1920 | Câmera ajustada. | Camera adjusted.
+ela_relance | Nada encontrado. Chão molhado. | Nothing found. Wet floor.
+ela_anda | Levada de volta ao quarto. Não pesa nada. | Taken back to her room. She weighs nothing.
+ELA_JA | Ela já estava aqui. | She was already here.
+lav_quarto | Encontrado: um dos nossos. | Found: one of ours.
+sala_cracha_azul | Ninguém na sala. Um crachá azul no chão, sem foto. | No one in the room. A blue badge on the floor, no photo.
+sala_bandidos | (polícia) Dois detidos na sala. Saíram de lá agradecendo. | (police) Two men arrested in the living room. They thanked us on the way out.
+POLICIA_NADA | (polícia) Ninguém no local. Não ligue à toa. | (police) No one on site. Don't call for nothing.
+POLICIA_OUTRO | (polícia) Não tem gente nenhuma. Mas ninguém aqui quer ficar. | (police) Nobody here. But none of us wants to stay.
+POLICIA_VIU | (polícia) Vimos. Não é caso de polícia. | (police) We saw it. Not a police matter.
+E_GENTE | Aí dentro tem gente viva. Isso é com a polícia. | There are living people in there. That's for the police.
+NAO_SAI | Vimos também. Isso não sai com água. | We saw it too. Water won't wash that off.
+TIPO_ERRADO | Não era isso. Mas tem coisa errada aqui: olhe de novo. | That wasn't it. But something is wrong in here: look again.
+PORTA_JA | A porta já estava no lugar. É a mesma, vista do outro cômodo. | The door was already back as it should be. Same door, seen from the other room.
+PORTA_NOS | Fomos nós que passamos por ali. | That was us going through.
+NADA_1 | Nada encontrado. | Nothing found.
+NADA_2 | Nada encontrado. A luz estava acesa. | Nothing found. The light was on.
+NADA_3 | Nada encontrado. Um dos nossos pediu para sair. | Nothing found. One of ours asked to leave.
+NADA_4 | Nada encontrado. Não chame à toa. | Nothing found. Don't call for nothing.
+NADA_5 | Nada encontrado. Alguém riu. | Nothing found. Someone laughed.
+sala_choro | Sala varrida. O choro vinha do sofá. Estofado seco. | Living room swept. The crying came from the sofa. Upholstery dry.
+vo_reza | Quarto em silêncio. A reza continuou na garganta de um dos nossos. | Room silent. The praying went on in the throat of one of ours.
+davi_canta | Ninguém no quarto. A cama estava quente. | No one in the room. The bed was warm.
+vo_fant_olavo | Homem conduzido até a porta. Perguntou se já tinham pregado o alçapão. | Man led to the door. He asked if the trapdoor had been nailed yet.
+sala_fant_olavo | Poltrona desocupada. É o marido da falecida. Quis a televisão ligada. | Armchair vacated. The dead woman's husband. He wanted the TV left on.
+coz_fant_rosa | Mulher retirada da cozinha. É a mãe da falecida. O embrulho estava vazio. | Woman removed from the kitchen. The dead woman's mother. The bundle was empty.
+frente_fant_rosa | Jardim liberado. Ela benzeu os quatro antes de ir. | Garden cleared. She blessed all four before leaving.
+frente_fant_cortejo | Cortejo dispersado. Ninguém quis dizer quem ia no caixão. | Procession dispersed. No one would say who was in the coffin.
+sala_fant_familia | Família conduzida até a porta. Faltava um lugar no retrato. | Family led to the door. One place in the portrait was empty.
+cor_fant_doze | Corredor vazio. Um dos nossos parou e não quis entrar. | Hallway empty. One of ours stopped and wouldn't go in.
+davi_fant_vo | Senhora retirada da cama do menino. Estava contando uma história. | Old woman removed from the boy's bed. She was telling a story.
+davi_fant_menina | Criança levada pela mão. Não sabia em que ano estava. | Child led away by the hand. She didn't know what year it was.
+por_fant_vigias | Quatro vigias dispensados. Nenhum quis sair de perto do poço. | Four watchmen dismissed. None would step away from the well.
+ERA | Tipo certo: %s. | Right type: %s.
+frente_bandidos_1 | (polícia) Um homem detido em cima do muro. Chorava. | (police) One man arrested on top of the wall. He was crying.
+POLICIA_TARDE | (polícia) Porta arrombada. Ninguém na casa. Uma lanterna no chão, acesa. | (police) Door forced. No one in the house. A flashlight on the floor, still on.
+frente_comprida | Ninguém na calçada. As plantas do muro estão quebradas a dois metros e meio do chão. | No one on the sidewalk. The plants on the wall are broken eight feet up.
+frente_encapuzados | Três sacos de pano no gramado, vazios. Quentes por dentro. | Three cloth sacks on the lawn, empty. Warm inside.
+frente_maos_terra | Gramado alisado. Onze mãos. Nenhuma era par da outra. | Lawn smoothed over. Eleven hands. No two were a pair.
+frente_varal_sumiu | Lençóis encontrados na cama dela, esticados. | Sheets found on her bed, neatly made.
+frente_sombra | Gramado lavado com mangueira. A sombra demorou a sair. | Lawn hosed down. The shadow took a while to leave.
+frente_ladrao_morto | Um homem, sem documento. As doze velas eram da casa. | One man, no ID. The twelve candles were from the house.
+sala_sem_rosto | Ninguém na sala. O terno ficou, em pé. | No one in the living room. The suit stayed, standing.
+sala_pendente | Teto conferido. Sem furo. Cabelo no sofá, um metro. | Ceiling checked. No hole. Hair on the sofa, three feet long.
+sala_buraco | Assoalho refeito. As tábuas quebraram de baixo para cima. | Floor rebuilt. The boards broke from below.
+sala_radio_sumiu | Rádio encontrado no forno, sintonizado. | Radio found in the oven, tuned in.
+sala_ladrao_tv | (polícia) Um detido com a televisão nos braços. Ela estava ligada. | (police) One man arrested, carrying the TV. It was on.
+sala_ladrao_sofa | Um homem, sem documento. O paninho no rosto foi posto com cuidado. | One man, no ID. The doily on his face was placed with care.
+coz_jantar | Mesa vazia. Quatro lugares postos com terra. | Empty table. Four places set with dirt.
+coz_grita | Ninguém na cozinha. Os copos do armário, todos trincados. | No one in the kitchen. Every glass in the cupboard, cracked.
+coz_cadeira_sumiu | Cadeira encontrada no corredor, de frente para a parede. | Chair found in the hallway, facing the wall.
+coz_sombra | Toalha trocada. A sombra não era de ninguém da equipe. | Tablecloth changed. The shadow didn't belong to anyone on the crew.
+coz_geladeira_funda | Geladeira fechada. Por dentro, ela tem dois palmos. | Fridge closed. Inside, it's sixteen inches deep.
+coz_ladrao | (polícia) Um detido de joelhos na cozinha. Pediu para ir embora logo. | (police) One man arrested, kneeling in the kitchen. He asked to leave quickly.
+coz_ladrao_facas | Um homem, sem documento. Dezesseis facas no chão. Nele, nenhuma. | One man, no ID. Sixteen knives in the floor. None in him.
+cor_comprida | Ninguém no corredor. Marca de testa no teto. | No one in the hallway. A forehead mark on the ceiling.
+cor_meninas | Ninguém no corredor. Duas fitas de cabelo no chão, amarradas uma na outra. | No one in the hallway. Two hair ribbons on the floor, tied together.
+cor_ponte | Passadeira lavada. Marcas de mão com os dedos para o lado errado. | Runner washed. Handprints with the fingers pointing the wrong way.
+cor_buraco | Assoalho refeito. O que tem embaixo não é o porão. | Floor rebuilt. What's under it isn't the basement.
+cor_espelho_sumiu | Espelho encontrado no chão do quarto dela, virado para a parede. | Mirror found on the floor of her room, facing the wall.
+cor_botas | Botas recolhidas. Barro fresco. Ninguém calça quarenta e quatro aqui. | Boots collected. Fresh mud. No one here wears a size eleven.
+cor_sombra | Parede lavada. A sombra ficou um pouco mais que a luz. | Wall washed. The shadow outlasted the light.
+cor_ladrao | (polícia) Um detido no corredor. Disse que alguém segurou a gaveta por dentro. | (police) One man arrested in the hallway. He said someone was holding the drawer from inside.
+cor_ladrao_teto | Um homem, sem documento. Não havia nada prendendo ele no teto. | One man, no ID. Nothing was holding him to the ceiling.
+davi_debaixo | Ninguém debaixo da cama. A poeira foi varrida por um corpo. | No one under the bed. A body swept the dust away.
+davi_olho | Vidro limpo por fora. A marca era de cílios. | Glass cleaned from outside. The marks were eyelashes.
+davi_maos_cama | Colchão virado. Nada embaixo. Arranhões na madeira, por dentro. | Mattress turned over. Nothing under it. Scratches on the wood, from inside.
+davi_cavalinho_sumiu | Cavalinho encontrado no quintal, molhado. | Rocking horse found in the yard, wet.
+davi_sombra | Parede lavada. A sombra só levantou a cabeça quando a luz apagou. | Wall washed. The shadow only raised its head when the light went out.
+davi_ladrao_armario | Um homem, sem documento. O guarda-roupa tinha sido trancado por fora. | One man, no ID. The wardrobe had been locked from outside.
+vo_pendente | Teto conferido. Sem furo. A maçaneta da porta está molhada. | Ceiling checked. No hole. The door handle is wet.
+vo_no_canto | Ninguém no canto. Papel de parede gasto na altura da testa. | No one in the corner. Wallpaper worn at forehead height.
+vo_encapuzados | Ninguém em volta da cama. Quatro pares de pegadas, antigas. | No one around the bed. Four sets of footprints, old ones.
+vo_bau_fundo | Baú fechado. Vazio, pesa o mesmo que cheio. | Chest closed. Empty, it weighs the same as full.
+vo_sombra | Parede lavada. A cadeira estava vazia. A sombra, não. | Wall washed. The chair was empty. The shadow wasn't.
+vo_costura | Máquina coberta. Bordado no pano: 13. | Machine covered. Stitched on the cloth: 13.
+vo_ladrao | (polícia) Um detido no quarto. Segurava um vestido e não quis largar. | (police) One man arrested in the bedroom. He was holding a dress and wouldn't let go.
+vo_ladrao_bau | Um homem, sem documento. Tirado do baú. O baú é menor que ele. | One man, no ID. Taken out of the chest. The chest is smaller than he is.
+por_no_canto | Ninguém no canto. A parede está quente. | No one in the corner. The wall is warm.
+por_ponte | Chão lavado. Marcas de mão e de pé, viradas para lados opostos. | Floor washed. Handprints and footprints, facing opposite ways.
+por_grita | Ninguém. O poço ainda repetia o grito quando saímos. | No one. The well was still echoing the scream when we left.
+por_barril | Barril encontrado dentro do poço, boiando. | Barrel found in the well, floating.
+por_ladrao_poco | Um homem, sem documento. Puxado pelos pés. Do outro lado também puxavam. | One man, no ID. Pulled out by the feet. Something was pulling from the other side too.
+ela_relance_sala | Ninguém na sala. Chão molhado no canto. | No one in the living room. Wet floor in the corner.
+ela_relance_cozinha | Ninguém na cozinha. Chão molhado, cheiro de arruda. | No one in the kitchen. Wet floor, smell of rue.
+ela_relance_corredor | Ninguém no corredor. As pegadas molhadas vêm e não voltam. | No one in the hallway. The wet footprints come in and don't go back.
+ela_relance_vo | Ninguém no quarto. A cadeira ainda balançava. | No one in the bedroom. The chair was still rocking.
+# cenas da história
+frente_poco | Nada no gramado. O poço existe, mas não aí: em 1920 fizeram a casa em cima dele. | Nothing on the lawn. The well is real, but not there: in 1920 they built the house on top of it.
+frente_fila | Ninguém na porta. Vinham de longe se curar com a Rosa. Ela só atendia até escurecer. | No one at the door. People came from far away for Rosa to heal them. She only saw them until dark.
+frente_respiro | Nada no gramado. Em 1975 tiraram o marido dela pelo respiro do porão. Depois, cimento. | Nothing on the lawn. In 1975 they pulled her husband out through the basement vent. Then, cement.
+frente_doze | Porta trancada. O Doze entrou por ela na terceira noite. Não há registro de saída. | Door locked. Twelve walked in through it on his third night. There is no record of him leaving.
+frente_porta_fundos | Não é desta casa. É do quarto dos fundos do Ademar. Ele pediu para a gente não abrir. | It isn't from this house. It's from Ademar's back room. He asked us not to open it.
+sala_natal | Enfeites de 1979. Naquele Natal a filha ceou sozinha: a mãe não quis sair do quarto. | Ornaments from 1979. That Christmas the daughter ate alone: her mother wouldn't leave the bedroom.
+sala_benze | Sala vazia. A Rosa benzia aqui, de dia, e curava. Ninguém perguntava quem pagava. | Living room empty. Rosa blessed people here, by day, and they healed. No one asked who was paying.
+sala_moedas | Sala vazia. No velório puseram moedas: os olhos dela não fechavam. As duas caíram. | Living room empty. At the wake they used coins: her eyes wouldn't close. Both coins fell off.
+sala_cameras | São as do Doze. Amanheceram no chão no dia em que ele sumiu. Continuavam gravando. | They're Twelve's. They were on the floor the morning he vanished. They were still recording.
+sala_caixote | Desde 1961 a Véu não destrói nada: só entrega em outra casa. Neste está o seu endereço. | Véu hasn't destroyed a thing since 1961. It only delivers. This one has your address on it.
+coz_relogios | Nenhum é da casa. Às 03:33 morreu a mãe, em 1951. Às 03:33 morreu a filha, este ano. | None are from this house. At 03:33 the mother died, in 1951. At 03:33 the daughter died, this year.
+coz_tabuas | Cozinha vazia. Em 1975 o marido dela cortou tábuas para fechar o poço. Ela pediu para ele não descer. | Kitchen empty. In 1975 her husband cut boards to close the well. She begged him not to go down.
+coz_cafe | Cozinha vazia. O menino disse que a avó continuou fazendo o café dele depois do enterro. | Kitchen empty. The boy said his grandmother kept making his breakfast after the funeral.
+coz_boca_costurada | Na ficha do Doze está escrito que ele pediu transferência. Foi para a nossa equipe. | Twelve's file says he asked for a transfer. He was transferred to our crew.
+coz_sal_cadeira | Sal varrido. A Zefa já tinha avisado: o sal não segura ele. Segura quem senta aí. | Salt swept up. Zefa did warn us: the salt doesn't hold him. It holds whoever sits there.
+cor_espelho_coberto | Pano retirado. É costume cobrir os espelhos num velório. O dela foi há quarenta dias. | Cloth removed. Mirrors are covered during a wake. Hers was forty days ago.
+cor_promessas | Promessas recolhidas. Quem a Rosa curava trazia uma. Olhos, ela não deixava trazer. | Votive offerings collected. Those Rosa healed each brought one. Eyes, she never allowed.
+cor_ligacao | Telefone no gancho. Foi daqui que a filha ligou para a Véu. Ela não olhou para trás. | Phone hung up. This is where the daughter called Véu from. She didn't look behind her.
+cor_doze_olhos | Ninguém no corredor. O Doze ficou aí de olhos fechados até 05:59. Às seis, ele abriu. | No one in the hallway. Twelve sat there with his eyes shut until 05:59. At six, he opened them.
+cor_quatro_costas | A mãe, a filha, o marido, o Doze. A mesma ordem das fotos do porão. A quinta é você. | Mother, daughter, husband, Twelve. Same order as the photos in the basement. The fifth is you.
+davi_cadeirinha | A avó ensinou uma brincadeira ao menino: olhar o tapete sem piscar. Quem pisca perde. | The grandmother taught the boy a game: watch the rug without blinking. If you blink, you lose.
+davi_tres_desenhos | Um por semana, desde o enterro. No último a avó não cabe mais no papel. | One a week since the funeral. In the last one, Grandma no longer fits on the page.
+davi_cabana | Toda noite o menino fechava os olhos, e ela esperava do lado. Por isso ele saiu daqui vivo. | Every night the boy shut his eyes, and she waited beside him. That's why he left here alive.
+davi_casinha | Casinha recolhida. Alguém olha a sua guarita do mesmo jeito que você olha a casa. | Dollhouse collected. Someone watches your booth the same way you watch the house.
+davi_lavador | Encontrado: um dos nossos. Antes da máscara ele foi vigia. Tinha um filho dessa idade. | Found: one of ours. Before the mask he was a watchman. He had a son that age.
+vo_pratos | Pratos recolhidos. A dona da casa deixava um aí toda noite, e não dizia para quem. | Plates collected. The lady of the house left one there every night, and never said who for.
+vo_rosa_morta | A Rosa morreu aí em 1951, olhando o tapete. Na noite seguinte, quem sentou foi a filha. | Rosa died there in 1951, watching the rug. The next night, her daughter took the seat.
+vo_coberta | Foi o menino que achou a avó. Cobriu o rosto dela: os olhos não queriam fechar. | It was the boy who found his grandmother. He covered her face: her eyes wouldn't close.
+vo_olavo_desce | Em 1975 o marido dela desceu aí e pregou a tampa por dentro. Foi a última porta que fechou. | In 1975 her husband went down there and nailed it shut from inside. It was the last door he closed.
+vo_vigia_cadeira | Cadeira vazia. O uniforme era igual ao seu. O número também. | Chair empty. The uniform was the same as yours. So was the number.
+por_acordo | Começou assim, em 1927. Alguém da família olha toda noite, e ele cura quem ela pedir. | This is how it began, in 1927. One of the family watches every night. It heals whoever she asks.
+por_olavo | Acharam o marido dela assim, em 1975. Escreveram: queda. As tábuas abriram de baixo para cima. | This is how they found her husband, in 1975. They wrote: a fall. The boards broke from below.
+por_panela | Corda recolhida. Ela cozinhou para ele por quarenta e sete anos. A panela voltou lavada. | Rope pulled up. She cooked for it for forty-seven years. The pot came back washed.
+por_caixao | É o da dona Albertina. A tampa foi aberta por dentro. Ele está usando o corpo dela. | It's Dona Albertina's. The lid was opened from the inside. It is wearing her body.
+por_capa | Capa recolhida. Nunca foi usada. É do seu tamanho. | Robe collected. It's never been worn. It's your size.

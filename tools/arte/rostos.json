@@ -1,0 +1,547 @@
+{
+ "_retrato": ", close-up portrait, face in candlelight, black background, realistic photograph, old photograph, chiaroscuro, film grain",
+ "_lente": ", black and white security intercom camera image at night, fisheye lens, face too close to the lens, dark iron gate behind, realistic photograph, film grain",
+ "_velha": ", old faded photograph, sepia, scratches, film grain, 1930s photograph, seen from behind, back turned to the camera, face not visible",
+ "_costas": ", seen from behind, back of the head, back turned to the camera, face not visible, id photo, plain light grey background, black and white photograph, 1990s photograph, film grain",
+ "itens": [
+  {
+   "id": "nelson_a",
+   "k": "_lente",
+   "seed": 21,
+   "p": "old brazilian man 71 years old, wrinkled kind tired face, white stubble, wearing an old felt fedora hat and a wool coat, gentle worried eyes"
+  },
+  {
+   "id": "nelson_b",
+   "k": "_lente",
+   "seed": 7,
+   "p": "old brazilian man 71 years old, wrinkled kind tired face, white stubble, wearing an old felt fedora hat and a wool coat, gentle worried eyes"
+  },
+  {
+   "id": "nelson_c",
+   "k": "_lente",
+   "seed": 33,
+   "p": "elderly latin man with an old felt hat, deep wrinkles, white moustache, tired sad eyes, buttoned coat"
+  },
+  {
+   "id": "cracha_a",
+   "k": "_lente",
+   "seed": 8,
+   "p": "middle-aged man in a dark suit and tie, bald, pale waxy skin, polite thin smile, eyes slightly too far apart, unblinking stare, uncanny, horror"
+  },
+  {
+   "id": "cracha_b",
+   "k": "_lente",
+   "seed": 14,
+   "p": "middle-aged man in a dark suit and tie, hair combed flat, pale waxy skin like a mannequin, wide polite smile with too many teeth, empty dark eyes, uncanny, horror"
+  },
+  {
+   "id": "cracha_c",
+   "k": "_lente",
+   "seed": 52,
+   "p": "man in a black suit, face like a wax doll, smooth pale skin, small black eyes, frozen polite smile, uncanny valley, horror"
+  },
+  {
+   "id": "celia_a",
+   "k": "_retrato",
+   "seed": 5,
+   "p": "brazilian woman 38 years old, dark hair tied back, tired guilty eyes, simple blouse, 1998"
+  },
+  {
+   "id": "celia_b",
+   "k": "_retrato",
+   "seed": 18,
+   "p": "brazilian woman 38 years old, dark hair tied back, tired guilty eyes, simple blouse, 1998"
+  },
+  {
+   "id": "nelson_medo",
+   "de": "nelson_c.png",
+   "forca": 0.52,
+   "passos": 6,
+   "k": "_lente",
+   "seed": 45,
+   "p": "terrified old latin man without a hat, mouth open gasping, eyes wide open in fear, wet hair, sweat, deep wrinkles, white moustache"
+  },
+  {
+   "id": "nelson_medo2",
+   "de": "nelson_c.png",
+   "forca": 0.62,
+   "passos": 6,
+   "k": "_lente",
+   "seed": 71,
+   "p": "terrified old latin man, screaming in fear, eyes wide open, wet face, deep wrinkles, white moustache, old hat falling"
+  },
+  {
+   "id": "celia_c",
+   "k": "_retrato",
+   "seed": 41,
+   "p": "brazilian mother 40 years old, long dark hair tied back, small earrings, tired sad eyes, floral blouse, feminine face, 1998"
+  },
+  {
+   "id": "zefa_a",
+   "k": "_retrato",
+   "seed": 9,
+   "p": "old black brazilian woman healer, white cotton headscarf, bead necklaces, severe wise eyes, deep wrinkles"
+  },
+  {
+   "id": "zefa_b",
+   "k": "_retrato",
+   "seed": 27,
+   "p": "old black brazilian woman healer, white cotton headscarf, bead necklaces, severe wise eyes, deep wrinkles"
+  },
+  {
+   "id": "rosa_a",
+   "k": "_velha",
+   "seed": 4,
+   "h": 640,
+   "p": "woman in a long black dress with her hair in a bun sitting on a wooden rocking chair in a dark room"
+  },
+  {
+   "id": "rosa_b",
+   "k": "_velha",
+   "seed": 15,
+   "h": 640,
+   "p": "woman in a long black dress with her hair in a bun sitting on a wooden chair in a dark room"
+  },
+  {
+   "id": "alb_a",
+   "k": "_velha",
+   "seed": 6,
+   "h": 640,
+   "p": "elderly woman with white hair in a white nightgown sitting on a wooden rocking chair in a dark bedroom"
+  },
+  {
+   "id": "alb_b",
+   "k": "_velha",
+   "seed": 23,
+   "h": 640,
+   "p": "elderly woman with white hair in a white nightgown sitting on a wooden chair in a dark bedroom"
+  },
+  {
+   "id": "olavo_a",
+   "k": "_velha",
+   "seed": 12,
+   "h": 640,
+   "p": "old farmer man with suspenders and white shirt standing in a dark stone cellar holding a hammer"
+  },
+  {
+   "id": "olavo_b",
+   "k": "_velha",
+   "seed": 31,
+   "h": 640,
+   "p": "old farmer man with suspenders and white shirt sitting on a chair in a dark stone cellar"
+  },
+  {
+   "id": "susto_a",
+   "seed": 31,
+   "p": "extreme close-up of a very old dead woman face, hollow black eye sockets, mouth stretched wide open unnaturally, pale wax skin, long wet grey hair, total darkness, horror, black and white photograph, film grain"
+  },
+  {
+   "id": "susto_b",
+   "seed": 66,
+   "p": "extreme close-up of a very old dead woman face, hollow black eye sockets, mouth stretched wide open unnaturally, pale wax skin, long wet grey hair, total darkness, horror, black and white photograph, film grain"
+  },
+  {
+   "id": "susto_c",
+   "seed": 101,
+   "p": "pale old woman face emerging from total darkness, black empty eyes, jaw hanging open too wide, long grey hair covering part of the face, grainy black and white photograph, horror, unsettling"
+  },
+  {
+   "id": "susto_d",
+   "seed": 12,
+   "p": "pale old woman face emerging from total darkness, black empty eyes, jaw hanging open too wide, long grey hair covering part of the face, grainy black and white photograph, horror, unsettling"
+  },
+  {
+   "id": "paz_a",
+   "seed": 11,
+   "p": "portrait of a very old kind woman, short curly white hair, eyes closed, serene peaceful face, faint relieved smile, deep wrinkles, white cotton nightgown collar, facing the camera, warm lamp light from the left, dark plain background, faded color photograph from 1979, film grain"
+  },
+  {
+   "id": "paz_b",
+   "seed": 29,
+   "p": "portrait of a very old kind woman, short curly white hair, eyes closed, serene peaceful face, faint relieved smile, deep wrinkles, white cotton nightgown collar, facing the camera, warm lamp light from the left, dark plain background, faded color photograph from 1979, film grain"
+  },
+  {
+   "id": "paz_c",
+   "seed": 64,
+   "p": "head and shoulders photograph of an elderly grandmother sleeping peacefully, standing, short curly white hair, eyes closed, serene peaceful face, faint relieved smile, deep wrinkles, white cotton nightgown collar, facing the camera, warm lamp light from the left, dark plain background, faded color photograph from 1979, film grain"
+  },
+  {
+   "id": "costas_a",
+   "k": "_costas",
+   "seed": 8,
+   "p": "man in a dark suit with slicked back dark hair"
+  },
+  {
+   "id": "vidro_a",
+   "k": "_medo",
+   "seed": 11,
+   "p": "terrified man wearing a black knitted balaclava, only the eyes and the open mouth visible, eyes wide open in panic"
+  },
+  {
+   "id": "vidro_b",
+   "k": "_medo",
+   "seed": 12,
+   "p": "terrified latin man 28 years old, black knit beanie pulled down to the eyebrows, unshaven, sweat on his skin, eyes wide open in panic, mouth open screaming for help"
+  },
+  {
+   "id": "vidro_c",
+   "k": "_medo",
+   "seed": 40,
+   "p": "terrified latin man 28 years old, black knit beanie pulled down to the eyebrows, unshaven, sweat on his skin, eyes wide open in panic, mouth open screaming for help"
+  },
+  {
+   "id": "vidro_d",
+   "k": "_medo",
+   "seed": 5,
+   "p": "frightened burglar, black wool cap, begging and crying, mouth open, wide open eyes staring at the camera, dirt on his cheeks"
+  },
+  {
+   "id": "vidro_e",
+   "k": "_medo",
+   "seed": 77,
+   "p": "man screaming in terror, black wool cap, sweat, wide open eyes looking at the camera, unshaven"
+  },
+  {
+   "id": "vidro_f",
+   "k": "_medo",
+   "seed": 23,
+   "p": "terrified young latin man, black ski mask rolled up on his forehead, wet face, eyes wide open in extreme fear, mouth open"
+  },
+  {
+   "id": "fan_corpo_3",
+   "k": "_esp",
+   "seed": 3,
+   "p": "full body ghost of a very tall thin old woman standing, long white nightgown, long white hair hanging over her face, arms hanging straight down, long fingers, feet dissolving into smoke",
+   "w": 448,
+   "h": 768,
+   "passos": 4
+  },
+  {
+   "id": "fan_corpo_11",
+   "k": "_esp",
+   "seed": 11,
+   "p": "full body ghost of a very tall thin old woman standing, long white nightgown, long white hair hanging over her face, arms hanging straight down, long fingers, feet dissolving into smoke",
+   "w": 448,
+   "h": 768,
+   "passos": 4
+  },
+  {
+   "id": "fan_corpo_29",
+   "k": "_esp",
+   "seed": 29,
+   "p": "full body ghost of a very tall thin old woman standing, long white nightgown, long white hair hanging over her face, arms hanging straight down, long fingers, feet dissolving into smoke",
+   "w": 448,
+   "h": 768,
+   "passos": 4
+  },
+  {
+   "id": "fan_corpo_5",
+   "k": "_esp",
+   "seed": 5,
+   "p": "apparition of a tall gaunt woman in a long pale gown floating above the ground, long hair covering the face, head tilted to one side, lower body fading into fog",
+   "w": 448,
+   "h": 768,
+   "passos": 4
+  },
+  {
+   "id": "fan_corpo_17",
+   "k": "_esp",
+   "seed": 17,
+   "p": "apparition of a tall gaunt woman in a long pale gown floating above the ground, long hair covering the face, head tilted to one side, lower body fading into fog",
+   "w": 448,
+   "h": 768,
+   "passos": 4
+  },
+  {
+   "id": "fan_corpo_41",
+   "k": "_esp",
+   "seed": 41,
+   "p": "apparition of a tall gaunt woman in a long pale gown floating above the ground, long hair covering the face, head tilted to one side, lower body fading into fog",
+   "w": 448,
+   "h": 768,
+   "passos": 4
+  },
+  {
+   "id": "fan_corpo_8",
+   "k": "_esp",
+   "seed": 8,
+   "p": "white lady ghost, full body, thin elongated figure, long tattered white dress trailing into mist, black hollow eyes, long white hair floating as if underwater",
+   "w": 448,
+   "h": 768,
+   "passos": 4
+  },
+  {
+   "id": "fan_corpo_23",
+   "k": "_esp",
+   "seed": 23,
+   "p": "white lady ghost, full body, thin elongated figure, long tattered white dress trailing into mist, black hollow eyes, long white hair floating as if underwater",
+   "w": 448,
+   "h": 768,
+   "passos": 4
+  },
+  {
+   "id": "fan_rosto_2",
+   "k": "_vulto",
+   "seed": 2,
+   "p": "close-up of the pale ghost face of an old woman emerging from darkness, empty black eye sockets, long wet white hair, mouth slightly open, skin like wax",
+   "w": 512,
+   "h": 576,
+   "passos": 4
+  },
+  {
+   "id": "fan_rosto_13",
+   "k": "_vulto",
+   "seed": 13,
+   "p": "close-up of the pale ghost face of an old woman emerging from darkness, empty black eye sockets, long wet white hair, mouth slightly open, skin like wax",
+   "w": 512,
+   "h": 576,
+   "passos": 4
+  },
+  {
+   "id": "fan_rosto_37",
+   "k": "_vulto",
+   "seed": 37,
+   "p": "close-up of the pale ghost face of an old woman emerging from darkness, empty black eye sockets, long wet white hair, mouth slightly open, skin like wax",
+   "w": 512,
+   "h": 576,
+   "passos": 4
+  },
+  {
+   "id": "fan_rosto_6",
+   "k": "_vulto",
+   "seed": 6,
+   "p": "face of a dead old woman behind a dirty window glass at night, hollow black eyes, faint smile, long grey hair, fog on the glass",
+   "w": 512,
+   "h": 576,
+   "passos": 4
+  },
+  {
+   "id": "fan_rosto_19",
+   "k": "_vulto",
+   "seed": 19,
+   "p": "face of a dead old woman behind a dirty window glass at night, hollow black eyes, faint smile, long grey hair, fog on the glass",
+   "w": 512,
+   "h": 576,
+   "passos": 4
+  },
+  {
+   "id": "fan_rosto_43",
+   "k": "_vulto",
+   "seed": 43,
+   "p": "face of a dead old woman behind a dirty window glass at night, hollow black eyes, faint smile, long grey hair, fog on the glass",
+   "w": 512,
+   "h": 576,
+   "passos": 4
+  },
+  {
+   "id": "fan_rosto_9",
+   "k": "_vulto",
+   "seed": 9,
+   "p": "blurred long exposure portrait of an old woman's ghost, face smeared, black holes for eyes, open mouth, long white hair",
+   "w": 512,
+   "h": 576,
+   "passos": 4
+  },
+  {
+   "id": "fan_rosto_31",
+   "k": "_vulto",
+   "seed": 31,
+   "p": "blurred long exposure portrait of an old woman's ghost, face smeared, black holes for eyes, open mouth, long white hair",
+   "w": 512,
+   "h": 576,
+   "passos": 4
+  },
+  {
+   "id": "fan_rosa_4",
+   "k": "_morta",
+   "seed": 4,
+   "p": "gaunt pale woman fifty years old, long black mourning dress with high collar, dark hair in a tight bun, standing stiff, hands folded, sunken black eyes staring at the camera",
+   "w": 448,
+   "h": 704,
+   "passos": 4
+  },
+  {
+   "id": "fan_rosa_16",
+   "k": "_morta",
+   "seed": 16,
+   "p": "gaunt pale woman fifty years old, long black mourning dress with high collar, dark hair in a tight bun, standing stiff, hands folded, sunken black eyes staring at the camera",
+   "w": 448,
+   "h": 704,
+   "passos": 4
+  },
+  {
+   "id": "fan_rosa_28",
+   "k": "_morta",
+   "seed": 28,
+   "p": "gaunt pale woman fifty years old, long black mourning dress with high collar, dark hair in a tight bun, standing stiff, hands folded, sunken black eyes staring at the camera",
+   "w": 448,
+   "h": 704,
+   "passos": 4
+  },
+  {
+   "id": "fan_rosa_52",
+   "k": "_morta",
+   "seed": 52,
+   "p": "gaunt pale woman fifty years old, long black mourning dress with high collar, dark hair in a tight bun, standing stiff, hands folded, sunken black eyes staring at the camera",
+   "w": 448,
+   "h": 704,
+   "passos": 4
+  },
+  {
+   "id": "fan_rosa_61",
+   "k": "_morta",
+   "seed": 61,
+   "p": "gaunt pale woman fifty years old, long black mourning dress with high collar, dark hair in a tight bun, standing stiff, hands folded, sunken black eyes staring at the camera",
+   "w": 448,
+   "h": 704,
+   "passos": 4
+  },
+  {
+   "id": "fan_olavo_7",
+   "k": "_morta",
+   "seed": 7,
+   "p": "gaunt old man, dark worn suit buttoned to the neck, thin hair, standing stiff with arms down, sunken black eyes staring at the camera, mouth slightly open",
+   "w": 448,
+   "h": 704,
+   "passos": 4
+  },
+  {
+   "id": "fan_olavo_18",
+   "k": "_morta",
+   "seed": 18,
+   "p": "gaunt old man, dark worn suit buttoned to the neck, thin hair, standing stiff with arms down, sunken black eyes staring at the camera, mouth slightly open",
+   "w": 448,
+   "h": 704,
+   "passos": 4
+  },
+  {
+   "id": "fan_olavo_33",
+   "k": "_morta",
+   "seed": 33,
+   "p": "gaunt old man, dark worn suit buttoned to the neck, thin hair, standing stiff with arms down, sunken black eyes staring at the camera, mouth slightly open",
+   "w": 448,
+   "h": 704,
+   "passos": 4
+  },
+  {
+   "id": "fan_olavo_47",
+   "k": "_morta",
+   "seed": 47,
+   "p": "gaunt old man, dark worn suit buttoned to the neck, thin hair, standing stiff with arms down, sunken black eyes staring at the camera, mouth slightly open",
+   "w": 448,
+   "h": 704,
+   "passos": 4
+  },
+  {
+   "id": "fan_olavo_66",
+   "k": "_morta",
+   "seed": 66,
+   "p": "gaunt old man, dark worn suit buttoned to the neck, thin hair, standing stiff with arms down, sunken black eyes staring at the camera, mouth slightly open",
+   "w": 448,
+   "h": 704,
+   "passos": 4
+  },
+  {
+   "id": "padeiro_a",
+   "k": "_lente",
+   "seed": 17,
+   "p": "brazilian baker man 55 years old, white cotton baker cap, thin grey moustache, sweaty tired face, heavy eyelids, holding a brown paper bag of bread close to the lens, gentle smile"
+  },
+  {
+   "id": "padeiro_b",
+   "k": "_lente",
+   "seed": 44,
+   "p": "brazilian baker man 55 years old, white cotton baker cap, thin grey moustache, sweaty tired face, heavy eyelids, holding a brown paper bag of bread close to the lens, gentle smile"
+  },
+  {
+   "id": "moca_a",
+   "k": "_lente",
+   "seed": 3,
+   "p": "pale young woman 22 years old, long dark wet hair stuck to her cheeks, old fashioned 1970s coat buttoned to the neck, eyes open too wide without blinking, faint wrong smile, uncanny, horror"
+  },
+  {
+   "id": "moca_b",
+   "k": "_lente",
+   "seed": 26,
+   "p": "pale young woman 22 years old, long dark wet hair stuck to her cheeks, old fashioned 1970s coat buttoned to the neck, eyes open too wide without blinking, faint wrong smile, uncanny, horror"
+  },
+  {
+   "id": "moca_c",
+   "k": "_lente",
+   "seed": 58,
+   "p": "pale young woman 22 years old, long dark wet hair stuck to her cheeks, old fashioned 1970s coat buttoned to the neck, eyes open too wide without blinking, faint wrong smile, uncanny, horror"
+  },
+  {
+   "id": "celiap_a",
+   "k": "_lente",
+   "seed": 13,
+   "p": "woman 38 years old with dark hair tied back, blank dead stare, skin like wax, smile stretched too wide, eyes slightly too far apart, floral blouse buttoned to the neck, uncanny valley, horror"
+  },
+  {
+   "id": "celiap_b",
+   "k": "_lente",
+   "seed": 37,
+   "p": "woman 38 years old with dark hair tied back, blank dead stare, skin like wax, smile stretched too wide, eyes slightly too far apart, floral blouse buttoned to the neck, uncanny valley, horror"
+  },
+  {
+   "id": "celiap_c",
+   "k": "_lente",
+   "seed": 62,
+   "p": "woman 38 years old with dark hair tied back, blank dead stare, skin like wax, smile stretched too wide, eyes slightly too far apart, floral blouse buttoned to the neck, uncanny valley, horror"
+  },
+  {
+   "id": "onze_a",
+   "k": "_lente",
+   "seed": 10,
+   "p": "exhausted brazilian woman 48 years old, short grey hair, dark circles under her eyes, hood of a grey raincoat over her head, frightened, looking straight at the camera, rain drops on her face"
+  },
+  {
+   "id": "onze_b",
+   "k": "_lente",
+   "seed": 32,
+   "p": "exhausted brazilian woman 48 years old, short grey hair, dark circles under her eyes, hood of a grey raincoat over her head, frightened, looking straight at the camera, rain drops on her face"
+  },
+  {
+   "id": "onze_c",
+   "k": "_lente",
+   "seed": 55,
+   "p": "exhausted brazilian woman 48 years old, short grey hair, dark circles under her eyes, hood of a grey raincoat over her head, frightened, looking straight at the camera, rain drops on her face"
+  },
+  {
+   "id": "onze_d",
+   "k": "_lente",
+   "seed": 10,
+   "p": "exhausted brazilian woman 48 years old, short grey hair, dark circles under her eyes, hood of a grey cloth jacket over her head, frightened, looking straight at the camera, dry skin"
+  },
+  {
+   "id": "onze_e",
+   "k": "_lente",
+   "seed": 32,
+   "p": "exhausted brazilian woman 48 years old, short grey hair, dark circles under her eyes, hood of a grey cloth jacket over her head, frightened, looking straight at the camera, dry skin"
+  },
+  {
+   "id": "onze_f",
+   "k": "_lente",
+   "seed": 10,
+   "p": "exhausted brazilian woman 48 years old, short grey hair, dark circles under her eyes, hood of a grey cloth jacket over her head, frightened, looking straight at the camera, dry skin",
+   "de": "onze_a.png",
+   "forca": 0.5
+  },
+  {
+   "id": "costas_onze",
+   "k": "_costas",
+   "seed": 11,
+   "p": "woman 48 years old with short grey hair, grey cloth jacket, hood down"
+  },
+  {
+   "id": "costas_onze_b",
+   "k": "_costas",
+   "seed": 27,
+   "p": "woman 48 years old with short grey hair, grey cloth jacket, hood down"
+  }
+ ],
+ "_medo": ", extreme close-up portrait, face lit from below by a weak lamp, pitch black background, black and white photograph, realistic, sharp focus, 35mm",
+ "_esp": ", pitch black background, long exposure photograph, translucent, motion blur, soft white glow, mist, black and white photograph, film grain, horror film still",
+ "_vulto": ", pitch black background, black and white photograph, underexposed, film grain, horror film still",
+ "_morta": ", early 1900s black and white portrait photograph, faded, double exposure ghost, slightly blurred face, dark empty room behind, film grain, horror"
+}

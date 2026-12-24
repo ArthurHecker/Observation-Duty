@@ -1,0 +1,260 @@
+extends Node
+## Prints do jogo. chave=valor: saida=, tela=camera|<tela do Router>, comodo=, noite=, anom=id:tempo:extra+…, ir=1, term=1, simples=1 (o jeito simples das câmeras),
+## zoom=, cx=, cy=, dia=1, sinal=1, espera=segundos, passos=n (vários quadros: saida_0.png…), cada=segundos entre quadros,
+## cena=dia:quadro (os Lavadores e a Zefa de dia), toque=x:y (0–1) depois da espera, chama=metodo:arg+… na tela aberta, perfil=json para o Profile, opcoes=json para os ajustes.
+## chama também aceita atalhos da noite: !ev:queda (acontecimento, pelo nome), !hora:03:10 (pula o relógio, sem os eventos do meio),
+## !anda:12 (passa 12 s de jogo), !lav:sala:0.7 (anda até o primeiro Lavador fazer 70% da Sala e congela a noite), !espera:2 (só espera), !legenda (some com a legenda).
+## album=arquivo.json: uma lista desses pedidos, todos tirados numa abertura só (tools/prints.py).
+
+var a := {"tela": "camera", "comodo": "vo", "noite": "1", "saida": "/tmp/foto.png", "espera": "0.6", "passos": "1", "cada": "0.4", "limpo": "0"}
+
+
+func _ready() -> void:
+	for x in OS.get_cmdline_user_args():
+		if x.contains("="):
+			a[x.get_slice("=", 0)] = x.substr(x.find("=") + 1)
+	if a.has("album"):
+		await _album()
+	else:
+		await _um()
+	get_tree().quit()
+
+
+func _um() -> void:
+	Video.modo = "simples" if a.has("simples") else "sub"
+	if a.has("lingua"):
+		TranslationServer.set_locale(a.lingua)
+	if a.tela == "camera":
+		await _camera()
+	else:
+		await _tela()
+
+
+func _album() -> void:
+	var base := a.duplicate()
+	var limpo: Dictionary = Profile._novo()
+	for x in JSON.parse_string(FileAccess.get_file_as_string(a.album)):
+		a = base.duplicate()
+		a.erase("album")
+		a.merge(x, true)
+		Profile.d = limpo.duplicate(true)
+		if not a.has("lingua"):
+			a.lingua = "pt_BR"
+		seed(13)
+		await _um()
+		print("FOTO ", a.saida)
+		for f in get_children():
+			f.queue_free()
+		Sfx.para_lacos(0.0)
+		await get_tree().process_frame
+		await get_tree().process_frame
+		Placas.solta_tudo()
+
+
+## Aceita o texto do terminal e o dicionário do álbum.
+func _json(k: String, vazio := "{}") -> Variant:
+	var v: Variant = a.get(k, vazio)
+	return JSON.parse_string(v) if v is String else v
+
+
+func _grava(k: int) -> void:
+	await RenderingServer.frame_post_draw
+	var n: String = a.saida
+	if int(a.passos) > 1:
+		n = n.get_basename() + "_%d." % k + n.get_extension()
+	get_viewport().get_texture().get_image().save_png(n)
+
+
+func _espera(s: float) -> void:
+	var t := 0.0
+	while t < s:
+		await get_tree().process_frame
+		t += get_process_delta_time()
+
+
+func _camera() -> void:
+	var f := MonitorCam.new()
+	add_child(f)
+	f.set_anchors_preset(Control.PRESET_FULL_RECT)
+	f.size = get_viewport().get_visible_rect().size
+	f.noite = int(a.noite)
+	f.mostra(a.comodo, false)
+	if f.placa == null:
+		print("sem placa: ", a.comodo)
+		return
+	f.zoom = float(a.get("zoom", 1.0))
+	f.centro = Vector2(float(a.get("cx", 0.5)), float(a.get("cy", 0.5)))
+	var ini := Time.get_ticks_msec()
+	for k in int(a.passos):
+		var t := (Time.get_ticks_msec() - ini) / 1000.0
+		var e := {"anoms": [], "ir": a.has("ir"), "term": a.has("term"), "dia": a.has("dia"), "sinal": a.has("sinal"), "atores": []}
+		for x in String(a.get("anom", "")).split("+", false):
+			var p := x.split(":")
+			var d := {"id": p[0], "t": (float(p[1]) if p.size() > 1 else 10.0) + k * float(a.cada), "sem": 1, "passo": int(p[2]) if p.size() > 2 else 0}
+			e.anoms.append(d)
+			e["t_camera"] = d.t
+		if a.has("atores"):
+			e.atores = _json("atores")
+		if a.has("cena"):                                                 # cena=2:3 → quadro 3 da limpeza do Dia 2 neste cômodo
+			e.dia = true
+			e.atores = load("res://scripts/ui/tela_dia.gd").gente(int(a.cena.get_slice(":", 0)), a.comodo, int(a.cena.get_slice(":", 1)))
+		if a.has("atras"):                                                # atras=4 → ela na CAM 0, neste passo (3 a 6)
+			e.anoms.append({"id": "gua_ela_%d" % int(a.atras), "t": CenaCam.NA_RUA})
+		if a.has("luz"):
+			var l: Array = Array(String(a.luz).split(",")).map(func(q): return float(q))
+			e["luz"] = Vector4(l[0], l[1], l[2], l[3])
+		f.atualiza(e)
+		await _espera(float(a.espera) if k == 0 else 0.15)
+		await _grava(k)
+	if f.retrato() != null:
+		print("tom ", _tom(f.retrato()))
+
+
+func _tom(i: Image) -> String:
+	i.convert(Image.FORMAT_L8)
+	var h := []
+	h.resize(256)
+	h.fill(0)
+	var s := 0.0
+	var n := 0
+	for y in range(45, 315):
+		for x in range(80, 560):
+			var v := int(i.get_pixel(x, y).r * 255.0)
+			h[v] += 1
+			s += v
+			n += 1
+	var q := func(f: float) -> int:
+		var ac := 0
+		for v in 256:
+			ac += h[v]
+			if ac >= n * f:
+				return v
+		return 255
+	return "media %.0f p5 %d p95 %d" % [s / n, q.call(0.05), q.call(0.95)]
+
+
+func _tela() -> void:
+	var raiz := Control.new()
+	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
+	raiz.theme = Tema.pega()
+	add_child(raiz)
+	Router.raiz = raiz
+	if a.has("perfil"):
+		Profile.d.merge(_json("perfil"), true)
+	if a.has("opcoes"):
+		Profile.d.opcoes.merge(_json("opcoes"), true)
+	await Router.vai(a.tela, _json("dados"), 0.0)
+	while not a.has("carga") and Router.atual.has_method("pronta") and not Router.atual.pronta():
+		await get_tree().process_frame
+	await _espera(float(a.espera))
+	for x in String(a.get("toque", "")).split("+", false):
+		await _toca(x)
+	for x in String(a.get("chama", "")).split("+", false):   # chama=vira:janela+gua.camada:ela:1 (método da tela ou de um filho dela)
+		var p := x.split(":")
+		if x.begins_with("!"):
+			await _atalho(p)
+			continue
+		if p[0] == "cerco":                                                # cerco:4 ou cerco:5:0.7 (no vidro, com 70% do tempo gasto): ela para ali
+			var cc: Cerco = Router.atual.sim.cerco
+			cc.passo = int(p[1])
+			cc.tempo = float(p[2]) * cc.limite if p.size() > 2 else 0.0
+			cc._prox = INF
+			Router.atual.veloc = 0.0
+			Router.atual.gua._poe_ela(cc.passo)
+			continue
+		var alvo: Object = Router.atual
+		var nome: String = p[0]
+		while nome.contains("."):
+			alvo = alvo.get(nome.get_slice(".", 0))
+			nome = nome.substr(nome.find(".") + 1)
+		alvo.callv(nome, Array(p).slice(1).map(func(q): return Router.atual.sim if q == "@sim" else (str_to_var(q) if q.is_valid_float() or q in ["true", "false"] or q.begins_with("Vector2(") else q)))
+		await _espera(float(a.get("entre", 0.5)))
+	for k in int(a.passos):
+		await _grava(k)
+		if k < int(a.passos) - 1:
+			await _espera(float(a.cada))
+
+
+func _atalho(p: PackedStringArray) -> void:
+	var sim: NightSim = Router.atual.get("sim")
+	match p[0]:
+		"!evid":                                                            # !evid:E2 e !ficha:<anomalia>: abre a página no Arquivo
+			Router.atual._mostra_evid(DB.dados.evidencias.filter(func(e): return e.id == p[1])[0])
+			await _espera(0.4)
+		"!ficha":
+			Router.atual._mostra_anom(DB.dados.anomalias.filter(func(e): return e.id == p[1])[0])
+			await _espera(0.4)
+		"!item":                                                            # !item:3 = o quarto item da lista do Arquivo
+			Router.atual._lista.get_child(int(p[1])).pressed.emit()
+			await _espera(0.3)
+		"!manha":                                                           # !manha:3:1 = a quarta câmera da manhã, já depois do corte (sem a espera do roteiro)
+			_manha(p)
+		"!nasce":                                                           # !nasce:<anomalia>:<comodo>, para as que aparecem em qualquer câmera
+			sim.nasce(sim.db.por_id[p[1]], p[2])
+		"!ev":
+			sim.roteiro._faz(sim, Agenda.new()._pronto(sim, sim.db.eventos.filter(func(q): return q.id == p[1])[0], sim.t))
+			await _espera(float(a.get("entre", 0.5)))
+		"!hora":
+			sim.t = sim.hora_s(p[1] + ":" + p[2])
+			sim.roteiro.pend = sim.roteiro.pend.filter(func(q): return q.t > sim.t)
+		"!anda":
+			for i in int(float(p[1]) * 10.0):
+				sim.tick()
+		"!lav":                                                    # !lav:sala:0.7 anda até o primeiro Lavador passar de 70% do cômodo e congela a noite
+			for i in 900:
+				sim.tick()
+				var ali: Array = sim.lavadores.posicoes(sim).filter(func(q): return q.comodo == p[1] and q.f >= 0.0)
+				if not ali.is_empty() and ali[0].f >= float(p[2]):
+					break
+			Router.atual.veloc = 0.0
+			await _espera(0.6)
+		"!espera":
+			await _espera(float(p[1]))
+		"!legenda":
+			Sfx.para_fala()                                                # também as falas que ainda estavam na fila
+			Sfx.legenda.emit("", 0.0, "")
+			await _espera(0.5)
+
+
+## toque=0.5:0.5 · 0.5:0.5:1.2 (segura) · 0.8:0.5>0.2:0.5 (arrasta) · espera entre toques: 0.4 s
+func _toca(x: String) -> void:
+	var tam := Vector2(get_window().size)                   # o toque chega em coordenadas da janela, não da tela do jogo
+	var v := func(s: String) -> Vector2: return Vector2(float(s.get_slice(":", 0)), float(s.get_slice(":", 1))) * tam
+	var p: Vector2 = v.call(x.get_slice(">", 0))
+	var ev := InputEventMouseButton.new()
+	ev.button_index = MOUSE_BUTTON_LEFT
+	ev.pressed = true
+	ev.position = p
+	ev.global_position = p
+	Input.parse_input_event(ev)
+	await get_tree().process_frame
+	if x.contains(">"):
+		var q: Vector2 = v.call(x.get_slice(">", 1))
+		for i in 6:
+			var m := InputEventMouseMotion.new()
+			m.position = p.lerp(q, (i + 1) / 6.0)
+			m.global_position = m.position
+			m.relative = (q - p) / 6.0
+			m.button_mask = MOUSE_BUTTON_MASK_LEFT
+			Input.parse_input_event(m)
+			await get_tree().process_frame
+		p = q
+	else:
+		await _espera(float(x.get_slice(":", 2)) if x.count(":") > 1 else 0.05)
+	ev = ev.duplicate()
+	ev.pressed = false
+	ev.position = p
+	ev.global_position = p
+	Input.parse_input_event(ev)
+	await _espera(0.45)
+
+
+func _manha(p: Array) -> void:
+	var m: Manha = Router.atual._manha
+	m.para()
+	m._dica.visible = false
+	m._abre(int(p[1]))
+	m._mon._troca = 0.0
+	if p.size() > 2 and p[2] == "1":
+		m._corta()
+		m._mon._troca = 0.0

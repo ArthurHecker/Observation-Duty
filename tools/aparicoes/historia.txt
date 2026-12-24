@@ -1,0 +1,36 @@
+# id | de quando é | o que conta (vai para a página e para o índice da pasta Aparicoes)
+frente_poco | 1920 | O poço é mais velho que a casa. Em 1920 construíram o casarão em cima dele.
+frente_fila | por volta de 1935 | As rezas da Rosa curavam de verdade, e vinha gente de longe. De noite ela não atendia: tinha de olhar o alçapão.
+frente_respiro | 1975 | Em 1975 o Olavo, marido da Albertina, foi achado morto no porão. Tiraram o corpo por fora, pelo respiro, e cimentaram a abertura.
+frente_doze | 17-12-1998 | Na terceira noite o Doze largou a guarita e entrou na casa. Ninguém o viu sair.
+frente_porta_fundos | hoje, na casa do Ademar | O Ademar foi o Vigia 4. A coisa que ele transferiu mora no quarto dos fundos da casa dele, e toda noite ele senta na frente da porta com o rádio ligado.
+sala_natal | 24-12-1979 | O Natal de 1979 foi o último da Célia na casa. A mãe não saiu do quarto nem para a ceia. Foi nessa noite que a filha tirou a foto.
+sala_benze | por volta de 1935 | Rosa, a mãe da Albertina, era benzedeira. As curas começaram depois do acordo com a coisa do poço.
+sala_moedas | 12-11-1998 | No velório, na sala, os olhos da Albertina não fecharam de jeito nenhum.
+sala_cameras | 17-12-1998 | Na manhã em que o Doze sumiu, as câmeras dele estavam todas arrancadas. As de hoje são novas por isso.
+sala_caixote | 24-12-1998 | A Véu nunca destruiu nada desde 1961: muda as coisas de casa em casa, e o destino é o vigia.
+coz_relogios | 1951 e 1998 | 03:33 é a hora da casa: a Rosa morreu às 03:33 em 1951, e a Albertina às 03:33 em 1998.
+coz_tabuas | 1975 | Em 1975 o Olavo quis acabar com aquilo: cortou tábuas para tampar o poço e desceu.
+coz_cafe | novembro de 1998 | Nas semanas depois do enterro, a avó continuou cuidando do Davi. Foi quando a mãe levou o menino embora.
+coz_boca_costurada | 17-12-1998 | Os Lavadores já foram vigias. O Doze não pediu transferência: virou um deles, e a boca é costurada com a linha da Véu.
+coz_sal_cadeira | hoje | A Dona Zefa, que reza a casa de dia, avisou: o sal não prende a coisa, prende quem vigia.
+cor_espelho_coberto | 12-11-1998 | No velório cobriram os espelhos da casa, como é costume. Faz quarenta dias.
+cor_promessas | por volta de 1940 | Quem a Rosa curava deixava uma peça da parte curada, como nas salas de milagres. O preço era outro: olhos.
+cor_ligacao | dezembro de 1998 | Dali a Célia ligou para o anúncio da Véu: "Saneamento Espiritual. Discrição. Desde 1961."
+cor_doze_olhos | 17-12-1998 | O Doze entendeu a saída: não olhar no nascer do sol. Quase conseguiu.
+cor_quatro_costas | 1927 a 1998 | São os quatro das fotos pregadas no porão, na mesma ordem e do mesmo jeito: de costas. A quinta foto é do jogador.
+davi_cadeirinha | 1998 | Alguém da família sempre tem de olhar. O Davi estava sendo preparado sem saber: por isso a última página do diário pede perdão a ele.
+davi_tres_desenhos | novembro de 1998 | Depois do enterro o Davi via "a vó comprida", e a cada semana ela crescia.
+davi_cabana | novembro de 1998 | O Davi se salvou porque não olhou. É a pista do final verdadeiro: fechar os olhos.
+davi_casinha | hoje | Quem vigia é vigiado. A coisa olha para a guarita do mesmo jeito que o vigia olha para a casa.
+davi_lavador | hoje | Cada Lavador já foi um vigia, com nome e família. É o que acontece com quem não aguenta.
+vo_pratos | 1951 a 1998 | A Albertina dava de comer ao que mora debaixo do quarto, todas as noites.
+vo_rosa_morta | 1951 | Rosa morreu vigiando em 1951, às 03:33. Na noite seguinte a Albertina sentou no lugar dela, por quarenta e sete anos.
+vo_coberta | 11-11-1998 | Foi o Davi, de 8 anos, que achou a avó de manhã. Os olhos dela já não fechavam.
+vo_olavo_desce | 1975 | Em 1975 o Olavo desceu para tampar o poço e pregou o alçapão pelo lado de dentro.
+vo_vigia_cadeira | 24-12-1998 | O final normal do jogo: quem olha no nascer do sol herda a cadeira e passa a vigiar até morrer.
+por_acordo | 1927 | Em 1927 a Rosa fez o trato: toda noite alguém da família olha para ele, e em troca as rezas dela funcionam.
+por_olavo | 1975 | O Olavo foi achado morto no porão em 1975. O laudo disse que foi queda. As tábuas estavam arrombadas de baixo para cima.
+por_panela | 1951 a 1998 | A Albertina cozinhava para ele e descia a comida pelo alçapão. É a resposta dos pratos em volta do tapete.
+por_caixao | novembro de 1998 | A mulher comprida é a coisa do poço usando o corpo da dona Albertina.
+por_capa | 24-12-1998 | Quem não aguenta a última noite vira Lavador, como o Doze. O lugar do Treze já está pronto.

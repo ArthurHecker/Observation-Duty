@@ -1,0 +1,14 @@
+[
+	{"id": "E1", "noite": 1, "sempre": true, "comodo": "vo", "anomalia": "vo_pano_luto", "ponto": [4.57, 3.75, 2.12], "de": "05:00"},
+	{"id": "E2", "noite": 1, "comodo": "sala", "anomalia": "sala_livro_visitas", "ponto": [1.95, 2.33, 0.46], "de": "01:20"},
+	{"id": "E3", "noite": 1, "comodo": "corredor", "anomalia": "cor_riscos", "ponto": [1.49, 5.05, 1.1], "de": "03:00"},
+	{"id": "E4", "noite": 1, "sempre": true, "comodo": "guarita", "fixa": true, "ponto": [-6.218, 8.33, 0.96], "de": "00:00"},
+	{"id": "E5", "noite": 2, "comodo": "davi", "anomalia": "davi_desenho", "ponto": [1.61, 3.38, 2.17], "de": "00:40"},
+	{"id": "E6", "noite": 2, "comodo": "vo", "anomalia": "vo_cadeira_volta", "ponto": [2.23, 3.8, 0.74], "de": "03:33"},
+	{"id": "E7", "noite": 2, "comodo": "cozinha", "anomalia": "coz_potes", "ponto": [0.62, 2.62, 0.95], "de": "01:00"},
+	{"id": "E8", "noite": 2, "comodo": "radio", "radio": true, "de": "03:12"},
+	{"id": "E9", "noite": 3, "comodo": "porao", "anomalia": "por_quinta_foto", "ponto": [3.05, 3.58, 1.34], "de": "00:30"},
+	{"id": "E10", "noite": 3, "comodo": "porao", "fixa": true, "ponto": [2.35, 1.72, 0.5], "de": "00:00"},
+	{"id": "E11", "noite": 3, "comodo": "frente", "quinto": true, "ponto": [-2.82, 9.465, 0.86], "de": "04:30", "ate": "05:55"},
+	{"id": "E12", "noite": 0, "comodo": "foto", "foto": true, "de": "00:00"}
+]

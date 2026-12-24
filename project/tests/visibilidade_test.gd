@@ -1,0 +1,143 @@
+extends Node
+## Cada anomalia muda a imagem o bastante? Compara a câmera com e sem ela, a 640 × 360, antes do filtro (sem grão).
+## Guarda as folhas em docs/prints/anomalias/<comodo>.png (pares: sem | com). comodo=vo limita a um cômodo.
+## portas=1: só as portas que o cômodo vizinho mexe, sem gravar folha.
+
+const META := {"S": 0.25, "M": 0.58, "O": 1.45}
+var ruins := 0
+var so := ""
+var so_portas := false
+
+
+func _ready() -> void:
+	for x in OS.get_cmdline_user_args():
+		if x.begins_with("comodo="):
+			so = x.substr(7)
+		so_portas = so_portas or x == "portas=1"
+	var d: Dados = DB.dados
+	var pasta := ProjectSettings.globalize_path("res://").path_join("../docs/prints/anomalias")
+	DirAccess.make_dir_recursive_absolute(pasta)
+	for c in d.arte:
+		if (so != "" and c != so) or not d.comodos.has(c):
+			continue
+		var f := MonitorCam.new()
+		add_child(f)
+		f.size = Vector2(640, 360)
+		f.fps = 1000.0
+		var pares := []
+		for a in ([] if so_portas else d.anomalias):
+			var ids: Array = d.arte[c]
+			if (a.comodo != c and a.comodo != "*") or not d.tem_visual(a.id) or a.id == "lav_quarto" or String(a.id).begins_with("int_"):
+				continue
+			var v: Dictionary = d.visuais.get(a.id, {})
+			if v.get("tipo", "") in ["som", "calor"] or (not ids.has(v.get("imagem", a.id)) and not v.get("sem_arte", false)):
+				continue
+			if v.get("tipo", "") == "ela_anda" and not ids.has("ela_" + c):
+				continue
+			if v.get("tipo", "") == "fantasma":                       # só a câmera fantasma mostra: mede cada quadro, em cada noite
+				await _fantasma(f, d, a, v.fantasma, pares)
+				continue
+			var n := int(a.noites[-1])
+			f.noite = n
+			f.mostra(c, false)
+			var falsa_luz: bool = a.get("ferramenta", "") == "ir"
+			var base := await _tira(f, {"anoms": [], "ir": falsa_luz})
+			var melhor := 0.0
+			var img: Image
+			for t in [2.0, 5.6, 6.3, 8.1, 12.0, 20.0]:              # o que balança ou respira precisa de mais de um instante
+				var com := await _tira(f, {"anoms": [{"id": a.id, "t": t, "sem": 0, "passo": 1}], "ir": falsa_luz})
+				var m := _muda(base, com)
+				if m > melhor or img == null:
+					melhor = m
+					img = com
+			var passou: bool = melhor >= META[a.grav]
+			if not passou:
+				ruins += 1
+			print("%s %s %s %.2f%% (pede %.2f%%)" % ["ok" if passou else "FALHA", a.id, a.grav, melhor, META[a.grav]])
+			pares.append([a.id, base, img])
+		await _portas(f, d, c, pares)
+		if not pares.is_empty() and not so_portas:
+			_folha(pares).save_png(pasta.path_join(c + ".png"))
+		f.queue_free()
+	print("resultado: %d falha(s)" % ruins)
+	get_tree().quit(1 if ruins else 0)
+
+
+## A porta que o cômodo vizinho mexe tem de se ver também daqui, em cada noite em que pode acontecer, tanto quanto a gravidade da coisa pede.
+func _portas(f: MonitorCam, d: Dados, c: String, pares: Array) -> void:
+	var pede := {}                                                  # imagem → {noite: quanto}
+	for a in d.anomalias:
+		for v in a.get("viz", []).filter(func(q): return q[0] == c):
+			for n in a.noites:
+				if not pede.has(v[2]):
+					pede[v[2]] = {}
+				pede[v[2]][int(n)] = maxf(pede[v[2]].get(int(n), 0.0), META[a.grav])
+	for id in pede:
+		if not d.arte[c].has(id):
+			print("ok %s em %s: espera a arte" % [id, c])
+			continue
+		for n in pede[id]:
+			f.noite = n
+			f.mostra(c, false)
+			var base := await _tira(f, {"anoms": []})
+			var com := await _tira(f, {"anoms": [{"id": id, "t": 10.0, "abre": 1.0, "n": 1}]})
+			var m := _muda(base, com)
+			if m < pede[id][n]:
+				ruins += 1
+			print("%s %s em %s, noite %d: %.2f%% (pede %.2f%%)" % ["ok" if m >= pede[id][n] else "FALHA", id, c, n, m, pede[id][n]])
+			pares.append([id, base, com])
+
+
+func _fantasma(f: MonitorCam, d: Dados, a: Dictionary, quem: Dictionary, pares: Array) -> void:
+	var qs: Array = d.fantasmas.get(quem.fig, {}).get("q", [])
+	if qs.is_empty():
+		print("ok %s: espera a arte" % a.id)
+		return
+	for n in a.noites:
+		f.noite = int(n)
+		f.mostra(a.comodo, false)
+		var base := await _tira(f, {"anoms": [], "fant": true})
+		var l := []
+		for k in qs.size():
+			var e := {"anoms": [], "fant": true}
+			CenaCam._poe_quem(e, quem, qs, [[k, 1.0, "a"]], 1.0)
+			var com := await _tira(f, e)
+			l.append(_muda(base, com))
+			if n == a.noites[-1]:
+				pares.append([a.id, base, com])
+		var passou: bool = l.min() >= META.S and l.max() >= META[a.grav]
+		if not passou:
+			ruins += 1
+		print("%s %s noite %d %s" % ["ok" if passou else "FALHA", a.id, int(n), "  ".join(l.map(func(x): return "%.2f%%" % x))])
+
+
+func _tira(f: MonitorCam, e: Dictionary) -> Image:
+	f.atualiza(e)
+	for i in 3:
+		await RenderingServer.frame_post_draw
+	var i := f.retrato()
+	i.convert(Image.FORMAT_L8)
+	return i
+
+
+func _muda(a: Image, b: Image) -> float:
+	var x := a.get_data()
+	var y := b.get_data()
+	var n := 0
+	for i in x.size():
+		if absi(x[i] - y[i]) > 12:
+			n += 1
+	return 100.0 * n / x.size()
+
+
+func _folha(p: Array) -> Image:
+	var w := 480
+	var h := 270
+	var col := 2
+	var t := Image.create(w * 2 * col + 12, (h + 6) * ceili(p.size() / float(col)), false, Image.FORMAT_L8)
+	for i in p.size():
+		for k in 2:
+			var q: Image = p[i][1 + k].duplicate()
+			q.resize(w, h, Image.INTERPOLATE_LANCZOS)
+			t.blit_rect(q, Rect2i(0, 0, w, h), Vector2i((i % col) * (w * 2 + 12) + k * w, (i / col) * (h + 6)))
+	return t

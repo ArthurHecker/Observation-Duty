@@ -1,0 +1,67 @@
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="robots" content="noindex">
+<style>
+html,body{background:#000!important;overscroll-behavior:none;touch-action:none}
+#status-splash{display:none!important}
+#status{background:#000!important}
+#status-progress{appearance:none;width:240px!important;height:3px!important;border:0;background:#1c1c1e;border-radius:3px;overflow:hidden}
+#status-progress::-webkit-progress-bar{background:#1c1c1e}
+#status-progress::-webkit-progress-value{background:#d8d8d8}
+#status-progress::-moz-progress-bar{background:#d8d8d8}
+</style>
+<script>
+/* Prévia: quando a imagem não aparece num aparelho, só dá para achar o defeito sabendo qual é a placa de vídeo dele. A página guarda os
+   primeiros erros e, quando o jogo conta como foi a prova de vídeo (scripts/view/video.gd), manda tudo ao próprio servidor da prévia
+   (tools/serve_web.py, POST /conta). Nada sai para outro lugar; no jogo publicado, tire este bloco. */
+(function(){
+  var erros=[],ce=console.error,n=0;
+  function guarda(t){if(erros.length<14)erros.push(String(t).slice(0,400))}
+  console.error=function(){guarda([].slice.call(arguments).join(' '));ce.apply(console,arguments)};
+  window.addEventListener('error',function(e){guarda('erro: '+(e.message||e.type))});
+  document.addEventListener('webglcontextlost',function(){guarda('a placa de vídeo soltou o jogo (webglcontextlost)');window.conta('perdeu',{})},true);
+  function placa(){
+    var o={};try{var g=document.createElement('canvas').getContext('webgl2');if(!g)return{webgl2:false};
+      var x=g.getExtension('WEBGL_debug_renderer_info');o.placa=g.getParameter(x?x.UNMASKED_RENDERER_WEBGL:g.RENDERER);
+      o.textura=g.getParameter(g.MAX_TEXTURE_SIZE);o.unidades=g.getParameter(g.MAX_TEXTURE_IMAGE_UNITS);o.bloco=g.getParameter(g.MAX_UNIFORM_BLOCK_SIZE);
+      var f=g.getShaderPrecisionFormat(g.FRAGMENT_SHADER,g.HIGH_FLOAT);o.precisao=f.precision+'/'+f.rangeMax;o.ext=(g.getSupportedExtensions()||[]).length;
+      var l=g.getExtension('WEBGL_lose_context');if(l)l.loseContext()}catch(e){o.falhou=String(e)}
+    try{var c=document.getElementById('canvas'),j=c&&c.getContext('webgl2');if(j){o.erro_gl=j.getError();o.perdido=j.isContextLost()}}catch(e){}
+    return o;
+  }
+  window.conta=function(que,d){
+    if(n++>5)return;
+    try{fetch('conta',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({que:que,jogo:d,video:placa(),navegador:navigator.userAgent,densidade:devicePixelRatio,erros:erros})}).catch(function(){})}catch(e){}
+  };
+})();
+</script>
+<script>
+/* O aparelho soltou a placa de vídeo (trocar de aplicativo ou bloquear a tela pode fazer isso): em vez do aviso em inglês do motor e de uma
+   tela preta, diz o que houve e abre de novo com um toque. O que já foi vencido está salvo. */
+document.addEventListener('webglcontextlost',function(e){
+  if(!e.target||e.target.id!=='canvas')return;
+  e.stopImmediatePropagation();e.preventDefault();if(document.getElementById('perdeu'))return;
+  var d=document.createElement('div'),pt=(navigator.language||'').toLowerCase().indexOf('pt')===0;d.id='perdeu';
+  d.textContent=pt?'A imagem do jogo se perdeu. Toque para abrir de novo.':'The game lost its picture. Tap to open it again.';
+  d.style.cssText='position:fixed;inset:0;z-index:99;background:#000;color:#ddd;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font:20px sans-serif';
+  d.addEventListener('click',function(){location.reload()});document.body.appendChild(d);
+},true);
+</script>
+<script>
+/* Celular: no primeiro toque, tela cheia e deitado (o navegador só permite isso dentro de um toque). Quem sair da tela cheia
+   volta a ela no toque seguinte, no máximo mais duas vezes: depois disso, a escolha é da pessoa. */
+(function(){
+  if(!(window.matchMedia&&matchMedia('(pointer: coarse)').matches))return;
+  var vezes=0,ult=-9e9,d=document.documentElement;
+  function cheia(){
+    var t=performance.now();if(document.fullscreenElement||vezes>=3||t-ult<1500)return;
+    var f=d.requestFullscreen||d.webkitRequestFullscreen;if(!f)return;
+    vezes++;ult=t;
+    try{var p=f.call(d,{navigationUI:'hide'});
+      if(p&&p.then)p.then(function(){var o=screen.orientation;if(o&&o.lock)o.lock('landscape').catch(function(){});}).catch(function(){});
+    }catch(e){}
+  }
+  window.addEventListener('pointerup',cheia,true);window.addEventListener('touchend',cheia,true);
+})();
+</script>

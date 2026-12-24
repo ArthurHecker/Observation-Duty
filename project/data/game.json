@@ -1,0 +1,13 @@
+{
+	"nome": {
+		"pt_BR": "VIGIA 13",
+		"en": "WATCHMAN 13"
+	},
+	"versao": "1.0.0",
+	"cor_guarita": true,
+	"vozes": true,
+	"anuncios": false,
+	"marca_na_abertura": false,
+	"modo_teste": true,
+	"fps_camera": 14
+}

@@ -1,0 +1,10 @@
+Arquivos do MakeHuman (https://github.com/makehumancommunity/makehuman), comprimidos com gzip:
+malha base (3dobjs/base.obj), esqueleto padrão (rigs/default.mhskel), pesos (rigs/default_weights.mhw)
+e os alvos usados pelos personagens (targets/...). Todos liberados como CC0 pela comunidade MakeHuman.
+O tools/blender/mh.py baixa sozinho o que faltar (por exemplo, um alvo novo de idade ou peso).
+
+Do pacote "makehuman_system_assets_cc0" (https://files2.makehumancommunity.org/asset_packs/), também CC0:
+- pele_*.jpg: fotos de pele por idade, reduzidas e corrigidas por tools/arte/peles.py;
+- teeth__teeth_base.*, dentes.jpg: os dentes;
+- clothes__*.obj.gz, clothes__*.mhclo.gz, roupa_*_c.jpg, roupa_*_n.jpg: as roupas (terno, camisa e calça, jaqueta, macacão, blusa e saia),
+  convertidas por tools/arte/roupas.py. Quem veste é tools/blender/trajes.py.

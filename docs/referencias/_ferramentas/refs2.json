@@ -1,0 +1,21 @@
+{
+ "_cctv": ", black and white security camera footage, high angle view from the top corner of the ceiling, wide angle lens, the whole room visible, night, dim light, grainy cctv, realistic photograph",
+ "_ext": ", black and white security camera footage, high angle view from a pole, wide angle lens, night, grainy cctv, realistic photograph",
+ "itens": [
+  {"id":"c2_sala","seed":5,"k":"cctv","p":"living room of a very old decaying house, wooden plank floor, old sofa and two armchairs with white doilies, glass cabinet with porcelain, grandfather clock, old family portraits on peeling wallpaper, rug, doorway to a dark hallway"},
+  {"id":"c6b_quarto_vo_ela","seed":7,"k":"cctv","p":"bedroom of an old woman in a very old decaying house, wooden floor, iron bed with a stained bare mattress, home altar with saint statues and candles, a bizarre emaciated old woman in a white nightgown standing in the corner, far too tall, head tilted unnaturally, long grey hair over the face, horror"},
+  {"id":"c6_quarto_vo","seed":3,"k":"cctv","p":"bedroom where an old woman died in a very old decaying house, wooden floor, iron bed with a stained bare mattress, empty wooden rocking chair, home altar with saint statues and melted candles, mirror covered with a white sheet, rosaries hanging on the wall, dark stain on the wall"},
+  {"id":"c4_corredor","seed":9,"k":"cctv","p":"long narrow hallway of a very old decaying house seen from one end, wooden plank floor, several old wooden doors on both sides, a single bare hanging light bulb, crucifix on the wall"},
+  {"id":"c3_cozinha","seed":4,"k":"cctv","p":"kitchen of a very old decaying house, wooden floor, old rounded refrigerator, wood burning stove, wooden table with four chairs, cupboards, hanging pots, back door, small window"},
+  {"id":"c1_frente","seed":2,"k":"ext","p":"front yard of a very old decaying single story colonial house at night, rusty iron gate, overgrown garden, cracked walls, a white van parked by the gate, one street lamp"},
+  {"id":"c8_lavadores","seed":7,"k":"cctv","p":"four tall figures in long grey hooded robes with blank white cloth masks walking in a single file line through the living room of a very old house, wooden floor, eerie"},
+  {"id":"c5_quarto_menino","seed":6,"k":"cctv","p":"small child bedroom in a very old decaying house, wooden floor, small iron bed, stuffed rabbit toy, wooden wardrobe, rocking horse, window with torn curtains, toys on the floor"},
+  {"id":"c7_porao","seed":8,"k":"cctv","p":"dark stone cellar under an old house, dirt floor, low wooden beams, a crude altar with clay bowls and melted candles, old photographs nailed to the beams, wooden ladder to a trapdoor, horror"},
+  {"id":"c0_guarita_ext","seed":5,"k":"ext","p":"small security guard booth with one lit window at night, a man sitting inside with his back to the camera looking at small monitors, iron gate, empty street"},
+  {"id":"c9_van","seed":3,"k":"ext","p":"white van parked on an empty street at night, four motionless figures in grey hooded robes with white cloth masks sitting inside, seen through the windshield"},
+  {"id":"c10_bandidos","seed":12,"k":"ext","p":"two burglars with balaclavas and flashlights climbing over the wall of a very old house at night, overgrown garden"},
+  {"id":"c11_guarita_int","seed":21,"k":"none","p":"inside a cramped old security guard booth at night, small desk with several small black and white crt monitors, rotary phone, intercom handset on the wall, portable am radio, thermos, open logbook, fuse box on the wall, dark window, dim warm desk lamp, cinematic photograph, dark moody, muted colors"},
+  {"id":"c2b_sala","seed":17,"k":"cctv","p":"living room of a very old decaying house, wooden plank floor, old sofa and two armchairs with white doilies, glass cabinet with porcelain, grandfather clock, old family portraits on peeling wallpaper, rug, doorway to a dark hallway"},
+  {"id":"c6c_quarto_vo_ela","seed":31,"k":"cctv","p":"bedroom of an old woman in a very old decaying house, wooden floor, iron bed, an emaciated old woman with pale skin and white blind eyes sitting on the edge of the bed staring at the camera, unnatural smile, horror"}
+ ]
+}
