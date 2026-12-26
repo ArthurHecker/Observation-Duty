@@ -10,7 +10,7 @@ var trava_fim := -1.0
 var feitos: Array = []                     # ids do que já aconteceu
 var sai_tres := {}
 var sai_cinco := {}
-var band := {}                             # um roubo em curso: {ev, t0, i, fase: muro | dentro | casa, quantos, n, desde, ids, salas, casa_em}
+var band := {}                             # um roubo em curso: {ev, t0, i, fase: muro | dentro | casa, quantos, n, desde, ids, salas, plano, abertas, foge, medo, casa_em}
 var chuvisco_ate := -1.0                    # todas as câmeras chiando
 var _chiou := -INF                         # quando o chiado começou
 var volta_luz := -1.0                      # Hora Morta: quando as câmeras voltam
@@ -112,15 +112,13 @@ func _pode(s: NightSim, e: Dictionary, espera: float) -> String:
 		return "vai"
 	if e.has("anomalia"):
 		var d: Dictionary = s.db.por_id[e.anomalia]
-		if not s.tipos.has(d.tipo):                                # ainda não há como reportar isto
-			return "espera"
 		if (s.a_vista(d, d.comodo) and espera < 20.0) or (Portas.toma(d, d.comodo).any(func(x): return s.lavadores.vem(x[0])) and espera < 60.0):      # nascida no meio da limpeza, a mesma limpeza a levaria sem ninguém ver
 			return "espera"
 		if _ladrao_ali(s, d) or (espera < 60.0 and _mistura(s, d)):      # quem está roubando não some para dar lugar a outra cena, nem o que você ainda pode resolver
 			return "espera"
 		if e.get("sempre", false):
 			return "vai"
-		if s.director.usadas.has(d.id) or s.contam() >= int(s.cfg.max_ativas) or _mistura(s, d):
+		if s.director.usadas.has(d.id) or s.contam() >= s.max_ativas() or _mistura(s, d):
 			return "desiste"
 		for a in s.ativas:                                       # o lugar já é de uma evidência: esta cena fica para outra noite
 			if a.evidencia != "" and Portas.briga(a.def, a.comodo, d, d.comodo):
@@ -130,7 +128,7 @@ func _pode(s: NightSim, e: Dictionary, espera: float) -> String:
 		return "espera" if espera < 50.0 or e.get("sempre", false) else "desiste"
 	if e.acao in ["outro_na_cadeira", "cadeira_vazia"] and s.vendo("guarita") and espera < 30.0:      # já está lá quando você abre a CAM 0
 		return "espera"
-	if e.acao == "visita" and s.db.visitantes[e.visita].gente and espera < (90.0 if s.lavadores.vem("frente", true) else 45.0) and not s.calcada().is_empty():      # dá tempo de limpar o portão antes de alguém tocar
+	if e.acao == "visita" and espera < (90.0 if s.lavadores.vem("guarita", true) else 45.0) and not s.na_porta().is_empty():      # dá tempo de limpar a porta da guarita antes de alguém tocar
 		return "espera"
 	return "vai"
 
@@ -141,11 +139,11 @@ func _mistura(s: NightSim, d: Dictionary) -> bool:
 	return s.ativas.any(func(a): return Portas.toma(a.def, a.comodo).any(func(x): return meu.any(func(y): return x[0] == y[0] and x[1].any(func(l): return l.begins_with("#") and y[1].has(l)))))
 
 
-## Um roubo em curso usa, ou ainda vai usar, este lugar?
+## Um roubo em curso usa, já usou (a bagunça continua lá) ou ainda vai usar este lugar?
 func _ladrao_ali(s: NightSim, d: Dictionary) -> bool:
 	if band.is_empty():
 		return false
-	var l: Array = [] if band.fase == "casa" else band.ev.etapas.slice(int(band.i)).map(func(q): return q[0])
+	var l: Array = [] if band.fase == "casa" else band.ev.etapas.map(func(q): return q[0])
 	if band.ev.has("corpo") and not band.has("corpo"):
 		l.append(band.ev.corpo)
 	return l.any(func(id): return Portas.briga(s.db.por_id[id], s.db.por_id[id].comodo, d, d.comodo))
@@ -166,11 +164,10 @@ func _faz(s: NightSim, e: Dictionary) -> void:
 			s.avisa("fala", {"fala": e.fala})
 		"visita":
 			if s.cfg.get("visitantes", true) or e.visita == "cracha_azul":      # o homem do crachá é da história: fica mesmo com a chave desligada
-				if s.db.visitantes[e.visita].gente:                 # o lugar é da visita: o que ainda estiver no portão sai
-					for a in s.calcada():
-						if a.conta:
-							s.total -= 1
-						s.tira(a.n)
+				for a in s.na_porta():                              # o lugar é da visita: o que ainda estiver na porta sai
+					if a.conta:
+						s.total -= 1
+					s.tira(a.n)
 				s.guarita.chama_interfone(s, e.visita)
 				s.director.respira(s)
 		"libera":
@@ -234,6 +231,10 @@ func _faz(s: NightSim, e: Dictionary) -> void:
 			_chuvisca(s, float(e.dura))
 		"troca_sozinha":
 			_troca_sozinha(s)
+		"camera_fora":
+			var l := s.cameras.filter(func(c): return c != "guarita" and not s.fora_do_ar(c) and not s.lavadores.vem(c, true) and not band.get("salas", []).has(c))
+			if not l.is_empty():
+				s.apaga_camera(l[s.rnd.randi_range(0, l.size() - 1)])
 		"escolha":
 			s.comeca_escolha()
 
@@ -247,7 +248,7 @@ func _chuvisca(s: NightSim, dura: float) -> void:
 
 
 func _mudou_no_chiado(s: NightSim) -> void:
-	if s.contam() >= int(s.cfg.max_ativas):
+	if s.contam() >= s.max_ativas():
 		return
 	var serve := func(d): return not d.has("ferramenta") and d.tipo != "interferencia" and d.grav != "S" and not d.has("evidencia")
 	var c := s.director.candidatas(s, serve, s.camera, true) if s.lado == "monitor" and s.camera != "guarita" else []
@@ -309,12 +310,13 @@ func ao_sair(s: NightSim, comodo: String) -> void:
 
 
 # ── os de fora ──
-## Um roubo. Eles entram pela Frente e passam de cômodo em cômodo (etapas), parados em cada um; mudam quando você olha para outro lado.
-## A polícia os leva em qualquer etapa. Quem ninguém denuncia fica: a casa pega, e o corpo aparece onde ela quis.
-const PREGUICA := 14.0                     # com você olhando, eles esperam até isto (s) para mudar de cômodo
+## Um roubo. Eles entram pela Frente e passam de cômodo em cômodo (etapas), andando: cada etapa sorteia o caminho deles (Ladroes). Saem por uma porta e
+## entram por ela no cômodo seguinte, com ou sem você olhando. A polícia os leva em qualquer etapa. Quem ninguém denuncia fica: a casa pega, e o corpo
+## aparece onde ela quis.
+const PREGUICA := 14.0                     # com você olhando, o corpo espera até isto (s) para aparecer
 
 func _chegam(s: NightSim, e: Dictionary) -> void:
-	band = {"ev": e, "t0": s.t, "i": -1, "fase": "muro", "quantos": int(e.quantos), "n": 0, "desde": s.t, "ids": [], "salas": []}
+	band = {"ev": e, "t0": s.t, "i": -1, "fase": "muro", "quantos": int(e.quantos), "n": 0, "desde": s.t, "ids": [], "salas": [], "abertas": {}}
 	_reserva_ev(s, e, 1)
 	_etapa(s)
 	s.director.respira(s)
@@ -323,16 +325,22 @@ func _chegam(s: NightSim, e: Dictionary) -> void:
 func _etapa(s: NightSim) -> void:
 	band.i += 1
 	var d: Dictionary = s.db.por_id[band.ev.etapas[band.i][0]]
-	_reserva(s, d.id, -1, true)
 	if int(band.n) > 0:
 		s.tira(band.n)
 		s.total -= 1                                               # é a mesma visita, só mudou de cômodo
+		if band.plano.porta != "":                                   # a porta por onde passaram fica aberta
+			band.abertas[band.plano.porta] = 1.0
 	s.abre_lugar(d)
 	band.n = s.nasce(d, d.comodo, {"quantos": band.quantos}).n
 	band.desde = s.t
 	band.fase = "muro" if band.i == 0 else "dentro"
 	band.ids.append(d.id)
 	band.salas.append(d.comodo)
+	var ultima: bool = band.i == band.ev.etapas.size() - 1
+	var dura := float(band.ev.etapas[band.i][1]) * s.rnd.randf_range(0.9, 1.2)
+	if ultima and band.ev.has("pega"):                             # a hora em que a casa pega é certa
+		dura = maxf(20.0, s.hora_s(band.ev.pega) - s.t)
+	band["plano"] = Ladroes.plano(s.db, d.id, band.salas[-2] if band.i > 0 else "", "" if ultima else String(s.db.por_id[band.ev.etapas[band.i + 1][0]].comodo), dura, int(band.quantos), int(s.rnd.randi()), band.abertas)
 	s.avisa("bandidos", {"fase": band.fase, "comodo": d.comodo, "de": band.salas[-2] if band.i > 0 else "", "i": band.i, "quantos": band.quantos})
 
 
@@ -346,40 +354,48 @@ func policia(s: NightSim) -> void:
 	s.avisa("bandidos", {"fase": "fogem", "comodo": de})
 
 
-## Os lugares que eles não chegaram a usar voltam a ser de qualquer coisa.
+## O roubo acabou: os lugares por onde eles passaram, e os que não chegaram a usar, voltam a ser de qualquer coisa.
 func _larga(s: NightSim) -> void:
-	for q in band.ev.etapas.slice(int(band.i) + 1):
+	if band.get("largou", false):
+		return
+	band["largou"] = true
+	for q in band.ev.etapas:
 		_reserva(s, q[0], -1, true)
-	if band.ev.has("corpo") and not band.has("corpo"):
+	if band.ev.has("corpo"):
 		_reserva(s, band.ev.corpo, -1, true)
 
 
-func _bandidos(s: NightSim, _dt: float) -> void:
+func _bandidos(s: NightSim, dt: float) -> void:
 	if band.is_empty():
 		return
 	if band.fase == "casa":
 		_casa(s)
 		return
-	if s.policia_em < INF:                                         # a sirene vem vindo: ficam onde estão
+	if band.has("foge"):                                           # correndo: a polícia já está na porta
 		return
-	var e: Dictionary = band.ev
-	var q: float = s.t - band.desde
-	var fica := float(e.etapas[band.i][1])
-	var ultima: bool = band.i == e.etapas.size() - 1
-	var pode: bool = q >= fica
-	if ultima and e.has("pega"):                                   # a hora em que a casa pega é certa
-		pode = s.t >= s.hora_s(e.pega) and q >= minf(fica, 20.0)
-	if not pode or (s.vendo(band.salas[-1]) and q < fica + PREGUICA and not (ultima and e.has("pega"))):
+	if s.policia_em - s.t < Ladroes.SIRENE and not band.has("medo"):
+		band["foge"] = {"t": s.t, "quem": Ladroes.fuga(s.db, band.salas[-1], Ladroes.figuras(s, band.salas[-1]), band.plano.volta, int(s.rnd.randi()))}
+		s.avisa("bandidos", {"fase": "sirene", "comodo": band.salas[-1], "quantos": band.quantos})
 		return
-	if not ultima:
-		if not s.vendo(s.db.por_id[e.etapas[band.i + 1][0]].comodo) or q >= fica + PREGUICA:      # nem surgem no cômodo que você está olhando
-			_etapa(s)
+	if band.has("medo"):
+		if s.t - band.medo >= Ladroes.MEDO:
+			s.tira(band.n)
+			band.fase = "casa"
+			band["casa_em"] = s.t
+			s.cerco.empurra(s, 1, 60.0)
+			s.avisa("bandidos", {"fase": "casa", "comodo": band.salas[-1], "quantos": band.quantos, "arrasta": band.ev.get("arrasta", false)})
 		return
-	s.tira(band.n)
-	band.fase = "casa"
-	band["casa_em"] = s.t
-	s.cerco.empurra(s, 1, 60.0)
-	s.avisa("bandidos", {"fase": "casa", "comodo": band.salas[-1], "quantos": band.quantos, "arrasta": e.get("arrasta", false)})
+	for a in s.ativas:
+		if a.n == band.n and int(a.get("fase", 0)) > 0:              # um deles viu a câmera: o roubo para enquanto ele vem até ela
+			band.desde += dt
+			return
+	if s.t - band.desde < float(band.plano.dura):
+		return
+	if band.i < band.ev.etapas.size() - 1:
+		_etapa(s)
+		return
+	band["medo"] = s.t                                             # ele ouviu alguma coisa atrás dele
+	s.avisa("bandidos", {"fase": "medo", "comodo": band.salas[-1], "quantos": band.quantos})
 
 
 ## A casa pegou quem entrou. O que sobra dele aparece uns segundos depois, e fica até alguém reportar.
@@ -388,7 +404,7 @@ func _casa(s: NightSim) -> void:
 	var e: Dictionary = band.ev
 	if e.has("corpo") and not band.has("corpo"):
 		var d: Dictionary = s.db.por_id[e.corpo]
-		if q >= float(e.get("demora", 9.0)) and s.tipos.has(d.tipo) and not s.lavadores.limpando(d.comodo) and (not s.vendo(d.comodo) or q >= float(e.get("demora", 9.0)) + PREGUICA):
+		if q >= float(e.get("demora", 9.0)) and not s.lavadores.limpando(d.comodo) and (not s.vendo(d.comodo) or q >= float(e.get("demora", 9.0)) + PREGUICA):
 			_larga(s)
 			band["corpo"] = true
 			s.abre_lugar(d)                                          # daqui em diante o lugar é dele

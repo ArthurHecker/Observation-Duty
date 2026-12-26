@@ -9,6 +9,7 @@ var _voz := ""
 var _falou := {}
 var _tut := false                          # a primeira noite está ensinando
 var _tut_t := 0.0
+var _tut_c := ""                           # em que cômodo está o que ela manda achar
 var _cao := 24.0                           # segundos até o cachorro da rua começar a latir
 var _late := 0.0                           # e por quanto tempo ainda late
 var _fareja := true                        # desta vez ele late logo antes de alguma coisa mudar
@@ -32,7 +33,11 @@ func trata(e: Dictionary) -> void:
 		"nasceu":
 			if not e.falsa:
 				_cao_cala()
-			if e.ao_vivo and not s.db.por_id[e.id].vivo:
+			if e.id == NightSim.FORA:
+				if j.vendo(e.comodo) or (s.lado == "monitor" and s.camera == e.comodo):
+					Sfx.toca("chiado", 0.5)
+					Sfx.legenda_som("S_CAM_FORA")
+			elif e.ao_vivo and not s.db.por_id[e.id].vivo:
 				Sfx.toca("troca_cam", 0.35)                       # o engasgo da fita que cobre a troca
 			if e.id == "vo_ela_em_pe" or e.id == "vo_1979":
 				Sfx.toca("tensao_baixa", 0.45)
@@ -68,16 +73,12 @@ func trata(e: Dictionary) -> void:
 			j.monta_ferramentas()
 			if e.ferramenta == "fant":
 				j.depois(9.0, func(): j.dica("T_FANT"))
-		"tipos":                                                      # a casa passou a fazer coisas que o painel não tinha
-			Sfx.toca("ferramenta", 0.6)
-			j.avisos.poe(tr_("J_TIPOS") % ", ".join(e.novos.map(func(x): return tr_("TIPO_" + x))), "novo", 8.0)
-			j.tipos_novos()
 		"voz":
 			_voz = e.voz
 			Sfx.laco("musica_radio", 0.0, 0.8)
 			Sfx.laco("chiado_radio", 0.5, 0.5)
 			Sfx.toca("v_radio_" + _voz.to_lower(), 1.0)
-			Sfx.legenda.emit(tr_("RADIO_" + _voz), float(e.dura) * 0.8, "som")
+			Sfx.legenda.emit(tr_("RADIO_" + _voz), float(e.dura) * 0.8, "voz")
 		"voz_acaba":
 			_voz = ""
 			Sfx.corta("v_radio_")
@@ -94,7 +95,7 @@ func trata(e: Dictionary) -> void:
 			Sfx.toca("telefone_gancho", 0.8)
 			if e.falso:
 				Sfx.toca("respiracao", 0.55, 1.0, 0.0, 1.2)
-				Sfx.legenda.emit(tr_("TEL_MUDO"), 5.0, "som")
+				Sfx.legenda.emit(tr_("TEL_MUDO"), 5.0, "voz")
 		"interfone":
 			_int = 0.0
 			if j.sim.noite == 1:                                          # o primeiro ensina; depois basta o botão Guarita piscando
@@ -107,8 +108,11 @@ func trata(e: Dictionary) -> void:
 			Sfx.toca("v_%s_%s" % [e.visita, String(e.pergunta).to_lower()], 1.0, 1.0, 0.0, 0.2)
 			if e.visita == "cracha_azul" and e.pergunta == "ADEMAR":      # ele diz que é o Ademar; o Ademar fala no rádio
 				j.depois(2.2, func(): _uma("ADEMAR_RADIO"))
-		"encarou":
-			_uma("ADEMAR_OLHO")
+		"encara":
+			_encara(e)
+		"onda":                                                       # a casa inteira se mexe de uma vez
+			Sfx.toca("casa_acorda", 0.24)
+			Sfx.legenda_som("S_CASA_GEME")
 		"visita_fim":
 			_visita(e)
 		"queda":
@@ -142,19 +146,22 @@ func trata(e: Dictionary) -> void:
 		"bandidos":
 			_bandidos(e)
 		"policia_chamada":
+			j.pin.saiu(e.comodo, e.p, true)
 			Sfx.toca("radio_bip", 0.6)
 		"policia":
 			for i in e.get("ids", []):
 				Profile.junta("fichas", i)
+			j.pin.policia(e.certo)
 			Sfx.toca("sirene", 0.8 if e.certo else 0.4)
 			Sfx.legenda_som("S_SIRENE")
 			_tira_laudo()
 		"chamado":
+			j.pin.saiu(e.comodo, e.p)
 			Sfx.toca("radio_bip", 0.7)
 			Settings.vibra(40)
 		"recusado":
 			Sfx.toca("erro", 0.7)
-			j.avisos.poe(tr_({"guarita": "R_GUARITA", "ocupada": "R_OCUPADA", "fila": "R_CHEIA", "repetido": "R_IGUAL", "policia": "R_IGUAL"}[e.motivo]), "central", 2.6)
+			j.avisos.poe(tr_({"ocupada": "R_OCUPADA", "fila": "R_CHEIA", "repetido": "R_IGUAL", "policia": "R_IGUAL"}[e.motivo]), "central", 2.6)
 		"bloqueio":
 			Sfx.toca("erro", 0.8)
 			j.avisos.poe(tr_("R_OCUPADA"), "vermelho", 3.5)
@@ -203,6 +210,7 @@ func trata(e: Dictionary) -> void:
 		"tutorial":
 			_tut = true
 			_tut_t = 0.0
+			_tut_c = e.get("comodo", _tut_c)
 			_tutorial(e.passo)
 		"fim":
 			j.acaba(e.como)
@@ -212,12 +220,37 @@ static func tr_(k: String) -> String:
 	return TranslationServer.translate(k)
 
 
+## Quem você está olhando percebeu. A primeira vez de cada coisa vem com um aviso; o resto é som, cada vez mais perto.
+func _encara(e: Dictionary) -> void:
+	if e.gente:                                                    # um ladrão que viu a câmera
+		if int(e.fase) == Encara.PERTO:
+			Sfx.toca("madeira_range", 0.5)
+		return
+	match int(e.fase):
+		Encara.MEXE:
+			Sfx.toca("tensao_baixa", 0.45)
+			_uma("ADEMAR_OLHO" if e.id == "ela_anda" or String(e.id).begins_with("ela_") else "ADEMAR_ENCARA")
+			if not Profile.tem("dias", "encara"):
+				Profile.junta("dias", "encara")
+				j.dica("T_ENCARA")
+		Encara.PERTO:
+			Sfx.toca("passo_molhado", 0.5)
+			Sfx.legenda_som("S_CHEGA_PERTO")
+			Settings.vibra(60)
+		Encara.LENTE:
+			Sfx.toca("respiracao_perto", 0.78)
+			Sfx.legenda_som("S_RESP_PERTO")
+			Settings.vibra(140)
+			_uma("ADEMAR_ENCARA_2")
+
+
 func _laudo(e: Dictionary) -> void:
+	j.pin.voltou(e.comodo, e.pontos)
 	for i in e.ids:
 		Profile.junta("fichas", i)
 	if e.certo:
 		Sfx.toca("impressora", 0.6)
-		if e.ids.has("sala_poltrona_camera") and _tut:
+		if _tut and j.sim.tutorial == 0:
 			_tut = false
 			j.depois(1.6, func(): _uma("TUT_7"))
 		if e.ids.has("lav_quarto"):
@@ -236,14 +269,14 @@ func _tira_laudo() -> void:
 	j.avisos.poe(linha_do_laudo(l, j.sim.noite == 1 and j.sim.t < j.sim.hora_s("03:00")), "papel", 5.5, "%s  %s" % [Letreiro.so_hora(l.hora), tr_("COMODO_" + l.comodo)])
 
 
-## O que eles escreveram, e o nome certo do que era, quando você usou um parecido.
+## O que eles escreveram.
 ## "seco" (Noite 1, até as 3h): só a primeira frase, o que foi feito. O resto entrega a casa, e fica para o laudo da manhã.
 static func linha_do_laudo(l: Dictionary, seco := false) -> String:
 	var id: String = l.linha.trim_prefix("LAUDO_")
 	var t := tr_(l.linha)
-	if seco and (id == id.to_lower() or id.begins_with("NADA_") or id == "POLICIA_OUTRO"):      # os outros avisos ensinam a jogar: saem inteiros
+	if seco and (id == id.to_lower() or id.begins_with("NADA_")):      # os outros avisos ensinam a jogar: saem inteiros
 		t = t.get_slice(". ", 0).trim_suffix(".") + "."
-	return t + (" " + tr_("LAUDO_ERA") % tr_("TIPO_" + l.era) if l.get("era", "") != "" else "")
+	return t
 
 
 func _batida(forca: float) -> void:
@@ -276,7 +309,7 @@ func _visita(e: Dictionary) -> void:
 	j.gua.interfone.fecha()
 	Sfx.corta("v_" + String(e.visita))
 	var k := "V_IGNOROU" if e.decisao == "ignorar" else "V_%s_%s" % [e.visita, "ABRIU" if e.abriu else "NAO"]
-	Sfx.legenda.emit(tr_(k), 5.0, "som")
+	Sfx.legenda.emit(tr_(k), 5.0, "voz")
 	Sfx.toca(k.to_lower(), 1.0, 1.0, 0.0, 0.2)
 	if e.abriu:
 		Sfx.toca("portao", 0.8)
@@ -303,7 +336,12 @@ func _bandidos(e: Dictionary) -> void:
 			Sfx.legenda_som("S_CACHORRO")
 		"dentro":
 			Sfx.toca("porta_arromba" if int(e.i) == 1 else "madeira_range", 0.6 if int(e.i) == 1 else 0.4)
-			Settings.vibra(40)                                            # se você olhava para ele, a fita engasga (CenaCam._cobre), e ele não está mais ali
+			Settings.vibra(40)
+		"medo":                                                       # ele ouviu alguém atrás dele
+			Sfx.toca("tensao_baixa", 0.35)
+		"sirene":
+			Sfx.toca("sirene", 0.25)
+			Sfx.toca("correm", 0.6)
 		"casa":
 			Sfx.toca("grito_longe", 0.30)
 			if e.get("arrasta", false):                               # um deles fugiu: bate no seu vidro, baixo, pedindo para entrar. Nada pula na tela
@@ -348,6 +386,9 @@ func _ensina(dt: float) -> void:
 		_falou["fant_2"] = true                                       # o primeiro fantasma que você vê
 		Profile.junta("dias", "fant_2")
 		j.dica("T_FANT_2")
+	if s.lado == "monitor" and s.fora_do_ar(s.camera) and not Profile.tem("dias", "fora"):
+		Profile.junta("dias", "fora")                                 # a primeira câmera que cai: ninguém avisou que era para reportar
+		j.dica("T_FORA")
 	if s.roteiro.band.get("fase", "") == "muro" and s.vendo("frente") and s.t - maxf(s.t_cam, float(s.roteiro.band.t0)) > 5.0 and s.policia_em == INF and not Profile.tem("dias", "gente"):
 		Profile.junta("dias", "gente")                                # os primeiros bandidos que você encontra na câmera
 		_uma("ADEMAR_GENTE")
@@ -364,11 +405,12 @@ func _ensina(dt: float) -> void:
 		_uma("TUT_1")
 	if s.tutorial == 2:
 		_tut_t += dt
-		if s.vendo("cozinha") and s.ativas.any(func(a): return a.id == "coz_geladeira") and _tut_t > 3.0 and not _falou.has("achou"):
+		if s.vendo(_tut_c) and _tut_t > 3.0 and not _falou.has("achou"):
 			_falou["achou"] = true
-			j.dica("T_ACHOU")
-		if _tut_t > 32.0 and not s.lavadores.destino == "cozinha":
+			j.dica("T_ACHOU" if j.toque_na_tela() else "T_ACHOU_PC")
+		if _tut_t > 32.0 and not s.lavadores.vem(_tut_c, true) and not _falou.has("TUT_3"):
 			_uma("TUT_3")
+			j.dica("T_ONDE", int(s.db.comodos.get(_tut_c, {}).get("cam", 2)))
 	if _tut and s.lado == "monitor" and s.lavadores.limpando(s.camera):
 		_uma("TUT_5")
 	if not _falou.has("zoom") and s.lado == "monitor" and not Profile.tem("evidencias", "E2") and s.camera == "sala" and s.evidencia_aqui("E2"):

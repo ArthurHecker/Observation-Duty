@@ -11,13 +11,19 @@ varying vec4 tinta;
 
 void vertex() { tinta = COLOR; }
 
+float mostra(float l) {
+	float r = l / (l + 1.85);
+	return clamp(2.259 * sqrt(r) - 0.902 * r - 0.533 * r * r, 0.0, 1.0);
+}
+
+float crua(float c) { return c * (c * (c * 0.305 + 0.682) + 0.0125) * 4.0; }
+
 void fragment() {
 	vec4 f = texture(TEXTURE, UV);
-	float c = f.r / max(f.a, 0.02);
-	float l = c * (c * (c * 0.305 + 0.682) + 0.0125) * 4.0 * jeito.x * texture(gmapa, mix(lado.xy, lado.zw, UV)).r * 3.2;
-	float r = l / (l + 1.85);
-	float s = tom.x + tom.y * clamp(2.259 * sqrt(r) - 0.902 * r - 0.533 * r * r, 0.0, 1.0);
+	float g = jeito.x * texture(gmapa, mix(lado.xy, lado.zw, UV)).r * 3.2;
+	float s = tom.x + tom.y * mostra(crua(f.r / max(f.a, 0.02)) * g);
 	s = mix(s, 0.5 + (jeito.y < 0.0 ? 0.48 : 0.42) * jeito.y, tom.w);
 	float m = f.a * tinta.a;
-	COLOR = vec4(cor.rgb * tinta.rgb * s * tom.z * m, m * cor.a);
+	float facho = tom.y * 0.8 * mostra((crua(max(f.g - f.r, 0.0)) * (1.0 - f.a) + crua(max(f.b - f.r, 0.0))) * g) * (1.0 - tom.w) * tinta.a;      // a lanterna só soma luz
+	COLOR = vec4(cor.rgb * tinta.rgb * (s * m + facho) * tom.z, m * cor.a);
 }

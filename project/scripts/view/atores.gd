@@ -2,10 +2,12 @@ class_name Atores
 extends Node
 ## Gente andando pela placa: um SubViewport 3D com a mesma câmera do cômodo e só as figuras.
 ## Cada ator: {fig, x, y, z, rz (graus, convenção do cômodo), fase, passo, claro, olha (0 a 1: a máscara virada para a câmera)}
+## O ladrão (fig ladrao*) traz também pose (o que Ladrao.pose devolve) e luz (força da lanterna; 0 apagada).
 
 const PASTA := "res://assets/figuras/"
 const CEU := 0.16                            # quanto do dia, na Frente, vem do céu e quanto vem do sol
 const SOL := 0.62
+const FACHO := 9.0                          # a força da lanterna, na mesma medida das lâmpadas do cômodo
 const SOL_FORA: Array[Vector4] = [Vector4(-30.0, 40.0, -14.0, 2696.0), Vector4.ZERO, Vector4.ZERO]      # longe: a luz chega paralela (força = distância ao quadrado)
 var tam := MonitorCam.TAM
 var _vp: SubViewport
@@ -14,6 +16,8 @@ var _placa: Placas
 var _nos := {}
 var _mats: Array[ShaderMaterial] = []
 var _malhas := {}
+var _fachos: Array[MeshInstance3D] = []      # a lanterna de cada ladrão: um quadro do tamanho da imagem, que só soma luz
+var _noite := 1
 static var _cenas := {}                      # as figuras já abertas: trocar de câmera não lê o arquivo de novo
 
 
@@ -33,18 +37,22 @@ func textura() -> Texture2D:
 	return _vp.get_texture()
 
 
-func cena(p: Placas) -> void:
+func cena(p: Placas, noite := 1) -> void:
 	_placa = p
+	_noite = noite
 	p.camera_em(_cam)
 	for n in _nos.values():
 		n.queue_free()
+	for f in _fachos:
+		f.queue_free()
+	_fachos.clear()
 	_nos.clear()
 	_mats.clear()
 
 
-func _material() -> ShaderMaterial:
+func _material(ossos := false) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
-	m.shader = preload("res://shaders/figura.gdshader")
+	m.shader = preload("res://shaders/ladrao.gdshader") if ossos else preload("res://shaders/figura.gdshader")
 	var pf := _placa.profundidade()
 	m.set_shader_parameter("prof", pf.tex)
 	m.set_shader_parameter("zmax", pf.zmax)
@@ -104,17 +112,20 @@ func mostra(lista: Array, pesos: Vector4, dia: bool) -> void:
 		pesos *= k[0]
 		fundo.z = k[1]
 	var vivos := {}
+	var fachos := []
 	for i in lista.size():
 		var a: Dictionary = lista[i]
 		var k: String = "%s#%s" % [a.fig, a.get("n", i)]
 		vivos[k] = true
 		if not _nos.has(k):
 			var no := _figura(a.fig)
-			var m := _material()
+			var m := _material(String(a.fig).begins_with("ladrao"))
 			var topo := 1.8
 			for mi in no.find_children("*", "MeshInstance3D", true, false):
 				mi.material_override = m
 				topo = mi.get_aabb().end.y
+				if a.has("pose"):
+					mi.custom_aabb = AABB(Vector3(-1.5, -0.2, -1.5), Vector3(3.0, 2.4, 3.0))      # quem mexe os pontos é o shader: a caixa da malha parada não serve
 			no.set_meta("topo", topo)
 			var s := MeshInstance3D.new()
 			var pm := PlaneMesh.new()
@@ -148,8 +159,47 @@ func mostra(lista: Array, pesos: Vector4, dia: bool) -> void:
 		mm.set_shader_parameter("claro", a.get("claro", 1.0))
 		mm.set_shader_parameter("cabeca", _cabeca(n, float(a.get("olha", 0.0))))
 		n.get_node("sombra").visible = a.get("sombra", true)
+		if a.has("pose"):
+			var luz := float(a.get("luz", 1.0))
+			mm.set_shader_parameter("osso", a.pose.osso)
+			mm.set_shader_parameter("lente", clampf(luz, 0.0, 1.0))
+			var de: Vector3 = n.transform * (a.pose.luz[0] as Vector3)
+			var para: Vector3 = (n.transform.basis * (a.pose.luz[1] as Vector3)).normalized()
+			mm.set_shader_parameter("mao", Vector4(de.x + para.x * 0.75, maxf(de.y + para.y * 0.75, 0.15), de.z + para.z * 0.75, 0.10 * luz))      # o que a mancha de luz devolve para quem a segura
+			fachos.append([de, para, luz])
 	for k in _nos:
 		if not vivos.has(k):
 			_nos[k].visible = false
+	_acende(fachos)
 	if not lista.is_empty():
 		_vp.render_target_update_mode = SubViewport.UPDATE_ONCE
+
+
+## Cada lanterna acesa é um quadro do tamanho da imagem, na frente da câmera, desenhado depois das figuras: só soma luz.
+func _acende(l: Array) -> void:
+	while _fachos.size() < l.size():
+		var f := MeshInstance3D.new()
+		f.mesh = QuadMesh.new()
+		f.extra_cull_margin = 16384.0
+		f.position = Vector3(0, 0, -1)
+		var m := ShaderMaterial.new()
+		m.shader = preload("res://shaders/facho.gdshader")
+		var pf := _placa.profundidade()
+		var b := _placa.base(_noite)
+		m.set_shader_parameter("prof", pf.tex)
+		m.set_shader_parameter("zmax", pf.zmax)
+		m.set_shader_parameter("base", b.tex)
+		m.set_shader_parameter("lim", Vector4(b.lim.x + 0.5, b.lim.y + 0.5, b.lim.z + 0.5, b.lim.w + 0.5))
+		m.set_shader_parameter("devolve", Vector2(b.esc.w, float(_placa.cab.luz.ir.base)))
+		f.material_override = m
+		_cam.add_child(f)
+		_fachos.append(f)
+	for i in _fachos.size():
+		_fachos[i].visible = i < l.size() and l[i][2] > 0.0
+		if _fachos[i].visible:
+			var m: ShaderMaterial = _fachos[i].material_override
+			m.set_shader_parameter("daqui", Vector4(l[i][0].x, l[i][0].y, l[i][0].z, FACHO * l[i][2]))
+			m.set_shader_parameter("para", l[i][1])
+			var olho := _cam.position - (l[i][0] as Vector3)            # a luz virada para a câmera ofusca, e risca a imagem de cima a baixo
+			var onde := _cam.unproject_position(l[i][0]) / Vector2(tam) if not _cam.is_position_behind(l[i][0]) else Vector2.ZERO
+			m.set_shader_parameter("cega", Vector4(onde.x, onde.y, smoothstep(0.90, 0.997, olho.normalized().dot(l[i][1])) * float(l[i][2]), -(_cam.global_transform.affine_inverse() * (l[i][0] as Vector3)).z))

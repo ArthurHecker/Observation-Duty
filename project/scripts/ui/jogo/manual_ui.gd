@@ -1,11 +1,11 @@
 class_name ManualUI
 extends Control
-## O Manual do Vigia: livreto datilografado, com o que foi acrescentado e riscado à mão. Duas folhas: as regras e o que reportar.
+## O Manual do Vigia: livreto datilografado, com o que foi acrescentado e riscado à mão. Duas folhas: as regras e como reportar.
 
 signal fechou
 
 
-static func novo(noite: int, db: Dados, tipos: Array) -> ManualUI:
+static func novo(noite: int, db: Dados) -> ManualUI:
 	var m := ManualUI.new()
 	Tema.cheio(m)
 	var v := ColorRect.new()
@@ -42,7 +42,7 @@ static func novo(noite: int, db: Dados, tipos: Array) -> ManualUI:
 	c2.add_child(jan)
 	c2.add_child(Tema.texto(tr_s("MANUAL_PORTAO"), 680, 46, Color(0.10, 0.09, 0.10), "lapis"))
 	var regras := Tema.linha(60, [c1, c2])
-	var folha := _o_que_reportar(tipos)
+	var folha := _como_reportar(noite)
 	folha.visible = false
 	var tit := Tema.coluna(2, [Tema.rotulo(tr_s("MANUAL_TIT"), 50, Tema.TINTA, "velha"), Tema.rotulo(tr_s("MANUAL_SUB"), 24, Color(0.42, 0.37, 0.30), "maq")])
 	var esp := Control.new()
@@ -72,16 +72,18 @@ static func novo(noite: int, db: Dados, tipos: Array) -> ManualUI:
 	return m
 
 
-## A folha dos tipos: o desenho do botão, o nome e o que entra nele. Só mostra os que já estão no painel.
-static func _o_que_reportar(tipos: Array) -> Control:
+## A folha de reportar: um desenho e uma explicação curta para cada coisa que se pode apontar. O que ainda não vale nesta noite não aparece.
+static func _como_reportar(noite: int) -> Control:
 	var l := Tema.linha(60, [])
-	var meio := ceili((tipos.size() + 1) / 2.0)
+	var itens := [["alfinete", "PONTO"], ["presenca", "ENCARA"], ["invasor", "GENTE"], ["interferencia", "FORA"], ["nada", "NADA"]]
+	if noite > 1:
+		itens.insert(3, ["fantasma", "FANT"])
 	for q in 2:
-		var c := Tema.coluna(10 if tipos.size() > 14 else 18)
+		var c := Tema.coluna(24)
 		c.custom_minimum_size.x = 690
-		for t in (tipos.slice(0, meio) if q == 0 else tipos.slice(meio)):
-			var tx := Tema.coluna(0, [Tema.rotulo(tr_s("TIPO_" + t), 32, Tema.TINTA, "maqb"), Tema.texto(tr_s("TIPO_EXP_" + t), 600, 26, Color(0.30, 0.26, 0.21), "maq")])
-			c.add_child(Tema.linha(22, [Icone.novo(t, 56, Tema.TINTA), tx]))
+		for t in (itens.slice(0, 3) if q == 0 else itens.slice(3)):
+			var tx := Tema.coluna(2, [Tema.rotulo(tr_s("COMO_" + t[1]), 32, Tema.TINTA, "maqb"), Tema.texto(tr_s("COMO_EXP_" + t[1]), 600, 27, Color(0.30, 0.26, 0.21), "maq")])
+			c.add_child(Tema.linha(22, [Icone.novo(t[0], 60, Tema.TINTA), tx]))
 		if q == 1:                                                    # de quem sentou aqui antes
 			c.add_child(Tema.texto(tr_s("MANUAL_DICA"), 680, 44, Color(0.10, 0.09, 0.10), "lapis"))
 		l.add_child(c)

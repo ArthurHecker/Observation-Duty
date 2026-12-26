@@ -13,22 +13,42 @@ const ARMA := 1.6
 const AO_VIVO := ["movimento", "abertura", "luz", "sumico", "marca", "aparelho", "sangue"]
 var pressa := 1.0
 var ate := INF
-var recentes := {}                         # o que apareceu nas últimas noites jogadas: sai menos no sorteio, para a casa não se repetir
-const REPETE := 0.25
+var pesos := {}                            # o que já apareceu nas noites jogadas sai bem menos: id → peso (Profile.pesos). O que nunca veio pesa 1
+var ritmo := 1.0                           # cada noite tem o seu, um pouco mais depressa ou mais devagar
+var ondas: Array = []                      # [[de, até]]: minutos em que muita coisa muda quase ao mesmo tempo
 
 
-func inicia(s: NightSim, ultimas := []) -> void:
-	for id in ultimas:
-		recentes[id] = true
+func inicia(s: NightSim, vistas := {}) -> void:
+	pesos = vistas
+	ritmo = s.rnd.randf_range(s.cfg.ritmo[0], s.cfg.ritmo[1])
 	prox = s.rnd.randf_range(s.cfg.calma[0], s.cfg.calma[1])
+	var o: Dictionary = s.cfg.ondas
+	var quantas := s.rnd.randi_range(int(o.quantas[0]), int(o.quantas[1]))
+	var de := s.hora_s(o.de)
+	for i in quantas:
+		var m := lerpf(de, s.dura - 100.0, (i + s.rnd.randf_range(0.15, 0.85)) / quantas)
+		ondas.append([m, m + s.rnd.randf_range(o.dura[0], o.dura[1])])
 	var q := s.rnd.randi_range(int(s.cfg.ao_vivo[0]), int(s.cfg.ao_vivo[1]))
 	for i in q:
 		vivos.append(s.dura * lerpf(float(s.cfg.vivo_de), 0.9, (i + s.rnd.randf_range(0.2, 0.8)) / q))
 	ate = s.dura - 35.0
 
 
+func peso(id: String) -> float:
+	return float(pesos.get(id, 1.0))
+
+
+func novo(id: String) -> bool:
+	return not pesos.has(id)
+
+
+func em_onda(s: NightSim) -> bool:
+	return ondas.any(func(o): return s.t >= o[0] and s.t < o[1])
+
+
 func respira(s: NightSim) -> void:
-	prox = maxf(prox, s.t + s.rnd.randf_range(s.cfg.respiro[0], s.cfg.respiro[1]))
+	if not em_onda(s):
+		prox = maxf(prox, s.t + s.rnd.randf_range(s.cfg.respiro[0], s.cfg.respiro[1]))
 
 
 func passo(s: NightSim) -> void:
@@ -39,8 +59,13 @@ func passo(s: NightSim) -> void:
 	var vazio := float(s.cfg.vazio)                               # a casa não fica quieta mais do que isto, nem no fim da noite
 	if prox < INF and s.dura - s.mexeu > vazio and s.t >= minf(s.mexeu + vazio, ate) - 5.0:
 		prox = minf(prox, s.t + 4.0)
+	for o in ondas:
+		if o.size() == 2 and s.t >= o[0]:                          # começou uma onda: não espera a próxima hora marcada
+			o.append(true)
+			prox = minf(prox, s.t + s.rnd.randf_range(1.0, 4.0))
+			s.avisa("onda", {"dura": o[1] - o[0]})
 	if s.t >= prox and s.t < ate:
-		if s.contam() < int(s.cfg.max_ativas):
+		if s.contam() < s.max_ativas():
 			var a := _sorteia(s)
 			if not a.is_empty():
 				s.nasce(a.def, a.comodo)
@@ -62,18 +87,18 @@ func _na_sua_frente(s: NightSim) -> void:
 		if not c.is_empty():
 			s.nasce(a.def, a.comodo, {"ao_vivo": s.vendo(a.comodo)})
 		return
-	if vivos.is_empty() or s.t < vivos[0] or s.t >= ate or s.lado != "monitor" or s.t - s.t_cam < 1.5 or s.contam() >= int(s.cfg.max_ativas):
+	if vivos.is_empty() or s.t < vivos[0] or s.t >= ate or s.lado != "monitor" or s.t - s.t_cam < 1.5 or s.contam() >= s.max_ativas():
 		return
 	var l := candidatas(s, func(d): return d.vivo or (d.grav != "S" and d.tipo in AO_VIVO and not d.has("ferramenta") and not d.has("evidencia")), s.camera, true)
 	if not l.is_empty():
 		vivos.pop_front()
-		var k: Dictionary = _tira(s, l, l.map(func(x): return _peso(x) * (2.0 if x.def.vivo else 1.0)))
+		var k: Dictionary = _tira(s, l, l.map(func(x): return _peso(x) * (4.0 if x.def.vivo or s.db.visuais.get(x.def.id, {}).get("tipo", "") == "sequencia" else 1.0)))
 		armado = {"def": k.def, "comodo": k.comodo, "em": s.t + ARMA}
 
 
 func _intervalo(s: NightSim) -> float:
 	var v := s.intervalo()
-	var x := s.rnd.randf_range(v[0], v[1]) * pressa
+	var x := s.rnd.randf_range(v[0], v[1]) * pressa * ritmo * (float(s.cfg.ondas.x) if em_onda(s) else 1.0)
 	if s.sem_ajuste:
 		return x
 	var a := float(s.cfg.ajuste)
@@ -104,7 +129,7 @@ func candidatas(s: NightSim, filtro := Callable(), so_em := "", olhando := false
 		for c in (d.comodos if d.comodo == "*" else [d.comodo]):
 			if (so_em != "" and c != so_em) or not s.cameras.has(c) or (not olhando and s.vendo(c)) or s.lavadores.limpando(c):
 				continue
-			if s.na_sala(c).size() >= int(s.cfg.por_comodo) or s.ela.visivel_em(s) == c or (d.comodo == "*" and not s.db.tem_visual(d.id, c)):
+			if s.na_sala(c).filter(func(a): return a.id != NightSim.FORA).size() >= s.por_comodo() or s.ela.visivel_em(s) == c or (d.comodo == "*" and not s.db.tem_visual(d.id, c)):
 				continue
 			var livre := true
 			for l in d.lugar:
@@ -145,7 +170,7 @@ func _sorteia(s: NightSim) -> Dictionary:
 
 
 func _peso(k: Dictionary) -> float:
-	return (REPETE if recentes.has(k.def.id) else 1.0) * (0.35 if k.def.comodo == "*" else 1.0)      # as da imagem concorrem em todos os cômodos
+	return peso(k.def.id) * (0.35 if k.def.comodo == "*" else 1.0)      # as da imagem concorrem em todos os cômodos
 
 
 ## Uma destas, pela força que vale a esta hora: a luz que volta e o sinal que cai também trazem o que é da hora.
@@ -154,7 +179,7 @@ func escolhe(s: NightSim, l: Array) -> Dictionary:
 	var ha := [0, 0, 0]
 	for k in l:
 		ha[int(k.def.forca) - 1] += 1
-	return _tira(s, l, l.map(func(k): return float(p[int(k.def.forca) - 1]) / ha[int(k.def.forca) - 1]))
+	return _tira(s, l, l.map(func(k): return float(p[int(k.def.forca) - 1]) / ha[int(k.def.forca) - 1] * peso(k.def.id)))
 
 
 ## Um da lista, com o peso de cada um.

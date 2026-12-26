@@ -587,6 +587,18 @@
 "guarita": 0,
 "laco": 0
 },
+"v_ademar_encara": {
+"dur": 10.9489,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_ademar_encara_2": {
+"dur": 3.192,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
 "v_ademar_erro": {
 "dur": 3.7505,
 "grupo": "voz",
@@ -636,13 +648,13 @@
 "laco": 0
 },
 "v_ademar_n2": {
-"dur": 9.1771,
+"dur": 10.9968,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_ademar_n3": {
-"dur": 6.8303,
+"dur": 7.4028,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
@@ -936,7 +948,7 @@
 "laco": 0
 },
 "v_manha_5": {
-"dur": 8.8352,
+"dur": 8.5754,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
@@ -955,6 +967,12 @@
 },
 "v_manha_8": {
 "dur": 3.9977,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_manha_9": {
+"dur": 7.5744,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
@@ -1164,7 +1182,7 @@
 "laco": 0
 },
 "v_pro_8": {
-"dur": 8.819,
+"dur": 9.8692,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
@@ -1224,7 +1242,7 @@
 "laco": 0
 },
 "v_tut_3": {
-"dur": 3.3592,
+"dur": 3.9747,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0

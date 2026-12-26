@@ -89,7 +89,7 @@ func _abre(a: String) -> void:
 				tot += 1
 				var on: bool = Profile.tem("fichas", x.id)
 				n += 1 if on else 0
-				_item("%s · %s" % [tr("COMODO_" + x.comodo) if x.comodo != "*" else tr("J_CASA"), tr("TIPO_" + x.tipo)] if on else "—", on, _mostra_anom.bind(x))
+				_item("%s · %s" % [tr("COMODO_" + x.comodo) if x.comodo != "*" else tr("J_CASA"), _resumo(x)] if on else "—", on, _mostra_anom.bind(x))
 			_conta.text = tr("A_CONTA") % [n, tot]
 			_papel("", tr("A_VAZIO") if n == 0 else "", "", "")
 		"gente":
@@ -110,6 +110,11 @@ func _abre(a: String) -> void:
 				_item(tr("FIM_NOME_" + f) if on else "—", on, func(): _papel(tr("FIM_NOME_" + f) if on else "", {"contaminado": tr("FIM_CONT_TIT"), "transferencia": tr("FIM_TRANSF"), "lavado": tr("FIM_LAV"), "olhos": tr("FIM_OLHOS") + "\n" + tr("FIM_OLHOS_2")}[f] if on else tr("A_VAZIO"), "", ""))
 			_conta.text = tr("A_CONTA") % [Profile.d.finais.size(), 4]
 			_papel("", "", "", "")
+
+
+## O nome de uma ocorrência na lista: a primeira frase do laudo.
+func _resumo(x: Dictionary) -> String:
+	return tr("LAUDO_" + x.id).get_slice(". ", 0).trim_suffix(".")
 
 
 func _limpa_ficha() -> void:
@@ -180,6 +185,17 @@ func _camera(comodo: String, id: String, noite: int, passo := 0, zoom := 1.0, ce
 		_mon.zoom = zoom
 		_mon.centro = centro
 		_mon.atualiza(_retrato(id, comodo, noite, passo, quem) if id != "" else {"anoms": []}))
+	var pl := Ladroes.ensaio(DB.dados, id) if quem and id != "" else {}
+	if not pl.is_empty():                                           # o roubo não é uma imagem: a fita roda, e recomeça
+		var m := _mon
+		var q := [3.0]
+		var rel := Timer.new()
+		rel.wait_time = 0.04
+		rel.autostart = true
+		rel.timeout.connect(func():
+			q[0] = fmod(q[0] + rel.wait_time, float(pl.dura))
+			m.atualiza(Ladroes.do_ensaio(DB.dados, pl, id, q[0])))
+		cx.add_child(rel)
 	return cx
 
 
@@ -219,7 +235,7 @@ func _mostra_anom(x: Dictionary) -> void:
 	_limpa_ficha()
 	var c := Tema.coluna(20)
 	var com: String = x.comodo if x.comodo != "*" else "sala"
-	c.add_child(Tema.rotulo("%s · %s" % [tr("COMODO_" + x.comodo) if x.comodo != "*" else tr("J_CASA"), tr("TIPO_" + x.tipo)], 44, Tema.TINTA, "velha"))
+	c.add_child(Tema.rotulo(tr("COMODO_" + x.comodo) if x.comodo != "*" else tr("J_CASA"), 44, Tema.TINTA, "velha"))
 	var v: Dictionary = DB.dados.visuais.get(x.id, {})
 	if v.get("tipo", "") == "som":                                 # só o microfone pegou: o que se guarda é o som
 		c.add_child(BotaoIc.novo("som", tr("A_OUVIR"), Vector2(420, 220), func(): Sfx.toca(v.som, 1.0)))

@@ -3,12 +3,12 @@
 
 Formato: "VG13", tamanho do cabeçalho (uint32 LE), cabeçalho JSON, blocos. Cada imagem guarda as 4 luzes num ladrilho 2 × 2
 (amb | lamp / out | ir) em cinza, raiz quadrada do valor ÷ escala, WebP. A profundidade vai em 8 bits sem perda.
-    python3 tools/empacota.py vo sala …"""
-import ast, glob, io, json, os, struct, sys
+    python3 tools/empacota.py vo sala …            só refaz o que mudou desde a última vez (tudo=1 refaz o arquivo inteiro)"""
+import ast, glob, hashlib, io, json, os, struct, sys
 import numpy as np
 from PIL import Image
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "blender"))
-import importlib, tom
+import beira, importlib, tom
 from tom import GRUPOS
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); PL = os.path.join(RAIZ, "build", "placas"); SAI = os.path.join(RAIZ, "project", "assets", "placas"); os.makedirs(SAI, exist_ok=True)
 
@@ -18,9 +18,11 @@ def breu(v):
     b = tom._caixa(tom._caixa(v.astype(np.float32), 4), 4); w = np.clip((0.0008 - b) / 0.0003, 0, 1); return v + w * (b - v)
 
 
-def ladrilho(d, q=88, fixa=None):
+def ladrilho(d, q=88, fixa=None, gente=None):
     esc = list(fixa) if fixa else [float(max(np.quantile(d[g], 0.9995), 0.02)) for g in GRUPOS]; t = [np.clip(np.sqrt(np.clip((breu(d[g]) if g == "out" else d[g]) / e, 0, 1)), 0, 1) for g, e in zip(GRUPOS, esc)]
-    a = np.concatenate([np.concatenate(t[:2], 1), np.concatenate(t[2:], 1)], 0); b = io.BytesIO(); Image.fromarray((a * 255 + 0.5).astype(np.uint8)).convert("RGB").save(b, "WEBP", quality=q, method=5); return esc, b.getvalue()
+    a = np.concatenate([np.concatenate(t[:2], 1), np.concatenate(t[2:], 1)], 0); b = io.BytesIO(); im = Image.fromarray((a * 255 + 0.5).astype(np.uint8))
+    if gente is None: im.convert("RGB").save(b, "WEBP", quality=q, method=5); return esc, b.getvalue()
+    m = np.full(a.shape, 255, np.uint8); m[:gente.shape[0], :gente.shape[1]] = (np.clip(gente, 0, 1) * 255 + 0.5).astype(np.uint8); Image.merge("RGBA", (im, im, im, Image.fromarray(m))).save(b, "WEBP", quality=q, method=5, exact=True, alpha_quality=80); return esc, b.getvalue()      # a silhueta de quem está ali vai na transparência do primeiro quarto
 
 
 def escala(d, b, eb, ex, pesos):
@@ -70,7 +72,7 @@ def lampadas(cena, d):
     """Mede, no chão, quanto cada luz rende: serve para iluminar as figuras em tempo real."""
     P, N = posicoes(cena, d); alb = d["alb"]; ch = (N[..., 2] > 0.95) & (alb > 0.03) & (np.abs(P[..., 2]) < 0.06); out = {}
     for g in ("lamp", "out"):
-        E = d[g] / np.maximum(alb, 1e-3); ls = [l for l in cena["luzes"] if l["g"] == g and l["t"] == "POINT"] or [l for l in cena["luzes"] if l["g"] == g and l["t"] == "AREA"][:3]      # sem lâmpada lá fora, vale a claridade da janela
+        E = d[g] / np.maximum(alb, 1e-3); ls = [l for l in cena["luzes"] if l["g"] == g and l["t"] == "POINT" and l["w"] > 0] or [l for l in cena["luzes"] if l["g"] == g and l["t"] == "AREA"][:3]      # sem lâmpada lá fora, vale a claridade da janela
         if ls and ch.sum() > 500:
             f = np.zeros(E.shape, np.float32)
             for l in ls: v = np.array(l["p"], np.float32) - P; r2 = (v ** 2).sum(-1); f += l["w"] * np.clip(v[..., 2] / np.sqrt(r2), 0, 1) / np.maximum(r2, 0.05)
@@ -107,6 +109,39 @@ def sol(d, pesos_expo, pivo, suave, fora=None):
     return [round(amb if m < 55 else 3.4, 2), 0.0, round(m, 2), 0.0]
 
 
+def gente_de(D, a, n, ds):
+    """O recorte exato de quem está nesta aparição (tools/blender/recorte.py): {quadro: (silhueta de 0 a 1 no retângulo dela, ficha)}."""
+    j = os.path.join(D, f"{a}_n{n}.gente.json")
+    if not os.path.isfile(j): return {}
+    if os.path.getmtime(j) < max(os.path.getmtime(os.path.join(D, f"{a}_n{n}_{i}.npz")) for i in range(len(ds))): print("  recorte velho, refaça:", a, n); return {}
+    out = {}
+    for i, f in json.load(open(j)).items():
+        m = np.asarray(Image.open(os.path.join(D, f"{a}_n{n}_{i}.gente.png")).convert("L"), np.float32) / 255; h, w = ds[int(i)]["amb"].shape
+        if m.shape != (h, w): m = np.pad(m, ((0, max(0, h - m.shape[0])), (0, max(0, w - m.shape[1]))), "edge")[:h, :w]
+        out[int(i)] = (m, f)
+    return out
+
+
+def chega(cena, f, m, rc):
+    """O que o jogo precisa para fazer esta pessoa entortar o pescoço, se inclinar e vir até a lente (project/scripts/view/chega.gd):
+    cabeça [x, y, raio], pescoço, olhos, a cabeça e os pés no cômodo, a outra ponta do corpo na imagem, e até onde ela pode andar (0 a 1 do caminho até a câmera)."""
+    ys, xs = np.where(m > 0.5)
+    if len(ys) < 40: return None
+    X, Y = (xs + rc[0]) / 1280, (ys + rc[1]) / 1280; g = {}
+    if "cab" in f: g = {k: f[k] for k in ("cab", "pesc", "c3")}; g["olhos"] = [o[:2] for o in f.get("olhos", []) if o[2] > 0.25]; cx, cy = f["cab"][0], f["cab"][1] * 0.5625
+    else: cx, cy = float(X.mean()), float(np.quantile(Y, 0.25)); r = float(np.sqrt(len(ys)) / 1280 / 4); g = dict(cab=[round(cx, 4), round(cy / 0.5625, 4), round(r, 4)], c3=f["meio"], olhos=[])      # não é gente: vem inteira, sem pescoço
+    d = np.hypot(X - cx, Y - cy); k = int(d.argmax()); perto = np.hypot(X - X[k], Y - Y[k]) < 0.22 * d.max(); g["fim"] = [round(float(X[perto].mean()), 4), round(float(Y[perto].mean()) / 0.5625, 4)]; g["pe"] = f["pe"]
+    c, pe, cam = np.array(g["c3"]), np.array(f["pe"]), np.array(cena["pos"]); g["ate"] = 0.0; k = float(np.clip((f.get("alto", f["livre"]) - 0.72) / 0.24, 0, 1)); g["vem"] = round(0.28 + 0.44 * k * k * (3 - 2 * k), 3)      # com um móvel na frente do peito, só se inclina: esticada, mostraria o buraco que ele deixa
+    pes = na_tela(cena, pe); inteira = f["livre"] > 0.72 and "cab" in f and c[2] - pe[2] > 0.85 and np.hypot(*(c - pe)[:2]) < 0.30 and np.hypot(pes[0] - g["fim"][0], (pes[1] - g["fim"][1]) * 0.5625) < 0.06      # em pé, à vista da cabeça aos pés: pode vir andando
+    if inteira:
+        ida = cam - c; ida[2] = 0; L = float(np.hypot(*ida[:2]))
+        for q in np.linspace(0, 0.85, 52):
+            v = c + ida * q; x, y = na_tela(cena, v)[:2]
+            if L * (1 - q) < 1.05 or y > 0.64 or not 0.14 < x < 0.86: break
+            g["ate"] = round(float(q), 3)
+    return g
+
+
 def do_modulo(nome):
     """LOCAL e PIVO do módulo do cômodo, lidos do texto (o módulo só importa dentro do Blender): mudar o tom não pede assar de novo."""
     out = {}
@@ -125,6 +160,18 @@ def _muda(a, b, tons, ex, lim):
     return tom._caixa(m.astype(np.float32), 5) > 0.3
 
 
+def _onde(a, b, tons, ex):
+    """Quanto de cada ponto é mudança de verdade (0 a 1, com a beira macia): fora dali o recorte é a própria placa. Sem isto, o grão de uma folhagem ou de uma renda
+    contava como mudança e reaparecia pontilhado por cima de outra anomalia (o ramo da porta fechada, no escuro da porta aberta)."""
+    m = np.zeros(a["amb"].shape, bool)
+    for ps in tons:
+        d = _nivel(a, ps, ex) - _nivel(b, ps, ex); m |= np.abs(tom._caixa(d, 4)) > 1.1; m |= np.abs(tom._caixa(d, 1)) > 16      # a segunda conta guarda o que é fino: um fio, uma agulha
+    m = tom._caixa(m.astype(np.float32), 9) > 0.004; return np.clip(tom._caixa(m.astype(np.float32), 5), 0, 1)
+
+
+def _nivel(q, p, ex): return np.clip(1 - np.exp(-sum(q[g] * p[g] for g in GRUPOS if p[g]) * ex), 0, 1) ** (1 / 2.4) * 235
+
+
 def _caixa_de(m, folga):
     """Retângulo (em múltiplos de 4) em volta do que mudou, ou None."""
     li, co = np.where(m.any(1))[0], np.where(m.any(0))[0]
@@ -132,16 +179,23 @@ def _caixa_de(m, folga):
     h, w = m.shape; return max(0, co[0] - folga) // 4 * 4, max(0, li[0] - folga) // 4 * 4, min(w, -(-(co[-1] + folga) // 4) * 4), min(h, -(-(li[-1] + folga) // 4) * 4)
 
 
-def aperta(ds, b, rect, pesos, ex, lim=2.6, folga=20, pena=16):
+# Onde o recorte não entra (em pontos da imagem): a bagunça dos ladrões vem sempre com a porta da frente aberta, e a sobra da compressão do ramo pendurado nela
+# aparecia pontilhada no escuro do vão.
+LIVRE = {"sala_bandidos": (0, 0, 372, 720)}
+
+
+def aperta(ds, b, rect, pesos, ex, lim=2.6, folga=20, pena=16, livre=None):
     """Os quadros de uma anomalia, cortados onde ninguém vê mudança e emendados aos poucos com a placa da noite.
     Devolve o retângulo comum e, por quadro, (imagem, retângulo, quadro de onde partir ou None): o que se repete não é guardado de novo."""
     x0, y0, x1, y1 = [int(v) for v in rect]; B = {g: b[g][y0:y1, x0:x1] for g in GRUPOS}; tons = (pesos, dict(amb=0.35, lamp=0.0, out=0.35, ir=1.0), dict(amb=pesos["amb"], lamp=0.0, out=pesos["out"], ir=0.0))
     m = np.zeros(B["amb"].shape, bool)
     for d in ds: m |= _muda(d, B, tons, ex, lim)
+    if livre: m[max(0, livre[1] - y0):max(0, livre[3] - y0), max(0, livre[0] - x0):max(0, livre[2] - x0)] = False
     c = _caixa_de(m, folga) or (0, 0, x1 - x0, y1 - y0); c0, a0, c1, a1 = c; yy, xx = np.arange(a1 - a0), np.arange(c1 - c0); r = lambda t: np.clip(t / pena, 0, 1)
     fy = np.minimum(r(yy) if y0 + a0 > 0 else 1.0, r((a1 - a0 - 1) - yy) if y0 + a1 < 720 else 1.0); fx = np.minimum(r(xx) if x0 + c0 > 0 else 1.0, r((c1 - c0 - 1) - xx) if x0 + c1 < 1280 else 1.0)
     f = (np.broadcast_to(fy, yy.shape)[:, None] * np.broadcast_to(fx, xx.shape)[None]).astype(np.float32); f = f * f * (3 - 2 * f); R = (x0 + c0, y0 + a0, x0 + c1, y0 + a1)
-    F = [{g: B[g][a0:a1, c0:c1] + f * (d[g][a0:a1, c0:c1] - B[g][a0:a1, c0:c1]) for g in GRUPOS} for d in ds]; out = []; cheios = []
+    fs = [f * _onde({g: d[g][a0:a1, c0:c1] for g in GRUPOS}, {g: B[g][a0:a1, c0:c1] for g in GRUPOS}, tons, ex) for d in ds]
+    F = [{g: B[g][a0:a1, c0:c1] + f_ * (d[g][a0:a1, c0:c1] - B[g][a0:a1, c0:c1]) for g in GRUPOS} for f_, d in zip(fs, ds)]; out = []; cheios = []
     for k, q in enumerate(F):
         melhor = None
         for j in cheios:
@@ -209,7 +263,7 @@ def halo(d, lim=0.35, k=1.5):
 
 
 def encolhe(d, s):
-    """Menos pontos por recorte: o jogo mostra a câmera em 640 × 360, metade da placa."""
+    """Menos pontos por recorte: só onde são muitos quadros grandes (o jogo mostra a câmera em 1280 × 720, a placa inteira)."""
     if s == 1: return d
     h, w = d["amb"].shape; return {g: np.maximum(np.asarray(Image.fromarray(d[g].astype(np.float32)).resize((round(w * s), round(h * s)), Image.BOX if s == 0.5 else Image.BICUBIC)), 0) for g in GRUPOS}
 
@@ -219,41 +273,79 @@ def estados(D, n):
     j = os.path.join(D, f"n{n}.json"); return [os.path.join(D, f"n{n}_{i}.npz") for i in range(len(json.load(open(j))))] if os.path.isfile(j) else []
 
 
-def junta(nome):
+def selo(*arqs): return hashlib.sha1("|".join("%s %d %d" % (os.path.basename(a), os.path.getmtime(a), os.path.getsize(a)) for a in sorted(arqs) if os.path.isfile(a)).encode()).hexdigest()[:16]
+
+
+def pacote_antigo(nome, cod):
+    """O arquivo da última vez, se a placa e o código são os mesmos: {"id_n2": [selo, [(ficha da imagem, bytes)…], bulbo]}."""
+    j, v = os.path.join(RAIZ, "build", "pacotes", nome + ".json"), os.path.join(SAI, nome + ".vg")
+    if not (os.path.isfile(j) and os.path.isfile(v)): return {}
+    q = json.load(open(j))
+    if q["cod"] != cod or q["vg"] != selo(v): return {}
+    b = open(v, "rb").read(); n = struct.unpack("<I", b[4:8])[0]; h = json.loads(b[8:8 + n]); d0 = 8 + n; out = {k: [s, [], q["bulbos"].get(k)] for k, s in q["selos"].items()}
+    for i, m in enumerate(h["imgs"]):
+        k = "%s_n%s" % (m["id"], m.get("noite", 0))
+        if k in out: out[k][1].append((i, m, b[d0 + m["o"]:d0 + m["o"] + m["t"]]))
+    return out
+
+
+def junta(nome, tudo=False):
     D = os.path.join(PL, nome); cena = json.load(open(os.path.join(D, "cena.json"))); arqs = sorted(glob.glob(os.path.join(D, "n[123].npz"))); blocos, imgs = [], []
 
     def poe(tag, esc, dados, rect, **k): imgs.append(dict(id=tag, r=[int(v) for v in rect], e=[round(e, 5) for e in esc], o=sum(map(len, blocos)), t=len(dados), **k)); blocos.append(dados)
     global _FR
     _FR = None; b = le(arqs[0]); base_n = int(os.path.basename(arqs[0])[1]); mo = do_modulo(nome)
     if "FRESTA" in mo: _FR = frestas(b, mo["FRESTA"]); b = dict(_FR[2], rect=b["rect"]); print(nome, "frestas tapadas:", int(_FR[0].sum()), "pontos")
+    dob = beira.dobra(b["z"], b["nrm"]); crua = {g: b[g] for g in GRUPOS}; b = beira.alisa(b, dob); CR = {base_n: crua}
+    for n in range(base_n + 1, 4):                                                     # a placa de cada noite como saiu do render, para saber onde um recorte muda alguma coisa
+        CR[n] = {g: CR[n - 1][g].copy() for g in GRUPOS}
+        for d_ in map(le, estados(D, n)):
+            x0, y0, x1, y1 = [int(v) for v in d_["rect"]]
+            for g in GRUPOS: CR[n][g][y0:y1, x0:x1] = d_[g]
+
+    def lisa(d, n):
+        x0, y0, x1, y1 = [int(v) for v in d["rect"]]; k = lambda q: sum(np.sqrt(np.maximum(q[g], 0)) for g in GRUPOS); v = {g: CR[n][g][y0:y1, x0:x1] for g in GRUPOS}; return beira.alisa(d, dob[y0:y1, x0:x1], tom._caixa(np.abs(k(d) - k(v)), 2) > 0.03)
     cfg = mo.get("LOCAL"); cena["pivo"] = mo.get("PIVO", cena["pivo"]); mapa = tom.mapa_ganho(b, cfg=cfg); luz = lampadas(cena, b); luz["amb"]["base"] = round(luz["amb"]["base"] * mapa[2]["amb"], 4); g2 = lambda d, r=None: tom.aplica_ganho(d, mapa, r); bg = g2(b); ex = tom.calibra(bg, nome, cena["pesos"], cena["pivo"], mapa[2]["suave"]); print(nome, "tom: expo %.2f" % ex, "média %.0f p5 %.0f p95 %.0f" % tom.mede(tom.filtro(tom.revela(bg, cena["pesos"], ex), pivo=cena["pivo"], suave=mapa[2]["suave"], grao=0)), "alvo", tom.ALVO[nome]); esc, dd = ladrilho(bg, 90); poe("base", esc, dd, (0, 0, 1280, 720), noite=base_n)
     q = io.BytesIO(); Image.fromarray((np.clip(np.concatenate(mapa[:2], 1) / 3.2, 0, 1) * 255 + 0.5).astype(np.uint8)).convert("RGB").save(q, "WEBP", quality=90, method=6); poe("ganho", [3.2], q.getvalue(), (0, 0, 1280, 720))
     zmax = float(min(60.0, np.quantile(b["z"][b["z"] < 1000], 0.999) * 1.05)); z = Image.fromarray((np.clip(b["z"], 0, zmax) / zmax * 255 + 0.5).astype(np.uint8)).resize((640, 360), Image.NEAREST); q = io.BytesIO(); z.convert("RGB").save(q, "WEBP", lossless=True, method=6); poe("prof", [zmax], q.getvalue(), (0, 0, 1280, 720))
     B = {base_n: {g: bg[g] for g in GRUPOS}}
-    for n in range(base_n + 1, 4): B[n] = {g: B[n - 1][g].copy() for g in GRUPOS}; [B[n][g].__setitem__((slice(int(q["rect"][1]), int(q["rect"][3])), slice(int(q["rect"][0]), int(q["rect"][2]))), q[g]) for q in [g2(d_, d_["rect"]) for d_ in map(le, estados(D, n))] for g in GRUPOS]
+    for n in range(base_n + 1, 4): B[n] = {g: B[n - 1][g].copy() for g in GRUPOS}; [B[n][g].__setitem__((slice(int(q["rect"][1]), int(q["rect"][3])), slice(int(q["rect"][0]), int(q["rect"][2]))), q[g]) for q in [g2(d_, d_["rect"]) for d_ in [lisa(q_, n - 1) for q_ in map(le, estados(D, n))]] for g in GRUPOS]
     for n, p in [(n, p) for n in range(base_n + 1, 4) for p in estados(D, n)]:
-        d = le(p); _, dd = ladrilho(g2(d, d["rect"]), fixa=imgs[0]["e"]); poe("estado", imgs[0]["e"], dd, d["rect"], noite=int(n))
-    iguais = {}; bulbos = {}; velho = os.path.getmtime(arqs[0]) - 5
+        d = lisa(le(p), n - 1); _, dd = ladrilho(g2(d, d["rect"]), fixa=imgs[0]["e"]); poe("estado", imgs[0]["e"], dd, d["rect"], noite=int(n))
+    iguais = {}; bulbos = {}; velho = os.path.getmtime(arqs[0]) - 5; aqui = os.path.dirname(os.path.abspath(__file__)); selos = {}; reuso = 0
+    cod = hashlib.sha1((selo(*arqs, *[e for n in (1, 2, 3) for e in estados(D, n)], os.path.join(D, "cena.json")) + repr(sorted(mo.items())) + "".join(open(os.path.join(aqui, f), encoding="utf-8").read() for f in ("empacota.py", "blender/beira.py", "blender/tom.py"))).encode()).hexdigest()[:16]; antes = {} if tudo else pacote_antigo(nome, cod)
     for p in sorted(glob.glob(os.path.join(D, "*_n[123].json"))):
         a, n = os.path.basename(p)[:-5].rsplit("_n", 1); j = json.load(open(p))
         if os.path.getmtime(p) < velho: print("  de fora, mais velho que a placa:", a, n); continue
         if "igual" in j: iguais.setdefault(a, {})[n] = j["igual"]; continue
-        ds = [le(os.path.join(D, f"{a}_n{n}_{i}.npz")) for i in range(len(j["quadros"]))]; ds = [halo(d, k=HALO.get(a, 1.5)) for d in completa(ds)]; rc = ds[0]["rect"]; ds = [g2(d, rc) for d in ds]; ds = [reforca(d, B[int(n)], rc, REFORCO[a]) for d in ds] if a in REFORCO else ds
+        ch = f"{a}_n{n}"; selos[ch] = selo(p, *glob.glob(os.path.join(D, ch + "_*.npz")), *glob.glob(os.path.join(D, ch + "*.gente.*")))
+        if ch in antes and antes[ch][0] == selos[ch] and antes[ch][1]:                 # nada mudou nela: vão os mesmos bytes
+            de = {i: len(imgs) + k for k, (i, _, _) in enumerate(antes[ch][1])}; reuso += 1
+            for _, m, by in antes[ch][1]: m = dict(m, o=sum(map(len, blocos)), **({"pai": de[m["pai"]]} if "pai" in m else {})); imgs.append(m); blocos.append(by)
+            if antes[ch][2]: bulbos[a] = antes[ch][2]
+            continue
+        ds = [le(os.path.join(D, f"{a}_n{n}_{i}.npz")) for i in range(len(j["quadros"]))]; ds = [halo(d, k=HALO.get(a, 1.5)) for d in [lisa(d, int(n)) for d in completa(ds)]]; rc = ds[0]["rect"]; ds = [g2(d, rc) for d in ds]; ds = [reforca(d, B[int(n)], rc, REFORCO[a]) for d in ds] if a in REFORCO else ds
         if a in BULBO: bulbos[a] = [[v, *sem_bulbo(d, int(rc[0]), int(rc[1]), BULBO[a], B[int(n)]["out"][int(rc[1]):int(rc[3]), int(rc[0]):int(rc[2])] if a == "vo_lampada" else None)] for v, d in zip(j["quadros"], ds)]
-        R, fs = aperta(ds, B[int(n)], rc, cena["pesos"], ex) if a != "vo_1979" else (rc, [(d, rc, None) for d in ds]); ar = (R[2] - R[0]) * (R[3] - R[1]) / 921600; s = 0.5 if len(ds) > 2 else (0.75 if ar > 0.2 else 1); pos = {}
+        G = gente_de(D, a, n, ds)
+        R, fs = aperta(ds, B[int(n)], rc, cena["pesos"], ex, livre=LIVRE.get(a)) if a != "vo_1979" else (rc, [(d, rc, None) for d in ds]); ar = (R[2] - R[0]) * (R[3] - R[1]) / 921600; s = 1 if len(ds) * ar < 0.9 or len(ds) < 3 else 0.75; pos = {}
         for i, ((q_, r_, pai), qv) in enumerate(zip(fs, j["quadros"])):
             x0, y0, x1, y1 = [int(v) for v in r_]; qs = encolhe(q_, s); bs = encolhe({g: B[int(n)][g][y0:y1, x0:x1] for g in GRUPOS}, s)
-            esc, dd = ladrilho(qs, 86 if s < 1 else 84, fixa=imgs[pos[pai]]["e"] if pai is not None else escala(qs, bs, imgs[0]["e"], ex, cena["pesos"])); pos[i] = len(imgs); poe(a, esc, dd, r_, noite=int(n), q=i, v=qv, **({"pai": pos[pai]} if pai is not None else {}))
+            sil, g = None, {}
+            if G:                                                                      # um quadro com silhueta pede todos no mesmo formato
+                m, f = G.get(i, (np.zeros(ds[i]["amb"].shape, np.float32), None)); v = chega(cena, f, m, rc) if f else None; g = dict(al=1, **({"g": v} if v else {})); sil = m[y0 - int(rc[1]):y1 - int(rc[1]), x0 - int(rc[0]):x1 - int(rc[0])]
+                if s != 1: sil = np.asarray(Image.fromarray(sil).resize(qs["amb"].shape[::-1], Image.BOX))
+            esc, dd = ladrilho(qs, 86 if s < 1 else 84, fixa=imgs[pos[pai]]["e"] if pai is not None else escala(qs, bs, imgs[0]["e"], ex, cena["pesos"]), gente=sil); pos[i] = len(imgs); poe(a, esc, dd, r_, noite=int(n), q=i, v=qv, **({"pai": pos[pai]} if pai is not None else {}), **g)
         if a in BULBO and 0 not in j["quadros"]:                                       # o quadro do meio é a própria placa, sem o bulbo dela
             t = B[int(n)]["lamp"]; y, x = np.unravel_index(int(t.argmax()), t.shape); x0, y0 = max(0, int(x) - 30), max(0, int(y) - 32); q0 = {g: B[int(n)][g][y0:y0 + 64, x0:x0 + 60].copy() for g in GRUPOS}
             bulbos[a] = sorted(bulbos[a] + [[0.0, *sem_bulbo(q0, x0, y0)]]); esc, dd = ladrilho(q0, 90, fixa=imgs[0]["e"]); poe(a, esc, dd, (x0, y0, x0 + 60, y0 + 64), noite=int(n), q=len(ds), v=0.0)
-    cab = dict(comodo=nome, cam=dict(pos=cena["pos"], rot=cena["rot"], lente=cena["lente"], sensor=cena["sensor"]), luz=luz, sol=sol(bg, ex, cena["pivo"], mapa[2]["suave"], mo.get("DIA")), calor={k: [[round(c, 4) for c in (lambda u, v, e: (u, v, w * e, h * e * 16 / 9, g))(*na_tela(cena, p))] for p, w, h, g in l] for k, l in CALOR.get(nome, {}).items()}, suave=mapa[2]["suave"], expo=ex, pivo=cena["pivo"], pesos=cena["pesos"], fora="DIA" in mo, bulbo=bulbos, iguais=iguais, imgs=imgs); j = json.dumps(cab, ensure_ascii=False, separators=(",", ":")).encode()
+    cab = dict(comodo=nome, cam=dict(pos=cena["pos"], rot=cena["rot"], lente=cena["lente"], sensor=cena["sensor"]), luz=luz, sol=sol(bg, ex, cena["pivo"], mapa[2]["suave"], mo.get("DIA")), calor={k: [[round(c, 4) for c in (lambda u, v, e: (u, v, w * e, h * e * 16 / 9, g))(*na_tela(cena, p))] for p, w, h, g in l] for k, l in CALOR.get(nome, {}).items()}, suave=mapa[2]["suave"], expo=ex, pivo=cena["pivo"], pesos=cena["pesos"], fora="DIA" in mo, bulbo=bulbos, iguais=iguais, imgs=imgs); j = json.dumps(cab, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode()
     arq = os.path.join(SAI, nome + ".vg")
     with open(arq, "wb") as f: f.write(b"VG13" + struct.pack("<I", len(j)) + j); [f.write(x) for x in blocos]
+    j = os.path.join(RAIZ, "build", "pacotes", nome + ".json"); os.makedirs(os.path.dirname(j), exist_ok=True); json.dump(dict(cod=cod, vg=selo(arq), selos=selos, bulbos={k: bulbos[k.rsplit("_n", 1)[0]] for k in selos if k.rsplit("_n", 1)[0] in bulbos}), open(j, "w"))
     r = os.path.join(SAI, "indice.json"); ind = json.load(open(r)) if os.path.isfile(r) else {}; ind[nome] = sorted({i["id"] for i in imgs} - {"base", "prof", "ganho", "estado"}); json.dump(ind, open(r, "w"), indent=0, sort_keys=True)
-    print(nome, "%.2f MB" % (os.path.getsize(arq) / 1e6), len(imgs), "imagens", {k: v["base"] for k, v in cab["luz"].items()})
+    print(nome, "%.2f MB" % (os.path.getsize(arq) / 1e6), len(imgs), "imagens", "(%d cenas aproveitadas)" % reuso, {k: v["base"] for k, v in cab["luz"].items()})
 
 
 if __name__ == "__main__":
-    for n in sys.argv[1:] or sorted(os.listdir(PL)):
-        if glob.glob(os.path.join(PL, n, "n[123].npz")): junta(n)
+    for n in [a for a in sys.argv[1:] if "=" not in a] or sorted(os.listdir(PL)):
+        if glob.glob(os.path.join(PL, n, "n[123].npz")): junta(n, "tudo=1" in sys.argv)

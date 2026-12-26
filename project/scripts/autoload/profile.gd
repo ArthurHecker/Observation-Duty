@@ -13,7 +13,7 @@ var _bom := false                          # o arquivo em disco foi lido sem err
 
 func _novo() -> Dictionary:
 	return {"versao": VERSAO, "noite": 1, "jogadas": 0, "melhor": {}, "evidencias": [], "fichas": [], "gente": [], "finais": [], "prologo": false,
-		"tutorial": false, "aviso": false, "pesadelo": {}, "dias": [], "opcoes": {}, "manual": 0, "recentes": {}, "lidos": [], "perdeu": {}}
+		"tutorial": false, "aviso": false, "pesadelo": {}, "dias": [], "opcoes": {}, "manual": 0, "vistas": {}, "lidos": [], "perdeu": {}}
 
 
 func _init() -> void:
@@ -74,6 +74,20 @@ func junta(lista: String, id: String) -> bool:
 	d[lista].append(id)
 	salva()
 	return true
+
+
+## O que apareceu nesta partida (aparições e acontecimentos), com o número dela.
+func viu(ids: Array) -> void:
+	for id in ids:
+		d.vistas[id] = int(d.jogadas)
+
+
+## Quanto cada coisa já vista pesa no próximo sorteio: a da última partida quase não volta, e vai voltando com o tempo. O que nunca veio pesa 1.
+func pesos() -> Dictionary:
+	var r := {}
+	for id in d.vistas:
+		r[id] = [0.02, 0.08, 0.25, 0.5, 0.8][clampi(int(d.jogadas) - int(d.vistas[id]), 0, 4)]
+	return r
 
 
 func evidencias_todas() -> bool:

@@ -58,7 +58,7 @@ def vulto():
     H = Corpo(dict(age=66, male=1.0, muscle=0.10, weight=0.06, height=0.8), 1.92); g = vazio(nome="vulto"); H.cava = 0.85
     for o, f in (("upperarm01", 1.10), ("upperarm02", 1.10), ("lowerarm01", 1.14), ("lowerarm02", 1.14), ("lowerleg01", 1.05), ("upperleg01", 1.05)): [H.alongar(f"{o}.{l}", f) for l in LADOS]
     H.dedos_longos(1.3); junta_pes(H, 0.15); bracos_baixos(H, 0.12); H.gira("spine02", (0, 1, 0), 7); mira(H, (0.96, 0.0, -0.20), 8); H.assenta(); v = vazio(nome="v0", pai=g)
-    pl = pele_mat("pele_vulto", (0.03, 0.03, 0.03), 0.5); so = liso("breu_pano", (0.0040, 0.0040, 0.0042), 0.60, brilho=0.28); c = corpo_malha(H, pl); aba_casaco(H, v, so, 0.30, c, rodada=0.60); bpy.data.objects.remove(c, do_unlink=True)
+    pl = pele_mat("pele_vulto", (0.03, 0.03, 0.03), 0.5); so = liso("breu_pano", (0.0068, 0.0068, 0.0072), 0.60, brilho=0.28); c = corpo_malha(H, pl); aba_casaco(H, v, so, 0.30, c, rodada=0.60); bpy.data.objects.remove(c, do_unlink=True)
     corpo_malha(H, pl, v, sem=T_.por_baixo("male_elegantsuit01")); T_.traje(H, "male_elegantsuit01", v, cima=(0.01, 0.01, 0.01), baixo=(0.01, 0.01, 0.01), suja=0, amassa=0.006, solta=0.006); cinto(H, v, so, H.junta("spine05").z + 0.03, 0.040, 0.050); pe = liso("breu_pele", (0.0085, 0.0080, 0.0076), 0.40, brilho=0.42)
     for o in filhos(v):
         if o.type == "MESH": o.data.materials.clear(); o.data.materials.append(pe if o.name.startswith("corpo") else so)
@@ -157,8 +157,18 @@ def enlutada():
 def _homem_vestido(h, v, camisa, calca, sapato, cab=(0.03, 0.025, 0.02), pele=None, manga=("uarm", "larm"), careca=0.0, folga=0.02):
     """camisa e calca são só a cor do pano: a peça é a roupa de foto (trajes.py). "jaqueta" no nome = a jaqueta de brim por cima da camisa; o resto = camisa de manga comprida."""
     nome = "male_casualsuit05" if camisa.name.startswith(("jaqueta", "moletom", "capa")) else "male_casualsuit01"; cor = lambda m: tuple(m.get("cor", (0.2, 0.2, 0.2)))
-    corpo_malha(h, pele or pele_mat("pele_homem", (0.42, 0.33, 0.27), 0.15), v, sem=T_.por_baixo(nome)); olhos(h, v, 7.0); T_.traje(h, nome, v, cima=cor(camisa), baixo=cor(calca)); tenis(h, v, sapato, liso("sola_p", (0.010, 0.009, 0.008), 0.6))
+    corpo_malha(h, pele or pele_mat("pele_homem", (0.42, 0.33, 0.27), 0.15), v, sem=T_.por_baixo(nome)); olhos(h, v, 7.0); ro = T_.traje(h, nome, v, cima=cor(camisa), baixo=cor(calca)); tenis(h, v, sapato, liso("sola_p", (0.010, 0.009, 0.008), 0.6))
     if cab: cabelo_curto(h, cab, v, careca=careca)
+    return ro
+
+
+def _tira_pele(v, some):
+    """Tira da malha do corpo as faces desses pontos (a metade da frente do pé, que fica dentro do sapato: os dedos furavam a ponta)."""
+    for o in filhos(v):
+        if o.type != "MESH" or "pontos" not in o or len(o["pontos"]) != len(o.data.vertices): continue
+        q = [int(k) in some for k in o["pontos"]]
+        if not any(q): continue
+        bm = bmesh.new(); bm.from_mesh(o.data); bm.verts.ensure_lookup_table(); fs = [f for f in bm.faces if all(q[w.index] for w in f.verts)]; bmesh.ops.delete(bm, geom=fs, context="FACES_ONLY"); bm.to_mesh(o.data); bm.free(); o.data.update()
 
 
 def tenis(H, v, pr=None, so=None, pes=("L", "R")):
@@ -167,9 +177,10 @@ def tenis(H, v, pr=None, so=None, pes=("L", "R")):
     for l, s in (("L", 1), ("R", -1)):
         if l not in pes: continue
         Q = V[pe[lado * s > 0]]; a = np.array(H.junta("foot." + l)); lat = np.array(H.junta("toe1-1." + l) - H.junta("toe5-1." + l)); lat /= np.linalg.norm(lat); d = np.array(H.junta("toe3-1." + l)) - a; d -= lat * d.dot(lat); d /= np.linalg.norm(d); up = np.cross(d, lat)
-        if up.dot(np.array(H.junta("lowerleg01." + l)) - a) < 0: up = -up
+        if l == "L": up = -up                                                              # pela anatomia (o dedão fica do lado de dentro): com o pé esticado, medir pelo joelho punha a sola em cima
+        if up.dot(np.array(H.junta("lowerleg01." + l)) - a) < 0: print("TÊNIS a sola ficava virada", v.name, l, flush=True)
         ang = min(np.radians(np.linspace(-45, 45, 37)), key=lambda t: np.ptp(Q @ (up * math.cos(t) + d * math.sin(t)))); d, up = d * math.cos(ang) - up * math.sin(ang), up * math.cos(ang) + d * math.sin(ang)          # o pé é mais fino na direção que sai da sola
-        x, y, z = Q @ d, Q @ lat, Q @ up; x0, x1, z0 = x.min() - 0.014, x.max() + 0.016, z.min() - 0.012; NL, NC = 16, 22; T = np.linspace(0, 1, NL)
+        x, y, z = Q @ d, Q @ lat, Q @ up; x0, x1, z0 = x.min() - 0.014, x.max() + 0.016, z.min() - 0.012; NL, NC = 16, 22; T = np.linspace(0, 1, NL); _tira_pele(v, set(pe[lado * s > 0][x > x0 + 0.45 * (x1 - x0)].tolist()))
         faixa = [np.abs((x - x0) / (x1 - x0) - t) < 0.09 for t in T]; meio = lambda f, r: np.array([f(r[q]) if q.any() else np.nan for q in faixa]); cheio = lambda r: np.convolve(np.pad(np.interp(T, T[~np.isnan(r)], r[~np.isnan(r)]), 2, mode="edge"), np.ones(5) / 5, "valid")
         yc, yl, zt = cheio(meio(lambda r: (r.min() + r.max()) / 2, y)), cheio(meio(lambda r: np.ptp(r) / 2, y)) + 0.010, np.minimum(cheio(meio(np.max, z)) - z0 + 0.012, 0.125); ponta = np.sqrt(np.clip(1 - (2 * T - 1) ** 8, 0, 1)) * 0.94 + 0.06; rd = lambda q, e: math.copysign(abs(q) ** e, q)
         for nome, m, larg, base_, topo in (("cano", pr, 1.0, np.full(NL, 0.016), zt), ("sola", so, 1.07, np.zeros(NL), np.full(NL, 0.026))):
@@ -268,10 +279,11 @@ def vigia():
 
 def vigia_casa():
     """Final: você em casa, na cadeira de balanço, mãos nas coxas, olhando para baixo. v1 = levantou os olhos para a câmera."""
+    from gente5b import _mao
     g = vazio(nome="vigia_casa"); cz, ca, sa = pano("camiseta_v", (0.34, 0.335, 0.32), 0.3, 110, 0.2), pano("calca_v", (0.05, 0.052, 0.06), 0.3, 90, 0.2), liso("chinelo", (0.05, 0.04, 0.03), 0.7)
     for i in range(2):
         H = Corpo(HOMEM, 1.76); senta(H, 84, 80, 9); H.gira("spine05", (0, 1, 0), -4); H.gira("spine02", (0, 1, 0), 12); assento(H, 0.44)
-        for l, s in (("L", 1), ("R", -1)): q = H.joint("lowerleg01." + l); r = H.joint("root"); H.braco(l, np.array([r[0] + (q[0] - r[0]) * 0.72, q[1], q[2] + 0.085]), (-0.6, s * 0.8, -0.35)); H.dedos(l, 0.25)
+        for l, s in (("L", 1), ("R", -1)): q = H.joint("lowerleg01." + l); r = H.joint("root"); H.braco(l, r + (q - r) * 0.62 * np.array([1, 0, 1]) + np.array([0, q[1] - r[1], 0.128]), (-0.6, s * 0.8, -0.35)); _mao(H, l, (0.97, -s * 0.12, -0.10), (0.0, 0.0, -1.0), 0.20)      # a palma pousa em cima da calça
         H.gira("neck01", (0, 1, 0), 22 if i == 0 else -4); H.gira("head", (0, 1, 0), 20 if i == 0 else -16)
         if i: H.gira("head", (0, 0, 1), 34)
         v = vazio(nome=f"v{i}", pai=g); _homem_vestido(H, v, cz, ca, sa, (0.03, 0.025, 0.02), manga=("uarm",), folga=0.022)
@@ -348,9 +360,9 @@ def _alisa_beira(o, voltas=14):
     bm.to_mesh(o.data); bm.free(); return o
 
 
-def cinto(H, v, mat, z, folga=0.045, larg=0.045, objs=None):
-    """Cinto: uma volta de pé em torno do corpo. objs = as roupas por baixo dele: aí ele encosta nelas, esticado como um cinto de verdade; sem elas, é uma volta oval com essa folga."""
-    (cx, cy), (rx, ry) = contorno(H, z, 0.085 if objs else folga); A = [2 * math.pi * k / 72 for k in range(72)]
+def cinto(H, v, mat, z, folga=0.045, larg=0.045, objs=None, perto=0.085):
+    """Cinto: uma volta de pé em torno do corpo. objs = as roupas por baixo dele: aí ele encosta nelas, esticado como um cinto de verdade; sem elas, é uma volta oval com essa folga. perto = até onde procura a roupa (a manga caída ao lado não conta)."""
+    (cx, cy), (rx, ry) = contorno(H, z, perto if objs else folga); A = [2 * math.pi * k / 72 for k in range(72)]
     if objs:
         P = np.concatenate([pontos(o) for o in objs]); P = P[np.abs(P[:, 2] - z) < 0.030]; P = P[((P[:, 0] - cx) / rx) ** 2 + ((P[:, 1] - cy) / ry) ** 2 < 1][:, :2] - (cx, cy)
         anel = [(cx + math.cos(a) * r, cy + math.sin(a) * r) for a in A for r in [min(max((P @ (math.cos(b), math.sin(b))).max(), 0.05) / max(math.cos(a - b), 1e-3) for b in [a + math.radians(g) for g in range(-60, 61, 5)]) + folga]]      # o fio esticado em volta: de cada lado, a reta que mais encosta
@@ -392,7 +404,7 @@ def menino():
 
 
 # ── de dia: Dona Zefa e o espelho coberto (viram GLB) ──────────────
-CORES_ZEFA = dict(capa_cor=lambda z: 0.52 if z > 0.90 else 0.13, cores={"pele_zefa": 0.27, "lenco": 0.60, "cuia": 0.16, "sal": 0.95, "arruda": 0.10, "conta": 0.09}, pesos={"pele_zefa": 0.40, "lenco": 0.12, "arruda": 0.10})
+CORES_ZEFA = dict(capa_cor=lambda z: 0.52 if z > 0.90 else 0.070 if z > 0.872 else 0.13, cortes=(0.90, 0.872), cores={"pele_zefa": 0.27, "lenco": 0.60, "cuia": 0.16, "sal": 0.95, "arruda": 0.10, "conta": 0.09}, pesos={"pele_zefa": 0.40, "lenco": 0.12, "arruda": 0.10})
 
 
 def zefa(var=0):
@@ -475,7 +487,9 @@ def lavador(var=0, sentado=False, tampa=False):
     def rosto(u, v):                                                                  # pano esticado sobre um rosto: só o relevo do nariz e das órbitas
         a = (u - 0.5) * 2.5; b = (v - 0.5) * 2.45; x = math.sin(a) * math.cos(b) * 0.094; z = math.sin(b) * 0.150; y = -math.cos(a) * math.cos(b) * 0.112; nz = 0.017 * math.exp(-((x / 0.017) ** 2 + ((z + 0.012) / 0.035) ** 2)); ob = 0.012 * sum(math.exp(-(((x - s * 0.034) / 0.02) ** 2 + ((z - 0.026) / 0.017) ** 2)) for s in (-1, 1)); bo = 0.005 * math.exp(-((x / 0.03) ** 2 + ((z + 0.07) / 0.008) ** 2))
         return (q.x + x, q.y - 0.018 + y - nz + ob + bo, q.z - 0.012 + z)
-    grade("mascara", 40, 44, rosto, ms, g, 0.003); lu = liso("luva_l", (0.045, 0.045, 0.045), 0.7); roupa(H, "luva", ("hand",), lu, 0.006, 0, 0.1, g, None, 0)
+    grade("mascara", 40, 44, rosto, ms, g, 0.003); lu = liso("luva_l", (0.045, 0.045, 0.045), 0.7)
+    if var == 5: lv = roupa(H, "luva", ("hand",), lu, 0.0032, 0.0011, 0.022, g, None, 1); lv.modifiers["lis"].iterations = 2; _alisa_beira(lv, 40)      # colada na lente: os dedos aparecem um por um e a borracha enruga
+    else: roupa(H, "luva", ("hand",), lu, 0.006, 0, 0.1, g, None, 0)
     if not sentado: roupa(H, "bota", ("foot",), lu, 0.012, 0, 0.1, g, None, 0)
     if var == 1 and not sentado:                                                          # o saco de sal, abraçado
         m = (H.junta("wrist.L", "tail") + H.junta("wrist.R", "tail")) / 2; torno([(0.02, 0), (0.085, 0.012), (0.118, 0.07), (0.122, 0.14), (0.098, 0.215), (0.045, 0.262), (0.034, 0.285), (0.062, 0.33), (0.050, 0.345), (0.001, 0.30)], m.x, m.y - 0.045, m.z - 0.165, pano("saco", (0.46, 0.42, 0.34), 0.7, 40, 0.3), 26, g)
@@ -516,7 +530,16 @@ def _so_por_fora(t, bv, dirs):
     bmesh.ops.delete(t, geom=fora, context="FACES")
 
 
-def exporta_glb(g, arq, tris=5200, capa_cor=0.20, cores=None, pesos=None):
+def _fatia(me, alturas):
+    """Corta a malha reta nessas alturas e solta os dois lados: a cor muda de uma vez."""
+    t = bmesh.new(); t.from_mesh(me)
+    for h in alturas:
+        bmesh.ops.bisect_plane(t, geom=t.verts[:] + t.edges[:] + t.faces[:], plane_co=(0, 0, h), plane_no=(0, 0, 1), dist=1e-5)
+        bmesh.ops.split_edges(t, edges=[e for e in t.edges if all(abs(v.co.z - h) < 1e-4 for v in e.verts)])
+    n = bpy.data.meshes.new("fatia"); t.to_mesh(n); t.free(); return n
+
+
+def exporta_glb(g, arq, tris=5200, capa_cor=0.20, cores=None, pesos=None, cortes=()):
     """Malha leve com cor de vértice: R = cor do pano, G = oclusão. É o que o shader da figura lê. As peças da capa viram uma casca só."""
     from mathutils.bvhtree import BVHTree
     import casca as K
@@ -532,9 +555,10 @@ def exporta_glb(g, arq, tris=5200, capa_cor=0.20, cores=None, pesos=None):
         n0 = len(bm.faces); bm.from_mesh(m2); bm.faces.ensure_lookup_table()
         for f in bm.faces[n0:]:
             f.smooth = True
-            for l in f.loops: z = l.vert.co.z; c = cor(z) if callable(cor) else cor; l[lay] = (c * (0.72 + 0.28 * min(1, max(0, z / 0.55)) if barra else 1), 1, 0, 1)
+            c = cor(f.calc_center_median().z) if callable(cor) else cor
+            for l in f.loops: z = l.vert.co.z; l[lay] = (c * (0.72 + 0.28 * min(1, max(0, z / 0.55)) if barra else 1), 1, 0, 1)
     pano_ = [o for o in pecas if mat(o) == "capa"]; capa = 0
-    if pano_: pele, kd, nd = K.casca(pano_, tampa, [o for o in pecas if o.name.split(".")[0] in ("mascara", "luva", "bota", "pele", "lenco")], tris=int(tris)); junta(pele, capa_cor, True); capa = len(pele.vertices)
+    if pano_: pele, kd, nd = K.casca(pano_, tampa, [o for o in pecas if o.name.split(".")[0] in ("mascara", "luva", "bota", "pele", "lenco")], tris=int(tris)); pele = _fatia(pele, cortes) if cortes else pele; junta(pele, capa_cor, True); capa = len(pele.vertices)
     for o in pecas:
         n = mat(o)
         if n == "capa": continue

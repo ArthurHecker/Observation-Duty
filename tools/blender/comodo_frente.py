@@ -1,7 +1,7 @@
 """CAM 1 · Frente. Na ponta do alpendre, a 3 m, olhando para o portão: a porta da casa e o alpendre à esquerda, jardim, muro, van, o poste com a CAM 0 e a guarita no fundo."""
 from exterior import *
 from mobilia import espada_alta, some_peca, veste_cor, varal, pano_fino, pano_escrito, voa, marca, olha_camera, velas_fila
-from medo import sombra
+from medo import escurece, sombra
 from elenco import reparte
 from comum import linha_sal
 
@@ -62,15 +62,24 @@ def _portao(N, m, q=0):
 def _vulto(N, m, q=0): m.novo(figura("vulto", *((-1.54, 13.75), (-0.35, 12.7), (-0.25, 11.5))[int(q)], 0.0, (8, 12, 16)[int(q)], 0))
 
 
+RASTRO = [(-0.42, 6.62), (-0.24, 5.70), (0.46, 5.02), (1.18, 4.62), (1.98, 4.34), (2.86, 4.10), (3.62, 3.92)]          # do portão, pelas lajes e pelo gramado limpo, até embaixo da câmera
+
+
 def _pegadas(N, m, q=0):
-    """Rastro molhado de um pé só, da porta até o portão."""
-    g = vazio(nome="pegadas"); ag = liso("agua_pe", (0.010, 0.010, 0.011), 0.04, brilho=1.0); y = 0.75; k = 0; rnd = random.Random(3)
-    while y < 6.7:
-        x = -0.6 + 0.13 * math.sin(y * 2.1) + rnd.gauss(0, 0.03); z = PISO + 0.004 if y < 2.0 else (0.285 if y < 2.3 else (0.145 if y < 2.62 else 0.075)); p = vazio(x, y, z, rnd.uniform(-9, 9), "pe", g)
-        for dx, dy, rx, ry in ((0, -0.075, 0.052, 0.062), (0.012, 0.015, 0.040, 0.085), (0.0, 0.085, 0.062, 0.058)): t = torno([(1, 0), (0.93, 0.0016), (0.001, 0.002)], dx, dy, 0, ag, 18, p); t.scale = (rx, ry, 1)
-        for j in range(5): t = torno([(1, 0), (0.001, 0.0018)], -0.048 + j * 0.024, 0.156 - abs(j - 1.2) * 0.011, 0, ag, 10, p); t.scale = (0.0125, 0.017, 1)
-        t = torno([(1, 0), (0.95, 0.0010), (0.001, 0.0012)], rnd.gauss(0, 0.03), rnd.uniform(-0.05, 0.05), -0.001, ag, 20, p); t.scale = (rnd.uniform(0.10, 0.17), rnd.uniform(0.13, 0.22), 1); y += 0.36; k += 1
-    g.scale = (1, 1, 1); m.novo(g)
+    """Rastro molhado de um pé só, comprido demais, aos pulos: entra pelo portão, atravessa o gramado e vem parar debaixo da câmera. De perto dá para contar os dedos."""
+    rnd = random.Random(3); L_ = [math.dist(a, b) for a, b in zip(RASTRO, RASTRO[1:])]; tot = sum(L_); s = 0.16; pe = foto_mat("tx_pegada.png", os.path.join(TEX, "pegada.png"), None, "UV", "FLAT", 0.9, 0.45, alfa="canal")
+
+    def chao(x, y): return 0.070 if abs(x + 0.6) < 0.68 else altura(x, y) + 0.007
+
+    def deita(mt, cx, cy, larg, alt, g, sobe):
+        c, n = math.cos(g), math.sin(g); o = grade("mancha_nova", 10, 18, lambda u, v: (lambda x, y: (x, y, chao(x, y) + sobe))(cx + (u - 0.5) * larg * c - (v - 0.5) * alt * n, cy + (u - 0.5) * larg * n + (v - 0.5) * alt * c), mt); o.visible_shadow = False; m.novo(o)
+    while s < tot:
+        k, r = 0, s
+        while r > L_[k]: r -= L_[k]; k += 1
+        a, b = RASTRO[k], RASTRO[k + 1]; f = r / L_[k]; x, y = a[0] + (b[0] - a[0]) * f + rnd.gauss(0, 0.022), a[1] + (b[1] - a[1]) * f + rnd.gauss(0, 0.022); g = math.atan2(b[1] - a[1], b[0] - a[0]) - math.pi / 2 + rad(rnd.uniform(-7, 7))
+        for k in range(3): deita(pe, x, y, 0.205, 0.437, g, 0.0012 * k)                       # três camadas: a terra encharcada fica quase preta, e o desenho dos dedos não se perde no mato
+        for _ in range(4): px, py = x + rnd.gauss(0, 0.10), y + rnd.gauss(0, 0.13); t = torno([(1, 0), (0.95, 0.0010), (0.001, 0.0012)], px, py, chao(px, py) + 0.001, liso("agua_pe", (0.010, 0.010, 0.011), 0.2, brilho=0.7), 14); e = rnd.uniform(0.006, 0.017); t.scale = (e, e * rnd.uniform(0.8, 1.3), 1); t.visible_shadow = False; m.novo(t)      # pingos
+        s += 0.60
 
 
 def _janela(N, m, q=0):
@@ -230,7 +239,7 @@ def _familia(N, m, q=0):
 # ── rodada 5: ficam paradas até alguém limpar ──────────────────────
 def _comprida(N, m, q=0):
     """Do lado de fora do muro, uma mulher de quase três metros, curvada por cima da grade, olhando para a câmera."""
-    x, y, z = 1.45, 7.45, 0.12; g = figura("comprida_olha", x, y, z, olha_camera(CAM, x, y)); reparte(g); m.novo(g); clareia(m, g, CAM, 1.05, 1.9, 0.9, alvo=(x, y, 2.6))
+    x, y, z = 1.45, 7.45, 0.12; g = figura("comprida_olha", x, y, z, olha_camera(CAM, x, y)); escurece(g, 2.3, ("corpo",)); reparte(g); m.novo(g); clareia(m, g, CAM, 2.6, 1.9, 0.9, alvo=(x, y, 2.6))      # quase três vezes o normal: com o poste pelas costas, na tela do jogo ela sumia no muro
 
 
 def _encapuzados(N, m, q=0):
@@ -264,7 +273,7 @@ ANOM = {"frente_portao": _portao, "frente_vulto_rua": _vulto, "frente_pegadas": 
         "frente_porta": _abre, "frente_anao": _anao, "frente_sangue": _sangue, "frente_cruzes": _cruzes, "frente_cova": _cova, "frente_velas": _velas, "frente_pneu": _pneu, "frente_banco_alguem": _alguem_banco, "frente_escrito": _escrito, "frente_arvore": _arvore, "frente_varal": _varal, "frente_farol": _farol,
         "frente_banco_voa": _banco_voa, "frente_botas": _botas, "frente_gatos": _gatos, "frente_machado": _machado,
         "frente_comprida": _comprida, "frente_encapuzados": _encapuzados, "frente_maos_terra": _maos_terra, "frente_ladrao_morto": _ladrao_morto, "frente_varal_sumiu": _varal_sumiu, "frente_sombra": _sombra}
-QUADROS = {"frente_portao": [34, 42, 50], "frente_janela_acesa": [0, 1, 2], "frente_balanco": [-26, -18, -9, 9, 18, 26], "ela_frente": [0, 1], "frente_porta": [0.45, 1.0], "frente_anao": [0, 1, 2], "frente_banco_voa": [0, 1, 2], "frente_visita": [0, 1, 2]}
+QUADROS = {"frente_portao": [34, 42, 50], "frente_janela_acesa": [0, 1, 2], "frente_balanco": [-26, -18, -9, 9, 18, 26], "ela_frente": [0, 1], "frente_porta": [round((k + 1) / 7, 3) for k in range(7)], "frente_anao": [0, 1, 2], "frente_banco_voa": [0, 1, 2], "frente_visita": [0, 1, 2]}
 NOITES = {"frente_van_vazia": [1, 2, 3], "frente_quinto": [3], "frente_so_quinto": [3], "frente_visita": [1, 2, 3], "frente_chapeu": [3], "ela_frente": [3], "frente_familia": [3], "frente_porta": [1, 2, 3], "frente_bandidos": [1, 2, 3],
           "frente_comprida": [2, 3], "frente_encapuzados": [2, 3], "frente_maos_terra": [2, 3], "frente_ladrao_morto": [2, 3], "frente_varal_sumiu": [1, 2], "frente_sombra": [1, 2, 3]}
 PODE = [("banco_alp", "ela_sentada"), ("machado", "toco"), ("machado", "porta"), ("bandido_muro", "grade"), ("bandido_muro", "caixa"), ("agachado", "arvore"), ("agachado", "barbas"), ("balanco", "arvore"), ("arvore", "barbas")]

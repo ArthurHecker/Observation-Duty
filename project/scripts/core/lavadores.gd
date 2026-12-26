@@ -9,8 +9,9 @@ var onde := "van"                          # último cômodo em que pararam
 var destino := ""
 var t0 := 0.0
 var dur := 0.0
-var fila: Array = []                       # {comodo, tipo, t}
-var atual := {}
+const MAIS := 3.0                          # segundos a mais para cada alfinete além do primeiro no mesmo cômodo
+var fila: Array = []                       # os alfinetes que esperam: {comodo, p, t}
+var atuais: Array = []                     # os do cômodo aonde vão agora, ou em que estão
 var quantos := 4
 var trecho: Array = []                     # [{comodo, de, para, ini, fim}] do caminho em curso
 var viagem := {}                           # o que as câmeras mostram: {t0, dur, n, trecho, meia}
@@ -75,8 +76,21 @@ func _parte(s: NightSim, para: String) -> void:
 		ini += d
 
 
-func chama(s: NightSim, c: String, tipo: String) -> void:
-	fila.append({"comodo": c, "tipo": tipo, "t": s.t})
+func chama(s: NightSim, c: String, p: Vector2) -> Dictionary:
+	var ch := {"comodo": c, "p": p, "t": s.t}
+	fila.append(ch)
+	if limpando(c):                                                # já estão lá dentro: aproveitam a visita
+		dur += MAIS * _junta(c)
+	return ch
+
+
+## Os alfinetes que esperam neste cômodo entram na visita de agora. Devolve quantos eram.
+func _junta(c: String) -> int:
+	var l := fila.filter(func(q): return q.comodo == c)
+	for q in l:
+		fila.erase(q)
+	atuais.append_array(l)
+	return l.size()
 
 
 func passo(s: NightSim) -> void:
@@ -101,13 +115,14 @@ func passo(s: NightSim) -> void:
 				estado = "limpando"
 				onde = destino
 				t0 = s.t
-				dur = s.rnd.randf_range(s.cfg.trabalho[0], s.cfg.trabalho[1])
+				_junta(onde)
+				dur = s.rnd.randf_range(s.cfg.trabalho[0], s.cfg.trabalho[1]) + MAIS * (atuais.size() - 1)
 				s.avisa("lavadores_chegam", {"comodo": onde, "dur": dur})
 		"limpando":
 			if s.t >= t0 + dur:
-				var ch := atual
-				atual = {}
-				s.termina_limpeza(ch)
+				var chs := atuais
+				atuais = []
+				s.termina_limpeza(chs)
 				if not fila.is_empty():
 					_proximo(s)
 				else:
@@ -115,8 +130,9 @@ func passo(s: NightSim) -> void:
 
 
 func _proximo(s: NightSim) -> void:
-	atual = fila.pop_front()
-	_parte(s, atual.comodo)
+	atuais = [fila.pop_front()]
+	_junta(atuais[0].comodo)
+	_parte(s, atuais[0].comodo)
 
 
 func _aqui(s: NightSim) -> String:

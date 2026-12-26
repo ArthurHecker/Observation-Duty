@@ -58,7 +58,7 @@ static func peso() -> float:
 	var n := 0
 	for p in _abertas.values():
 		for t in p._tex.values() + p._base.values().map(func(b): return b.tex):
-			n += t.get_width() * t.get_height()
+			n += t.get_width() * t.get_height() * (2 if t.get_format() == Image.FORMAT_RG8 else 1)
 	return n / 1048576.0
 
 
@@ -86,6 +86,9 @@ func _imagem(i: int) -> Image:
 	f.seek(_ini + int(m.o))
 	var img := Image.new()
 	img.load_webp_from_buffer(f.get_buffer(int(m.t)))
+	if m.has("al"):                                                 # com a silhueta de quem está na cena: ela vai no segundo canal
+		img.convert(Image.FORMAT_LA8)
+		return Image.create_from_data(img.get_width(), img.get_height(), false, Image.FORMAT_RG8, img.get_data())
 	img.convert(Image.FORMAT_R8)                                   # um canal, no formato que toda placa de vídeo de celular aceita
 	return img
 
@@ -149,7 +152,7 @@ func _quadro(i: int) -> Image:
 	if not m.has("pai"):
 		return _imagem(i)
 	var pai := int(m.pai)
-	var img := (_tex[pai] as ImageTexture).get_image() if _tex.has(pai) else _imagem(pai)
+	var img := (_tex[pai] as ImageTexture).get_image() if _tex.has(pai) and not m.has("al") else _imagem(pai)
 	var p := _imagem(i)
 	var rp: Array = cab.imgs[pai].r
 	var w := p.get_width() / 2
@@ -194,7 +197,13 @@ func recorte(id: String, noite: int, q := 0) -> Dictionary:
 		return {}
 	var i: int = l[clampi(q, 0, l.size() - 1)]
 	var t := _textura(i)
-	return {"tex": t, "ret": _ret(_ret_de(i)), "esc": _v4(cab.imgs[i].e), "lim": _lim(t.get_size())}
+	return {"tex": t, "ret": _ret(_ret_de(i)), "esc": _v4(cab.imgs[i].e), "lim": _lim(t.get_size()), "gente": cab.imgs[i].get("g", {})}
+
+
+## A ficha de quem está nesta imagem (cabeça, pescoço, olhos, pés). Vazia: não há recorte dela, e ninguém sai do lugar.
+func gente(id: String, noite: int, q := 0) -> Dictionary:
+	var l := _lista(id, noite)
+	return {} if l.is_empty() else cab.imgs[l[clampi(q, 0, l.size() - 1)]].get("g", {})
 
 
 ## Esta imagem já está aberta? (as telinhas só mostram o que não custa nada)

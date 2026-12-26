@@ -8,6 +8,7 @@ uniform float grao = 0.02;
 uniform float t = 0.0;
 uniform bool camada = false;                 // recorte com transparência
 uniform float fora = 0.0;                    // 1 = quem ilumina é o poste da rua, e não a lâmpada daqui
+uniform float beira = 0.0;                   // 1 = a imagem é mais estreita que a tela: os lados somem no escuro
 
 float h21(vec2 p) { vec3 a = fract(vec3(p.xyx) * 0.1031); a += dot(a, a.yzx + 33.33); return fract((a.x + a.y) * a.z); }
 
@@ -20,6 +21,7 @@ void fragment() {
 	float r = dot(q * vec2(0.8, 0.9), q);
 	c *= mix(0.07, 1.0, rua);
 	c *= 1.0 - 0.30 * smoothstep(0.4, 1.7, r);
+	c *= mix(1.0, smoothstep(0.0, 0.05, min(UV.x, 1.0 - UV.x)), beira);
 	c += (h21(floor(SCREEN_UV * vec2(960.0, 540.0)) + mod(floor(t * 14.0), 1021.0) * vec2(1.7, 3.1)) - 0.5) * grao * 2.0;
 	COLOR = vec4(c, camada ? a.a * COLOR.a : 1.0);
 }

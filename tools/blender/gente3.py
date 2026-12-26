@@ -129,7 +129,7 @@ def onze():
     tubo([(x, y - 0.065, z - 0.060), (x, y - 0.055, z - 0.012), (x, y, z + 0.004), (x, y + 0.055, z - 0.012), (x, y + 0.065, z - 0.060)], 0.0085, co, v); [caixa(0.120, 0.022, 0.030, x, y + k * 0.115, z - 0.098, fe, 0.003, pai=v) for k in (-1, 1)]; [caixa(0.118, 0.026, 0.248, x, y + k * 0.115, z - 0.3015, liso("tira_o", (0.035, 0.026, 0.018), 0.5), 0.004, pai=v) for k in (-1, 1)]; return g
 
 
-def avental(H, v, mat, alto, baixo, meia=0.215, folga=0.026):
+def avental(H, v, mat, alto, baixo, meia=0.215, folga=0.026, objs=None):
     """Avental de pano solto: esticado entre o peito e a barriga, e dali para baixo cai reto, sem entrar no meio das pernas."""
     c = _cats(); ix = np.array([i for i in c if c[i] in ("torso", "hips", "uleg", "lleg")]); V = (R_BASE @ H.skin().T).T[ix]; q = H.junta("root"); NX, NZ = 27, 34; X = np.linspace(-1, 1, NX); Z = np.linspace(alto, baixo, NZ); D = np.zeros((NZ, NX)); W = np.zeros(NZ)
     for i, z in enumerate(Z):
@@ -147,13 +147,13 @@ def avental(H, v, mat, alto, baixo, meia=0.215, folga=0.026):
         for i in range(b + 1, NZ): D[i, j] = min(D[i, j], D[i - 1, j] + 0.0012)
     vs = [(q.x + X[j] * W[i], D[i, j] - folga + 0.045 * abs(X[j]) ** 3 + 0.011 * max(0, i / (NZ - 1) - 0.35) * math.sin(X[j] * 9 + 0.8 * math.sin(i * 0.15)), Z[i]) for i in range(NZ) for j in range(NX)]
     veste(malha("avental", vs, [(i * NX + j, (i + 1) * NX + j, (i + 1) * NX + j + 1, i * NX + j + 1) for i in range(NZ - 1) for j in range(NX - 1)], mat, True, v), mat, 0.004, 1, v)
-    cinto(H, v, mat, alto - 0.012, folga - 0.004, 0.030)
+    cinto(H, v, mat, alto - 0.012, 0.003, 0.030, objs, 0.042)
 
 
 def padeiro():
     """Tião, o padeiro: boné, camisa clara e avental da cintura para baixo, com a cesta de pão coberta pendurada no braço."""
     g = vazio(nome="padeiro"); H = Corpo(dict(age=52, male=1.0, muscle=0.45, weight=0.72, height=0.45), 1.70); junta_pes(H, 0.22); bracos_baixos(H, 0.12, 0.03, 0.96); S = H.joint("upperarm01.L"); H.braco("L", S + np.array([0.30, 0.06, -0.24]), (-0.7, 0.8, -0.5)); H.dedos("L", 0.8); H.assenta(); v = vazio(nome="v0", pai=g)
-    _homem_vestido(H, v, pano("camisa_p", (0.60, 0.59, 0.56), 0.3, 120, 0.25), pano("calca_p", (0.10, 0.10, 0.11), 0.3, 90, 0.2), liso("sapato", (0.012, 0.011, 0.01), 0.3, brilho=0.6), (0.20, 0.19, 0.18), folga=0.026); avental(H, v, pano("avental_p", (0.78, 0.77, 0.73), 0.3, 90, 0.35), H.junta("spine05").z + 0.045, H.junta("lowerleg01.L").z + 0.04)
+    ro = _homem_vestido(H, v, pano("camisa_p", (0.60, 0.59, 0.56), 0.3, 120, 0.25), pano("calca_p", (0.10, 0.10, 0.11), 0.3, 90, 0.2), liso("sapato", (0.012, 0.011, 0.01), 0.3, brilho=0.6), (0.20, 0.19, 0.18), folga=0.026); avental(H, v, pano("avental_p", (0.78, 0.77, 0.73), 0.3, 90, 0.35), H.junta("spine05").z + 0.045, H.junta("lowerleg01.L").z + 0.04, objs=ro)
     q = _topo(H); bo = liso("bone", (0.055, 0.055, 0.06), 0.8); torno([(0.100, 0.0), (0.104, 0.03), (0.092, 0.070), (0.050, 0.092), (0.001, 0.097)], q.x, q.y + 0.008, q.z - 0.070, bo, 28, v).scale = (0.92, 1.12, 1); caixa(0.15, 0.10, 0.010, q.x, q.y - 0.150, q.z - 0.066, bo, 0.004, pai=v)
     e, w = H.junta("lowerarm01.L"), H.junta("wrist.L"); c = e * 0.40 + w * 0.60; x, y, z = c.x + 0.035, c.y, c.z - 0.335; m = modelo("wicker_basket_01", x, y, z, 90, larg=0.40, pai=v); bpy.context.view_layer.update(); topo = max(p.z for o in filhos(m) if o.type == "MESH" for p in [o.matrix_world @ Vector(b) for b in o.bound_box]) if m else z + 0.16
     t = torno([(0.001, 0.052), (0.07, 0.048), (0.125, 0.030), (0.160, 0.006), (0.176, -0.022)], x, y, topo - 0.004, pano("pano_pao", (0.80, 0.79, 0.76), 0.4, 80, 0.2), 30, v); t.scale = (0.80, 1.10, 1); vi = liso("alca_c", (0.16, 0.10, 0.055), 0.6)
@@ -228,12 +228,12 @@ def _olhos_ocos(H, v, brilho=0.0):
 
 
 def grita():
-    """Uma mulher parada, de camisola, com o queixo caído até o peito e dois buracos no lugar dos olhos. v1: mais perto do chão, de joelhos."""
+    """Uma mulher parada, de camisola, com o queixo caído até o peito e dois buracos no lugar dos olhos. A cabeça vem levantada para a câmera, que fica no alto, e o cabelo escorre para trás: o rosto aparece inteiro."""
     g = vazio(nome="grita"); H = Corpo(dict(age=60, male=0.0, muscle=0.05, weight=0.05, height=0.6), 1.74); _alonga_ela(H); junta_pes(H); H.gira("spine02", (0, 1, 0), 6)
     for l, s in (("L", 1), ("R", -1)): S = H.joint("upperarm01." + l); T = _braco_len(H, l); H.braco(l, S + np.array([0.06, s * 0.13, -0.985 * T]), (-1.0, 0.25, 0)); H.dedos(l, 0.15)
-    H.assenta(); c = corpo_malha(H, pele_mat("pele_cal", (0.68, 0.65, 0.61), 0.6)); cam = _camisola(H, 0.10, 0.42, 0.8, 30, c, massa=0.2); veste(cam, camisola_mat(), 0.004, 1, g); bpy.data.objects.remove(c, do_unlink=True)
-    H.gira("neck01", (0, 1, 0), 8); H.gira("head", (1, 0, 0), 9); H.gira("head", (0, 1, 0), -10); _grito(H, 32, 1.45); arregala(H, 1.2); v = vazio(nome="v0", pai=g); corpo_malha(H, pele_mat("pele_cal", (0.68, 0.65, 0.61), 0.6), v); _olhos_ocos(H, v)
-    omb = [tuple(H.junta("upperarm01." + l)) for l in LADOS]; cabelo(H, cabelo_mat("grisalho", (0.17, 0.165, 0.155)), 900, (0.40, 0.62), 0.0042, 24, False, 5, v, [(omb[0], 0.08), (omb[1], 0.08)], queda=0.95, volume_=0.008); return g
+    H.assenta(); c = corpo_malha(H, pele_mat("pele_cal", (0.68, 0.65, 0.61), 0.6)); cam = _camisola(H, 0.10, 0.92, 0.95, 36, c, massa=0.2); _gola(cam, H); veste(cam, camisola_mat(), 0.003, 1, g); bpy.data.objects.remove(c, do_unlink=True)
+    H.gira("neck01", (0, 1, 0), -5); H.gira("neck02", (0, 1, 0), -9); H.gira("head", (1, 0, 0), 11); H.gira("head", (0, 1, 0), -25); _grito(H, 34, 1.5); arregala(H, 1.2); v = vazio(nome="v0", pai=g); corpo_malha(H, pele_mat("pele_cal", (0.68, 0.65, 0.61), 0.6), v); _olhos_ocos(H, v)
+    omb = [tuple(H.junta("upperarm01." + l)) for l in LADOS]; cabelo(H, cabelo_mat("grisalho", (0.17, 0.165, 0.155)), 1100, (0.50, 0.80), 0.0042, 26, False, 5, v, [(omb[0], 0.08), (omb[1], 0.08)], queda=0.95, volume_=0.010); return g
 
 
 def ela_olha():
@@ -441,10 +441,18 @@ def ponte():
     H.gira("neck01", (0, 1, 0), -14); H.gira("head", (0, 1, 0), -20); H.gira("root", (0, 0, 1), 180); H.assenta(); _centra(H)
     for l in LADOS:                                                                    # as mãos chapadas no piso, adiante da cabeça
         S = H.joint("upperarm01." + l); s = math.copysign(1, S[1]); T = _braco_len(H, l) * 0.97; alto_ = S[2] - 0.05; H.braco(l, np.array([S[0] + math.sqrt(max(0.02, T * T - alto_ ** 2 - 0.0144)), S[1] + s * 0.12, 0.05]), (-0.2, s * 0.9, 0.5)); w = "wrist." + l; H.rotate(w, MH._between(H.joint("finger3-1." + l) - H.joint(w), (1.0, s * 0.25, -0.10))); n = H._palm(l); H.rotate(w, MH._rot((1, 0, 0), math.atan2(-n[1], -n[2]) if abs(n[2]) + abs(n[1]) > 1e-6 else 0)); H.dedos(l, 0.05)
-    v = vazio(nome="v0", pai=g); c = corpo_malha(H, pele_mat()); r = _camisola_pose(H, c, 0.80, 1.30); bpy.data.objects.remove(c, do_unlink=True); veste(r, camisola_mat("trapo_m", (0.70, 0.67, 0.60), 0.7), 0.003, 1, v); corpo_malha(H, pele_mat(), v, sem=_sob_pano(H, 0.26)); olhos(H, v, 9.0); cabelo(H, cabelo_mat("grisalho", (0.17, 0.165, 0.155)), 1200, (0.35, 0.60), 0.0042, 24, False, 5, v, (), queda=0.95, volume_=0.010); _deita_cabelo(v, 0.0); return g
+    v = vazio(nome="v0", pai=g); c = _molde_liso(corpo_malha(H, pele_mat()), H); r = _camisola_pose(H, c, 1.04, 1.45, folga=0.066, quadros=44, massa=0.30, dobra=0.35, listra=0.042); bpy.data.objects.remove(c, do_unlink=True); veste(r, _pano_listrado("camisola_l", (0.58, 0.55, 0.49), (0.19, 0.18, 0.17)), 0.003, 1, v); corpo_malha(H, pele_mat(), v, sem=_sob_pano(H, 0.38)); olhos(H, v, 9.0); cabelo(H, cabelo_mat("grisalho", (0.17, 0.165, 0.155)), 1200, (0.35, 0.60), 0.0042, 24, False, 5, v, (), queda=0.95, volume_=0.010); _deita_cabelo(v, 0.0); return g
 
 
 # ── roupa larga: pano que cai de verdade ───────────────────────────
+def _molde_liso(c, H, voltas=90):
+    """O corpo em que o pano cai, sem o relevo do peito: com a barriga para cima, a camisola marcava tudo e parecia pele."""
+    us = sorted({i for f in MH.base()["f"]["body"] for i in f}); ca = _cats(); V0 = np.asarray(H.V0); z0, z1 = (float(H.J[H.bones[b]["head"]][2]) for b in ("spine04", "neck01")); bm = bmesh.new(); bm.from_mesh(c.data); bm.verts.ensure_lookup_table()
+    vs = [w for w in bm.verts if ca.get(us[w.index]) == "torso" and V0[us[w.index]][0] > 0.015 and z0 < V0[us[w.index]][2] < z1 - 0.05]
+    for _ in range(voltas): bmesh.ops.smooth_vert(bm, verts=vs, factor=0.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+    bm.to_mesh(c.data); bm.free(); return c
+
+
 def _sob_pano(H, perna=0.0, manga=1.0):
     """Os pontos do corpo que a roupa larga cobre: não se desenham, e nada fura o pano. perna = quanto da coxa, acima do joelho, fica de fora (short). manga = até onde do braço a manga vai (1 = cotovelo)."""
     c = _cats(); z = float(H.J[H.bones["neck01"]["head"]][2]) - 0.085; j = float(H.J[H.bones["lowerleg01.L"]["head"]][2]) + perna; o, e = (np.abs(np.array(H.J[H.bones[b + ".L"]["head"]], float)[1]) for b in ("upperarm01", "lowerarm01"))
@@ -498,7 +506,7 @@ def _larga(H, v, mat_blusa, mat_calca, ate="tornozelo", listra=0.0, **k):
     c = corpo_malha(H, pele_mat()); ca = _calca_larga(H, c, ate, listra=listra); bl = _blusa_larga(H, c, ca, listra=listra, **k); ca.modifiers.remove(ca.modifiers["col"]); bpy.data.objects.remove(c, do_unlink=True); ca.name, bl.name = "calca_larga", "blusa_larga"; return veste(bl, mat_blusa, 0.003, 1, v), veste(ca, mat_calca, 0.003, 1, v)
 
 
-def _camisola_pose(H, c, saia=0.86, mangas=1.35, folga=0.030, quadros=28, massa=0.22, preso=None, voxel=0.0125, fim=None, punhos=False):
+def _camisola_pose(H, c, saia=0.86, mangas=1.35, folga=0.030, quadros=28, massa=0.22, preso=None, voxel=0.0125, fim=None, punhos=False, dobra=0.06, listra=0.0):
     """A camisola em qualquer pose (arqueada no chão, no teto, de cabeça para baixo): o tronco nasce em volta da coluna e a saia em volta das duas coxas; dali o pano cai de verdade. Vale para o corpo com a esquerda em ±X.
     saia = até onde da coxa a barra vai (0 = sem saia); preso(p) = o que segura o pano (sem ele, a gola); fim(p) = o que se corta depois de cair; punhos = a barra e os punhos também seguram, do lado de cima (para quem está no teto)."""
     V = (R_BASE @ H.skin().T).T; ca = _cats(); X = np.array([1.0, 0, 0]); j = lambda n: np.array(H.junta(n), float); m2 = lambda n: (j(n + ".L") + j(n + ".R")) / 2; un = lambda a: a / np.linalg.norm(a)
@@ -522,7 +530,14 @@ def _camisola_pose(H, c, saia=0.86, mangas=1.35, folga=0.030, quadros=28, massa=
             dd = Vector(dd).normalized(); e = p - Vector(q); a = e.dot(dd); e = e - dd * a
             if -0.07 < a < 0.03 and e.length < (0.42 if saia and k == fins[-1][0] else 0.13): w = max(w, max(0.0, min(1.0, 0.5 + e.z / 0.05)) * min(1.0, (a + 0.07) / 0.035))
         return w
-    simula(o, [c], quadros, preso or (rede if punhos else gola), massa=massa, tensao=13, dobra=0.06, folga=0.007)
+    if listra:                                                                         # listras ao comprido, guardadas no pano antes de ele cair (as mesmas três contas de _listras)
+        P = np.array([tuple(w.co) for w in o.data.vertices]); f = 2 * math.pi * P[:, 0] / (listra * 40); A = np.stack([np.cos(f), np.sin(f), np.full(len(P), 40.0)], 1)
+        for l in LADOS:
+            a, b, w = (j(q + "." + l) for q in ("upperarm01", "lowerarm01", "wrist"))
+            for p, q, m0 in ((a, b, 0.10), (b, w, 0.0)):
+                dd = un(q - p); u = un(X - dd * (X @ dd)); m = np.cross(dd, u); e = P - p; t = e @ dd; e = e - np.outer(t, dd); k = np.maximum(np.linalg.norm(e, axis=1), 1e-6); s = (t > m0) & (k < 0.115); A[s] = np.stack([e @ u / k, e @ m / k, np.full(len(P), 2.0 * round(math.pi * 0.074 / listra))], 1)[s]
+        o.data.attributes.new("listra", "FLOAT_VECTOR", "POINT").data.foreach_set("vector", A.astype(np.float32).ravel())
+    simula(o, [c], quadros, preso or (rede if punhos else gola), massa=massa, tensao=13, dobra=dobra, folga=0.007)
     if fim: recorta(o, lambda p, m: fim(p))
     return o
 

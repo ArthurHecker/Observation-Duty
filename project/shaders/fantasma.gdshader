@@ -16,6 +16,8 @@ uniform float desfaz = 0.30;                     // 0 = inteira; 1 = só fumaça
 uniform float halo = 0.18;
 uniform float grao = 0.0;
 uniform vec4 tom = vec4(0.90, 0.96, 1.0, 1.0);   // a cor da luz dela; w = quanto de cor (0 = cinza)
+uniform vec4 pesc = vec4(0.5, 0.17, 0.16, 0.0);  // o pescoço na figura: x, y, comprimento até o meio da cabeça; e quanto ele entortou (radianos)
+uniform float asp = 2.0;                         // altura ÷ largura da figura na tela
 
 float h21(vec2 p) { vec3 a = fract(vec3(p.xyx) * 0.1031); a += dot(a, a.yzx + 33.33); return fract((a.x + a.y) * a.z); }
 
@@ -31,7 +33,13 @@ void fragment() {
 	float n2 = ruido(p * 2.6 + vec2(t * 0.17, t * 0.42) + 7.0);
 	float barra = smoothstep(0.12, 0.95, UV.y);                       // a cabeça quase não mexe; a barra do véu flutua
 	vec2 d = vec2((n1 - 0.5) * 0.070 + (n2 - 0.5) * 0.024, (n2 - 0.5) * 0.020) * ondula * (0.10 + 0.90 * barra);
-	vec2 q = clamp(vec2(mix(UV.x, 1.0 - UV.x, espelho), UV.y) + d, vec2(0.002), vec2(0.998));
+	vec2 u = vec2(mix(UV.x, 1.0 - UV.x, espelho), UV.y);
+	if (abs(pesc.w) > 0.001) {                                        // percebeu você: a cabeça entorta em volta do pescoço
+		vec2 c = (u - pesc.xy) * vec2(1.0 / asp, 1.0) / max(pesc.z, 0.01);
+		float g = -pesc.w * smoothstep(-0.15, 0.85, dot(c, vec2(sin(pesc.w * 0.5), -cos(pesc.w * 0.5)))) * (1.0 - smoothstep(2.0, 3.0, length(c)));
+		u = pesc.xy + vec2(c.x * cos(g) - c.y * sin(g), c.x * sin(g) + c.y * cos(g)) * pesc.z * vec2(asp, 1.0);
+	}
+	vec2 q = clamp(u + d, vec2(0.002), vec2(0.998));
 	vec4 c = texture(TEXTURE, q);
 	float some = smoothstep(desfaz - 0.32, desfaz + 0.30, c.a * 0.80 + (n2 - 0.35) * 0.55 * (0.35 + 0.65 * barra) + 0.12 * (1.0 - barra));
 	float m = texture(mascara, mix(onde.xy, onde.zw, UV)).r;

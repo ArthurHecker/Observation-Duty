@@ -3,8 +3,9 @@ extends RefCounted
 ## Uma noite inteira, sem tela: passo fixo de 0,1 s, gerador com semente, recebe comandos e devolve eventos.
 ## A mesma semente com os mesmos comandos dá exatamente a mesma noite.
 
-const CALCADA := ["rua", "muro", "portao"]              # perto do interfone: onde a CAM 1 mostra quem está tocando
+const VISITA := "porta_gua"                              # o lugar da CAM 0 em que fica quem toca o interfone
 const DT := 0.1
+const FORA := "cam_fora"                                 # a câmera que sai do ar e não volta sozinha
 var db: Dados
 var noite := 1
 var cfg := {}
@@ -17,7 +18,6 @@ var mexeu := 0.0                           # a última vez que a casa fez alguma
 var acabou := ""                           # "" | sol | contaminado | transferencia | lavado | olhos
 var cameras: Array = []
 var ferramentas: Array = []
-var tipos: Array = []
 var camera := "vo"
 var lado := "monitor"                      # monitor | mesa | janela
 var t_cam := 0.0
@@ -31,10 +31,11 @@ var director := Director.new()
 var guarita := Guarita.new()
 var roteiro := Roteiro.new()
 var ela := Ela.new()
+var encara := Encara.new()
 var sem_ajuste := false
 var pesadelo := false
 var tutorial := 0                          # 0 = não; 1 a 4 = passo
-var ja: Array = []                         # acontecimentos que este jogador já viveu em outras partidas (só os que ensinam, as conversas e as cenas da história)
+var colhidas: Array = []                   # as evidências que este jogador já tem, de outras partidas
 var bloqueio := 0.0
 var erros := 0
 var erros_t: Array = []
@@ -43,15 +44,13 @@ var resolvidas := 0
 var total := 0
 var policia_em := INF
 var policia_de := ""
-var policia_tarde := false                  # na hora da ligação a casa já tinha pegado quem entrou
-var policia_viu := false                    # na hora da ligação havia mesmo alguma coisa à vista, mesmo sem ser aparição
 var evidencias: Array = []                 # registradas nesta noite
 var arquivo: Array = []                    # páginas de gente (Seu Nelson)
 var limpas: Array = []                     # ids já limpos (fichas do Arquivo)
 var quebrou: Array = []                    # regras quebradas
-var laudos: Array = []                     # {hora, comodo, linha, era: o tipo certo, quando você disse um vizinho}
-var vizinhas := 0                          # resolvidas com o tipo vizinho: valem um pouco menos
-var _depois := {}                          # tipos que só entram no painel mais tarde: tipo → segundo
+var laudos: Array = []                     # {hora, comodo, linha}
+var causa := ""                            # de que você morreu: "" (ela entrou) | encarou
+var quem_matou := ""                       # a aparição que você encarou demais
 var tem_doze := false                      # as 12 evidências
 var quinto := false
 var _n := 0
@@ -66,9 +65,6 @@ func inicia(dados: Dados, n: int, sem: int, op := {}) -> NightSim:
 	cfg = db.da_noite(n)
 	cameras = cfg.cameras.duplicate()
 	ferramentas = cfg.ferramentas.duplicate()
-	tipos = cfg.tipos.duplicate()
-	for k in cfg.get("tipos_depois", {}):
-		_depois[k] = hora_s(cfg.tipos_depois[k])
 	dura = 6.0 * float(cfg.segundos_por_hora)
 	tem_doze = op.get("doze", false)
 	pesadelo = op.get("pesadelo", false)
@@ -81,9 +77,10 @@ func inicia(dados: Dados, n: int, sem: int, op := {}) -> NightSim:
 		cfg.cerco = cfg.cerco.merged({"vidro_seg": float(cfg.cerco.vidro_seg) + folga}, true)
 	if op.get("tutorial", false):
 		tutorial = 1
-	ja = op.get("ja", [])
+	colhidas = op.get("evid", [])
 	cerco.inicia(self)
-	director.inicia(self, op.get("recentes", []))
+	encara.inicia(self)
+	director.inicia(self, op.get("pesos", {}))
 	roteiro.inicia(self)
 	if noite == 3:
 		dura = hora_s("05:59") + float(cfg.minuto_final)
@@ -132,8 +129,6 @@ func tick() -> void:
 			avisa("fant_acabou")
 	else:
 		bateria = minf(1.0, bateria + DT / float(cfg.fant_recarga))
-	if not _depois.is_empty():
-		_tipos_novos()
 	_tutorial()
 	roteiro.passo(self, DT)
 	guarita.passo(self, DT)
@@ -143,6 +138,12 @@ func tick() -> void:
 	if t >= policia_em:
 		_policia()
 	cerco.anda(self, DT)
+	encara.passo(self, DT)
+	if acabou != "":
+		return
+	for a in ativas:
+		if vendo(a.comodo) or a.def.get("viz", []).any(func(v): return vendo(v[0])):      # a porta também se vê do cômodo vizinho
+			a.olhada += DT                                             # há coisa que só acontece com alguém olhando
 	for a in ativas.duplicate():
 		if t >= a.fim and not a_vista(a.def, a.comodo):            # nem o que é só da sua cabeça some na sua frente
 			ativas.erase(a)
@@ -151,18 +152,6 @@ func tick() -> void:
 		_fim("contaminado")
 	elif t >= dura:
 		_fim("transferencia" if noite == 3 else "sol")
-
-
-## Na primeira noite o painel começa só com o que tem explicação: o resto entra com a hora.
-func _tipos_novos() -> void:
-	var novos := _depois.keys().filter(func(k): return t >= _depois[k])
-	if novos.is_empty():
-		return
-	for k in novos:
-		_depois.erase(k)
-		if not tipos.has(k):
-			tipos.append(k)
-	avisa("tipos", {"novos": novos})
 
 
 func _fim(como: String) -> void:
@@ -202,24 +191,32 @@ func forcas(q: float) -> Array:
 	return _pela_hora(cfg.forca, q)
 
 
-## Esta coisa já pode acontecer? O tipo dela está no painel e a força dela já entrou.
+## Quantas coisas erradas podem estar na casa ao mesmo tempo, e em cada cômodo, a esta hora.
+func max_ativas() -> int:
+	return int(_pela_hora(cfg.max_ativas, t)[0])
+
+
+func por_comodo() -> int:
+	return int(_pela_hora(cfg.por_comodo, t)[0])
+
+
+## Esta coisa já pode acontecer? A força dela já entrou.
 func cabe(d: Dictionary) -> bool:
-	return tipos.has(d.tipo) and float(forcas(t)[int(d.forca) - 1]) > 0.0
+	return float(forcas(t)[int(d.forca) - 1]) > 0.0
 
 
 ## A partir de que segundo ela pode acontecer nesta noite.
 func desde(d: Dictionary) -> float:
-	var q: float = hora_s(cfg.get("tipos_depois", {}).get(d.tipo, "00:00"))
 	for l in cfg.forca:
 		if float(l[int(d.forca)]) > 0.0:
-			return maxf(q, hora_s(l[0]))
+			return hora_s(l[0])
 	return INF
 
 
 # ── consultas ──
 ## O cômodo está na sua frente agora? Conta também enquanto a tela escurece ou o chiado ainda sobe: nada pode surgir nem sumir à vista.
 func vendo(c: String) -> bool:
-	return lado == "monitor" and camera == c and not lavadores.limpando(c) and not guarita.queda and roteiro.aparece(t)
+	return lado == "monitor" and camera == c and not lavadores.limpando(c) and not guarita.queda and roteiro.aparece(t) and not fora_do_ar(c)
 
 
 ## Alguma câmera que mostra isto está na sua frente? (uma porta aparece nos dois cômodos)
@@ -228,7 +225,18 @@ func a_vista(d: Dictionary, c: String) -> bool:
 
 
 func sinal(c: String) -> bool:
-	return not lavadores.limpando(c) and not guarita.queda and roteiro.volta_luz < 0.0 and t >= roteiro.chuvisco_ate
+	return not lavadores.limpando(c) and not guarita.queda and roteiro.volta_luz < 0.0 and t >= roteiro.chuvisco_ate and not fora_do_ar(c)
+
+
+## Esta câmera morreu, e fica assim até alguém reportar.
+func fora_do_ar(c: String) -> bool:
+	return ativas.any(func(a): return a.id == FORA and a.comodo == c)
+
+
+## Tira uma câmera do ar. "quebrou": foi alguém lá dentro que a arrebentou.
+func apaga_camera(c: String, quebrou := false) -> void:
+	if c != "guarita" and cameras.has(c) and not fora_do_ar(c) and db.por_id.has(FORA):
+		nasce(db.por_id[FORA], c, {"quebrou": quebrou, "ao_vivo": lado == "monitor" and camera == c})
 
 
 func na_sala(c: String) -> Array:
@@ -250,17 +258,12 @@ func ocupado(c: String, lugar: String) -> bool:
 		var v := Portas.lado(a.def, c)                              # a porta deste cômodo, mexida pelo vizinho
 		if not v.is_empty() and (v[1].has(lugar) or lugar.begins_with("tudo_")):
 			return true
-	return c == "frente" and CALCADA.has(lugar) and na_calcada()
+	return c == "guarita" and lugar == VISITA and not guarita.visita.is_empty()
 
 
-## Tem gente tocando o interfone, e a CAM 1 mostra quem é.
-func na_calcada() -> bool:
-	return not guarita.visita.is_empty() and db.visitantes[guarita.visita.id].gente
-
-
-## O que está no muro ou no portão ficaria embaixo de quem toca o interfone.
-func calcada() -> Array:
-	return ativas.filter(func(a): return a.comodo == "frente" and a.def.lugar.any(func(l): return CALCADA.has(l)))
+## O que está na porta da guarita, bem onde fica quem toca o interfone.
+func na_porta() -> Array:
+	return ativas.filter(func(a): return a.comodo == "guarita" and a.def.lugar.has(VISITA))
 
 
 ## Duas coisas que não cabem juntas no mesmo cômodo: usam o mesmo lugar, ou uma delas toma o cômodo inteiro. Os lugares "#" dizem só que as
@@ -278,7 +281,7 @@ func nasce(d: Dictionary, c: String, op := {}) -> Dictionary:
 	_n += 1
 	var falsa: bool = op.get("falsa", false)
 	var a := {"n": _n, "id": d.id, "def": d, "comodo": c, "tipo": d.tipo, "grav": d.grav, "nasceu": t, "fim": op.get("fim", INF), "falsa": falsa,
-		"conta": not falsa, "evidencia": d.get("evidencia", ""), "passo": 0, "visitas": 0, "ao_vivo": op.get("ao_vivo", not falsa and vendo(c)), "quantos": op.get("quantos", 0), "sem": rnd.randi() % 1000, "vista": -1.0}
+		"conta": not falsa, "evidencia": d.get("evidencia", ""), "passo": 0, "visitas": 0, "ao_vivo": op.get("ao_vivo", not falsa and vendo(c)), "quantos": op.get("quantos", 0), "sem": rnd.randi() % 1000, "vista": -1.0, "olhada": 0.0, "quebrou": op.get("quebrou", false)}
 	ativas.append(a)
 	if not falsa:
 		director.usadas[d.id] = true
@@ -384,45 +387,56 @@ func liga(f: String, on: bool) -> bool:
 	return true
 
 
-## Pode mandar? "" = pode; senão, o motivo.
-func impede(tipo: String, c: String) -> String:
-	if c == "guarita":                                              # às 05:59 a Central aceita sempre, mesmo ocupada ou com a fila cheia
-		return "" if t_escolha < INF and camera == "guarita" and tipo == "presenca" else "guarita"
+## Pode mandar? "" = pode; senão, o motivo. "p" é onde o alfinete caiu na imagem, de 0 a 1.
+func impede(c: String, p := Vector2(0.5, 0.5)) -> String:
+	if c == "guarita" and t_escolha < INF:                         # às 05:59 a Central aceita sempre, mesmo ocupada ou com a fila cheia
+		return ""
+	if not cameras.has(c):
+		return "ocupada"
 	if bloqueio > 0.0:
 		return "ocupada"
-	if tipo == "invasor":
-		return "policia" if policia_em < INF else ""
 	if lavadores.fila.size() >= int(cfg.fila_max):
 		return "fila"
-	for q in lavadores.fila + ([lavadores.atual] if not lavadores.atual.is_empty() else []):
-		if q.comodo == c and q.tipo == tipo:
+	for q in lavadores.fila + lavadores.atuais:
+		if q.comodo == c and Vector2(q.p.x - p.x, (q.p.y - p.y) * Mira.ASP).length() < Mira.RAIO:
 			return "repetido"
+	if policia_em < INF and Mira.em(self, c, p).gente:
+		return "policia"
 	return ""
 
 
-func reportar(tipo: String, c: String) -> String:
-	var m := impede(tipo, c)
+## Apontar um lugar da imagem: a equipe vai ver o que há ali. Num ladrão, quem vem é a polícia; se havia mais alguma coisa no mesmo lugar, vêm os dois.
+func reportar(c: String, p := Vector2(0.5, 0.5)) -> String:
+	var m := impede(c, p)
 	if m != "":
-		avisa("recusado", {"motivo": m})
+		avisa("recusado", {"motivo": m, "comodo": c, "p": p})
 		return m
 	chamados += 1
-	if c == "guarita":
+	if c == "guarita" and t_escolha < INF:                         # você aponta para você mesmo
 		_fim("lavado")
 		return ""
-	if tipo == "invasor":
+	var toca := Mira.em(self, c, p)
+	if toca.gente:
 		policia_em = t + 30.0
 		policia_de = c
-		policia_viu = _se_ve(c) or (ela.fora_do_quarto() and ela.comodo == c)
-		policia_tarde = roteiro.band.get("fase", "") == "casa" and (c == "corredor" or roteiro.band.salas.has(c))
-		avisa("policia_chamada", {"comodo": c})
-		return ""
-	lavadores.chama(self, c, tipo)
-	lavadores.fila[-1]["viu"] = _se_ve(c)
-	lavadores.fila[-1]["gente"] = _aqui(c).any(func(a): return a.tipo == "invasor")      # os dois homens mudam de cômodo enquanto a equipe não chega
-	lavadores.fila[-1]["porta"] = not Portas.daqui(self, c, tipo).is_empty()      # era por uma porta: quando chegarem, um chamado do outro lado pode já ter resolvido
-	lavadores.fila[-1]["equipe"] = Portas.VALE.has(tipo) and Portas.da_equipe(self).has(c)      # e esta quem abriu foram eles
-	avisa("chamado", {"comodo": c, "tipo": tipo})
+		avisa("policia_chamada", {"comodo": c, "p": p})
+		if toca.n.is_empty() and not toca.ela:
+			return ""
+	var ch := lavadores.chama(self, c, p)
+	ch["n"] = toca.n                                               # o que o alfinete tocou na hora: se mudar de lugar até a equipe chegar, vale do mesmo jeito
+	ch["ela"] = toca.ela
+	ch["visita"] = toca.visita
+	ch["viu"] = _se_ve(c)
+	ch["gente"] = Ladroes.aqui(self, c)      # os dois homens mudam de cômodo enquanto a equipe não chega
+	ch["porta"] = toca.porta                                       # era por uma porta: quando chegarem, um chamado do outro lado pode já ter resolvido
+	ch["equipe"] = _porta_da_equipe(c, p)                          # e esta quem abriu foram eles
+	avisa("chamado", {"comodo": c, "p": p})
 	return ""
+
+
+## O alfinete caiu numa porta que a própria equipe segura agora?
+func _porta_da_equipe(c: String, p: Vector2) -> bool:
+	return Portas.da_equipe(self).get(c, {}).keys().any(func(img): return not Mira.onde(db, c, img, noite).is_empty() and Mira.toca(db, c, img, noite, p))
 
 
 ## O que há de verdade à vista neste cômodo: o que é dele e o que o vizinho fez numa porta que aparece aqui.
@@ -430,11 +444,13 @@ func _aqui(c: String) -> Array:
 	return ativas.filter(func(a): return not a.falsa and (a.comodo == c or not Portas.lado(a.def, c).is_empty()))
 
 
-## O que a câmera mostra de estranho sem ser aparição: o quinto na van, o chapéu na grade, a visita no portão, o cômodo que apagou com alguém lá dentro.
+## O que a câmera mostra de estranho sem ser aparição: o quinto na van, o chapéu na grade, a visita na porta, Ela na rua, o cômodo que apagou com alguém lá dentro.
 ## Não há o que limpar, mas avisar disso não é chamar à toa.
 func _se_ve(c: String) -> bool:
+	if c == "guarita":
+		return cerco.passo >= 3 or (not guarita.visita.is_empty() and db.visitantes[guarita.visita.id].gente)
 	if c == "frente":
-		return quinto or (noite == 3 and guarita.nelson == "fora" and t >= guarita.chapeu_em) or (not guarita.visita.is_empty() and db.visitantes[guarita.visita.id].gente)
+		return quinto or (noite == 3 and guarita.nelson == "fora" and t >= guarita.chapeu_em)
 	return roteiro.band.get("fase", "") == "casa" and (c == "corredor" or roteiro.band.salas.has(c))
 
 
@@ -484,73 +500,92 @@ func desligar_tudo() -> bool:
 
 
 # ── limpeza e laudo ──
-func termina_limpeza(ch: Dictionary) -> void:
-	var c: String = ch.comodo
-	var certas := ativas.filter(func(a): return a.comodo == c and not a.falsa and a.conta and (a.tipo == ch.tipo or a.def.aceita.has(ch.tipo)) and a.tipo != "invasor")
-	certas.append_array(Portas.daqui(self, c, ch.tipo).filter(func(a): return a.comodo != c))      # a porta é a mesma: fechada aqui, está fechada lá
+## A equipe terminou num cômodo: resolve de uma vez todos os alfinetes que havia ali.
+func termina_limpeza(chs: Array) -> void:
+	var c: String = chs[0].comodo
 	var ids := []
-	var eras := {}
-	for a in certas:
-		ativas.erase(a)
-		ids.append(a.id)
-		var nome: String = a.tipo if a.comodo == c else "abertura"      # do outro lado, o que se vê é uma porta que mudou
-		if ch.tipo != a.tipo and ch.tipo != nome:                 # era de um tipo parecido: resolve do mesmo jeito, e o laudo ensina o nome certo
-			vizinhas += 1
-			eras[a.id] = nome
-		if not limpas.has(a.id):
-			limpas.append(a.id)
-		if a.id == "lav_quarto":
-			roteiro.sai_tres = {}
-			lavadores.quantos = 4
+	var linhas := []
+	var pontos := []                                               # [[onde, achou alguma coisa ali?], …], para marcar na câmera
+	var acertos := 0
+	var visitas := []                                              # dois alfinetes na mesma visita são um acerto só
+	for ch in chs:
+		var agora := Mira.em(self, c, ch.p)
+		var certas := ativas.filter(func(a): return not a.falsa and a.conta and a.tipo != "invasor" and (ch.n.has(a.n) or agora.n.has(a.n)))
+		for a in certas:                                           # a porta é a mesma: fechada aqui, está fechada lá
+			ativas.erase(a)
+			ids.append(a.id)
+			_laudo(c, "LAUDO_" + a.id)
+			if not limpas.has(a.id):
+				limpas.append(a.id)
+			if a.id == "lav_quarto":
+				roteiro.sai_tres = {}
+				lavadores.quantos = 4
+		resolvidas += certas.size()
+		var certo := not certas.is_empty()
+		var linha := ""
+		if ela.solta and ela.comodo == c and (ch.ela or agora.ela):
+			if c == "vo":
+				if not certo:
+					linha = "LAUDO_ELA_JA"
+			else:
+				ela.levada(self)
+				ids.append("ela_anda")
+				_laudo(c, "LAUDO_ela_anda")
+				if not limpas.has("ela_anda"):
+					limpas.append("ela_anda")
+				resolvidas += 1
+				total += 1
+				certo = true
+		elif ch.ela and ids.has("ela_anda"):                       # outro alfinete nela: já foi levada nesta visita
+			certo = true
+		if ch.visita != "":                                        # quem estava na porta não era gente, e você viu
+			if not visitas.has(ch.visita):
+				visitas.append(ch.visita)
+				if guarita.visita.get("id", "") == ch.visita:
+					guarita.decide(self, "equipe")
+				_laudo(c, "LAUDO_VISITA_FALSA")
+				resolvidas += 1
+				total += 1
+			certo = true
+		pontos.append([ch.p, certo])
+		if certo:
+			acertos += 1
+		elif linha == "":
+			linha = _porque_nada(c, ch)
+		if linha != "" and not linhas.has(linha):
+			linhas.append(linha)
+			_laudo(c, linha)
 	for a in ativas.duplicate():                                   # eles veem que ali não tinha nada
 		if a.falsa and (a.comodo == c or not Portas.lado(a.def, c).is_empty()):
 			ativas.erase(a)
-	var linha := ""
-	var certo := not certas.is_empty()
-	resolvidas += certas.size()
-	if ela.solta and ela.comodo == c and ch.tipo in ["presenca", "aparicao", "fantasma"]:
-		if c == "vo":
-			if not certo:
-				linha = "LAUDO_ELA_JA"
-		else:
-			ela.levada(self)
-			ids.append("ela_anda")
-			if not limpas.has("ela_anda"):
-				limpas.append("ela_anda")
-			resolvidas += 1
-			total += 1
-			certo = true
-	if not certo and linha == "":
-		var rel := roteiro.relances.any(func(r): return r.comodo == c and ch.t <= r.fim + 10.0 and ch.t >= r.ini)
-		if rel:
-			linha = "LAUDO_ela_relance"
-		else:
-			# tem coisa errada ali, só não é do tipo que você disse: eles contam, e não vale como chamado à toa
-			if ch.get("porta", false):
-				linha = "LAUDO_PORTA_JA"                       # resolvida enquanto eles vinham, pela câmera do outro lado
-			elif _aqui(c).any(func(a): return a.conta and a.tipo != "invasor") or (ela.fora_do_quarto() and ela.comodo == c):
-				linha = "LAUDO_TIPO_ERRADO"
-			elif ch.get("gente", false) or _aqui(c).any(func(a): return a.tipo == "invasor"):
-				linha = "LAUDO_E_GENTE"                        # os bandidos: a equipe avisa quem é que resolve, e não conta erro
-			elif ch.get("equipe", false):
-				linha = "LAUDO_PORTA_NOS"
-			elif ch.get("viu", false) and ch.tipo in ["presenca", "aparicao", "fantasma", "sombra", "corpo", "sumico", "movimento", "luz"]:
-				linha = "LAUDO_NAO_SAI"
-			else:
-				linha = "LAUDO_NADA_%d" % rnd.randi_range(1, 5)
-				_erra(ch.t)
-	for i in ids:
-		_laudo(c, "LAUDO_" + i, eras.get(i, ""))
-	if linha != "":
-		_laudo(c, linha)
-	avisa("laudo", {"comodo": c, "certo": certo, "ids": ids, "linha": linha, "tipo": ch.tipo})
+	avisa("laudo", {"comodo": c, "certo": acertos > 0, "ids": ids, "linha": linhas[0] if not linhas.is_empty() else "", "pontos": pontos})
 	roteiro.ao_sair(self, c)
 	if tutorial > 0:
-		_passo_tutorial(c, certo)
+		_passo_tutorial(c, acertos > 0)
 
 
-func _laudo(c: String, linha: String, era := "") -> void:
-	laudos.append({"hora": relogio(), "comodo": c, "linha": linha, "era": era})
+## O alfinete não achou nada. Por quê? O laudo diz o que houve; só o chamado à toa conta erro.
+func _porque_nada(c: String, ch: Dictionary) -> String:
+	if ch.ela or roteiro.relances.any(func(r): return r.comodo == c and ch.t <= r.fim + 10.0 and ch.t >= r.ini):      # você apontou Ela, e quando a equipe chegou já não estava lá
+		return "LAUDO_ela_relance"
+	if ch.get("porta", false) or not ch.n.is_empty():
+		return "LAUDO_PORTA_JA"                                    # resolvida enquanto eles vinham: pela câmera do outro lado, ou por outro alfinete
+	if _aqui(c).any(func(a): return a.conta and a.tipo != "invasor") or (ela.fora_do_quarto() and ela.comodo == c):
+		if noite > 1:                                              # tem coisa errada ali, mas não onde você apontou. Na primeira noite, não vale como erro
+			_erra(ch.t)
+		return "LAUDO_LUGAR_ERRADO"
+	if ch.get("gente", false) or _aqui(c).any(func(a): return a.tipo == "invasor"):
+		return "LAUDO_E_GENTE"                                     # os bandidos: a equipe avisa quem é que resolve, e não conta erro
+	if ch.get("equipe", false):
+		return "LAUDO_PORTA_NOS"
+	if ch.get("viu", false):
+		return "LAUDO_NAO_SAI"
+	_erra(ch.t)
+	return "LAUDO_NADA_%d" % rnd.randi_range(1, 5)
+
+
+func _laudo(c: String, linha: String) -> void:
+	laudos.append({"hora": relogio(), "comodo": c, "linha": linha})
 
 
 func _erra(quando: float) -> void:
@@ -564,56 +599,46 @@ func _erra(quando: float) -> void:
 
 func _policia() -> void:
 	policia_em = INF
-	var ids := []
-	var onde := policia_de
-	var ladrao := {}                                                # eles revistam a casa toda: o laudo diz onde o acharam
-	if not roteiro.band.is_empty() and roteiro.band.fase != "casa":
-		ladrao = roteiro.band
-		onde = ladrao.salas[-1]
-		ids = ladrao.ids.duplicate()
+	if not roteiro.band.is_empty() and roteiro.band.fase != "casa":      # eles revistam a casa toda: o laudo diz onde o acharam
+		var ladrao: Dictionary = roteiro.band
+		var onde: String = ladrao.salas[-1]
+		var ids: Array = ladrao.ids.duplicate()
 		roteiro.policia(self)
 		resolvidas += 1
-	for a in ativas.filter(func(q): return q.comodo == policia_de and not q.falsa and q.conta and q.def.aceita.has("invasor")):      # parecia gente viva: eles vão, revistam, e não tem ninguém
-		ativas.erase(a)
-		ids.append(a.id)
-		if a.tipo != "invasor":
-			vizinhas += 1
-		_laudo(policia_de, "LAUDO_" + a.id, a.tipo if a.tipo != "invasor" else "")
-		resolvidas += 1
-	if not ladrao.is_empty():
 		_laudo(onde, "LAUDO_" + ladrao.ids[-1] + ("_1" if int(ladrao.quantos) == 1 and ladrao.ids[-1] in ["frente_bandidos", "sala_bandidos"] else ""))
-	if not ids.is_empty():
 		for i in ids:
 			if not limpas.has(i):
 				limpas.append(i)
 		avisa("policia", {"certo": true, "comodo": onde, "ids": ids})
-	elif policia_tarde:                                            # tarde demais: a casa já pegou quem entrou
+	else:                                                          # tarde demais: a casa já pegou quem entrou
 		_laudo(policia_de, "LAUDO_POLICIA_TARDE")
-		avisa("policia", {"certo": false, "comodo": policia_de})
-	elif policia_viu or _aqui(policia_de).any(func(a): return a.conta):
-		_laudo(policia_de, "LAUDO_POLICIA_VIU" if policia_viu else "LAUDO_POLICIA_OUTRO")
-		avisa("policia", {"certo": false, "comodo": policia_de})
-	else:
-		_erra(t - 30.0)
-		_laudo(policia_de, "LAUDO_POLICIA_NADA")
 		avisa("policia", {"certo": false, "comodo": policia_de})
 
 
 # ── primeira noite, primeira vez ──
 func _tutorial() -> void:
-	if tutorial > 0 and t >= hora_s("01:00"):                       # quem não reportou a geladeira segue sozinho: a aula não segura a noite
+	if tutorial > 0 and t >= hora_s("01:00"):                       # quem não achou segue sozinho: a aula não segura a noite
 		tutorial = 0
 		director.prox = maxf(director.prox, t + 6.0)
 		avisa("tutorial", {"passo": 4})
 	elif tutorial == 1 and t >= 20.0:
 		tutorial = 2
-		nasce_id("coz_geladeira")
-		avisa("tutorial", {"passo": 2})
-	elif tutorial == 3 and t >= director.prox and (camera != "sala" or lado != "monitor"):
+		avisa("tutorial", {"passo": 2, "comodo": _facil()})
+	elif tutorial == 3 and t >= director.prox:
 		tutorial = 0
-		nasce_id("sala_poltrona_camera")
+		_facil()
 		director.prox = t + rnd.randf_range(intervalo()[0], intervalo()[1])
 		avisa("tutorial", {"passo": 4})
+
+
+## Para a aula: uma coisa leve que salta aos olhos, sorteada como todas as outras, num cômodo que você não está vendo. Devolve o cômodo.
+func _facil() -> String:
+	var c := director.candidatas(self, func(d): return int(d.forca) == 1 and d.grav != "S" and d.comodo != "*" and d.comodo != "guarita" and not d.has("ferramenta") and not d.has("evidencia") and d.tipo != "luz")
+	if c.is_empty():
+		return ""
+	var k := director.escolhe(self, c)
+	nasce(k.def, k.comodo)
+	return k.comodo
 
 
 func _passo_tutorial(_c: String, certo: bool) -> void:
@@ -625,7 +650,7 @@ func _passo_tutorial(_c: String, certo: bool) -> void:
 
 # ── nota ──
 func nota(novas := 0) -> Dictionary:
-	var n := 100.0 * (resolvidas - 0.3 * vizinhas) / maxf(1.0, total) - 2.5 * erros - 4.0 * maxi(0, cerco.maior - 1) + 3.0 * novas
+	var n := 100.0 * resolvidas / maxf(1.0, total) - 2.5 * erros - 4.0 * maxi(0, cerco.maior - 1) + 3.0 * novas
 	var l := "D"
 	for k in [["S", 95], ["A", 85], ["B", 70], ["C", 50]]:
 		if n >= k[1]:

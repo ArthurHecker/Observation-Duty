@@ -7,15 +7,20 @@
 		"corredor",
 		"davi",
 		"vo",
-		"porao"
+		"porao",
+		"banheiro",
+		"jardim",
+		"sotao"
 	],
 	"comodos": {
 		"guarita": {
 			"cam": 0,
-			"vizinhos": [],
-			"ida": 0,
-			"trecho": 0,
-			"pai": "",
+			"vizinhos": [
+				"frente"
+			],
+			"ida": 4,
+			"trecho": 1.6,
+			"pai": "van",
 			"ela_nao": []
 		},
 		"frente": {
@@ -29,9 +34,11 @@
 			"pai": "van",
 			"ela_nao": [
 				"frente_bandidos",
-				"frente_comprida",
+				"frente_fila",
 				"frente_janela_acesa",
-				"frente_ladrao_morto"
+				"frente_ladrao_morto",
+				"frente_porta_fundos",
+				"frente_sangue"
 			]
 		},
 		"sala": {
@@ -48,11 +55,10 @@
 				"davi_coelho_fora",
 				"sala_bandidos",
 				"sala_cadeira_a_mais",
+				"sala_caixote",
 				"sala_casaco",
-				"sala_croche",
-				"sala_ladrao_sofa",
 				"sala_ladrao_tv",
-				"sala_mulher_sofa",
+				"sala_moedas",
 				"sala_porta_frente",
 				"sala_sofa_virado",
 				"sala_tapete",
@@ -62,7 +68,8 @@
 		"cozinha": {
 			"cam": 3,
 			"vizinhos": [
-				"sala"
+				"sala",
+				"jardim"
 			],
 			"ida": 8,
 			"trecho": 1.6,
@@ -87,7 +94,9 @@
 			"vizinhos": [
 				"sala",
 				"vo",
-				"davi"
+				"davi",
+				"banheiro",
+				"sotao"
 			],
 			"ida": 9,
 			"trecho": 7.2,
@@ -150,6 +159,33 @@
 			"trecho": 1.6,
 			"pai": "vo",
 			"ela_nao": []
+		},
+		"banheiro": {
+			"cam": 8,
+			"vizinhos": [
+				"corredor"
+			],
+			"ida": 10,
+			"trecho": 1.6,
+			"pai": "corredor"
+		},
+		"jardim": {
+			"cam": 9,
+			"vizinhos": [
+				"cozinha"
+			],
+			"ida": 11,
+			"trecho": 1.6,
+			"pai": "cozinha"
+		},
+		"sotao": {
+			"cam": 10,
+			"vizinhos": [
+				"corredor"
+			],
+			"ida": 13,
+			"trecho": 1.6,
+			"pai": "corredor"
 		}
 	},
 	"portas": {

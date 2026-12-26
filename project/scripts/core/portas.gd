@@ -3,7 +3,7 @@ extends RefCounted
 ## Uma porta é uma só, mesmo com uma câmera de cada lado (data/rooms.json, "portas"). Quem mexe nela mexe nos dois cômodos: a casa, quem entrou para roubar
 ## e a equipe que passa. As duas câmeras mostram a mesma coisa, mas ela conta uma vez só, e reportar de qualquer um dos lados resolve.
 
-const VALE := ["abertura", "movimento", "presenca"]      # como se reporta uma porta que mudou, vista do outro lado
+const SOZINHA := 45.0                      # o que espera você olhar para acontecer: se ninguém olhar, acontece sozinho (s)
 
 
 ## O que esta anomalia mexe em "c", sendo ela do cômodo vizinho: [cômodo, lugares, imagem]. Vazio: nada.
@@ -60,13 +60,32 @@ static func da_equipe(s: NightSim) -> Dictionary:
 	return r
 
 
+## Quanto a porta que esta coisa mexe já se abriu: a que se abre devagar está igual nas duas câmeras.
+static func quanto(s: NightSim, a: Dictionary) -> float:
+	var v: Dictionary = s.db.visuais.get(a.id, {})
+	return sequencia(v, s.t - a.nasceu, float(a.olhada)) if v.get("tipo", "") == "sequencia" else 1.0
+
+
+## Quanto uma cena que se move uma vez só já andou, de 0 a 1. "espera": só começa depois de tantos segundos com você olhando (ou sozinha, bem depois). olhada < 0: não se sabe.
+static func sequencia(v: Dictionary, t: float, olhada: float) -> float:
+	var conta := t - float(v.get("espera", 0.0))
+	if olhada >= 0.0:
+		conta = maxf(olhada - float(v.get("espera", 0.0)), t - SOZINHA)
+	return clampf(conta / float(v.get("dura", 4.0)), 0.0, 1.0)
+
+
 ## O que a câmera de "c" mostra das portas agora, além do que é do próprio cômodo: [{id, t, abre, n}]. Com "n", foi a casa ou um ladrão que a deixou assim, ou a
 ## equipe onde a câmera não a mostra passando (−1); sem ele, é a fila que está na imagem. "so_verdade": o infravermelho não mostra o que é da sua cabeça.
 static func nesta(s: NightSim, c: String, so_verdade := false) -> Array:
 	var out := []
 	for a in mexidas(s, c):
-		if not (a.falsa and so_verdade):
-			out.append({"id": lado(a.def, c)[2], "t": s.t - a.nasceu, "abre": 1.0, "n": a.n})
+		if not (a.falsa and so_verdade) and a.n != int(s.roteiro.band.get("n", 0)):
+			out.append({"id": lado(a.def, c)[2], "t": s.t - a.nasceu, "abre": quanto(s, a), "n": a.n})
+	var do_roubo := Ladroes.portas(s)
+	for p in do_roubo:
+		var img: String = s.db.portas[p].get(c, ["", ""])[1]
+		if img != "" and do_roubo[p] > 0.0:
+			out.append({"id": img, "t": s.t, "abre": do_roubo[p], "n": s.roteiro.band.n})
 	var q: Dictionary = da_equipe(s).get(c, {})
 	for id in q:
 		if not out.any(func(x): return x.id == id):
@@ -74,13 +93,3 @@ static func nesta(s: NightSim, c: String, so_verdade := false) -> Array:
 			if not s.db.caminhos.get(c, {}).has("rota"):
 				out[-1]["n"] = -1
 	return out
-
-
-## O que mexeu numa porta à vista de "c" e que um chamado deste tipo, feito daqui, resolve: o que é do próprio cômodo, pelo que é; o que é do vizinho, pela porta.
-static func daqui(s: NightSim, c: String, tipo: String) -> Array:
-	return s.ativas.filter(func(a):
-		if a.falsa or not a.conta or a.tipo == "invasor":
-			return false
-		if a.comodo == c:
-			return a.def.has("viz") and (a.tipo == tipo or a.def.aceita.has(tipo))
-		return VALE.has(tipo) and not lado(a.def, c).is_empty())

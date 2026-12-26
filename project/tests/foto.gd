@@ -1,8 +1,10 @@
 extends Node
 ## Prints do jogo. chave=valor: saida=, tela=camera|<tela do Router>, comodo=, noite=, anom=id:tempo:extra+…, ir=1, term=1, simples=1 (o jeito simples das câmeras),
+## encara=fase:quanto[,fase:quanto…] (a 1ª aparição percebeu você: 1 se mexe, 2 chega perto, 3 está na lente; uma por quadro), fora=1 (câmera fora do ar),
 ## zoom=, cx=, cy=, dia=1, sinal=1, espera=segundos, passos=n (vários quadros: saida_0.png…), cada=segundos entre quadros,
 ## cena=dia:quadro (os Lavadores e a Zefa de dia), toque=x:y (0–1) depois da espera, chama=metodo:arg+… na tela aberta, perfil=json para o Profile, opcoes=json para os ajustes.
 ## chama também aceita atalhos da noite: !ev:queda (acontecimento, pelo nome), !hora:03:10 (pula o relógio, sem os eventos do meio),
+## !acha (vai para a câmera da primeira aparição ativa), !aponta:<anomalia> (o chamado sai com o alfinete em cima dela), !mira:<anomalia>:0.7 (o anel ainda se fechando, parado em 70%),
 ## !anda:12 (passa 12 s de jogo), !lav:sala:0.7 (anda até o primeiro Lavador fazer 70% da Sala e congela a noite), !espera:2 (só espera), !legenda (some com a legenda).
 ## album=arquivo.json: uma lista desses pedidos, todos tirados numa abertura só (tools/prints.py).
 
@@ -13,6 +15,8 @@ func _ready() -> void:
 	for x in OS.get_cmdline_user_args():
 		if x.contains("="):
 			a[x.get_slice("=", 0)] = x.substr(x.find("=") + 1)
+	if not a.has("fps"):
+		Router.medidor(false)                                       # a foto não leva o contador, mesmo que alguém o tenha deixado ligado neste perfil
 	if a.has("album"):
 		await _album()
 	else:
@@ -93,6 +97,14 @@ func _camera() -> void:
 			var d := {"id": p[0], "t": (float(p[1]) if p.size() > 1 else 10.0) + k * float(a.cada), "sem": 1, "passo": int(p[2]) if p.size() > 2 else 0}
 			e.anoms.append(d)
 			e["t_camera"] = d.t
+		if a.has("encara") and not e.anoms.is_empty():
+			var l := String(a.encara).split(",")
+			var q := l[mini(k, l.size() - 1)].split(":")
+			e.anoms[0]["encara"] = [int(q[0]), float(q[1])]
+			e.anoms[0]["eu"] = true
+			CenaCam.olhada({"fase": int(q[0]), "u": float(q[1]), "quebra": false}, e)
+		if a.has("fora"):
+			e["fora"] = true
 		if a.has("atores"):
 			e.atores = _json("atores")
 		if a.has("cena"):                                                 # cena=2:3 → quadro 3 da limpeza do Dia 2 neste cômodo
@@ -191,6 +203,18 @@ func _atalho(p: PackedStringArray) -> void:
 			_manha(p)
 		"!nasce":                                                           # !nasce:<anomalia>:<comodo>, para as que aparecem em qualquer câmera
 			sim.nasce(sim.db.por_id[p[1]], p[2])
+		"!acha":
+			var vivas := sim.ativas.filter(func(q): return q.conta and sim.cameras.has(q.comodo))
+			if not vivas.is_empty():
+				Router.atual.vai(vivas[0].comodo)
+		"!aponta", "!mira":
+			for q in sim.ativas.filter(func(x): return x.id == p[1]):
+				if p[0] == "!aponta":
+					sim.reportar(q.comodo, Robo.onde(sim, q))
+				else:
+					Router.atual.pin.set_process(false)
+					Router.atual.pin.quer = {"p": Robo.onde(sim, q), "u": float(p[2])}
+					Router.atual.pin.queue_redraw()
 		"!ev":
 			sim.roteiro._faz(sim, Agenda.new()._pronto(sim, sim.db.eventos.filter(func(q): return q.id == p[1])[0], sim.t))
 			await _espera(float(a.get("entre", 0.5)))

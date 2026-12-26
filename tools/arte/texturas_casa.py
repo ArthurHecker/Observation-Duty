@@ -65,6 +65,23 @@ def tapete_vo():
     persa("tapete_vo.png", 1500, 1270, False, 150, 0.26, 12); a = np.asarray(Image.open(os.path.join(RAIZ, "build", "tex", "tapete_vo.png")).convert("RGB"), np.float32) / 255; salva(Image.fromarray((np.clip((a - 0.10) * 0.86, 0, 1) * 255).astype(np.uint8)), "tapete_vo.png")
 
 
+def chita():
+    """Tecido do vestido da Vó: flores miúdas claras e folhas num fundo escuro. Repete sem emenda; 1 imagem = 40 cm de pano."""
+    n = 1024; s = 2; N = n * s; im = Image.new("RGB", (N, N), (58, 34, 40)); d = ImageDraw.Draw(im); rnd = random.Random(1961); g = 7; q = N / g
+
+    def em(f, x, y): [f(x + i * N, y + j * N) for i in (-1, 0, 1) for j in (-1, 0, 1)]                        # o que sai de um lado entra do outro
+
+    def flor(x, y, r, cor, giro):
+        for k in range(3): a = giro + 2.1 * k + 0.5; fx, fy = x + math.cos(a) * r * 1.9, y + math.sin(a) * r * 1.9; d.polygon([(fx + math.cos(a + t) * r * w, fy + math.sin(a + t) * r * w) for t, w in ((0, 0.95), (1.2, 0.42), (3.14, 0.95), (-1.2, 0.42))], fill=(92, 98, 72))
+        for k in range(5): a = giro + 2 * math.pi * k / 5; px, py = x + math.cos(a) * r * 0.72, y + math.sin(a) * r * 0.72; d.ellipse((px - r * 0.56, py - r * 0.56, px + r * 0.56, py + r * 0.56), fill=cor, outline=tuple(int(c * 0.72) for c in cor), width=3 * s)
+        d.ellipse((x - r * 0.34, y - r * 0.34, x + r * 0.34, y + r * 0.34), fill=(150, 112, 58))
+    for j in range(g):
+        for i in range(g):
+            x, y = (i + 0.5 + 0.5 * (j % 2) + rnd.uniform(-0.16, 0.16)) * q, (j + 0.5 + rnd.uniform(-0.16, 0.16)) * q; r = q * rnd.uniform(0.17, 0.25); cor = ((206, 186, 172), (196, 150, 146), (214, 204, 178))[rnd.randrange(3)]; gi = rnd.uniform(0, 6.28); em(lambda a, b: flor(a, b, r, cor, gi), x, y)
+            u, v = x + q * 0.5, y + q * 0.42; em(lambda a, b: d.ellipse((a - q * 0.05, b - q * 0.05, a + q * 0.05, b + q * 0.05), fill=(170, 152, 138)), u, v)
+    a = np.asarray(im.resize((n, n), Image.LANCZOS), np.float32) / 255; t = np.arange(n) * 2 * math.pi * 200 / n; salva(Image.fromarray((np.clip(a * (0.95 + 0.05 * np.sin(t)[:, None] * np.sin(t)[None])[..., None], 0, 1) * 255).astype(np.uint8)), "chita.png")
+
+
 def colcha_croche():
     """Colcha de crochê: quadrados de linha crua com losangos em relevo, uma flor no meio de cada um e furinhos entre as carreiras. Repete sem emenda."""
     n = 768; s = 2; N = n * s; im = Image.new("L", (N, N), 196); d = ImageDraw.Draw(im); c = N / 2
@@ -93,7 +110,7 @@ def vigias_de_frente():
 
 def ele_sobe():
     from texturas import pintado
-    pintado("ELE|SOBE", "ele_sobe.png", 1200, 900, 380, 11, (26, 6, 5), True, traco=15)
+    pintado("ELE|SOBE", "ele_sobe.png", 1200, 900, 380, 11, (30, 9, 7), True, traco=15)
 
 
 def cobertor():
@@ -178,7 +195,7 @@ def televisao():
 
 
 # ── marcas ──────────────────────────────────────────────────────────
-SANGUE = (26, 5, 4)
+SANGUE = (30, 8, 6)                                                                    # mais escuro que isto, o limpador de ruído do render acha que é luz e deixa granulado
 
 
 def _fio(a, x, y, comp, larg, rnd):
@@ -219,35 +236,132 @@ def sangue_arrasto():
     rgba(_suave(np.clip(a, 0, 1), 1.0), SANGUE, "sangue_arrasto.png")
 
 
+def _encharca(F, pano, nome, rng, gotas=(), cor=(36, 9, 7), forca=(0.62, 0.95), trama=False):
+    """Líquido derramado, 1 ponto = 1 mm. F = quantos milímetros para dentro da beira (negativo = fora); pano = 0 no piso (borda limpa, um pouco mais clara onde secou) a 1 no tecido (o pano bebe: a borda esfiapa e o desenho dele aparece por baixo). gotas = (x, y, raio)."""
+    h, w = F.shape; n2 = ruido(w, h, 90, 8, 2); fio = rng.random((h // 3 + 1, w // 9 + 1)).repeat(3, 0)[:h].repeat(9, 1)[:, :w]
+    if trama: fio = (fio + rng.random((h // 9 + 1, w // 3 + 1)).repeat(9, 0)[:h].repeat(3, 1)[:, :w]) / 2
+    chao = np.clip(F / 3.5, 0, 1) * (0.93 + 0.05 * n2); bebe = np.clip((F + (fio - 0.5) * 30 + (n2 - 0.5) * 34) / 34, 0, 1) * np.clip(forca[0] + F / 420 + (n2 - 0.5) * 0.30, forca[0] * 0.72, forca[1]); a = chao * (1 - pano) + bebe * pano
+    im = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)); d = ImageDraw.Draw(im)
+    for x, y, r in gotas: d.ellipse((x - r, y - r * rng.uniform(0.7, 1.2), x + r, y + r), fill=int(rng.uniform(170, 235)))
+    a = _suave(np.asarray(im, np.float32) / 255, 0.9); beira = np.clip(1 - np.abs(F - 9) / 9, 0, 1) * (1 - pano); c = np.zeros((h, w, 3), np.float32) + np.array(cor, np.float32); c += beira[..., None] * np.array([26, 6, 4])
+    q = np.zeros((h, w, 4), np.float32); q[..., :3] = c; q[..., 3] = np.clip(a, 0, 1) * 255; salva(Image.fromarray(q.astype(np.uint8)), nome)
+
+
+def _bolhas(w, h, bs, k=16.0, ruga=46, sem=5):
+    """Campo de várias poças que se juntam: (cx, cy, rx, ry, giro)."""
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); t = np.zeros((h, w), np.float64)
+    for cx, cy, rx, ry, g in bs: c, s = math.cos(math.radians(g)), math.sin(math.radians(g)); u, v = (xx - cx) * c + (yy - cy) * s, (yy - cy) * c - (xx - cx) * s; t += np.exp(np.clip((1 - np.hypot(u / rx, v / ry)) * min(rx, ry), -400, 400) / k)
+    return (k * np.log(np.maximum(t, 1e-12))).astype(np.float32) + (ruido(w, h, 7, sem, 3) - 0.5) * ruga + (ruido(w, h, 26, sem + 1, 2) - 0.5) * ruga * 0.4
+
+
+def _pingos(F, rng, n, longe=150):
+    """Respingos soltos em volta da poça, mais perto do que longe."""
+    h, w = F.shape; g = []
+    while len(g) < n:
+        x, y = int(rng.integers(6, w - 6)), int(rng.integers(6, h - 6)); f = -F[y, x]
+        if 10 < f < longe and rng.random() < 1.1 - f / longe: g.append((x, y, float(rng.choice((2, 2, 3, 3, 4, 6, 8)))))
+    return g
+
+
+def sangue_porta():
+    """O que escorre por baixo de uma porta (a beira esquerda, x = 0) e chega ao tapete (x > 345)."""
+    w, h = 1150, 1500; rng = np.random.default_rng(12); y = np.arange(h, dtype=np.float32); xx = np.arange(w, dtype=np.float32)[None]
+    def onda(p, f): q = np.interp(y, np.linspace(0, h, p), rng.random(p) - 0.5) * 2 * f; k = np.hanning(2 * max(3, h // p // 2) + 1); return np.convolve(np.pad(q, len(k) // 2, "edge"), k / k.sum(), "valid")
+    g = lambda c, l, a: a * np.exp(-((y - c) / l) ** 2)
+    alc = g(880, 320, 390) + g(560, 80, 110) + onda(13, 40) + onda(44, 17) + onda(150, 4); alc = alc * np.clip((560 - np.abs(y - 880)) / 90, 0, 1)                      # até onde o sangue chega em cada altura, no assoalho
+    F = np.maximum(alc[:, None] - xx + (ruido(w, h, 9, 5, 3) - 0.5) * 70, _bolhas(w, h, ((400, 930, 300, 215, 4), (640, 1000, 190, 135, 24), (800, 1085, 105, 78, 40), (500, 1190, 140, 80, -12), (470, 735, 110, 70, 10)), 26, 74, 15))      # e as poças que atravessam meio tapete: sem elas, da câmera só se via o assoalho escuro
+    _encharca(F, np.clip((xx - 335) / 24, 0, 1) + F * 0, "sangue_porta.png", rng, _pingos(F, rng, 46), forca=(0.80, 0.97))
+
+
+def sangue_pia():
+    """A poça em frente à pia: metade no assoalho, metade no tapete oval (centro em 720, 480; 1 ponto = 1 mm; a imagem começa em x = 3,00 e y = 3,20 e desce)."""
+    w, h = 1580, 1100; rng = np.random.default_rng(21); yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); F = _bolhas(w, h, ((1020, 210, 470, 240, 0), (850, 430, 330, 180, -18), (560, 640, 190, 90, -38), (430, 760, 80, 46, -40), (1330, 380, 150, 90, 30)))
+    _encharca(F, np.clip((1.0 - np.hypot((xx - 720) / 440, (yy - 480) / 250)) * 22, 0, 1), "sangue_pia.png", rng, _pingos(F, rng, 60, 170), forca=(0.80, 0.97))
+
+
+def sangue_toalha():
+    """Mancha que se abriu na toalha em volta de uma faca cravada (o centro): escura onde o pano está encharcado, com a beira esfiapada na trama."""
+    w, h = 900, 800; rng = np.random.default_rng(33); F = _bolhas(w, h, ((440, 400, 230, 170, 8), (300, 520, 120, 80, 30), (590, 560, 70, 120, 10), (560, 270, 90, 60, -20)), 18, 60, 9); _encharca(F, F * 0 + 1, "sangue_toalha.png", rng, _pingos(F, rng, 22, 120), (52, 14, 10), (0.70, 0.96), True)
+
+
+def sangue_cabeca():
+    """O sangue da cabeça de boi na toalha: poça larga, com o pano bebendo em volta."""
+    w, h = 1200, 820; rng = np.random.default_rng(41); F = _bolhas(w, h, ((600, 410, 400, 250, 6), (330, 520, 170, 110, 20), (880, 560, 150, 130, -30), (800, 240, 190, 90, 10)), 20, 70, 13); _encharca(F, np.clip(1 - F / 70, 0, 1), "sangue_cabeca.png", rng, _pingos(F, rng, 30, 110), (38, 9, 7), (0.70, 0.96), True)
+
+
+def sangue_altar():
+    """O que transbordou das quatro tigelas do porão, bebido pelo pano do altar: 1 ponto = 1 mm. As 300 linhas de cima são o tampo; dali para baixo, a frente do pano, com os escorridos."""
+    w, h = 1300, 660; rng = np.random.default_rng(27); yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); bs = []
+    for k in range(4): x, r = 170 + 320 * k, 100 - 30 * (k % 2); bs += [(x + 6, r + 62, 74 + 8 * (k % 3), 104, (4, -8, 10, -4)[k]), (x + (18, -14, 10, -20)[k], 262, 40 + 7 * (k % 2), 62, 0)]
+    F = _bolhas(w, h, bs, 14, 44, 71) * 2.1
+    for k in range(4):
+        for dx, L, g in (((-26, 150, 6.5), (8, 268, 9.0), (34, 92, 5.0)), ((-30, 96, 5.5), (-6, 214, 8.5)), ((-18, 236, 8.0), (16, 128, 6.5), (40, 176, 5.5)), ((-34, 118, 6.0), (0, 190, 9.0), (22, 70, 5.0)))[k]:
+            xc = 170 + 320 * k + (18, -14, 10, -20)[k] + dx + 3.0 * np.sin(yy / 47 + k * 2 + dx) + 1.6 * np.sin(yy / 17 + dx); t = np.clip((yy - 270) / (30 + L), 0, 1); g_ = g * (1.15 - 0.45 * t); y1 = 300 + L; F = np.maximum(F, np.where(yy < 262, -99, np.where(yy < y1, g_ - np.abs(xx - xc), g * 1.15 - np.hypot(xx - xc, (yy - y1) * 0.8))) * 7.5)
+    b = np.minimum(np.minimum(xx, w - 1 - xx), np.minimum(yy, h - 1 - yy)); _encharca(np.minimum(F, (b - 8) * 3), F * 0 + 1, "sangue_altar.png", rng, _pingos(F, rng, 16, 120), (34, 9, 7), (0.86, 0.98), True)
+
+
+def sangue_poco():
+    """O sangue que subiu pela boca do poço e passou da borda: meia volta do poço (1 ponto = 1 mm). Desce em línguas tortas que se juntam, engrossam nas juntas da pedra e param em alturas diferentes."""
+    w, h = 1250, 640; rng = np.random.default_rng(61); yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); n1, n2, n3 = ruido(w, h, 9, 400, 3) - 0.5, ruido(w, h, 34, 401, 3) - 0.5, ruido(w, h, 95, 402, 2) - 0.5; k = 5.0; soma = np.exp(np.clip((18 + 70 * n1[6][None] + 26 * n2[9][None] - yy) / k, -60, 60)); torto = 26 * n1 + 9 * n2
+    for grupo in range(11):
+        c = 40 + (w - 80) * (grupo + float(rng.uniform(0.15, 0.85))) / 11; forte = float(rng.uniform(0.25, 1.15))
+        for _ in range(int(rng.integers(2, 6))):
+            x = c + float(rng.normal(0, 26)); g = float(rng.choice((2.5, 3, 4, 5, 7, 10, 15))); L = h * forte * float(rng.uniform(0.45, 1.05)) * min(1.0, 0.5 + g / 14); t = np.clip(yy / L, 0, 1); q = g * (1.30 - 0.60 * t + 0.55 * n2 + 0.45 * np.exp(-((yy - L) / (g * 2.2 + 3)) ** 2)) + 9 * np.exp(-yy / 34)
+            d = np.where(yy < L, q - np.abs(xx + torto - x), g * 1.15 - np.hypot(xx + torto - x, (yy - L) * 0.62)); soma += np.exp(np.clip(d / k * 1.6, -60, 60))
+    F = k * np.log(np.maximum(soma, 1e-20)) + 7 * n3 + 5 * n2; b = np.minimum(xx, w - 1 - xx); _encharca(np.minimum(F * 1.6, (b - 6) * 1.5), F * 0 + 0.45, "sangue_poco.png", rng, _pingos(F, rng, 34, 46), (30, 8, 6), (0.80, 0.97))
+
+
+def unhas():
+    """Unhas de quem foi arrastado para dentro do poço. Na pedra (2 pontos = 1 mm): a unha risca claro e quebrado, o dedo borra sangue em volta. Na terra (1,5 ponto = 1 mm): cinco sulcos fundos, com a terra levantada dos lados."""
+    for mao in (0, 1):
+        w, h = 760, 1100; rng = np.random.default_rng(13 + mao); yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); salta = ruido(w, h, 34, 300 + mao, 3); fino = ruido(w, h, 120, 310 + mao, 2); sg, ri = np.zeros((h, w), np.float32), np.zeros((h, w), np.float32)
+        for k in range(4):
+            y0 = 34 + (52, 0, 18, 84)[k]; y1 = y0 + (0.78, 1.0, 0.93, 0.70)[k] * (h - 150); t = np.clip((yy - y0) / (y1 - y0), 0, 1); dentro = ((yy > y0) & (yy < y1)).astype(np.float32); env = np.minimum(1, 9 * t + 0.35) * np.minimum(1, 2.4 * (1 - t) + 0.10)
+            xc = 150 + k * 120 + (1 if mao else -1) * (22 + 10 * k * (1 if mao else -1)) * t ** 2 + np.interp(yy[:, 0], np.linspace(0, h, 24), rng.normal(0, 2.4, 24))[:, None]; bw = 27 * env + 0.1; u = (xx - xc) / bw
+            fib = np.interp(np.clip(u, -1, 1), np.linspace(-1, 1, 15), rng.random(15)); sg = np.maximum(sg, dentro * np.clip((1 - np.abs(u)) * 3.2, 0, 1) * np.clip(1.02 - 0.72 * t + 0.55 * (fib - 0.5), 0, 1) * np.clip(0.45 + 1.7 * (salta - 0.38), 0, 1))
+            for of, gr in ((-0.50, 2.2), (0.02, 8.0), (0.46, 2.6)): lin = xc + of * bw + np.interp(yy[:, 0], np.linspace(0, h, 60), rng.normal(0, 0.9, 60))[:, None]; ri = np.maximum(ri, dentro * np.clip(gr * env + 0.6 - np.abs(xx - lin), 0, 1) * np.clip((salta * 0.7 + fino * 0.3 - (0.44 if gr < 5 else 0.36)) / 0.08, 0, 1) * np.minimum(1, 1.3 - 0.4 * t))
+        cor = np.zeros((h, w, 3), np.float32) + np.array([34, 9, 7]); cor = cor * (1 - ri[..., None]) + np.array([244, 238, 224], np.float32) * (0.80 + 0.35 * fino)[..., None].clip(0, 1.04) * ri[..., None]; im = np.zeros((h, w, 4), np.float32); im[..., :3] = cor; im[..., 3] = np.clip(np.maximum(sg * 0.90, ri), 0, 1) * 255; salva(Image.fromarray(im.astype(np.uint8)), "unhas_pedra_%d.png" % mao)
+    w, h = 1000, 1700; rng = np.random.default_rng(5); yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); n1, n2 = ruido(w, h, 60, 321, 3), ruido(w, h, 150, 322, 2); fu, mo = np.zeros((h, w), np.float32), np.zeros((h, w), np.float32)
+    for k in range(5):
+        L = (0.62, 0.88, 1.0, 0.94, 0.66)[k] * (h - 120); y0 = 40 + (30, 8, 0, 12, 40)[k]; t = np.clip((yy - y0) / L, 0, 1); dentro = np.clip((yy - y0) / 6, 0, 1) * np.clip((y0 + L - yy) / 6, 0, 1); env = np.minimum(1, 6 * t + 0.45) * np.minimum(1, 1.9 * (1 - t) + 0.12)
+        xc = w / 2 + 1.5 * ((k - 2) * 75 + 50 * np.sin(3.0 * t - 0.6) + (k - 2) * 38 * t + 6 * np.sin(15 * t + 2.1 * k)) + 9 * (ruido(8, h, 40, 330 + k, 2)[:, :1] - 0.5); d = xx - xc; g = 13.5 * env * (0.78 + 0.5 * n1); fu = np.maximum(fu, dentro * np.clip((g - np.abs(d)) / 3.0, 0, 1))
+        for s_ in (-1, 1): c = d * s_ - g - 9 * env; mo = np.maximum(mo, dentro * np.exp(-(c / (8.5 * env + 1)) ** 2) * np.clip(1.5 * n2 + 0.9 * n1 - 0.55, 0, 1) * np.minimum(1, env * 1.4))
+        for _ in range(26): ty = rng.uniform(0.03, 1.02); py = y0 + ty * L; px = float(np.interp(py, np.arange(h), xc[:, 0])) + rng.choice((-1, 1)) * rng.uniform(16, 52); q = rng.uniform(1.8, 5.5); mo = np.maximum(mo, np.clip((q - np.hypot(xx - px, (yy - py))) / 1.4, 0, 1) * 0.9)
+    cor = np.array([150, 131, 106], np.float32) * (0.72 + 0.5 * n2)[..., None]; cor = cor * (1 - fu[..., None]) + np.array([22, 17, 13], np.float32) * fu[..., None]; sombra = np.roll(np.roll(mo, 5, 0), 4, 1) * (1 - mo) * 0.55; a = np.maximum(np.maximum(fu * 0.96, mo * 0.92), sombra); cor = np.where((sombra > np.maximum(fu, mo))[..., None], np.array([20, 16, 12], np.float32), cor)
+    im = np.zeros((h, w, 4), np.float32); im[..., :3] = np.clip(cor, 0, 255); im[..., 3] = np.clip(a, 0, 1) * 255; salva(Image.fromarray(im.astype(np.uint8)), "unhas_terra.png")
+
+
 def fuligem():
     """Alguém queimado na superfície: em pé (parede) e caído (chão). O contorno é o de um corpo de verdade, com roupa (tools/blender/sombras.py -- corpos): quase inteiro no miolo, esfumaçado na borda, e a fumaça sobe."""
     for nome, corpo, w, h in (("vulto_parede.png", "corpo_pe.png", 760, 1700), ("vulto_chao.png", "corpo_caido.png", 1240, 1800)):
         c = Image.open(os.path.join(RAIZ, "build", "tex", corpo)).getchannel("A"); c = c.crop(c.getbbox()); k = min(0.80 * w / c.width, 0.88 * h / c.height); c = c.resize((round(c.width * k), round(c.height * k)), Image.LANCZOS); m = Image.new("L", (w, h), 0); m.paste(c, ((w - c.width) // 2, (h - c.height) // 2 + 20))
         a = np.asarray(m, np.float32) / 255; n = ruido(w, h, 8, 31); n2 = ruido(w, h, 44, 32, 3); a = np.clip(_suave(a, 4) * 0.85 + _suave(a, 34) * 0.50, 0, 1) * np.clip(0.62 + (n - 0.35) * 1.4, 0.28, 1) * (0.76 + 0.45 * n2); esc = _suave(np.roll(a, -60, 0), 55) * 0.32
-        yy, xx = np.mgrid[0:h, 0:w]; b = np.clip(np.minimum(np.minimum(xx, w - 1 - xx), np.minimum(yy, h - 1 - yy)) / 50, 0, 1); rgba(np.clip(a + esc, 0, 0.97) * b, (12, 10, 9), nome)
+        yy, xx = np.mgrid[0:h, 0:w]; b = np.clip(np.minimum(np.minimum(xx, w - 1 - xx), np.minimum(yy, h - 1 - yy)) / 50, 0, 1); rgba(np.clip(a + esc, 0, 0.97) * b, (19, 17, 16), nome)
 
 
 def garras():
-    """Quatro unhas que desceram a parede, três vezes: sulcos finos que rasgam o papel e entram no reboco. O fundo é escuro, a beira de cima fica na sombra, e o papel solta farrapos claros dos lados."""
-    w, h = 1100, 1700; rnd = random.Random(8); som, fundo, reb, pap = (np.zeros((h, w), np.float32) for _ in range(4)); yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
-    def traco(p, r):                                                                      # distância com sinal até o risco, dividida pela meia largura de cada altura
-        im = Image.new("L", (w, h), 0); d = ImageDraw.Draw(im); esq, dir_ = [], []
-        for (x, y), q in zip(p, r): esq.append((x - q, y)); dir_.append((x + q, y))
-        d.polygon(esq + dir_[::-1], fill=255); return np.asarray(im, np.float32) / 255
+    """Quatro unhas que desceram a parede, três vezes: sulcos que rasgam o papel e entram no reboco. O fundo é escuro, o reboco quebra em lascas (mais de um lado que do outro), e aqui e ali uma tira de papel se solta e enrola."""
+    w, h = 1100, 1700; rng = np.random.default_rng(8); fundo, reb, claro, escuro, som = (np.zeros((h, w), np.float32) for _ in range(5)); n = 520; t = np.linspace(0, 1, n)
+    def onda(passos, forca_): return np.interp(t, np.linspace(0, 1, passos), rng.random(passos)) * forca_                   # ruído macio ao longo do risco: muitos passos = miúdo
+    def lascas(quantas, larg):                                                              # o reboco que saltou de um lado do risco: sobe de repente e morre devagar
+        r = np.zeros(n)
+        for _ in range(quantas): c, L, g = rng.uniform(0.06, 0.86), rng.uniform(0.008, 0.030), rng.uniform(0.35, 1.0) * larg; u = (t - c) / L; r = np.maximum(r, g * np.where(u < 0, np.clip(1 + u * 3.2, 0, 1), np.clip(1 - u, 0, 1) ** 0.7))
+        return r
+    def faixa(x, y, a, b):                                                                 # o que fica entre a beira esquerda (x − a) e a direita (x + b)
+        im = Image.new("L", (w * 2, h * 2), 0); ImageDraw.Draw(im).polygon([(2 * (p - q), 2 * v) for p, q, v in zip(x, a, y)] + [(2 * (p + q), 2 * v) for p, q, v in zip(x[::-1], b[::-1], y[::-1])], fill=255); return np.asarray(im.resize((w, h), Image.BOX), np.float32) / 255
     for x0, y0, dx, L, gir in ((170, 70, 250, 1180, 0.0), (470, 330, 170, 1240, 0.4), (90, 760, 300, 820, 1.1)):
         for k in range(4):
-            comp = L * (0.84, 1.0, 0.95, 0.74)[k]; n = 150; f1, f2 = rnd.uniform(0, 6.28), rnd.uniform(0, 6.28); P, R, R2 = [], [], []
-            for i in range(n):
-                t = i / (n - 1); x = x0 + k * (66 + 10 * gir) + dx * t ** 1.15 + 14 * math.sin(t * 2.6 + gir) + 3.0 * math.sin(t * 17 + f1); y = y0 + (30, 0, 8, 46)[k] + comp * t; forca_ = min(1.0, 9 * t + 0.10) * min(1.0, 2.2 * (1 - t) + 0.03) * (0.82 + 0.18 * math.sin(t * 9 + f2))
-                P.append((x, y)); R.append(max(0.6, 7.5 * forca_ * rnd.uniform(0.80, 1.2))); R2.append(max(1.2, 14.0 * forca_ * rnd.uniform(0.45, 1.55)))
-            a, b = traco(P, R), traco(P, R2); fundo = np.maximum(fundo, a); reb = np.maximum(reb, b); som = np.maximum(som, np.roll(np.roll(b, 7, 0), 5, 1))
-            i = rnd.randint(8, 24)
-            while i < n - 30:                                                             # tiras de papel que descolaram e pendem ao lado do risco, no sentido dele
-                s = rnd.choice((-1, 1)); j = min(n - 1, i + rnd.randint(4, 11)); (xa, ya), (xb, yb) = P[i], P[j]; larg = rnd.uniform(5, 13); im = Image.new("L", (w, h), 0)
-                ImageDraw.Draw(im).polygon([(xa + s * R2[i] * 0.7, ya), (xa + s * (R2[i] + larg), ya + rnd.uniform(6, 16)), (xb + s * (R2[j] + larg * rnd.uniform(0.7, 1.5)), yb + rnd.uniform(0, 14)), (xb + s * (R2[j] + larg * 0.3), yb + rnd.uniform(8, 26)), ((xa + xb) / 2 + s * R2[i] * 0.8, (ya + yb) / 2)], fill=255); pap = np.maximum(pap, np.asarray(im, np.float32) / 255); i = j + rnd.randint(10, 34)
-    fundo, reb, pap = _suave(fundo, 1.1), _suave(reb, 0.9), _suave(pap, 0.8); som = _suave(som, 5); g = 0.60 + 0.40 * ruido(w, h, 14, 6, 3); so = _suave(np.roll(np.roll(pap, 6, 0), 5, 1), 3); im = np.zeros((h, w, 4), np.float32)
-    cor = np.zeros((h, w, 3), np.float32) + np.array([12, 10, 8]); cor = cor * (1 - reb[..., None]) + np.array([176, 164, 142]) * g[..., None] * reb[..., None]; cor = cor * (1 - 0.94 * fundo[..., None]) + np.array([20, 16, 13]) * 0.94 * fundo[..., None]; cor = cor * (1 - pap[..., None]) + np.array([205, 196, 176]) * g[..., None] * pap[..., None]
-    im[..., :3] = cor; im[..., 3] = np.clip(np.maximum(np.maximum(reb, pap), np.maximum(som, so) * 0.62), 0, 1) * 255; salva(Image.fromarray(im.astype(np.uint8)), "garras.png")
+            comp = L * (0.84, 1.0, 0.95, 0.74)[k]; f = np.minimum(1, 7 * t + 0.04) * np.minimum(1, 2.0 * (1 - t) + 0.01) * (0.78 + onda(9, 0.44)); y = y0 + (30, 0, 8, 46)[k] + comp * t
+            x = x0 + k * (66 + 10 * gir) + dx * t ** 1.15 + 14 * np.sin(t * 2.6 + gir) + onda(26, 5.0) + onda(90, 2.2); fu = 6.2 * f
+            a, b = (fu * 0.5 + 0.4 + onda(120, 2.2) * f for _ in range(2)); fundo = np.maximum(fundo, faixa(x, y, a, b)); s = rng.choice((-1, 1)); e = [a + (1.0 + onda(70, 3.6) + onda(230, 2.0) + lascas(q, 13)) * f for q in ((9, 4) if s < 0 else (4, 9))]; m = faixa(x, y, *e); reb = np.maximum(reb, m); som = np.maximum(som, m)
+            for _ in range(int(rng.integers(1, 4))):                                           # a tira de papel: nasce fina na beira do risco, alarga e enrola na ponta; um lado pega luz, o outro fica na sombra
+                i = int(rng.integers(40, n - 170)); c = int(rng.integers(46, 110)); q = np.linspace(0, 1, c); s = rng.choice((-1, 1)); bx = x[i:i + c] + s * (e[0] if s < 0 else e[1])[i:i + c]; lar = rng.uniform(7, 13) * np.sin(np.pi * np.minimum(1, 0.10 + q * 0.80)) ** 0.8; sai = s * rng.uniform(4, 13) * q ** 2; yy = y[i:i + c] + 5 * q
+                p1, p2 = np.stack([bx + sai, yy], 1), np.stack([bx + sai + s * lar, yy + 2], 1); meio = p1 * 0.42 + p2 * 0.58
+                for A, B, alvo in ((p1, meio, claro), (meio, p2, escuro)): im = Image.new("L", (w * 2, h * 2), 0); ImageDraw.Draw(im).polygon([tuple(v * 2) for v in A] + [tuple(v * 2) for v in B[::-1]], fill=255); np.maximum(alvo, np.asarray(im.resize((w, h), Image.BOX), np.float32) / 255, out=alvo)
+    pap = np.maximum(claro, escuro); sombra = np.clip(_suave(np.roll(np.roll(np.maximum(som, pap), 4, 0), 3, 1), 3.5) * 0.55, 0, 1); g = 0.62 + 0.38 * ruido(w, h, 10, 6, 3); g2 = 0.55 + 0.45 * ruido(w, h, 60, 7, 2); fundo = _suave(fundo, 0.8); borda = np.clip(reb - np.roll(np.roll(reb, 3, 0), 2, 1), 0, 1)
+    cor = np.zeros((h, w, 3), np.float32) + np.array([10, 9, 8]); mist = lambda c, v, k: c * (1 - k[..., None]) + np.array(v, np.float32) * k[..., None]
+    cor = mist(cor, (150, 141, 124), reb); cor *= np.where(reb > 0.02, g * (0.75 + 0.25 * g2), 1)[..., None]; cor = mist(cor, (70, 64, 55), borda * 0.7); cor = mist(cor, (15, 12, 10), fundo * 0.95); cor = mist(cor, (188, 180, 162), claro); cor = mist(cor, (112, 106, 94), escuro)
+    im = np.zeros((h, w, 4), np.float32); im[..., :3] = cor; im[..., 3] = np.clip(np.maximum(np.maximum(reb, pap), np.maximum(sombra, fundo)), 0, 1) * 255; salva(Image.fromarray(im.astype(np.uint8)), "garras.png")
 
 
 def garranchos():
@@ -299,11 +413,27 @@ def espelho():
     p = os.path.join(RAIZ, "build", "rostos", "fan_rosto_31.png"); g = np.asarray(Image.open(p).convert("L").resize((640, 640), Image.LANCZOS), np.float32) / 255; H, W = 960, 640; a = np.zeros((H, W), np.float32); a[150:790] = g; yy, xx = np.mgrid[0:H, 0:W]; r = np.hypot((xx - W / 2) / (W * 0.46), (yy - 470) / (H * 0.36)); m = np.clip(1.35 - r ** 2.6, 0, 1); a = np.clip(a * 1.15, 0, 1); q = np.stack([a, a, a, np.clip(m * 1.1, 0, 1) * np.clip(0.35 + a * 1.4, 0, 1)], -1); salva(Image.fromarray((q * 255).astype(np.uint8)), "espelho_ela.png")
 
 
+def _sola():
+    """A sola de um pé descalço (esquerdo), em milímetros acima do chão. Medida no modelo 3D do corpo: em tools/arte/pe_sola.png, 255 = encosta e 0 = 12 mm ou nada."""
+    return (1 - np.asarray(Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "pe_sola.png")).convert("L"), np.float32) / 255) * 12
+
+
 def pegada():
-    """Sola de pé descalço, molhada: calcanhar, borda de fora, a bola do pé e os cinco dedos."""
-    w, h = 300, 640; m = Image.new("L", (w, h), 0); d = ImageDraw.Draw(m); d.ellipse((88, 430, 214, 610), fill=235); d.polygon([(150, 250), (228, 300), (222, 420), (206, 520), (128, 500), (136, 400)], fill=205); d.ellipse((58, 170, 246, 350), fill=240)
-    for x, y, r in ((78, 112, 33), (128, 80, 25), (170, 82, 22), (206, 100, 20), (236, 128, 17)): d.ellipse((x - r, y - r * 1.15, x + r, y + r * 1.15), fill=235)
-    a = _suave(np.asarray(m, np.float32) / 255, 3.0); a = np.clip(a * (0.55 + ruido(w, h, 14, 5) * 0.7), 0, 1); rgba(a, (26, 18, 13), "pegada.png"); rgba(np.clip(a * 1.25, 0, 1), (214, 210, 200), "pegada_sal.png")
+    """Rastro de pé descalço: molhado (escuro), de sal e de barro seco. O barro sai em três gastos, do primeiro passo ao último."""
+    z = _sola(); h, w = z.shape; f = lambda e, k: ruido(w, h, e, k); z = z + (f(26, 3) - 0.5) * 2.2; cheio = lambda ate, borda: _suave(np.clip((ate - z) / borda, 0, 1), 1.6)
+    a = cheio(6.4, 1.8); beira = np.clip(a - cheio(4.6, 2.2), 0, 1); rgba(np.clip(a * (0.50 + 0.55 * f(14, 5)) + beira * 0.35, 0, 1), (26, 18, 13), "pegada.png")      # a água seca do meio para a beira: o contorno fica mais escuro
+    rnd = np.random.default_rng(21); gr = _suave((rnd.random((h, w)) < 0.30).astype(np.float32), 1.1); gr = np.clip((gr - 0.20) / 0.20, 0, 1); s_ = cheio(6.8, 2.6) * np.clip(0.25 + 1.1 * f(20, 9), 0, 1); rgba(np.clip(s_ * (0.35 + 0.95 * gr), 0, 1), (214, 210, 200), "pegada_sal.png")
+    for k, (gasto, ate) in enumerate(((0.10, 7.4), (0.36, 6.4), (0.60, 5.4))):              # barro: placas que descascam, rachas finas e a beira grossa que espirrou para fora
+        a = cheio(ate, 1.5); t = 0.55 * f(10, 30 + k) + 0.30 * f(34, 40 + k) + 0.15 * f(110, 50 + k); t = (t - t.min()) / np.ptp(t); falta = np.clip((gasto + 0.30 * (z > ate - 2.2) - t) / 0.10, 0, 1); r = np.abs(f(22, 60 + k) - f(23, 70 + k)); racha = np.clip(1 - r / 0.018, 0, 1) * 0.8
+        fora = np.clip(cheio(ate + 2.6, 1.4) - a, 0, 1) * np.clip((f(40, 80 + k) - 0.62) / 0.10, 0, 1); al = np.clip(a * (1 - falta) * (1 - racha) + 0.7 * fora, 0, 1) * (1 - 0.25 * k)
+        lu = 0.62 + 0.55 * f(48, 90 + k) - 0.20 * np.clip((z - 2.5) / 3, 0, 1); im = np.zeros((h, w, 4), np.uint8); im[..., :3] = np.clip(np.array((172, 152, 126), np.float32) * lu[..., None], 0, 255); im[..., 3] = (al * 255).astype(np.uint8); salva(Image.fromarray(im), f"pegada_barro_{k}.png")
+
+
+def umido():
+    """A pedra escurecida em volta de um pé que passou pingando: beira irregular, respingos soltos, mais escura no meio."""
+    w, h = 320, 480; yy, xx = np.mgrid[0:h, 0:w]; r = np.hypot((xx - w / 2) / (w * 0.40), (yy - h / 2) / (h * 0.41)); n = 0.60 * ruido(w, h, 5, 201) + 0.40 * ruido(w, h, 17, 202); a = np.clip((1.10 - r - (n - 0.5) * 1.15) / 0.20, 0, 1); rnd = np.random.default_rng(8)
+    for _ in range(46): t = rnd.uniform(0, 6.28); d = rnd.uniform(0.82, 1.18); cx, cy, q = w / 2 + math.cos(t) * d * w * 0.40, h / 2 + math.sin(t) * d * h * 0.40, rnd.uniform(2.0, 7.5); a = np.maximum(a, np.clip((q - np.hypot(xx - cx, yy - cy)) / 1.6, 0, 1))
+    m = np.clip(np.minimum(np.minimum(xx, w - 1 - xx), np.minimum(yy, h - 1 - yy)) / 6, 0, 1); rgba(a * m * (0.34 + 0.16 * n), (20, 15, 12), "umido.png")
 
 
 def saco_sal():
@@ -345,7 +475,7 @@ def rosto_parede():
     cab = np.maximum(e(0, -0.20, 0.74, 0.66, 5), np.maximum(e(-0.56, 0.36, 0.21, 0.60, 4), e(0.56, 0.32, 0.21, 0.56, 4))); f = e(0, 0.06, 0.45, 0.66, 5); a = 0.90 * cab * mecha * (1 - f) + 0.13 * f
     for s in (-1, 1): a = a + 0.95 * e(s * 0.20, -0.10, 0.125, 0.105, 3) + 0.34 * e(s * 0.20, -0.25, 0.17, 0.06) + 0.34 * e(s * 0.31, 0.25, 0.07, 0.24) + 0.40 * e(s * 0.045, 0.135, 0.032, 0.030)
     a = np.clip(a + 0.97 * e(0, 0.42, 0.135, 0.215, 3), 0, 1).astype(np.float32); furo = np.clip(1.7 * (e(-0.20, -0.10, 0.125, 0.105, 3) + e(0.20, -0.10, 0.125, 0.105, 3) + e(0, 0.42, 0.135, 0.215, 3)), 0, 1); _fios(a, [w * (0.5 + 0.5 * u) for u in (-0.22, -0.17, 0.18, 0.23)], int(h * 0.47), (160, 420), (4, 8), rnd); _fios(a, [w * (0.5 + 0.5 * u) for u in (-0.07, 0.0, 0.06)], int(h * 0.76), (120, 270), (6, 11), rnd)
-    borda = np.clip(np.minimum(np.minimum(xx, w - 1 - xx), np.minimum(yy, h - 1 - yy)) / 60, 0, 1); rgba(np.maximum(_suave(a * (0.80 + 0.30 * ruido(w, h, 30, 6, 4)) * borda, 2.2) * 0.96, _suave(furo.astype(np.float32), 3) * 0.99), (14, 10, 8), "rosto_parede.png")
+    borda = np.clip(np.minimum(np.minimum(xx, w - 1 - xx), np.minimum(yy, h - 1 - yy)) / 60, 0, 1); rgba(np.maximum(_suave(a * (0.80 + 0.30 * ruido(w, h, 30, 6, 4)) * borda, 2.2) * 0.96, _suave(furo.astype(np.float32), 3) * 0.99), (22, 17, 14), "rosto_parede.png")
 
 
 def sangue_quadro():
@@ -375,6 +505,6 @@ def treze_grande():
     rgba(_suave(a, 1.6), SANGUE, "treze_grande.png")
 
 
-TUDO = dict(fora_noite=fora_noite, saco_sal=saco_sal, nao_olhe=nao_olhe, pegada=pegada, tapete_vo=tapete_vo, cobertor=cobertor, vigias_de_frente=vigias_de_frente, ele_sobe=ele_sobe, colcha_croche=colcha_croche, retratos=retratos, espelho=espelho, tapetes=tapetes, mostrador=mostrador, mostrador_cozinha=mostrador_cozinha, calendario=calendario, lousas=lousas, televisao=televisao, sangue_parede=sangue_parede, sangue_poca=sangue_poca, sangue_arrasto=sangue_arrasto, fuligem=fuligem, garras=garras, garranchos=garranchos, terra=terra, escritos=escritos, rosto_parede=rosto_parede, sangue_quadro=sangue_quadro, treze_grande=treze_grande)
+TUDO = dict(sangue_porta=sangue_porta, sangue_pia=sangue_pia, sangue_toalha=sangue_toalha, sangue_cabeca=sangue_cabeca, sangue_altar=sangue_altar, sangue_poco=sangue_poco, unhas=unhas, fora_noite=fora_noite, saco_sal=saco_sal, nao_olhe=nao_olhe, pegada=pegada, umido=umido, tapete_vo=tapete_vo, cobertor=cobertor, vigias_de_frente=vigias_de_frente, ele_sobe=ele_sobe, colcha_croche=colcha_croche, chita=chita, retratos=retratos, espelho=espelho, tapetes=tapetes, mostrador=mostrador, mostrador_cozinha=mostrador_cozinha, calendario=calendario, lousas=lousas, televisao=televisao, sangue_parede=sangue_parede, sangue_poca=sangue_poca, sangue_arrasto=sangue_arrasto, fuligem=fuligem, garras=garras, garranchos=garranchos, terra=terra, escritos=escritos, rosto_parede=rosto_parede, sangue_quadro=sangue_quadro, treze_grande=treze_grande)
 if __name__ == "__main__":
     for n in sys.argv[1:] or TUDO: TUDO[n]()

@@ -34,8 +34,10 @@ partes_cor = {"veu_van.png": (44, 48, 58), "numero14.png": (236, 234, 226)}
 
 def planta():
     w, h = 680, 720; im = folha(w, h, (206, 214, 214), 4); d = ImageDraw.Draw(im); c = (44, 62, 104); f = fonte("ReenieBeanie", 46); fc = fonte("CourierPrime-Bold", 24)
-    for (x0, y0, x1, y1, t, n) in ((30, 40, 160, 150, "guarita", "0"), (180, 40, 640, 150, "frente", "1"), (110, 190, 370, 370, "sala", "2"), (390, 190, 640, 370, "cozinha", "3"), (300, 390, 390, 640, "corredor", "4"), (110, 390, 280, 560, "menino", "5"), (410, 390, 640, 640, "quarto dela", "6")):
-        d.rectangle((x0, y0, x1, y1), outline=c, width=5); d.text(((x0 + x1) / 2, (y0 + y1) / 2 - 12), t, font=f, fill=c, anchor="mm"); d.text((x0 + 12, y0 + 8), n, font=fc, fill=(150, 30, 26))
+    for (x0, y0, x1, y1, t, n) in ((30, 40, 160, 150, "guarita", "0"), (180, 40, 640, 150, "frente", "1"), (70, 190, 310, 370, "sala", "2"), (330, 190, 520, 370, "cozinha", "3"), (300, 390, 390, 640, "corredor", "4"), (70, 390, 280, 540, "menino", "5"), (410, 390, 640, 640, "quarto dela", "6"), (70, 560, 280, 640, "banheiro", "8"), (540, 190, 654, 370, "jardim", "9")):
+        if n == "9": [d.line([(xa + (xb - xa) * q / 10, ya + (yb - ya) * q / 10), (xa + (xb - xa) * (q + 0.55) / 10, ya + (yb - ya) * (q + 0.55) / 10)], fill=c, width=5) for xa, ya, xb, yb in ((x0, y0, x1, y0), (x1, y0, x1, y1), (x1, y1, x0, y1), (x0, y1, x0, y0)) for q in range(10)]
+        else: d.rectangle((x0, y0, x1, y1), outline=c, width=5)
+        d.text(((x0 + x1) / 2, (y0 + y1) / 2 - 12 + (14 if n == "8" else 0)), t, font=f, fill=c, anchor="mm"); d.text((x0 + 12, y0 + 8), n, font=fc, fill=(150, 30, 26))
     d.ellipse((430, 470, 625, 600), outline=(176, 32, 28), width=6); d.text((60, 660), "Rua dos Ciprestes, 14", font=fonte("CourierPrime-Bold", 30), fill=c); salva(gasto(im, 0.3, 3), "planta_mesa.png")
 
 

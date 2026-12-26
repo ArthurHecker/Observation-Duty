@@ -25,6 +25,8 @@ def monta():
     N["cruz"] = crucifixo(L - 0.001, 5.12, 1.90, -90, 0.80)
     # espelho de moldura dourada, banco, plantas no fundo
     N["espelho"] = modelo("ornate_mirror_01", 0.022, 6.12, 1.36, 90, alt=0.98); N["banco"] = banco(1.33, 1.55, -90); N["planta"] = [espada_alta(0.27, 0.40, 1), espada_alta(1.23, 0.40, 2)]
+    # rodada 7: cabideiro de chapéus na parede da esquerda da imagem; relógio cuco e quadro de chaves na da direita, por cima do espelho
+    from novas_corredor import pecas_novas; pecas_novas(N)
     N["lampada"], N["luz"] = lampada(0.75, 3.75, H, 0.50, 120)
     mundo(0.26, (0.62, 0.62, 0.62)); camera(**CAM); return N
 
@@ -47,9 +49,9 @@ def estado3(N):
 def _vulto(N, m, q=0): m.novo(figura("vulto", *((0.60, 1.30, 0, 176), (0.86, 2.75, 0, 182), (0.70, 4.75, 0, 178))[int(q)], 0))
 
 
-def _porta_vo(N, m, q=0):
+def _porta_vo(N, m, q=1.0):
     if "arruda" in N: m.esconder(N["arruda"][0])                                      # o ramo vai com a folha, não fica no ar
-    m.mover(N["porta_vo"]["folha"], giro=(0, 0, -86))
+    m.mover(N["porta_vo"]["folha"], giro=(0, 0, -86 * q))                             # sete instantes: abre devagar
 
 
 def _cruz(N, m, q=0): m.mover(N["cruz"]["gira"], giro=(0, 180, 0))
@@ -98,8 +100,8 @@ def _ela(N, m, q=0):
 
 # ── segunda leva ───────────────────────────────────────────────────
 def _sangue_porta(N, m, q=0):
-    """Vem por baixo da porta dela e já chegou na passadeira. Sangue quase sem brilho: visto daqui, o molhado refletia a parede acesa e ficava mais claro que o chão."""
-    sg = liso("sangue_fosco", (0.010, 0.002, 0.0015), 0.62, brilho=0.12); [m.novo(poca(x, y, rx, ry, z, k, rz, sg)) for x, y, rx, ry, z, k, rz in ((0.20, 5.02, 0.30, 0.40, 0.0045, 3, 0), (0.50, 4.84, 0.31, 0.23, 0.0190, 5, 20), (0.80, 4.60, 0.13, 0.09, 0.0195, 7, 30), (0.93, 4.42, 0.045, 0.035, 0.0195, 2, 10), (0.28, 5.52, 0.10, 0.14, 0.0048, 8, 0), (0.24, 4.44, 0.09, 0.13, 0.0047, 6, 15))]; marca(m, "sangue_parede.png", 0.0275, 5.0, 0.60, 0.66, 1.15, 90, 90, 0.12)
+    """Vem por baixo da porta dela e já chegou na passadeira: no assoalho a borda é limpa, no tapete o pano bebeu (a textura acompanha o degrau do tapete)."""
+    mancha_deitada(m, N["passadeira"], "sangue_porta.png", 0.014, 1.164, 4.26, 5.76, 0.0045, 0.62, brilho=0.05); marca(m, "sangue_parede.png", 0.0275, 5.0, 0.60, 0.66, 1.15, 90, 90, 0.12)
 
 
 def _arrasto(N, m, q=0):
@@ -202,8 +204,8 @@ def _buraco(N, m, q=0):
 
 
 def _ladrao(N, m, q=0):
-    """Um ladrão de joelhos na mesinha do telefone: a gaveta no chão, os papéis espalhados, a lanterna acesa."""
-    m.novo(figura("ladrao_revira", 0.98, 3.46, 0.014, -92)); facho(m, (0.70, 3.30, 0.86), (0.10, 3.42, 0.70), 24, 40); m.mover(N["telefone"]["g"], (0.0, 0.16, 0), (0, 0, 50)); m.esconder(N["agenda"])
+    """A mesinha do telefone revirada: a gaveta no chão, os papéis espalhados. Quem fez isso anda no jogo (core/ladroes.gd)."""
+    m.mover(N["telefone"]["g"], (0.0, 0.16, 0), (0, 0, 50)); m.esconder(N["agenda"])
     m.novo(gaveta(0.72, 4.42, 0.015, 0.52, 0.26, 0.09, M("escura_x"), 24)); papeis(m, [(0.62, 4.02), (0.86, 4.12), (0.50, 4.30), (0.98, 4.62), (0.74, 4.78), (0.44, 3.92)], 0.017)
 
 
@@ -230,7 +232,7 @@ ANOM = {"cor_vulto": _vulto, "cor_porta_vo": _porta_vo, "cor_crucifixo": _cruz, 
         "cor_sangue_porta": _sangue_porta, "cor_arrasto": _arrasto, "cor_cadeira_rodas": _cadeira_rodas, "cor_mesa_voa": _mesa_voa, "cor_telefone": _telefone, "cor_quadros": _quadros, "cor_espelho": _espelho, "cor_parede_rosto": _parede_rosto, "cor_bola": _bola, "cor_escrito": _escrito, "cor_velas": _velas,
         "cor_fila": _fila, "cor_garras": _garras, "cor_agua": _agua,
         "cor_comprida": _comprida, "cor_meninas": _meninas, "cor_ponte": _ponte, "cor_buraco": _buraco, "cor_ladrao": _ladrao, "cor_ladrao_teto": _ladrao_teto, "cor_espelho_sumiu": _sem_espelho, "cor_botas": _botas, "cor_sombra": _sombra}
-QUADROS = {"cor_vulto": [0, 1, 2], "cor_lampada": [-20, -10, 10, 20], "cor_teto": [3], "ela_corredor": [0, 1], "cor_cadeira_rodas": [0, 1, 2], "cor_mesa_voa": [0, 1, 2], "cor_bola": [0, 1, 2]}
+QUADROS = {"cor_porta_vo": [round((k + 1) / 7, 3) for k in range(7)], "cor_vulto": [0, 1, 2], "cor_lampada": [-20, -10, 10, 20], "cor_teto": [3], "ela_corredor": [0, 1], "cor_cadeira_rodas": [0, 1, 2], "cor_mesa_voa": [0, 1, 2], "cor_bola": [0, 1, 2]}
 PODE = [("poca", "passadeira"), ("tapete", "vulto"), ("telefone", "tubo"), ("mesinha", "tubo"), ("ela_pe", "tapete"), ("ela_olha", "tapete"), ("enlutada", "tapete"), ("enrugada", "mesinha")]; FORA = ("caixa",)
 NOITES = {"ela_relance_corredor": [1, 3], "ela_corredor": [3], "cor_riscos": [1], "davi_coelho_fora": [3],
           "cor_comprida": [2, 3], "cor_meninas": [1, 2], "cor_ponte": [2, 3], "cor_buraco": [3], "cor_ladrao": [1, 2, 3], "cor_ladrao_teto": [2, 3], "cor_espelho_sumiu": [1, 2], "cor_botas": [1, 2], "cor_sombra": [1, 2, 3]}

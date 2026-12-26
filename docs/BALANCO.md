@@ -1,6 +1,6 @@
 # Equilíbrio das noites
 
-Medido em 24-12-2026 com robôs que jogam a simulação de verdade do jogo, com todos os eventos do roteiro ligados: **200 noites por combinação**, cada uma com um sorteio diferente. Todo número de equilíbrio está em `project/data/nights.json`.
+Medido em 26-12-2026 com robôs que jogam a simulação de verdade do jogo, com todos os eventos do roteiro ligados: **200 noites por combinação**, cada uma com um sorteio diferente. Todo número de equilíbrio está em `project/data/nights.json`.
 
 ## Vitórias na primeira tentativa
 
@@ -8,62 +8,63 @@ Medido em 24-12-2026 com robôs que jogam a simulação de verdade do jogo, com 
 |---|---|---|---|
 | **Meta (jogador médio)** | **88%** | **58%** | **42%** |
 | Quem não joga | 0% | 0% | 0% |
-| Novato | 60% | 15% | 6% |
-| Jogador médio | 90% | 61% | 40% |
-| Jogador bom | 100% | 96% | 81% |
+| Novato | 66% | 4% | 5% |
+| Jogador médio | 94% | 58% | 42% |
+| Jogador bom | 100% | 93% | 82% |
 
 O jogador médio fica a até 10 pontos da meta nas três noites. Quem não joga perde sempre.
 
 ## Como é uma noite
 
-| Noite | Jogador | Anomalias | Resolve | Erros | Noites em que ela chega ao vidro | Hora em que perde (mediana) |
-|---|---|---|---|---|---|---|
-| 1 | Quem não joga | 7,2 | 0% | 0,0 | 100% | 03:10 |
-| 1 | Novato | 16,4 | 87% | 13,1 | 67% | 04:54 |
-| 1 | Jogador médio | 17,4 | 96% | 8,9 | 28% | 04:47 |
-| 1 | Jogador bom | 17,9 | 100% | 4,1 | 9% | 04:57 |
-| 2 | Quem não joga | 4,8 | 0% | 0,0 | 100% | 01:24 |
-| 2 | Novato | 15,1 | 74% | 7,8 | 99% | 02:39 |
-| 2 | Jogador médio | 22,4 | 91% | 7,5 | 80% | 03:38 |
-| 2 | Jogador bom | 26,3 | 98% | 4,1 | 37% | 02:57 |
-| 3 | Quem não joga | 5,0 | 0% | 0,0 | 100% | 01:22 |
-| 3 | Novato | 13,7 | 74% | 6,2 | 100% | 02:09 |
-| 3 | Jogador médio | 23,2 | 89% | 6,2 | 98% | 03:04 |
-| 3 | Jogador bom | 32,3 | 97% | 4,2 | 78% | 03:49 |
+| Noite | Jogador | Anomalias | Resolve | Erros | Noites em que ela chega ao vidro | Perde por encarar | Hora em que perde (mediana) |
+|---|---|---|---|---|---|---|---|
+| 1 | Quem não joga | 7,2 | 0% | 0,0 | 100% | 0% | 03:06 |
+| 1 | Novato | 31,7 | 88% | 19,7 | 60% | 0% | 04:45 |
+| 1 | Jogador médio | 35,2 | 96% | 13,2 | 21% | 0% | 04:37 |
+| 1 | Jogador bom | 36,6 | 99% | 5,7 | 2% | 0% | não perde |
+| 2 | Quem não joga | 5,6 | 0% | 0,0 | 92% | 10% | 01:08 |
+| 2 | Novato | 21,1 | 74% | 10,6 | 100% | 0% | 02:00 |
+| 2 | Jogador médio | 44,1 | 92% | 11,8 | 80% | 0% | 03:36 |
+| 2 | Jogador bom | 56,7 | 98% | 6,6 | 32% | 0% | 04:13 |
+| 3 | Quem não joga | 6,5 | 0% | 0,0 | 94% | 12% | 01:12 |
+| 3 | Novato | 32,3 | 78% | 12,6 | 100% | 0% | 02:34 |
+| 3 | Jogador médio | 63,1 | 89% | 12,4 | 96% | 0% | 05:16 |
+| 3 | Jogador bom | 78,9 | 95% | 6,5 | 60% | 0% | 05:32 |
 
 ## Notas de quem vence
 
 | Noite | Jogador | S | A | B | C | D |
 |---|---|---|---|---|---|---|
-| 1 | Novato | 0 | 0 | 0 | 31 | 88 |
-| 1 | Jogador médio | 0 | 0 | 38 | 137 | 6 |
-| 1 | Jogador bom | 2 | 48 | 127 | 22 | 0 |
-| 2 | Novato | 0 | 0 | 0 | 3 | 27 |
-| 2 | Jogador médio | 0 | 0 | 7 | 95 | 20 |
-| 2 | Jogador bom | 0 | 8 | 140 | 45 | 0 |
-| 3 | Novato | 0 | 0 | 0 | 3 | 10 |
-| 3 | Jogador médio | 0 | 0 | 1 | 69 | 9 |
-| 3 | Jogador bom | 0 | 3 | 95 | 64 | 0 |
+| 1 | Novato | 0 | 0 | 0 | 1 | 130 |
+| 1 | Jogador médio | 0 | 0 | 3 | 111 | 75 |
+| 1 | Jogador bom | 0 | 23 | 138 | 39 | 0 |
+| 2 | Novato | 0 | 0 | 0 | 0 | 9 |
+| 2 | Jogador médio | 0 | 0 | 0 | 46 | 69 |
+| 2 | Jogador bom | 0 | 3 | 91 | 91 | 1 |
+| 3 | Novato | 0 | 0 | 0 | 0 | 10 |
+| 3 | Jogador médio | 0 | 0 | 0 | 19 | 66 |
+| 3 | Jogador bom | 0 | 0 | 49 | 112 | 3 |
 
 ## Os números de cada noite
 
 | | Noite 1 | Noite 2 | Noite 3 |
 |---|---|---|---|
-| Duração | 20,0 min | 20,0 min | 20,0 min |
-| Intervalo entre anomalias, antes das 3 | 125 a 160 s | 88 a 114 s | 104 a 134 s |
-| Intervalo depois das 3 | 116 a 148 s | 72 a 96 s | 68 a 92 s |
+| Duração | 30,0 min | 30,0 min | 30,0 min |
+| Intervalo entre anomalias, antes das 3 | 92 a 124 s | 70 a 92 s | 70 a 94 s |
+| Intervalo depois das 3 | 48 a 66 s | 36 a 50 s | 32 a 45 s |
 | Leves / médias / fortes, à meia-noite | 100% / 0% / 0% | 45% / 40% / 15% | 30% / 40% / 30% |
 | Leves / médias / fortes, no fim da noite | 10% / 30% / 60% | 15% / 35% / 50% | 10% / 30% / 60% |
 | Sutil / média / óbvia | 10% / 50% / 40% | 30% / 45% / 25% | 20% / 45% / 35% |
-| Anomalias para cada passo dela | 1, 2, 3, 3, 4 | 1, 2, 3, 3, 4 | 1, 2, 3, 3, 4 |
-| Tempo com ela no vidro | 30 s | 30 s | 34 s |
-| Anomalias ao mesmo tempo, no máximo | 5 | 7 | 8 |
+| Anomalias para cada passo dela | desde 00:00: 1, 2, 3, 4, 5; desde 03:00: 2, 3, 4, 5, 6; desde 05:00: 2, 3, 4, 6, 7 | desde 00:00: 1, 2, 3, 4, 5; desde 03:00: 2, 3, 4, 5, 6; desde 05:00: 2, 3, 5, 6, 8 | desde 00:00: 2, 3, 4, 5, 6; desde 03:00: 2, 4, 5, 7, 8; desde 05:00: 3, 4, 6, 8, 10 |
+| Tempo com ela no vidro | 30 s | 26 s | 40 s |
+| Anomalias ao mesmo tempo, no máximo | desde 00:00: 4; desde 03:00: 6; desde 05:00: 8 | desde 00:00: 7; desde 03:00: 9; desde 05:00: 12 | desde 00:00: 8; desde 03:00: 12; desde 05:00: 15 |
+| Olhar seguido: ela se mexe, chega perto, encosta na lente, mata | 11 s / 19 s / 27 s / 35 s | 9 s / 16 s / 23 s / 30 s | 8 s / 14 s / 20 s / 26 s |
 
 ## Os robôs
 
-Eles olham uma câmera por vez, percebem uma mudança com uma certa chance por olhada (sutil, média, óbvia), demoram para mandar e às vezes erram o tipo. De tempos em tempos olham pela janela, para saber se ainda falta resolver alguma coisa, e atendem o interfone. Cada regra do Manual eles cumprem com uma chance: 45% o novato, 75% o médio, 95% o bom.
+Eles olham uma câmera por vez, percebem uma mudança com uma certa chance por olhada (sutil, média, óbvia), demoram para mandar e às vezes apontam o lugar errado. Quando alguém percebe o olhar deles, trocam de câmera. De tempos em tempos olham pela janela, para saber se ainda falta resolver alguma coisa, e atendem o interfone. Cada regra do Manual eles cumprem com uma chance: 45% o novato, 75% o médio, 95% o bom.
 
-| Jogador | Olha cada câmera por | Percebe (sutil / média / óbvia) | Erra o tipo |
+| Jogador | Olha cada câmera por | Percebe (sutil / média / óbvia) | Aponta o lugar errado |
 |---|---|---|---|
 | Novato | 4,5 a 7,5 s | 12 / 40 / 80% | 14% |
 | Jogador médio | 3,5 a 6 s | 22 / 58 / 92% | 8% |

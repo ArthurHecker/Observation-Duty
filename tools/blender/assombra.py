@@ -220,15 +220,21 @@ def _cadeira(rz, x, y):
 BAL = [-9, -6.6, -4.4, -2.2, 0, 2.2, 4.4, 6.6, 9]
 
 
+def _embala(piv, eixo, sobe, a):
+    """Inclina o que balança e devolve quem sabe inclinar de novo: o corpo é o mesmo em todos os quadros, e montá-lo leva quase um minuto."""
+    def gira(a): piv.location.z = z0 + sobe * abs(a); piv.rotation_euler[eixo] = rad(a)
+    z0 = piv.location.z; gira(a); return gira
+
+
 def vo_balanca(C, q):
-    lado, a = q; piv = _cadeira(14, 2.25, 3.75); g = avo(olho_em(C, 2.25, 3.75, 0, 14) if lado else None, z=0.545); g.parent = piv; piv.location = (0, 0, 0.024 * abs(a) / 9); piv.rotation_euler[0] = rad(a)
+    lado, a = q; piv = _cadeira(14, 2.25, 3.75); g = avo(olho_em(C, 2.25, 3.75, 0, 14) if lado else None, z=0.545); g.parent = piv; return _embala(piv, 0, 0.024 / 9, a)
 
 
 def vo_costas(C, q):
     """Noite 2: a cadeira está virada para a parede, e ela também. Quando percebe você, só a cabeça dá a volta."""
     import comodo_vo; lado, a = q; c = comodo_vo.cadeira_balanco(2.30, 4.02, 186, xale=False); piv = c["piv"]
     for o in [o for o in piv.children_recursive if o.type in ("MESH", "CURVE")]: o.is_holdout = True      # o encosto fica entre ela e a câmera
-    g = avo(olho_em(C, 2.30, 4.02, 0, 186) if lado else None, z=0.545); g.parent = piv; piv.location = (0, 0, 0.024 * abs(a) / 9); piv.rotation_euler[0] = rad(a)
+    g = avo(olho_em(C, 2.30, 4.02, 0, 186) if lado else None, z=0.545); g.parent = piv; return _embala(piv, 0, 0.024 / 9, a)
 
 
 def vo_camera(C, q):
@@ -300,12 +306,12 @@ def porta_ademar(C, q):
 
 def davi_cavalo(C, q):
     """Uma menina no cavalinho."""
-    lado, a = q; b = vazio(2.90, 1.26, 0, 218); piv = vazio(0, 0, 0, 0, "piv", b); g = menina("cavalo", olho_em(C, 2.90, 1.26, 0.64, 308) if lado else None); no(g, -0.03, 0, 0.635, 90, piv); piv.location = (0, 0, 0.021 * abs(a) / 11); piv.rotation_euler[1] = rad(a)
+    lado, a = q; b = vazio(2.90, 1.26, 0, 218); piv = vazio(0, 0, 0, 0, "piv", b); g = menina("cavalo", olho_em(C, 2.90, 1.26, 0.68, 308) if lado else None); no(g, -0.02, 0, 0.678, 90, piv); return _embala(piv, 1, 0.021 / 11, a)
 
 
 def frente_pneu(C, q):
     """E outra sentada no pneu."""
-    lado, a = q; x, y = -3.75 + 2.30, 4.85 - 0.22; b = vazio(x, y, 3.10, 0); g = menina("pneu", olho_em(C, x, y, 0.60, 90) if lado else None); no(g, 0.03, 0, -2.42, 90, b); b.rotation_euler[0] = rad(a)
+    lado, a = q; x, y = -3.75 + 2.30, 4.85 - 0.22; b = vazio(x, y, 3.10, 0); g = menina("pneu", olho_em(C, x, y, 0.60, 90) if lado else None); no(g, 0.03, 0, -2.42, 90, b); return _embala(b, 0, 0.0, a)
 
 
 def sala_familia(C, q):
@@ -375,9 +381,11 @@ def principal():
     A = sys.argv[sys.argv.index("--") + 1:]; kv = dict(a.split("=", 1) for a in A if "=" in a); ids = [a for a in A if "=" not in a] or [*FIG, PERTO]; K = float(kv.get("esc", 1.5)); am = int(kv.get("am", 28)); os.makedirs(SAI, exist_ok=True); t0 = time.time()
     if PERTO in ids: retrato(max(am, 24) if "am" not in kv else am, float(kv.get("esc", 1.0))); ids = [i for i in ids if i != PERTO]
     for i in ids:
-        com, f, qs = FIG[i]; C = importlib.import_module("comodo_" + com).CAM; so = [int(x) for x in kv["q"].split(",")] if "q" in kv else range(len(qs)); caixas = []
+        com, f, qs = FIG[i]; C = importlib.import_module("comodo_" + com).CAM; so = [int(x) for x in kv["q"].split(",")] if "q" in kv else range(len(qs)); caixas = []; gira = olhar = None
         for n in so:
-            base.cena_nova(); base._mats.clear(); T.clear(); f(C, qs[n]); camera(**{**C, "ir": 0}); caixas.append(tira(i, n, K, am)); print("ASSOMBRA", i, n, "%.0fs" % (time.time() - t0), caixas[-1], flush=True)
+            if gira and qs[n][0] == olhar: gira(qs[n][1])                                  # quem só balança: o mesmo corpo, noutro ângulo
+            else: base.cena_nova(); base._mats.clear(); T.clear(); gira = f(C, qs[n]); gira = gira if callable(gira) else None; olhar = qs[n][0] if gira else None; camera(**{**C, "ir": 0})
+            caixas.append(tira(i, n, K, am)); print("ASSOMBRA", i, n, "%.0fs" % (time.time() - t0), caixas[-1], flush=True)
         arq = os.path.join(SAI, i + ".json"); J = json.load(open(arq)) if os.path.isfile(arq) and "q" in kv else {"comodo": com, "q": {}}; J["q"].update({str(n): c for n, c in zip(so, caixas)}); J["v"] = [q[1] for q in qs if q[0] == 0] if isinstance(qs[0], tuple) else []; json.dump(J, open(arq, "w"))
 
 
@@ -419,6 +427,7 @@ def tira(nome, n, K, am):
     if tampa:                                                                             # o que o móvel esconde não some de todo: é um fantasma, e a madeira deixa passar um pouco
         for o in tampa: o.hide_render = True
         r.filepath = arq + ".sem.png"; bpy.ops.render.render(write_still=True); atravessa(arq, r.filepath)
+        for o in tampa: o.hide_render = False                                              # o próximo ângulo usa a mesma cena
     return dict(ret=[px[0] / L, px[1] / A, px[2] / L, px[3] / A], dist=round(float(np.median(zs)), 3), perto=round(min(zs), 3))
 
 

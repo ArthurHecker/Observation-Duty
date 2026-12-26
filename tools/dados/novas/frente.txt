@@ -1,0 +1,235 @@
+# CAM 1 · Frente: as aparições da rodada 7
+
+[frente_regador]
+titulo: O regador flutua e rega o gramado sozinho
+tipo: movimento
+grav: M
+forca: 1
+noites: 1 2
+lugar: regador gramado
+visual: {"tipo": "vaivem_q", "ciclo": 8}
+laudo: Regador esvaziado e devolvido ao pé da mureta. O registro da rua está fechado, e a água saiu morna.
+report: Watering can emptied and put back by the low wall. The street valve is shut, and the water came out warm.
+
+[frente_vaso]
+titulo: O vaso da varanda tomba sozinho e se quebra
+tipo: movimento
+grav: M
+forca: 1
+noites: 1 2
+lugar: vaso_alp
+visual: {"tipo": "sequencia", "dura": 6, "espera": 3}
+laudo: Cacos varridos e a planta em vaso novo. No meio da terra havia uma chave que não abre nada na casa.
+report: Shards swept up and the plant repotted. In the soil there was a key that opens nothing in the house.
+
+[frente_caminho]
+titulo: O caminho de pedras agora leva para a árvore
+tipo: movimento
+grav: M
+forca: 1
+noites: 1 2
+lugar: caminho arvore
+laudo: Lajes postas de volta, do portão até a porta. A terra embaixo delas não estava remexida.
+report: Slabs laid back from the gate to the door. The soil under them had not been disturbed.
+
+[frente_sem_machado]
+titulo: O machado sumiu do toco
+tipo: sumico
+grav: S
+forca: 1
+noites: 1 2
+lugar: toco porta_frente
+laudo: Machado encontrado e cravado de novo no toco. Estava embaixo da cama da dona da casa.
+report: Axe found and set back in the stump. It was under the lady of the house's bed.
+
+[frente_jornais]
+titulo: Doze jornais enrolados na porta, sem ninguém ter pegado
+tipo: aparicao
+grav: M
+forca: 1
+noites: 1 2
+lugar: porta_frente alpendre
+olhar: 0
+laudo: Jornais recolhidos e ensacados. A assinatura foi cancelada em 1975.
+report: Papers collected and bagged. The subscription was cancelled in 1975.
+historia: 1998 | Os doze têm a mesma data: 12 de novembro, o dia seguinte à morte da dona Albertina.
+
+[frente_cadeado]
+titulo: O portão está trancado com correntes e um cadeado enorme
+tipo: aparicao
+grav: M
+forca: 1
+noites: 1 2 3
+lugar: portao
+olhar: 0
+laudo: Correntes cortadas e cadeado retirado. O buraco da chave fica do lado de dentro.
+report: Chains cut and padlock removed. The keyhole faces the inside.
+
+[frente_vizinho]
+titulo: A janela da casa em frente acende e abre, e alguém fica ali
+tipo: presenca
+grav: M
+forca: 1
+noites: 1 2 3
+lugar: casa_frente rua
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 9, "espera": 4}
+laudo: Vizinho avisado e janela fechada. Ele diz que só abriu porque alguém daqui acenou.
+report: Neighbour spoken to and window closed. He says he only opened it because someone here waved.
+historia: 1998 | O Seu Nelson, 71 anos, mora em frente e quase não dorme. Desde novembro ele conta as luzes da casa.
+
+[frente_bandeirinhas]
+titulo: Bandeirinhas pretas de festa atravessam o jardim
+tipo: aparicao
+grav: S
+forca: 1
+noites: 1 2
+lugar: gramado caminho varal ceu
+olhar: 0
+laudo: Três fios de bandeirinhas cortados e recolhidos. Cada uma foi recortada de roupa de luto.
+report: Three strings of bunting cut down and collected. Each flag was cut from mourning clothes.
+
+[frente_lua]
+titulo: Uma lua grande demais nasce atrás da casa em frente
+tipo: aparicao
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: ceu casa_frente poste
+olhar: 0
+visual: {"tipo": "sequencia", "dura": 14, "espera": 5}
+laudo: Céu conferido da calçada e nada lá. O calendário marca lua nova até sexta-feira.
+report: Sky checked from the pavement, nothing there. The calendar says new moon until Friday.
+
+[frente_cama]
+titulo: A cama da Vó está arrumada no gramado, com o abajur aceso
+tipo: movimento
+grav: M
+forca: 2
+noites: 2 3
+lugar: gramado
+olhar: 0
+laudo: Cama e abajur levados de volta para o quarto. O lençol estava quente de um lado só.
+report: Bed and lamp carried back to the bedroom. The sheet was warm on one side only.
+historia: 1998 | A dona Albertina passou quarenta e sete anos de noites em claro, na cadeira. A cama dela nunca precisou ser arrumada.
+
+[frente_peixes]
+titulo: Peixes se debatem no gramado seco
+tipo: aparicao
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: gramado
+olhar: 1
+visual: {"tipo": "passos", "cada": 0.16}
+laudo: Sete peixes recolhidos num balde com água. O rio mais perto fica a trinta quilômetros.
+report: Seven fish collected in a bucket of water. The nearest river is thirty kilometres away.
+
+[frente_lavadores]
+titulo: Os quatro da van estão em fila na grade, olhando a casa
+tipo: presenca
+grav: M
+forca: 2
+noites: 2 3
+lugar: van muro rua
+olhar: 1
+laudo: Equipe orientada a esperar dentro da van. Nenhum dos quatro se lembra de ter descido.
+report: Team told to wait inside the van. None of the four remembers getting out.
+historia: 1998 | A regra dos Lavadores é contar: entram quatro, saem quatro. Fora de serviço, ninguém desce da van.
+
+[frente_varre]
+titulo: Uma velha varre a varanda, de costas
+tipo: presenca
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: alpendre vaso_alp
+olhar: 1
+visual: {"tipo": "vaivem_q", "ciclo": 2}
+laudo: Vassoura guardada e varanda vazia. As folhas varridas são de uma árvore cortada há vinte anos.
+report: Broom put away and porch empty. The swept leaves come from a tree cut down twenty years ago.
+historia: 1998 | A dona Albertina varria a varanda todo dia, assim que o sol nascia. Morreu em novembro, e o chão continua limpo.
+
+[frente_espiam]
+titulo: Três cabeças enormes espiam por cima do muro
+tipo: presenca
+grav: O
+forca: 2
+noites: 2 3
+lugar: muro
+olhar: 1
+laudo: Rua revistada dos dois lados, sem ninguém. Pela largura dos rostos, cada um teria quatro metros de altura.
+report: Street searched both ways, no one there. Judging by the width of the faces, each would stand four metres tall.
+
+[frente_rosto_arvore]
+titulo: O tronco da árvore tem um rosto, que abre os olhos
+tipo: presenca
+grav: O
+forca: 2
+noites: 2 3
+lugar: arvore balanco
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 8, "espera": 5}
+laudo: Tronco raspado e pintado de cal até dois metros. A casca que caiu estava quente.
+report: Trunk scraped and limewashed up to two metres. The bark that came off was warm.
+
+[frente_mula]
+titulo: Uma mula sem cabeça passa na rua, com fogo no pescoço
+tipo: fantasma
+grav: O
+forca: 3
+noites: 2 3
+lugar: rua muro van poste
+olhar: 1
+visual: {"tipo": "passos", "cada": 0.14}
+laudo: Rua vazia e calçada apagada com água. As marcas de casco dão a volta na casa sete vezes.
+report: Street empty and pavement doused with water. The hoof marks circle the house seven times.
+
+[frente_quatro]
+titulo: Um homem comprido demais vem de quatro pelo gramado
+tipo: presenca
+grav: O
+forca: 3
+noites: 2 3
+lugar: gramado caminho
+olhar: 1
+passos: 3
+visual: {"tipo": "passos"}
+laudo: Jardim revistado com lanterna, sem ninguém. As marcas de mão no chão medem dois palmos.
+report: Garden searched by torchlight, no one there. The handprints on the ground are two spans long.
+
+[frente_no_poste]
+titulo: Alguém agarrado no alto do poste, olhando para baixo
+tipo: presenca
+grav: O
+forca: 3
+noites: 2 3
+lugar: poste rua
+olhar: 1
+laudo: Escada encostada no poste, e lá em cima não havia ninguém. A tinta está gasta por dentro do abraço.
+report: Ladder set against the lamp post, and there was no one up there. The paint is worn where the arms were.
+
+[frente_moca_pneu]
+titulo: Uma moça de cabelo no rosto se balança no pneu
+tipo: fantasma
+grav: O
+forca: 3
+noites: 2 3
+lugar: balanco
+olhar: 1
+visual: {"tipo": "vaivem_q", "ciclo": 1.9}
+laudo: Balanço parado com a mão e ninguém nele. O pneu continuou pesado por uma hora.
+report: Swing stopped by hand, with no one on it. The tyre stayed heavy for an hour.
+
+[frente_roda]
+titulo: Quatro crianças brincam de roda no escuro, de costas para dentro
+tipo: fantasma
+grav: O
+forca: 3
+noites: 2 3
+lugar: gramado
+olhar: 1
+visual: {"tipo": "passos", "cada": 0.28}
+laudo: Gramado vazio e portão trancado. A grama amassada faz um círculo perfeito, sem marca de entrada.
+report: Lawn empty and gate locked. The flattened grass makes a perfect circle, with no trail leading in.
+historia: 1935 | Enquanto a fila dos doentes esperava pela Rosa, as crianças brincavam de roda no jardim. A roda só parava quando a porta abria.

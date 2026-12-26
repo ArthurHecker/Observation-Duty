@@ -57,6 +57,23 @@ func _ready() -> void:
 	for i in 12:
 		p.junta("evidencias", "E%d" % (i + 1))
 	ve(p.evidencias_todas(), "com 12 evidências o final verdadeiro abre")
+	# o que já apareceu volta aos poucos, e continua anotado depois de fechar o jogo
+	p.d.vistas = {}
+	p.d.jogadas = 5
+	p.viu(["coz_geladeira", "nelson_1"])
+	ve(p.pesos() == {"coz_geladeira": 0.02, "nelson_1": 0.02}, "o que apareceu na última partida quase não volta na próxima")
+	var volta := []
+	for i in 6:
+		p.d.jogadas = 5 + i
+		volta.append(p.pesos().coz_geladeira)
+	ve(volta == [0.02, 0.08, 0.25, 0.5, 0.8, 0.8], "e pesa mais a cada partida que passa %s" % [volta])
+	p.viu(["coz_geladeira"])
+	ve(p.pesos().coz_geladeira == 0.02 and p.pesos().nelson_1 == 0.8 and not p.pesos().has("sala_radio"), "apareceu de novo: volta ao começo; o que nunca veio nem entra na conta")
+	p.salva()
+	var q := _novo_perfil()
+	var iguais: bool = q.pesos().size() == 2 and is_equal_approx(q.pesos().coz_geladeira, 0.02) and is_equal_approx(q.pesos().nelson_1, 0.8)
+	q.free()
+	ve(iguais, "fechou e abriu o jogo: a conta é a mesma")
 	var de_verdade: Dictionary = Profile.d.duplicate(true)           # os capítulos leem o Perfil do jogo
 	Profile.d.merge({"prologo": true, "noite": 1, "evidencias": [], "finais": ["contaminado"], "lidos": []}, true)
 	ve(Historia.novos() == ["VEU", "NUMEROS", "MANHA"] and not Historia.terminou(), "perder uma noite não abre o fim da história")

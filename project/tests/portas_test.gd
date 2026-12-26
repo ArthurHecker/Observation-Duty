@@ -1,5 +1,6 @@
 extends Node
-## Uma porta, duas câmeras: o que uma mostra, a outra mostra, em toda anomalia, em todo roubo e em toda passagem da equipe. E reportar de qualquer lado resolve.
+## Uma porta, duas câmeras: o que uma mostra, a outra mostra, em toda anomalia, em todo roubo e em toda passagem da equipe. E apontar de qualquer lado resolve.
+## so=reportar,noites roda só esses grupos (os nomes estão em _ready).
 
 const DT := NightSim.DT
 var ruins := 0
@@ -16,9 +17,10 @@ func limpo(n: int, sem := 1) -> NightSim:            # sem sorteio nem eventos: 
 	var s := NightSim.new().inicia(D, n, sem, {})
 	s.director.prox = INF
 	s.director.vivos = []
+	s.director.ondas = []
 	s.roteiro.pend = []
 	s.director.reservados = {}
-	s.camera = "cozinha"
+	s.camera = "guarita"
 	return s
 
 
@@ -78,14 +80,13 @@ func _ready() -> void:
 	D.exige_arte = false
 	ok(D.erros.is_empty(), "dados sem erro " + str(D.erros))
 	ok(D.portas.size() >= 3 and D.portas.values().all(func(p): return p.size() == 2), "as portas que duas câmeras mostram: " + ", ".join(D.portas.keys()))
-	_anomalias()
-	_so_na_cabeca()
-	_reportar()
-	_ladroes()
-	_equipe()
-	_nao_cabem()
-	_noites()
-	_sem_imagem()
+	var so: Array = []
+	for x in OS.get_cmdline_user_args():
+		if x.begins_with("so="):
+			so = Array(x.trim_prefix("so=").split(","))
+	for f in [_anomalias, _so_na_cabeca, _reportar, _ladroes, _equipe, _nao_cabem, _noites, _sem_imagem]:
+		if so.is_empty() or so.has(f.get_method().trim_prefix("_")):
+			f.call()
 	print("resultado: %d falha(s)" % ruins)
 	get_tree().quit(1 if ruins else 0)
 
@@ -130,7 +131,7 @@ func _so_na_cabeca() -> void:
 	ok(s.ativas.is_empty() and ve(s, "vo") == [false, false], "e some das duas quando você olha para longe")
 
 
-## Do outro lado, uma porta que mudou é Abertura: vale inteiro, conta uma vez só, e o segundo chamado não é erro.
+## Do outro lado, apontar a porta que mudou é apontar a mesma coisa: conta uma vez só, e o segundo chamado não é erro.
 func _reportar() -> void:
 	for n in [1, 2, 3]:
 		var ruim := []
@@ -139,47 +140,40 @@ func _reportar() -> void:
 			for v in d.viz:
 				if d.tipo == "invasor" or not limpo(n).cameras.has(v[0]):
 					continue
-				for tipo in Portas.VALE:
-					var s := limpo(n)
-					s.nasce_id(d.id)
-					corre(s, 1.0)
-					s.reportar(tipo, v[0])
-					var l := laudos(s, 1)
-					fez += 1
-					var cheio: bool = tipo in ["abertura", d.tipo]
-					if l.is_empty() or not l[0].certo or l[0].ids != [d.id] or s.erros != 0 or s.resolvidas != 1 or s.total != 1 or s.contam() != 0 or (s.vizinhas == 0) != cheio:
-						ruim.append("%s de %s como %s" % [d.id, v[0], tipo])
-					corre(s, 40.0)                                      # eles saem, e a porta fica como sempre foi
-					if ve(s, d.porta).has(true) or not s.lavadores.na_van(s):
-						ruim.append("%s de %s: a porta não voltou" % [d.id, v[0]])
-					if s.laudos[-1].comodo != v[0] or (s.laudos[-1].era == "") != cheio or (not cheio and s.laudos[-1].era != "abertura"):
-						ruim.append("%s: o laudo diz %s" % [d.id, s.laudos[-1]])
-				# os dois lados reportados: o segundo já encontra a porta no lugar
+				var s := limpo(n)
+				var a := s.nasce_id(d.id)
+				corre(s, 1.0)
+				s.reportar(v[0], Robo.onde(s, a, v[0]))
+				var l := laudos(s, 1)
+				fez += 1
+				if l.is_empty() or not l[0].certo or l[0].ids != [d.id] or s.erros != 0 or s.resolvidas != 1 or s.total != 1 or s.contam() != 0:
+					ruim.append("%s de %s" % [d.id, v[0]])
+				if s.laudos[-1].comodo != v[0] or s.laudos[-1].linha != "LAUDO_" + d.id:
+					ruim.append("%s: o laudo diz %s" % [d.id, s.laudos[-1]])
+				corre(s, 40.0)                                      # eles saem, e a porta fica como sempre foi
+				if ve(s, d.porta).has(true) or not s.lavadores.na_van(s):
+					ruim.append("%s de %s: a porta não voltou" % [d.id, v[0]])
+				# os dois lados apontados: o segundo já encontra a porta no lugar
 				for ordem in [[v[0], d.comodo], [d.comodo, v[0]]]:
-					var s := limpo(n)
-					s.nasce_id(d.id)
+					s = limpo(n)
+					a = s.nasce_id(d.id)
 					corre(s, 1.0)
-					var meu: String = d.tipo
 					for c in ordem:
-						s.reportar("abertura" if c == v[0] else meu, c)
-					var l := laudos(s, 2)
+						s.reportar(c, Robo.onde(s, a, c))
+					l = laudos(s, 2)
 					if l.size() != 2 or not l[0].certo or l[1].certo or l[1].linha != "LAUDO_PORTA_JA" or s.erros != 0 or s.resolvidas != 1:
 						ruim.append("%s dos dois lados %s: %s" % [d.id, ordem, l.map(func(x): return x.linha)])
-				var s := limpo(n)                                      # tipo que não é de porta: eles avisam, e não conta erro
+				s = limpo(n)                                      # longe da porta: o lugar é outro, e ela continua aberta
 				s.nasce_id(d.id)
 				corre(s, 1.0)
-				s.reportar("luz", v[0])
-				var l := laudos(s, 1)
-				if l.is_empty() or l[0].linha != "LAUDO_TIPO_ERRADO" or s.erros != 0 or s.contam() != 1:
-					ruim.append("%s como luz: %s" % [d.id, l])
-				s.reportar("invasor", v[0])
-				corre(s, 31.0)
-				if s.erros != 0 or s.laudos[-1].linha != "LAUDO_POLICIA_OUTRO":
-					ruim.append("%s com a polícia: %s" % [d.id, s.laudos[-1]])
-		ok(ruim.is_empty() and fez >= 6, "noite %d: reportar pela câmera do outro lado resolve a mesma coisa, sem erro e sem contar duas (%d chamados) %s" % [n, fez, ruim])
+				s.reportar(v[0], Robo.longe(D, v[0], [v[2]], n))
+				l = laudos(s, 1)
+				if l.is_empty() or l[0].linha != "LAUDO_LUGAR_ERRADO" or s.erros != int(n > 1) or s.contam() != 1 or ve(s, d.porta).has(false):
+					ruim.append("%s, apontando longe da porta: %s" % [d.id, l])
+		ok(ruim.is_empty() and fez >= [0, 2, 3, 3][n], "noite %d: apontar pela câmera do outro lado resolve a mesma coisa, sem erro e sem contar duas (%d chamados) %s" % [n, fez, ruim])
 	var s := limpo(2)
 	corre(s, 1.0)
-	s.reportar("abertura", "vo")
+	s.reportar("vo", Mira.centro(D, "vo", "vo_porta", 2))
 	var l := laudos(s, 1)
 	ok(l[0].linha.begins_with("LAUDO_NADA") and s.erros == 1, "porta no lugar: chamar à toa continua sendo erro")
 
@@ -194,7 +188,7 @@ func _ladroes() -> void:
 			var ruim := ""
 			var abriu := false
 			var cenas := {}
-			for i in int(260.0 / DT):
+			for i in int((260.0 if not e.has("pega") else 600.0) / DT):      # o da Noite 1 só é pego às três
 				s.tick()
 				if i % 3 == 0 and ruim == "":
 					ruim = discorda(s, cenas)
@@ -205,15 +199,20 @@ func _ladroes() -> void:
 			ok(ruim == "" and abriu == entra and s.roteiro.band.is_empty(), "%s na noite %d: do muro até o corpo, as câmeras concordam%s %s" % [e.id, n, ", e a porta da frente fica aberta nas duas" if entra else "", ruim])
 	for d in D.anomalias.filter(func(x): return x.has("viz") and x.tipo == "invasor"):
 		var s := limpo(int(d.noites[-1]))
-		var e: Dictionary = D.eventos.filter(func(x): return x.acao == "bandidos" and x.noites.has(d.noites[-1]) and x.etapas.size() > 1 and x.etapas[1][0] == d.id)[0]
+		var e: Dictionary = D.eventos.filter(func(x): return x.acao == "bandidos" and x.noites.has(d.noites[-1]) and x.etapas.any(func(q): return q[0] == d.id))[0]
 		s.roteiro._chegam(s, e)
-		s.roteiro._etapa(s)
+		while s.roteiro.band.ids[-1] != d.id:
+			s.roteiro._etapa(s)
 		s.roteiro.band.desde = INF
 		var c: String = d.viz[0][0]
-		s.reportar("abertura", c)
+		s.reportar(c, Robo.longe(D, c, [d.viz[0][2]], s.noite))
 		var l := laudos(s, 1)
-		ok(l[0].linha == "LAUDO_E_GENTE" and s.erros == 0 and s.ativas.any(func(a): return a.id == d.id), "%s vista de %s como Abertura: %s, sem erro" % [d.id, c, l[0].linha])
-		s.reportar("invasor", c)
+		if l.is_empty():
+			ok(false, "%s, apontado em %s longe da porta: nenhum laudo (equipe %s, polícia %s, roubo %s)" % [d.id, c, s.lavadores.estado, s.policia_em, s.roteiro.band.get("fase", "acabou")])
+			continue
+		ok(l[0].linha == "LAUDO_E_GENTE" and s.erros == 0 and s.ativas.any(func(a): return a.id == d.id), "%s, apontado em %s longe da porta: %s, sem erro" % [d.id, c, l[0].linha])
+		s.reportar(c, Mira.centro(D, c, d.viz[0][2], s.noite))
+		ok(s.policia_em < INF, "apontar a porta que ele deixou aberta chama a polícia")
 		corre(s, 31.0)
 		ok(s.erros == 0 and s.resolvidas == 1 and s.roteiro.band.is_empty() and not ve(s, d.porta).has(true), "e a polícia chamada de lá leva quem entrou, e fecha a porta nas duas")
 
@@ -225,9 +224,8 @@ func _equipe() -> void:
 			if c == "guarita":
 				continue
 			var s := limpo(n)
-			s.camera = "guarita"
 			corre(s, 1.0)
-			s.lavadores.chama(s, c, "luz")
+			s.reportar(c, Vector2(0.06, 0.08))
 			var ruim := ""
 			var vezes := {}
 			var antes := {}
@@ -254,7 +252,7 @@ func _equipe() -> void:
 				"noite %d, equipe até %s e de volta: as portas abrem dos dois lados, uma vez na ida e uma na volta %s %s %s" % [n, c, vezes, ruim, atras])
 	_cobre()
 	var s := limpo(2)                                                 # e reportar a porta que eles mesmos seguram não é erro
-	s.lavadores.chama(s, "vo", "luz")
+	s.reportar("vo", Vector2(0.06, 0.08))
 	for i in int(60.0 / DT):
 		s.tick()
 		if s.lavadores.estado == "voltando" and Portas.da_equipe(s).has("vo"):
@@ -263,7 +261,7 @@ func _equipe() -> void:
 	ok(mudada(e, "vo", "vo") and e.anoms.any(func(a): return CenaCam._fixo(a)), "saindo do quarto da Vó, a porta aparece aberta lá dentro, e fecha por baixo da falha da fita")
 	s.tira_eventos()
 	s.erros = 0
-	s.reportar("abertura", "vo")
+	s.reportar("vo", Mira.centro(D, "vo", "vo_porta", 2))
 	var l := laudos(s, 1)
 	ok(l[0].linha == "LAUDO_PORTA_NOS" and s.erros == 0, "reportar a porta que a equipe está segurando: %s, sem erro" % l[0].linha)
 
@@ -276,7 +274,7 @@ func _cobre() -> void:
 		s.nasce_id(d.id)
 		s.camera = c
 		s.t_cam = s.t
-		corre(s, 1.0)
+		corre(s, 14.0)                                                 # a que abre devagar já está aberta
 		var cena := CenaCam.new()
 		var antes := mudada(cena.estado(s, c), d.porta, c)
 		s.tira(s.ativas[0].n)
@@ -333,11 +331,16 @@ func _noites() -> void:
 		var ruim := []
 		var mexeu := 0
 		var de_la := 0
-		for sem in 4:
+		var noites := 0
+		for sem in 24:                                                      # três noites, e mais algumas se em nenhuma delas uma porta tiver mudado: cena de porta sai em uma noite a cada três
+			if noites >= 3 and mexeu > 0:
+				break
+			noites += 1
 			rnd.seed = 10 * n + sem
 			var s := NightSim.new().inicia(D, n, 300 + sem)
 			s.cfg.cerco.vidro_seg = 1e9
 			s.cerco.limite = 1e9
+			s.encara._tab[3] = INF                                    # olha até meio minuto cada câmera, e ninguém morre por isso aqui
 			var cenas := {}
 			var troca := 0.0
 			var pede := 20.0
@@ -352,12 +355,12 @@ func _noites() -> void:
 					var portas := s.ativas.filter(func(a): return a.conta and a.def.has("viz") and a.tipo != "invasor")
 					if not portas.is_empty():
 						var v: Array = portas[0].def.viz[0]
-						if s.cameras.has(v[0]) and s.reportar("abertura", v[0]) == "":
+						if s.cameras.has(v[0]) and s.reportar(v[0], Robo.onde(s, portas[0], v[0])) == "":
 							de_la += 1
 					elif not s.ativas.is_empty():
 						var a: Dictionary = s.ativas[rnd.randi_range(0, s.ativas.size() - 1)]
 						if a.conta:
-							s.reportar(a.tipo, a.comodo)
+							s.reportar(a.comodo, Robo.onde(s, a))
 				if s.guarita.queda and i % 90 == 0:
 					for k in s.guarita.ordem.duplicate():
 						s.guarita.disjuntor(s, k)
@@ -376,7 +379,7 @@ func _noites() -> void:
 						for y in s.ativas:
 							if x.n < y.n and x.comodo != y.comodo and Portas.briga(x.def, x.comodo, y.def, y.comodo) and ruim.size() < 5:
 								ruim.append("%s com %s" % [x.id, y.id])
-		ok(ruim.is_empty() and mexeu > 0, "noite %d, 4 noites inteiras: as câmeras concordam o tempo todo (%d vezes uma porta mudou, %d chamados do outro lado) %s" % [n, mexeu, de_la, ruim])
+		ok(ruim.is_empty() and mexeu > 0, "noite %d, %d noites inteiras: as câmeras concordam o tempo todo (%d vezes uma porta mudou, %d chamados do outro lado) %s" % [n, noites, mexeu, de_la, ruim])
 
 
 ## Imagem que ainda não foi feita: a câmera segue sem ela, e nada quebra.

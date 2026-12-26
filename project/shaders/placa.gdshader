@@ -5,5 +5,7 @@ render_mode unshaded, blend_disabled;
 #include "res://shaders/placa.gdshaderinc"
 
 void fragment() {
-	COLOR = vec4(vec3(cena(UV)), 1.0);
+	float gente;
+	float s = cena(UV, gente);
+	COLOR = vec4(vec3(s), gente);
 }

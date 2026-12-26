@@ -1,0 +1,222 @@
+# CAM 5 · Quarto da Vó: as aparições da rodada 7
+
+[vo_biblia]
+titulo: A Bíblia está aberta, e as páginas viram sozinhas
+tipo: movimento
+grav: M
+forca: 1
+noites: 1 2
+lugar: criado
+visual: {"tipo": "passos", "cada": 0.2}
+laudo: Bíblia fechada e guardada na gaveta. Ela abre sempre na mesma página, e essa página está em branco.
+report: Bible closed and put away in the drawer. It always opens at the same page, and that page is blank.
+
+[vo_trincos]
+titulo: Cinco trincos e uma corrente fecham a porta por dentro
+tipo: aparicao
+grav: M
+forca: 1
+noites: 1 2 3
+lugar: porta
+laudo: Trincos e corrente retirados. Os furos dos parafusos já estavam na porta, cobertos de tinta velha.
+report: Bolts and chain removed. The screw holes were already in the door, covered in old paint.
+
+[vo_sapatos]
+titulo: Sapatos de homem atrás dos chinelos dela
+tipo: aparicao
+grav: S
+forca: 1
+noites: 1 2
+lugar: chinelos tapete
+historia: 1975 | O Olavo calçou os sapatos bons para descer ao porão. Tiraram o corpo de lá descalço, e ninguém achou o par.
+laudo: Sapatos recolhidos. Número 41, com terra do porão na sola, ainda úmida.
+report: Shoes removed. Size 41, with basement dirt on the soles, still damp.
+
+[vo_santinhos]
+titulo: Os três santinhos sumiram da parede
+tipo: sumico
+grav: M
+forca: 1
+noites: 1 2 3
+lugar: santinhos
+laudo: Santinhos de volta na parede. Estavam debaixo do colchão, virados para baixo.
+report: Saints back on the wall. They were under the mattress, face down.
+
+[vo_colcha_buraco]
+titulo: O colchão afundou no formato de alguém encolhido
+tipo: marca
+grav: M
+forca: 1
+noites: 1 2
+lugar: cama
+laudo: Cama arrumada. O colchão voltou a afundar assim que a equipe virou as costas.
+report: Bed made. The mattress sank again as soon as the team turned away.
+
+[vo_trico]
+titulo: As agulhas tricotam sozinhas na cadeira
+tipo: movimento
+grav: M
+forca: 2
+noites: 1 3
+lugar: cadeira tapete tapete_pe porta
+visual: {"tipo": "passos", "cada": 0.3}
+laudo: Cachecol enrolado e guardado. Mede 47 metros, um para cada ano que ela passou nessa cadeira.
+report: Scarf rolled up and stored. It is 47 meters long, one for each year she spent in that chair.
+
+[vo_tripe]
+titulo: Uma máquina fotográfica num tripé, apontada para a cadeira
+tipo: aparicao
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: tapete
+historia: 1979 | No Natal, a Célia fotografou a mãe nessa cadeira. Foi a última foto que ela tirou na casa.
+laudo: Máquina recolhida. O filme tinha uma foto só, e nela a equipe está entrando no quarto.
+report: Camera removed. The film held a single photo, and it shows the team walking into the room.
+
+[vo_dentadura]
+titulo: No lugar da moringa, uma dentadura que abre e fecha
+tipo: movimento
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: criado
+visual: {"tipo": "vaivem_q", "ciclo": 2.4}
+laudo: Dentadura recolhida num pano e moringa de volta. A Dona Albertina nunca usou dentadura.
+report: Dentures wrapped in a cloth, water jug put back. Dona Albertina never wore dentures.
+
+[vo_terco]
+titulo: Um terço enorme em volta do tapete
+tipo: aparicao
+grav: M
+forca: 2
+noites: 1 2
+lugar: tapete tapete_pe chinelos cadeira
+laudo: Terço recolhido. São 59 contas, e em cada uma há marcas de dente.
+report: Rosary removed. It has 59 beads, and every one of them has tooth marks.
+
+[vo_pano_respira]
+titulo: Alguém respira debaixo do pano do retrato
+tipo: presenca
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: retrato
+olhar: 1
+visual: {"tipo": "vaivem_q", "ciclo": 4}
+laudo: Pano trocado. O antigo estava molhado por dentro, na altura da boca.
+report: Cloth replaced. The old one was wet on the inside, at mouth level.
+
+[vo_raizes]
+titulo: A cadeira de balanço criou raízes no assoalho
+tipo: aparicao
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: cadeira tapete chinelos
+historia: 1927 | Desde este ano tem sempre alguém sentado nessa cadeira à noite. Quem senta ali não levanta mais.
+laudo: Raízes serradas rente ao chão. Debaixo do assoalho, todas vão na direção do poço.
+report: Roots sawed off at floor level. Under the boards, they all head for the well.
+
+[vo_duas_cadeiras]
+titulo: Duas cadeiras balançam, uma de frente para a outra
+tipo: aparicao
+grav: M
+forca: 2
+noites: 1 3
+lugar: cadeira tapete tapete_pe
+visual: {"tipo": "vaivem", "amp": 8, "periodo": 2.9}
+historia: 1951 | Nos últimos meses da Rosa, a Albertina trazia outra cadeira e vigiava junto com a mãe.
+laudo: Segunda cadeira retirada. O assento dela ainda estava quente.
+report: Second chair removed. Its seat was still warm.
+
+[vo_buraco_gente]
+titulo: Um buraco na cama com o contorno de uma pessoa
+tipo: buraco
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: cama
+laudo: Buraco tapado com palha nova. A equipe soltou uma lanterna ali dentro e não ouviu a queda.
+report: Hole filled with fresh straw. The team dropped a flashlight in and never heard it land.
+
+[vo_abajur_rosto]
+titulo: Um rosto empurra a cúpula do abajur por dentro
+tipo: presenca
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: abajur
+olhar: 1
+laudo: Cúpula trocada. Na velha, o pano está gasto por dentro no formato de um rosto.
+report: Lampshade replaced. On the old one, the cloth is worn from the inside in the shape of a face.
+
+[vo_papel_olhos]
+titulo: As flores do papel de parede são olhos
+tipo: imagem
+grav: O
+forca: 3
+noites: 2 3
+lugar: parede_porta cruz
+olhar: 1
+visual: {"tipo": "vaivem_q", "ciclo": 8}
+laudo: Papel arrancado e trocado. No rolo novo os olhos também estão lá, ainda fechados.
+report: Wallpaper torn off and replaced. The eyes are on the new roll too, still closed.
+
+[vo_mosquiteiro]
+titulo: Alguém se senta na cama, dentro do mosquiteiro
+tipo: presenca
+grav: O
+forca: 3
+noites: 2 3
+lugar: cama bau
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 8, "espera": 3}
+laudo: Mosquiteiro retirado. Estava costurado por dentro, da barra até o alto, e não havia ninguém.
+report: Net taken down. It was sewn shut from the inside, hem to top, and no one was there.
+
+[vo_cama_cheia]
+titulo: Cinco vigias deitados na cama dela, de olhos abertos
+tipo: corpo
+grav: O
+forca: 3
+noites: 2 3
+lugar: cama
+olhar: 1
+historia: 1998 | Doze vigias passaram por esta casa antes de você. A firma diz que todos pediram transferência.
+laudo: Cama vazia e refeita. Ficaram cinco bonés da firma, e nenhum número se repete.
+report: Bed empty and remade. Five company caps were left behind, and no two numbers match.
+
+[vo_tapete_sobe]
+titulo: Alguém empurra o alçapão por baixo do tapete
+tipo: movimento
+grav: O
+forca: 3
+noites: 2
+lugar: tapete
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 8, "espera": 3}
+laudo: Tapete assentado e alçapão pregado de novo. De manhã os pregos estavam do lado de fora, em fila.
+report: Rug flattened and trapdoor nailed shut again. By morning the nails were outside, lined up in a row.
+
+[vo_comprida]
+titulo: Ela deitada no chão, da cama até a porta
+tipo: presenca
+grav: O
+forca: 3
+noites: 2 3
+lugar: tapete_pe porta ela criado
+olhar: 1
+laudo: Chão liberado. A equipe passou por cima dela para entrar, e só percebeu na saída.
+report: Floor cleared. The team stepped over her on the way in, and only noticed on the way out.
+
+[vo_costas_papel]
+titulo: Uma mulher de vestido igual ao papel de parede
+tipo: presenca
+grav: O
+forca: 3
+noites: 2 3
+lugar: parede_porta
+olhar: 1
+laudo: Parede examinada, sem ninguém. Falta um pedaço do papel, do tamanho de um vestido.
+report: Wall inspected, no one there. A piece of the wallpaper is missing, the size of a dress.

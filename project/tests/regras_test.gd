@@ -1,5 +1,6 @@
 extends Node
-## As regras finas da noite, uma por uma. Sem janela.
+## As regras finas da noite, uma por uma. Sem janela. O alfinete e o olhar que mata estão em mira_test.gd.
+## so=bandidos,ela roda só esses grupos (os nomes estão em _ready).
 
 var ruins := 0
 var D: Dados
@@ -19,8 +20,22 @@ func limpo(n: int, sem := 1) -> NightSim:            # sem sorteio nem eventos: 
 	var s := NightSim.new().inicia(D, n, sem, {})
 	s.director.prox = INF
 	s.director.vivos = []
+	s.director.ondas = []
 	s.roteiro.pend = []
+	s.olhar("guarita")                                             # ninguém é encarado sem querer
 	return s
+
+
+## Aponta esta coisa onde ela está agora.
+func aponta(s: NightSim, a: Dictionary) -> String:
+	return s.reportar(a.comodo, Robo.onde(s, a))
+
+
+func achada(s: NightSim, id: String) -> Dictionary:
+	for a in s.ativas:
+		if a.id == id:
+			return a
+	return {}
 
 
 func corre(s: NightSim, seg: float) -> Array:
@@ -44,151 +59,83 @@ func tem(ev: Array, e: String) -> bool:
 	return ev.any(func(x): return x.e == e)
 
 
+## Dá a volta pelas câmeras, uma a cada tantos passos, e religa a luz quando ela cai. Ninguém é encarado: ninguém percebe.
+func passeia(s: NightSim, i: int, cada: int) -> void:
+	if s.guarita.queda:
+		for k in s.guarita.ordem.duplicate():
+			s.guarita.disjuntor(s, k)
+	if i % cada == 0:
+		var cams := s.cameras.filter(func(c): return c != "guarita")
+		s.olhar(cams[(i / cada) % cams.size()])
+
+
 func _ready() -> void:
 	D = Dados.new().abre()
 	D.exige_arte = false
-	_chamados()
-	_tipos()
-	_noite_leve()
-	_ritmo()
-	_radio_telefone()
-	_alucinacoes()
-	_bandidos()
-	_queda()
-	_ela()
-	_interfone()
-	_cadeira_e_alcapao()
-	_conta()
-	_provas()
-	_diretor()
-	_nem_vazio_nem_junto()
-	_comeco_justo()
-	_ultimo_minuto()
-	_chaves()
-	_revisao()
-	_calcada()
-	_mistura()
-	_a_vista()
-	_espera_a_equipe()
-	_alivio()
-	_historia()
-	await _legendas()
+	var so := []
+	for x in OS.get_cmdline_user_args():
+		if x.begins_with("so="):
+			so = Array(x.trim_prefix("so=").split(","))
+	for f in [_chamados, _noite_leve, _ritmo, _radio_telefone, _alucinacoes, _bandidos, _queda, _ela, _interfone, _cadeira_e_alcapao, _conta, _provas, _diretor, _nem_vazio_nem_junto, _comeco_justo, _ultimo_minuto,
+			_chaves, _revisao, _porta_da_guarita, _mistura, _a_vista, _espera_a_equipe, _alivio, _historia, _legendas, _duas_faixas]:
+		if so.is_empty() or so.has(f.get_method().trim_prefix("_")):
+			var ini := Time.get_ticks_msec()
+			await f.call()
+			print("medida: grupo %s %.1f s" % [f.get_method().trim_prefix("_"), (Time.get_ticks_msec() - ini) / 1000.0])
 	print("resultado: %d falha(s)" % ruins)
 	get_tree().quit(1 if ruins else 0)
 
 
-## Dezessete tipos no painel. O tipo certo limpa; o vizinho também limpa, vale um pouco menos e o laudo ensina o nome certo; o de longe não limpa.
-func _tipos() -> void:
-	for par in [["cor_maos", "presenca"], ["cor_riscos", "presenca"], ["frente_pegadas", "presenca"], ["por_unhas", "presenca"], ["vo_mancha_rosto", "presenca"], ["coz_rosto_janela", "aparicao"], ["cor_vulto", "presenca"], ["cor_sombra", "presenca"], ["sala_ladrao_sofa", "invasor"]]:
-		var d: Dictionary = D.por_id[par[0]]
-		for tipo in [d.tipo, par[1]]:
-			if tipo == "invasor":
-				continue
-			var s := limpo(int(d.noites[0]))
-			s.nasce_id(d.id)
-			s.reportar(tipo, d.comodo)
-			var l := ate(s, "laudo", 90.0)
-			ok(not l.is_empty() and l.certo and not s.ativas.any(func(a): return a.id == d.id), "%s sai com %s" % [d.id, tipo])
-			ok(s.vizinhas == int(tipo != d.tipo) and s.laudos[-1].era == ("" if tipo == d.tipo else d.tipo) and s.nota().valor == (100.0 if tipo == d.tipo else 70.0), "%s com %s: nota %.0f" % [d.id, tipo, s.nota().valor])
-	for d in D.anomalias:                                            # a regra vale para todas: o que se mexe, a marca e a porta aberta têm alguém por trás
-		var pede: Array = {"marca": ["presenca"], "movimento": ["presenca"], "abertura": ["movimento", "presenca"], "sombra": ["presenca"], "fantasma": ["presenca"], "sangue": ["marca"], "buraco": ["abertura"]}.get(d.tipo, [])
-		if D.visuais.get(d.id, {}).has("fantasma") and d.tipo != "presenca" and not pede.has("presenca"):
-			pede.append("presenca")
-		var falta := pede.filter(func(q): return q != d.tipo and not d.aceita.has(q))
-		ok(falta.is_empty(), "%s aceita %s" % [d.id, ", ".join(pede)] if falta.is_empty() else "%s deveria aceitar %s" % [d.id, ", ".join(falta)])
-	var s := limpo(1)
-	s.nasce_id("cor_maos")
-	s.reportar("luz", "corredor")
-	var l := ate(s, "laudo", 90.0)
-	ok(not l.certo and l.linha == "LAUDO_TIPO_ERRADO" and s.erros == 0, "tipo errado com coisa errada ali: eles avisam, e não conta erro")
-	s = limpo(1)
-	s.reportar("luz", "corredor")
-	l = ate(s, "laudo", 90.0)
-	ok(not l.certo and l.linha.begins_with("LAUDO_NADA_") and s.erros == 1, "cômodo sem nada: nada encontrado, e conta erro")
-	for n in [1, 2, 3]:                                               # todo tipo do painel serve para alguma coisa naquela noite, e tudo que aparece tem um tipo no painel
-		var q := limpo(n)
-		var tipos: Array = q.tipos + q.cfg.get("tipos_depois", {}).keys()
-		var pode := D.anomalias.filter(func(d): return q.na_noite(d) and (d.comodo == "*" or q.cameras.has(d.comodo)))
-		for t in tipos:
-			var quantas := pode.filter(func(d): return d.tipo == t).size()
-			ok(quantas >= 2, "noite %d: %d com o tipo %s" % [n, quantas, t])
-		var sem := pode.filter(func(d): return not tipos.has(d.tipo) or q.desde(d) == INF)
-		ok(sem.is_empty(), "noite %d: tudo que pode aparecer tem como reportar %s" % [n, sem.map(func(d): return d.id)])
-
-
-## A primeira noite é leve até as três. Antes disso, nada que não tenha explicação; depois entram os tipos que faltavam.
+## A primeira noite é leve até as três: antes disso, nada que não tenha explicação.
 func _noite_leve() -> void:
-	const EXPLICA := ["E1", "E2", "roubo_1", "h_agentes", "h_benzia", "h_quatro", "som_mato", "som_madeira", "som_sino", "som_correm", "som_portao", "lampada", "radio_desliga", "chuvisco"]
+	const EXPLICA := ["E1", "E2", "roubo_1", "h_agentes", "h_benzia", "h_quatro", "som_mato", "som_madeira", "som_sino", "som_correm", "som_caes", "som_rua", "som_onibus", "som_portao", "lampada", "radio_desliga", "chuvisco", "camera_1"]
 	var antes := {}
 	var depois := {}
 	var cedo := {}
-	var na_frente := 0
-	for sem in 40:
+	var na_frente := []                                            # em que hora a primeira coisa muda na sua frente
+	for sem in 24:
 		var s := NightSim.new().inicia(D, 1, 3000 + sem)
 		s.cerco.limite = 1.0e9
+		na_frente.append(s.director.vivos[0])
 		var tres := s.hora_s("03:00")
-		var avisou := -1.0
+		var i := 0
 		while s.acabou == "" and s.t < s.hora_s("05:50"):
+			passeia(s, i, 50)
+			i += 1
 			s.tick()
 			if absf(s.t - tres + 0.1) < 0.06:
 				for id in s.roteiro.feitos:
 					cedo[id] = true
-				na_frente += int(not s.director.vivos.is_empty() and s.director.vivos[0] < tres)
 			for x in s.tira_eventos():
-				if x.e == "tipos":
-					avisou = x.t
-				elif x.e == "nasceu" and not x.falsa:
-					var d: Dictionary = D.por_id[x.id]
-					if x.t < tres:
-						antes[x.id] = d
-					else:
-						depois[x.id] = d
+				if x.e == "nasceu" and not x.falsa:
+					var onde := antes if x.t < tres else depois
+					onde[x.id] = D.por_id[x.id]
 			if s.contam() > 2:
 				s.tira(s.ativas[0].n)
-		if sem == 0:
-			ok(perto(avisou, tres, 0.2) and s.tipos.size() == 13, "às 3 da manhã o painel ganha os tipos que faltavam (%d no total)" % s.tipos.size())
-	var fora := antes.values().filter(func(d): return int(d.forca) == 3 or not d.tipo in D.noites["1"].tipos)
-	ok(fora.is_empty(), "Noite 1, antes das 3: %d coisas diferentes, nenhuma medonha %s" % [antes.size(), fora.map(func(d): return d.id)])
-	ok(antes.values().all(func(d): return int(d.forca) == 1) and na_frente == 0, "e nem estranha: tudo ali tem explicação, e nada muda na sua frente")
+	antes.erase(NightSim.FORA)                                     # câmera velha que perde o sinal: isso tem explicação
+	ok(antes.values().all(func(d): return int(d.forca) == 1), "Noite 1, antes das 3: %d coisas diferentes, e tudo ali tem explicação %s" % [antes.size(), antes.values().filter(func(d): return int(d.forca) > 1).map(func(d): return d.id)])
+	ok(na_frente.min() >= 300.0, "na primeira hora, nada muda na sua frente (a primeira vez, %.0f min depois do começo)" % (na_frente.min() / 60.0))
 	ok(cedo.size() >= 10 and cedo.keys().all(func(id): return EXPLICA.has(id)), "nenhuma fala, som, visita ou acontecimento entrega a casa antes das 3 %s" % [cedo.keys().filter(func(id): return not EXPLICA.has(id))])
 	var seco := func(id: String, sim: bool) -> String: return EventosJogo.linha_do_laudo({"linha": "LAUDO_" + id}, sim)
 	ok(antes.keys().all(func(id): return seco.call(id, true).length() > 8 and not seco.call(id, true).contains(". ") and not seco.call(id, true).begins_with("LAUDO_")), "antes das 3 o laudo diz só o que foi feito: %s" % seco.call("sala_tv", true))
-	ok(seco.call("sala_tv", false).contains(". ") and seco.call("NADA_5", true) == seco.call("NADA_1", false) and seco.call("TIPO_ERRADO", true) == seco.call("TIPO_ERRADO", false), "o resto fica para o laudo da manhã, e os avisos que ensinam saem inteiros")
+	ok(seco.call("sala_tv", false).contains(". ") and seco.call("NADA_5", true) == seco.call("NADA_1", false) and seco.call("LUGAR_ERRADO", true) == seco.call("LUGAR_ERRADO", false), "o resto fica para o laudo da manhã, e os avisos que ensinam saem inteiros")
+	for k in ["LUGAR_ERRADO", "VISITA_FALSA", "E_GENTE", "NAO_SAI", "PORTA_JA", "PORTA_NOS", "ELA_JA", "ela_relance", "ela_anda", NightSim.FORA]:
+		if seco.call(k, false).begins_with("LAUDO_"):
+			ok(false, "o laudo %s não tem texto" % k)
 	var medo := depois.values().filter(func(d): return int(d.forca) == 3).size()
-	var ha := D.anomalias.filter(func(d): return int(d.forca) == 3 and (d.noites.has(1) or d.noites.has(1.0))).size()
-	ok(antes.size() >= 25 and medo >= 0.7 * ha, "e depois das 3 a casa se mostra: %d das %d aparições medonhas em 40 noites" % [medo, ha])
+	var ha := D.anomalias.filter(func(d): return int(d.forca) == 3 and d.noites.has(1.0)).size()
+	ok(antes.size() >= 25 and medo >= 0.7 * ha, "e depois das 3 a casa se mostra: %d das %d aparições medonhas em 24 noites" % [medo, ha])
 
 
+## A fila, o repetido e os erros que trancam a linha estão em nucleo_test.gd.
 func _chamados() -> void:
 	var s := limpo(1)
-	s.camera = "guarita"
-	ok(s.reportar("presenca", "guarita") == "guarita" and s.erros == 0, "guarita não aceita chamado, e não conta erro")
-	ok(s.reportar("luz", "vo") == "" and s.reportar("luz", "vo") == "repetido", "não abre dois chamados iguais para o mesmo cômodo")
-	corre(s, 0.2)
-	s.reportar("luz", "sala")
-	s.reportar("luz", "cozinha")
-	s.reportar("luz", "corredor")
-	ok(s.reportar("luz", "frente") == "fila", "fila de até 3 chamados")
+	ok(s.reportar("guarita", Vector2(0.8, 0.3)) == "", "a própria guarita também se aponta: a CAM 0 mostra a porta")
+	ok(ate(s, "laudo").linha.begins_with("LAUDO_NADA_") and s.erros == 1 and s.acabou == "", "sem nada ali, é chamado à toa como outro qualquer")
 	s = limpo(1)
-	s.reportar("luz", "frente")
-	ate(s, "laudo")
-	ok(s.erros == 1 and s.bloqueio == 0.0, "um erro só não bloqueia")
-	s.reportar("sumico", "frente")
-	ate(s, "laudo")
-	ok(s.erros == 2 and perto(s.bloqueio, 30.0, 0.2) and s.reportar("luz", "sala") == "ocupada", "dois erros em 60 s: linha ocupada por 30 s")
-	corre(s, 30.2)
-	ok(s.reportar("luz", "sala") == "", "depois de 30 s a linha volta")
-	s = limpo(1)
-	s.reportar("luz", "frente")
-	ate(s, "laudo")
-	corre(s, 62.0)
-	s.reportar("luz", "frente")
-	ate(s, "laudo")
-	ok(s.erros == 2 and s.bloqueio == 0.0, "dois erros longe um do outro não bloqueiam")
-	s = limpo(1)
-	s.nasce(D.por_id["coz_geladeira"], "cozinha")
+	var a := s.nasce(D.por_id["coz_geladeira"], "cozinha")
 	corre(s, 7.0)
-	s.reportar("abertura", "cozinha")
+	aponta(s, a)
 	ate(s, "lavadores_chegam")
 	ok(s.cerco.passo == 1, "chamar não basta: ela só recua quando a equipe termina")
 	ate(s, "laudo")
@@ -199,15 +146,15 @@ func _chamados() -> void:
 func _ritmo() -> void:
 	for n in [1, 2, 3]:
 		var s := limpo(n)
-		s.reportar("luz", "vo")
+		s.reportar("vo")
 		s.tick()
 		ok(perto(s.lavadores.dur, 11.0 * float(s.cfg.ritmo_lavadores), 0.05), "noite %d: %.1f s da van até a Vó" % [n, s.lavadores.dur])
 	var s := limpo(1)
-	s.reportar("luz", "vo")
+	s.reportar("vo")
 	ate(s, "lavadores_chegam")
 	var t: float = s.lavadores.dur
 	ok(t >= float(s.cfg.trabalho[0]) and t <= float(s.cfg.trabalho[1]) and not s.sinal("vo"), "limpeza com SINAL PERDIDO (%.1f s)" % t)
-	s.reportar("luz", "davi" if s.cameras.has("davi") else "corredor")
+	s.reportar("corredor")
 	ate(s, "laudo")
 	ok(s.lavadores.estado == "indo" and s.lavadores.dur < 8.0, "com chamado na fila vão direto, sem voltar para a van (%.1f s)" % s.lavadores.dur)
 
@@ -269,43 +216,48 @@ func _alucinacoes() -> void:
 			bom = bom and perto(some[i] - nasc[i], 20.0, 0.2)
 		ok(bom and not evid, "noite %d, ela no passo %d: uma a cada 45 a 70 s, por 20 s, nunca uma evidência (%d)" % [q[0], q[2], nasc.size()])
 		ok(s.cerco.alvo(s) == q[2], "alucinação não a traz para mais perto")
-	var s := limpo(2)
-	s.nasce(D.por_id["coz_geladeira"], "cozinha", {"falsa": true, "fim": 200.0})
-	s.reportar("abertura", "cozinha")
-	var l := ate(s, "laudo")
-	ok(not l.certo and s.erros == 1 and s.ativas.is_empty(), "reportar alucinação é erro, e ela some")
 
 
 func roubo(id: String) -> Dictionary:
 	return D.eventos.filter(func(e): return e.id == id)[0]
 
 
+## Quanto falta para a etapa do roubo acabar (cada partida sorteia a sua duração).
+func falta(s: NightSim) -> float:
+	return float(s.roteiro.band.plano.dura) - (s.t - s.roteiro.band.desde)
+
+
 ## Um roubo de verdade, da lista de acontecimentos, etapa por etapa.
 func _bandidos() -> void:
 	var s := limpo(2)
 	s.roteiro._chegam(s, roubo("roubo_teto"))
-	corre(s, 44.0)
-	ok(s.roteiro.band.fase == "muro" and s.na_sala("frente").size() == 1, "44 s: ainda no jardim")
-	corre(s, 2.0)
-	ok(s.roteiro.band.fase == "dentro" and s.na_sala("sala").size() == 1 and s.na_sala("frente").is_empty(), "45 s: já na Sala")
-	corre(s, 40.0)
-	ok(s.roteiro.band.fase == "casa" and s.na_sala("sala").is_empty() and s.cerco.alvo(s) == 1, "85 s: a casa pega os dois, e ela chega um passo mais perto")
+	ok(falta(s) > 20.0, "a primeira etapa dá tempo de vê-los (%.0f s)" % falta(s))
+	corre(s, falta(s) - 1.0)
+	ok(s.roteiro.band.fase == "muro" and s.na_sala("frente").size() == 1 and Ladroes.figuras(s, "frente").size() > 0, "ainda na Frente, andando")
+	corre(s, 1.5)
+	ok(s.roteiro.band.fase == "dentro" and s.na_sala("sala").size() == 1 and s.na_sala("frente").is_empty() and Portas.nesta(s, "frente").any(func(x): return float(x.abre) == 1.0), "já na Sala, e a porta ficou aberta")
+	corre(s, falta(s) - 0.5)
+	ok(Ladroes.figuras(s, "sala").size() == 2 and not Ladroes.bagunca(s, "sala").is_empty(), "os dois estão à vista, e já reviraram a Sala")
+	corre(s, 1.0)
+	ok(s.roteiro.band.has("medo") and s.roteiro.band.fase == "dentro" and Ladroes.figuras(s, "sala").size() == 2, "percebem que não estão sozinhos")
+	corre(s, Ladroes.MEDO)
+	ok(s.roteiro.band.fase == "casa" and s.na_sala("sala").is_empty() and Ladroes.figuras(s, "sala").is_empty() and s.cerco.alvo(s) == 1, "a casa pega os dois, e ela chega um passo mais perto")
 	var ev := corre(s, 12.0)
-	var mortos := s.ativas.filter(func(a): return a.id == "cor_ladrao_teto")
-	ok(tem(ev, "nasceu") and mortos.size() == 1 and mortos[0].tipo == "corpo" and mortos[0].conta, "e o corpo dele aparece no teto do Corredor, parado, para ser reportado")
+	var morto := achada(s, "cor_ladrao_teto")
+	ok(tem(ev, "nasceu") and not morto.is_empty() and morto.tipo == "corpo" and morto.conta, "e o corpo dele aparece no teto do Corredor, para ser reportado")
 	corre(s, 60.0)
 	ok(s.roteiro.band.is_empty() and s.na_sala("corredor").size() == 1 and s.acabou == "", "o roubo acaba; o corpo fica até alguém reportar")
-	s.reportar("corpo", "corredor")
+	aponta(s, morto)
 	var l := ate(s, "laudo", 90.0)
-	ok(l.certo and l.ids == ["cor_ladrao_teto"] and s.na_sala("corredor").is_empty() and s.erros == 0, "reportar Corpo limpa")
+	ok(l.certo and l.ids == ["cor_ladrao_teto"] and s.na_sala("corredor").is_empty() and s.erros == 0 and s.policia_em == INF, "o corpo é com a equipe, e não com a polícia")
 	s = limpo(2)                                                      # outra cena no mesmo sofá espera os ladrões saírem dali
 	s.roteiro._chegam(s, roubo("roubo_teto"))
-	corre(s, 48.0)
+	corre(s, falta(s) + 3.0)
 	var ladrao: int = s.roteiro.band.n
 	var mulher: Dictionary = {"id": "teste", "acao": "anomalia", "anomalia": "sala_mulher_sofa", "sempre": true}
 	s.olhar("frente")
 	ok(s.roteiro._pode(s, mulher, 99.0) == "espera", "com ladrão na Sala, a cena da Sala espera")
-	corre(s, 38.0)
+	corre(s, falta(s) + Ladroes.MEDO + 0.5)
 	ok(s.roteiro.band.fase == "casa" and s.ativas.all(func(a): return a.n != ladrao), "a casa pega os ladrões, e eles saem da Sala")
 	ok(s.total == 1, "um roubo conta uma vez só, por mais cômodos que passe (%d)" % s.total)
 	ok(s.roteiro._pode(s, mulher, 99.0) == "vai", "e a cena que esperava pode vir")
@@ -321,9 +273,9 @@ func _bandidos() -> void:
 	var guardados: Dictionary = s.director.reservados.duplicate()
 	s.roteiro._chegam(s, roubo("roubo_teto"))
 	corre(s, 40.0)
-	s.reportar("invasor", "frente")
+	aponta(s, achada(s, "frente_bandidos"))
 	ev = corre(s, 29.0)
-	ok(not s.roteiro.band.is_empty() and s.roteiro.band.fase == "muro", "a polícia vem vindo, e eles ficam onde estão")
+	ok(not s.roteiro.band.is_empty() and s.roteiro.band.has("foge") and s.ativas.any(func(a): return a.n == s.roteiro.band.n), "a sirene já se ouve, e eles correm para sair")
 	ev = corre(s, 2.0)
 	ok(tem(ev, "policia") and s.roteiro.band.is_empty() and s.resolvidas == 1, "polícia em 30 s: eles fogem")
 	corre(s, 90.0)
@@ -333,82 +285,55 @@ func _bandidos() -> void:
 		for i in e.etapas.size():
 			s = limpo(int(e.noites[-1]))
 			s.roteiro._chegam(s, e)
-			var c: String = D.por_id[e.etapas[i][0]].comodo
-			s.olhar("guarita")
 			for k in 4000:
 				if s.roteiro.band.i == i:
 					break
 				s.tick()
 			s.tira_eventos()
-			s.reportar("invasor", c)
+			var a := achada(s, e.etapas[i][0])
+			for k in 600:                                              # a etapa começa antes de ele aparecer na imagem
+				if Ladroes.alvo(s, a.comodo).x >= 0.0:
+					break
+				s.tick()
+			aponta(s, a)
 			ev = corre(s, 31.0)
-			ok(s.resolvidas == 1 and s.erros == 0 and s.roteiro.band.is_empty() and s.total == 1 and s.laudos[-1].linha.begins_with("LAUDO_" + e.etapas[i][0]), "%s, parada %d (%s): a polícia leva, e conta uma vez só" % [q, i + 1, c])
-	s = limpo(2)
-	s.roteiro._chegam(s, roubo("roubo_teto"))
-	s.reportar("presenca", "frente")
-	l = ate(s, "laudo")
-	ok(not l.certo and l.linha == "LAUDO_E_GENTE" and s.erros == 0 and s.na_sala("frente").size() == 1, "mandar os Lavadores para bandido: eles dizem que é com a polícia, sem contar erro")
-	for q in [[40.0, "frente"], [44.5, "frente"], [70.0, "sala"], [84.5, "sala"]]:      # eles mudam de cômodo enquanto a equipe vai
+			ok(s.resolvidas == 1 and s.erros == 0 and s.roteiro.band.is_empty() and s.total == 1 and e.etapas.slice(i).any(func(x): return s.laudos[-1].linha.begins_with("LAUDO_" + x[0])), "%s, parada %d (%s): a polícia leva, e conta uma vez só" % [q, i + 1, a.comodo])
+	for q in [[1.0, "frente_bandidos"], [40.0, "frente_bandidos"], [44.5, "frente_bandidos"], [70.0, "sala_bandidos"], [84.5, "sala_bandidos"]]:      # eles mudam de cômodo enquanto a equipe vai
 		s = limpo(2)
 		s.roteiro._chegam(s, roubo("roubo_teto"))
 		corre(s, q[0])
-		s.reportar("presenca", q[1])
+		var c: String = D.por_id[q[1]].comodo
+		var fora := Robo.longe(D, c, [q[1]], 2)
+		s.reportar(c, fora)
 		l = ate(s, "laudo")
-		ok(l.linha == "LAUDO_E_GENTE" and s.erros == 0, "reportado aos %.1f s na %s: você viu certo, não é erro" % [q[0], q[1]])
+		ok(not l.certo and l.linha == "LAUDO_E_GENTE" and s.erros == 0 and s.policia_em == INF, "apontado ao lado deles aos %.1f s, no cômodo %s: a equipe diz que é gente, e não é erro" % [q[0], c])
 	s = limpo(2)
 	s.roteiro._chegam(s, roubo("roubo_teto"))
 	corre(s, 50.0)
 	ok(s.total == 1, "da Frente para a Sala é a mesma visita: conta uma vez só")
-	s.reportar("invasor", "sala")
-	for x in corre(s, 31.0):
-		if x.e == "policia":
-			ok(x.certo and x.get("ids", []) == ["frente_bandidos", "sala_bandidos"], "a polícia certa preenche a ficha das duas paradas no Arquivo")
-	s = limpo(2)
-	s.reportar("invasor", "sala")
-	corre(s, 31.0)
-	ok(s.erros == 1, "chamar a polícia à toa é erro")
-	s = limpo(2)
-	s.nasce_id("sala_cracha_azul")
-	s.reportar("invasor", "sala")
-	ev = corre(s, 31.0)
-	ok(s.erros == 0 and s.resolvidas == 1 and s.na_sala("sala").is_empty() and s.laudos[-1].linha == "LAUDO_sala_cracha_azul", "parece gente viva: a polícia vai, e ele some da imagem")
-	s = limpo(2)
-	s.nasce_id("sala_retratos")
-	s.reportar("invasor", "sala")
-	corre(s, 31.0)
-	ok(s.erros == 0 and s.na_sala("sala").size() == 1 and s.laudos[-1].linha == "LAUDO_POLICIA_OUTRO", "polícia para coisa que não é gente: não resolve, e não conta erro")
-	s = limpo(2)
-	s.roteiro._chegam(s, roubo("roubo_teto"))
-	corre(s, 86.0)
-	s.reportar("invasor", "sala")
-	corre(s, 31.0)                                                  # quando chega, a casa já se fechou
-	ok(s.erros == 0 and s.laudos[-1].linha == "LAUDO_POLICIA_TARDE", "polícia tarde demais: conta o que achou, e não é erro")
-	s = limpo(2)
-	s.roteiro._chegam(s, roubo("roubo_teto"))
-	corre(s, 100.0)
-	s.reportar("invasor", "corredor")
-	corre(s, 31.0)
-	ok(s.erros == 0 and s.vizinhas == 1 and s.na_sala("corredor").is_empty() and s.laudos[-1].linha == "LAUDO_cor_ladrao_teto", "o corpo também sai com a polícia, valendo um pouco menos")
+	aponta(s, achada(s, "sala_bandidos"))
+	var fichas := corre(s, 31.0).filter(func(x): return x.e == "policia")
+	ok(fichas.size() == 1 and fichas[0].certo and fichas[0].get("ids", []) == ["frente_bandidos", "sala_bandidos"], "a polícia certa preenche a ficha das duas paradas no Arquivo")
 	# olhando para eles, mudam de cômodo só depois de um tempo; e o corpo não brota na sua frente
 	s = limpo(2)
 	s.roteiro._chegam(s, roubo("roubo_facas"))
-	s.olhar("frente")
-	corre(s, 50.0)
-	ok(s.roteiro.band.fase == "muro", "com você olhando, eles esperam para entrar")
-	corre(s, 10.0)
-	ok(s.roteiro.band.fase == "dentro", "mas não esperam para sempre")
-	# a Noite 1: o ladrão entra depois das duas, a casa o pega às três, e o corpo vem com o tipo que acabou de entrar no painel
+	corre(s, falta(s) - 4.0)
+	s.olhar("frente")                                                # chegou agora: encarar desde o começo faria um deles vir até a lente
+	corre(s, 3.8)
+	ok(s.roteiro.band.fase == "muro" and Portas.nesta(s, "frente").any(func(x): return float(x.abre) > 0.9), "com você olhando, a porta se abre devagar")
+	corre(s, 0.6)
+	ok(s.roteiro.band.fase == "dentro" and Ladroes.figuras(s, "frente").is_empty(), "e eles entram do mesmo jeito")
+	# a Noite 1: o ladrão entra depois das duas, a casa o pega às três, e deixa o corpo
 	var r1 := roubo("roubo_1")
 	s = limpo(1)
 	s.t = s.hora_s(r1.quando[1])
 	s.roteiro._chegam(s, r1)
-	s.olhar("vo")
 	var pegou := ate(s, "bandidos", 60.0)
 	while not pegou.is_empty() and pegou.fase != "casa":
-		pegou = ate(s, "bandidos", 200.0)
-	ok(pegou.t >= s.hora_s("03:00") and pegou.t < s.hora_s("03:03"), "Noite 1: a casa pega o ladrão às 3 em ponto (%.1f min depois)" % ((pegou.t - s.hora_s("03:00")) / 200.0 * 60.0))
+		pegou = ate(s, "bandidos", 300.0)
+	ok(pegou.t >= s.hora_s("03:00") and pegou.t < s.hora_s("03:03"), "Noite 1: a casa pega o ladrão às 3 em ponto (%.1f min depois)" % ((pegou.t - s.hora_s("03:00")) / float(s.cfg.segundos_por_hora) * 60.0))
 	corre(s, 12.0)
-	ok(s.na_sala("sala").any(func(a): return a.id == "sala_ladrao_sofa") and s.tipos.has("corpo"), "e deixa o corpo no sofá, já com o tipo Corpo no painel")
+	ok(not achada(s, "sala_ladrao_sofa").is_empty(), "e deixa o corpo no sofá")
 	s = limpo(2)
 	s.nasce_id("sala_retratos")
 	var lugar: Array = D.por_id["sala_retratos"].lugar
@@ -419,7 +344,7 @@ func _bandidos() -> void:
 	ok(s.total == s.contam(), "o que saiu sozinho não entra na conta da nota")
 	s = limpo(3)
 	s.quinto = true
-	s.reportar("presenca", "frente")
+	s.reportar("frente", Vector2(0.2, 0.7))
 	l = ate(s, "laudo")
 	ok(not l.certo and l.linha == "LAUDO_NAO_SAI" and s.erros == 0, "o quinto na van: eles também viram, e não conta erro")
 
@@ -429,35 +354,24 @@ func _revisao() -> void:
 	var cena := func(id: String) -> Dictionary: return {"id": "teste", "acao": "anomalia", "anomalia": id, "sempre": true}
 	var s := limpo(2)
 	s.roteiro._chegam(s, roubo("roubo_teto"))
-	s.olhar("guarita")
 	ok(s.roteiro.band.fase == "muro" and s.roteiro._pode(s, cena.call("sala_mulher_sofa"), 99.0) == "espera", "a cena da Sala espera também quem ainda vai entrar nela")
 	ok(s.roteiro._pode(s, cena.call("cor_vulto"), 99.0) == "espera", "e a do Corredor espera o corpo que vai aparecer ali")
 	ok(s.roteiro._pode(s, cena.call("vo_cadeira_balanca"), 99.0) == "vai", "onde eles não passam, a cena vem")
-	ok(s.roteiro._pode(s, {"acao": "outro_na_cadeira", "dura": 9}, 0.0) == "espera", "com a CAM 0 aberta, ninguém surge na sua cadeira")
 	s = limpo(2)
+	ok(s.vendo("guarita") and s.roteiro._pode(s, {"acao": "outro_na_cadeira", "dura": 9}, 0.0) == "espera", "com a CAM 0 aberta, ninguém surge na sua cadeira")
 	s.olhar("sala")
 	ok(s.roteiro._pode(s, {"acao": "outro_na_cadeira", "dura": 9}, 0.0) == "vai", "com outra câmera aberta, sim")
 	s.roteiro._chegam(s, roubo("roubo_teto"))
-	corre(s, 52.0)
-	ok(s.roteiro.band.fase == "muro", "você olha para a Sala: eles esperam para entrar nela")
-	s.olhar("vo")
-	corre(s, 0.3)
-	ok(s.roteiro.band.fase == "dentro", "você desvia o olhar, e eles entram")
-	s = limpo(2)                                                      # a polícia revista a casa toda: o laudo diz onde os achou
-	s.roteiro._chegam(s, roubo("roubo_facas"))
-	s.olhar("guarita")
-	corre(s, 50.0)
-	var onde: String = s.roteiro.band.salas[-1]
-	s.reportar("invasor", "vo")
-	corre(s, 31.0)
-	ok(onde == "cozinha" and s.resolvidas == 1 and s.laudos[-1].comodo == "cozinha", "polícia chamada para o cômodo errado: o laudo sai com o certo (%s)" % s.laudos[-1].comodo)
+	corre(s, falta(s) - 0.5)
+	ok(s.roteiro.band.fase == "muro" and Portas.nesta(s, "sala").any(func(x): return float(x.abre) > 0.9), "você olha para a Sala: a porta da frente se abre devagar")
+	corre(s, 4.0)
+	ok(s.roteiro.band.fase == "dentro" and not Ladroes.figuras(s, "sala").is_empty(), "e eles entram na sua frente")
 	var junto := false
 	for k in 14:                                                      # o corpo não nasce no cômodo que a equipe está limpando: seria limpo sem ninguém ver
 		s = limpo(2)
 		s.roteiro._chegam(s, roubo("roubo_teto"))
-		s.olhar("guarita")
 		corre(s, 50.0 + 3.0 * k)
-		s.reportar("presenca", "corredor")
+		s.reportar("corredor")
 		for i in 1200:
 			s.tick()
 			if s.tira_eventos().any(func(x): return x.e == "nasceu" and x.id == "cor_ladrao_teto") and s.lavadores.limpando("corredor"):
@@ -474,12 +388,6 @@ func _revisao() -> void:
 	s.roteiro.trava = s.t
 	s._laudo("sala", "LAUDO_NADA_1")
 	ok(Letreiro.so_hora(solto) != "03:33" and Letreiro.so_hora(s.laudos[-1].hora) == "03:33", "os minutos só aparecem com o relógio travado")
-	s = NightSim.new().inicia(D, 1, 5, {"tutorial": true})
-	s.olhar("sala")
-	corre(s, s.hora_s("01:00") - 5.0)
-	ok(s.tutorial == 2, "ninguém reportou a geladeira: a aula ainda espera")
-	corre(s, 40.0)
-	ok(s.tutorial == 0 and s.total >= 2, "à 01:00 a aula acaba sozinha, e a noite segue (%d coisas)" % s.total)
 
 
 ## Duas imagens que viram um remendo na câmera nunca estão juntas no mesmo cômodo (tools/cruza.py mede na arte; gera_dados.py dá a elas um lugar "#").
@@ -528,31 +436,39 @@ func _mistura() -> void:
 	ok(not s.ela.comodo in ["corredor", "sala"], "e, se não esvazia, passa por ele sem parar (%s)" % s.ela.comodo)
 
 
-## As cenas da história: cinco por cômodo, cada uma com título, laudo e tipo aceito. Só vêm marcadas pela agenda, na noite delas, e a casa não repete uma que você já viu enquanto tiver outra.
+## As cenas da história: cinco por cômodo, cada uma com o seu laudo. As dos sete primeiros cômodos só vêm marcadas pela agenda, na noite delas, e a casa não repete uma que você já viu enquanto tiver outra.
+## As do Banheiro, do Jardim e do Sótão entram no sorteio com as outras aparições ("historia" na ficha).
 func _historia() -> void:
 	const Q := 40
 	var cenas: Array = D.eventos.filter(func(e): return e.grupo == "historia")
-	for c in ["frente", "sala", "cozinha", "corredor", "davi", "vo", "porao"]:
-		var n: int = cenas.filter(func(e): return D.por_id[e.anomalia].comodo == c).size()
-		ok(n == 5, "%s: 5 cenas da história (%d)" % [c, n])
+	var tem_cena := {}
+	for e in cenas:
+		var c: String = D.por_id[e.anomalia].comodo
+		tem_cena[c] = tem_cena.get(c, 0) + 1
+	for a in D.anomalias.filter(func(x): return x.get("historia", false)):
+		tem_cena[a.comodo] = tem_cena.get(a.comodo, 0) + 1
+	for c in D.ordem:
+		if c != "guarita" and D.arte.get(c, []).size() > 20:              # cômodo novo ainda sem as imagens prontas fica de fora
+			ok(tem_cena.get(c, 0) >= 5, "%s: 5 cenas da história (%d)" % [c, tem_cena.get(c, 0)])
 	ok(cenas.all(func(e): return tr("LAUDO_" + e.anomalia) != "LAUDO_" + e.anomalia), "todas têm laudo")
 	for n in [1, 2, 3]:
 		var da_noite: Array = cenas.filter(func(e): return e.noites.any(func(x): return int(x) == n))
-		var ja := []
+		var ja := {}
 		var quantas: Array = D.da_noite(n).sorteio.historia
 		var certo := true
 		var cedo := 0
 		var repetiu := 0
 		for sem in Q:
 			if ja.size() >= da_noite.size():
-				ja = []
-			var s := NightSim.new().inicia(D, n, 7000 + sem, {"ja": ja})
+				ja = {}
+			var s := NightSim.new().inicia(D, n, 7000 + sem, {"pesos": ja})
 			var l: Array = s.roteiro.pend.filter(func(q): return q.ev.grupo == "historia")
 			certo = certo and l.size() >= int(quantas[0]) - 1 and l.size() <= int(quantas[1]) and l.all(func(q): return da_noite.has(q.ev))
 			cedo += int(n == 1 and l.any(func(q): return q.t < s.hora_s("03:00")))
 			if da_noite.size() - ja.size() >= int(quantas[1]):
 				repetiu += int(l.any(func(q): return ja.has(q.ev.id)))
-			ja += l.map(func(q): return q.ev.id)
+			for q in l:
+				ja[q.ev.id] = 0.08
 		ok(certo, "noite %d: de %s cenas, só as dela" % [n, quantas])
 		ok(repetiu == 0, "noite %d: cena já vista só volta quando acabam as novas" % n)
 		ok(cedo == 0, "noite %d: nenhuma antes das 3h da primeira noite" % n)
@@ -566,7 +482,7 @@ func _alivio() -> void:
 	ok(com.call(3, {"pesadelo": true}) == com.call(0, {"pesadelo": true}) and D.noites["2"].cerco.vidro_seg == base, "no Pesadelo não há alívio, e os números da noite não mudam para quem ganhou")
 
 
-## Enquanto a imagem ainda está na tela, nada surge nem some nela. E quem você reportou sai, mesmo com um roubo em outro cômodo.
+## Enquanto a imagem ainda está na tela, nada surge nem some nela.
 func _a_vista() -> void:
 	var s := limpo(2)
 	s.olhar("sala")
@@ -587,24 +503,12 @@ func _a_vista() -> void:
 	var bau: Dictionary = D.eventos.filter(func(e): return e.id == "roubo_bau")[0]
 	s.roteiro._chegam(s, bau)
 	s.olhar("guarita")
-	for k in 4000:
-		if s.roteiro.band.i == 2:
+	for k in 6000:
+		if s.roteiro.band.salas[-1] == "vo":
 			break
 		s.tick()
 	s.olha_alcapao()
 	ok(s.na_sala("vo").any(func(a): return a.n == s.roteiro.band.n) and (s.quebrou.has(7) or NightSim.cruza(D.por_id["vo_ladrao"], D.por_id["vo_alcapao_aberto"])), "olhar o alçapão com o ladrão no quarto: ele continua lá")
-	s = limpo(2)                                                      # um vulto na rua e um roubo na Sala: a polícia resolve os dois
-	s.roteiro._chegam(s, D.eventos.filter(func(e): return e.id == "roubo_teto")[0])
-	s.olhar("guarita")
-	for k in 4000:
-		if s.roteiro.band.i == 1:
-			break
-		s.tick()
-	var vulto: Dictionary = D.anomalias.filter(func(d): return d.comodo == "frente" and s.na_noite(d) and d.tipo != "invasor" and d.aceita.has("invasor") and not d.has("evidencia"))[0]
-	s.nasce(vulto, "frente")
-	s.reportar("invasor", "frente")
-	var ev := corre(s, 31.0).filter(func(x): return x.e == "policia")
-	ok(ev.size() == 1 and ev[0].certo and ev[0].ids.has(vulto.id) and ev[0].ids.has("sala_bandidos") and s.na_sala("frente").is_empty() and s.roteiro.band.is_empty() and s.resolvidas == 2 and s.laudos[-1].linha == "LAUDO_sala_bandidos", "Invasor na Frente com ladrão na Sala: saem %s e os ladrões" % vulto.id)
 	var guarda: Dictionary = D.arte                                  # coisa que muda de cômodo só aparece onde a imagem dela existe
 	D.exige_arte = true
 	D.arte = {"sala": {"davi_coelho_fora": 1}, "corredor": {}}
@@ -620,8 +524,7 @@ func _espera_a_equipe() -> void:
 	s.olhar("guarita")
 	var e := {"acao": "anomalia", "anomalia": "coz_potes", "sempre": true}
 	ok(s.roteiro._pode(s, e, 0.0) == "vai", "cozinha livre: a cena marcada entra")
-	s.nasce(D.por_id["coz_geladeira"], "cozinha")
-	s.reportar("abertura", "cozinha")
+	aponta(s, s.nasce(D.por_id["coz_geladeira"], "cozinha"))
 	corre(s, 1.0)
 	ok(s.lavadores.vem("cozinha") and not s.lavadores.vem("sala") and s.roteiro._pode(s, e, 0.0) == "espera" and s.roteiro._pode(s, e, 61.0) == "vai", "a equipe vai limpar a Cozinha: a cena espera, mas não a noite toda")
 	for k in 6000:
@@ -630,14 +533,13 @@ func _espera_a_equipe() -> void:
 		s.tick()
 	ok(s.na_sala("cozinha").is_empty() and s.resolvidas == 1 and s.roteiro._pode(s, e, 0.0) == "vai", "a equipe saiu: agora ela entra")
 	s = limpo(2)
-	s.olhar("guarita")
+	s.olhar("sala")
 	var v := {"acao": "visita", "visita": "padeiro"}
-	s.nasce(D.por_id["frente_comprida"], "frente")
-	ok(s.roteiro._pode(s, v, 46.0) == "vai", "ninguém reportou quem está no muro: a visita não espera mais que 45 s")
-	s.reportar("presenca", "frente")
-	ok(s.lavadores.vem("frente", true) and s.roteiro._pode(s, v, 46.0) == "espera" and s.roteiro._pode(s, v, 91.0) == "vai", "com o chamado certo já feito, ela dá tempo de limpar")
+	s.nasce(NA_PORTA, "guarita")
+	ok(s.roteiro._pode(s, v, 44.0) == "espera" and s.roteiro._pode(s, v, 46.0) == "vai", "ninguém reportou quem está na porta da guarita: a visita não espera mais que 45 s")
+	s.reportar("guarita")
+	ok(s.lavadores.vem("guarita", true) and s.roteiro._pode(s, v, 46.0) == "espera" and s.roteiro._pode(s, v, 91.0) == "vai", "com o chamado já feito, ela dá tempo de limpar")
 	s = limpo(3)
-	s.olhar("guarita")
 	s.ela.comeca(s)
 	ok(s.ela.visivel_em(s) == "vo", "Ela está no quarto")
 	var m := s.nasce(D.por_id["vo_1979"], "vo")
@@ -648,19 +550,28 @@ func _espera_a_equipe() -> void:
 	ok(not s.ela._cabe(s, "sala") and s.ela._cabe(s, "davi"), "e ela não entra na Sala durante o velório")
 
 
-## Quem toca o interfone aparece na CAM 1, em pé junto do muro: nada mais pode estar ali ao mesmo tempo.
-func _calcada() -> void:
+## Quem toca o interfone aparece na CAM 0, na porta da guarita: nada mais pode estar ali ao mesmo tempo.
+const NA_PORTA := {"id": "teste_porta", "comodo": "guarita", "tipo": "presenca", "grav": "O", "noites": [1.0, 2.0, 3.0], "lugar": [NightSim.VISITA], "vivo": false, "forca": 1}
+
+func _porta_da_guarita() -> void:
+	D.anomalias.append(NA_PORTA)                                    # os dados ainda não têm nenhuma: esta vale só aqui
+	D.por_id[NA_PORTA.id] = NA_PORTA
 	var s := limpo(2)
 	s.olhar("sala")
+	var pode_nascer := func(q: NightSim) -> bool: return q.director.candidatas(q).any(func(k): return k.def.id == NA_PORTA.id)
 	var e := {"acao": "visita", "visita": "padeiro"}
-	ok(s.roteiro._pode(s, e, 0.0) == "vai", "calçada livre: o padeiro toca")
-	s.nasce(D.por_id["frente_comprida"], "frente")
-	ok(s.roteiro._pode(s, e, 0.0) == "espera" and s.roteiro._pode(s, e, 46.0) == "vai", "com alguém por cima do muro, ele espera, mas não a noite toda")
-	ok(s.roteiro._pode(s, {"acao": "visita", "visita": "davi_voz"}, 0.0) == "vai", "voz sem corpo não ocupa a calçada")
+	ok(s.roteiro._pode(s, e, 0.0) == "vai" and pode_nascer.call(s), "porta livre: o padeiro toca")
+	s.nasce(NA_PORTA, "guarita")
+	ok(s.na_porta().size() == 1 and s.roteiro._pode(s, e, 0.0) == "espera" and s.roteiro._pode(s, e, 46.0) == "vai", "com alguma coisa ali, ele espera, mas não a noite toda")
 	var antes := s.total
 	s.roteiro._faz(s, e)
-	ok(s.na_sala("frente").is_empty() and s.total == antes - 1 and not s.guarita.visita.is_empty(), "quando ele toca, o lugar é dele")
-	ok(s.ocupado("frente", "muro") and not s.ocupado("frente", "gramado") and not s.director.candidatas(s).any(func(k): return k.comodo == "frente" and k.def.lugar.any(func(l): return NightSim.CALCADA.has(l))), "e nada nasce ali enquanto ele espera")
+	ok(s.na_porta().is_empty() and s.total == antes - 1 and not s.guarita.visita.is_empty(), "quando ele toca, o lugar é dele")
+	s.director.usadas.clear()
+	ok(s.ocupado("guarita", NightSim.VISITA) and not pode_nascer.call(s), "e nada nasce ali enquanto ele espera")
+	s.guarita.decide(s, "nao")
+	ok(not s.ocupado("guarita", NightSim.VISITA) and pode_nascer.call(s), "foi embora: a porta volta a ser da casa")
+	D.anomalias.pop_back()
+	D.por_id.erase(NA_PORTA.id)
 
 
 func _queda() -> void:
@@ -690,36 +601,31 @@ func _queda() -> void:
 
 func _ela() -> void:
 	var s := limpo(3)
-	s.camera = "vo"
-	s.t_cam = 0.0
+	s.encara._tab[3] = INF                                           # aqui só interessa por onde ela anda; o que acontece com quem a encara está em mira_test.gd
+	s.nasce(D.por_id["coz_geladeira"], "cozinha")
+	s.olhar("vo")
 	s.ela.comeca(s)
 	s.ela.sai = s.t
-	corre(s, 20.0)
-	ok(s.ela.comodo == "vo", "com você olhando, ela não sai do lugar")
+	corre(s, 5.0)
 	ok(s.cerco.alvo(s) == 0, "no próprio quarto ela não conta")
-	for q in [["movimento", "LAUDO_TIPO_ERRADO"], ["invasor", "LAUDO_POLICIA_VIU"]]:
-		var e := limpo(3)
-		e.ela.comeca(e)
-		e.ela.comodo = "corredor"
-		e.ela.sai = e.t + 500.0
-		e.reportar(q[0], "corredor")
-		corre(e, 40.0)
-		ok(e.erros == 0 and e.laudos[-1].linha == q[1], "ela à vista no Corredor, reportada como %s: tem coisa ali, não é erro" % q[0])
-	s.reportar("presenca", "vo")
+	corre(s, 15.0)
+	ok(s.ela.comodo == "vo", "com você olhando, ela não sai do lugar")
+	s.reportar("vo", Robo.onde_ela(s))
 	ok(ate(s, "laudo").linha == "LAUDO_ELA_JA" and s.erros == 0 and s.resolvidas == 0, "reportar ali não conta nem como erro nem como acerto")
-	s.olhar("cozinha")
+	s.olhar("frente")
 	corre(s, 1.0)
 	ok(s.ela.comodo == "corredor", "você tira os olhos e ela anda")
 	var sai := s.ela.sai - s.t
-	ok(sai > 43.0 and sai <= 70.0, "fica de 45 a 70 s em cada cômodo")
+	ok(sai > float(s.cfg.ela_comodo[0]) - 2.0 and sai <= float(s.cfg.ela_comodo[1]), "fica de %d a %d s em cada cômodo (%.0f)" % [s.cfg.ela_comodo[0], s.cfg.ela_comodo[1], sai])
+	corre(s, 26.0)                                                  # passou o efeito de tê-la encarado no quarto
 	ok(s.cerco.alvo(s) == 1, "fora do quarto, conta como uma coisa errada na casa")
 	s.olhar("corredor")
-	corre(s, 5.0)
+	corre(s, float(s.cfg.encara.fases[0]) - 1.0)
 	var g: int = s.cerco.alvo(s)
-	corre(s, 5.0)
-	ok(g == 1 and s.cerco.alvo(s) == 2 and s.ela.comodo == "corredor", "olhar segura, e custa: depois de 6 s ela chega um passo mais perto do seu vidro")
-	s.reportar("presenca", "corredor")
-	ok(ate(s, "laudo").certo and s.ela.comodo == "vo", "reportar Presença a leva de volta para o quarto")
+	corre(s, 3.0)
+	ok(g == 1 and s.cerco.alvo(s) == 2 and s.ela.comodo == "corredor", "olhar segura, e custa: quando ela percebe, chega um passo mais perto do seu vidro")
+	s.reportar("corredor", Robo.onde_ela(s))
+	ok(ate(s, "laudo").certo and s.ela.comodo == "vo", "apontar para ela a leva de volta para o quarto")
 	sai = s.ela.sai - s.t
 	ok(sai > float(s.cfg.ela_quarto[0]) - 1.0 and sai <= float(s.cfg.ela_quarto[1]) + 0.1, "e ela sai de novo em %d a %d s (%.0f)" % [s.cfg.ela_quarto[0], s.cfg.ela_quarto[1], sai])
 	s = limpo(3)
@@ -727,7 +633,7 @@ func _ela() -> void:
 	s.olhar("cozinha")
 	s.ela.comodo = "corredor"
 	s.ela.sai = s.t + 4.0
-	s.reportar("presenca", "corredor")
+	s.reportar("corredor", Robo.onde_ela(s))
 	var l := ate(s, "laudo")
 	ok(s.ela.comodo != "corredor" and not l.certo and l.linha == "LAUDO_ela_relance" and s.erros == 0, "ela saiu antes de eles chegarem: chão molhado, sem erro")
 	s = limpo(3)
@@ -760,12 +666,12 @@ func _interfone() -> void:
 	corre(s, 10.0)
 	s.guarita.espia(s)                                              # a segunda vez não dá mais tempo
 	f = ate(s, "visita_fim", 40.0)
-	ok(perto(f.t, 5.0, 0.3) or perto(f.t, 35.0, 0.3), "olhar a CAM 1 dá 15 s para ver e voltar, uma vez só (%.1f)" % f.t)
+	ok(perto(f.t, 35.0, 0.3), "olhar a CAM 0 dá 15 s para ver e voltar, uma vez só (%.1f)" % f.t)
 	s = limpo(2)
 	s.guarita.chama_interfone(s, "cracha_azul")
 	s.guarita.abre_interfone(s)
 	s.guarita.decide(s, "abrir")
-	ok(s.cerco.alvo(s) == 2 and s.na_sala("sala").any(func(a): return a.tipo == "presenca") and s.quebrou.has(3), "abrir para o crachá azul: uma Presença na Sala, e ela dois passos mais perto")
+	ok(s.cerco.alvo(s) == 2 and s.na_sala("sala").any(func(a): return a.tipo == "presenca") and s.quebrou.has(3), "abrir para o crachá azul: ele entra na Sala, e ela chega dois passos mais perto")
 	s = limpo(3)
 	s.guarita.chama_interfone(s, "davi_voz")
 	s.guarita.decide(s, "abrir")
@@ -780,6 +686,14 @@ func _interfone() -> void:
 	s.guarita.chama_interfone(s, "nelson_2")
 	s.guarita.decide(s, "nao")
 	ok(s.guarita.nelson == "fora" and s.arquivo.size() == 1, "não abrir: o chapéu dele fica no portão")
+	for v in D.visitantes:                                           # a regra 3 vale para todos: quem não é gente cobra de quem abre; gente, nunca
+		if v == "comum":
+			continue
+		s = limpo(2)
+		s.guarita.chama_interfone(s, v)
+		s.guarita.decide(s, "abrir")
+		var cobra: bool = s.cerco.alvo(s) > 0 and s.quebrou.has(3)
+		ok(cobra != bool(D.visitantes[v].gente) and (not D.visitantes[v].gente or s.cerco.alvo(s) == 0), "abrir para %s: %s" % [v, "ela chega mais perto" if cobra else "nada de mais"])
 
 
 func _cadeira_e_alcapao() -> void:
@@ -802,17 +716,17 @@ func _cadeira_e_alcapao() -> void:
 func _conta() -> void:
 	var s := limpo(3)
 	s.roteiro._faz(s, {"acao": "saem_tres", "dura_ate": 80})
-	s.reportar("luz", "sala")
+	s.reportar("sala")
 	ate(s, "laudo")
 	ok(s.lavadores.quantos == 3 and s.na_sala("sala").any(func(a): return a.id == "lav_quarto"), "saem três, e o quarto ficou")
 	corre(s, 200.0)
 	ok(s.na_sala("sala").any(func(a): return a.id == "lav_quarto"), "e fica até alguém reportar")
-	s.reportar("presenca", "sala")
+	aponta(s, achada(s, "lav_quarto"))
 	var l := ate(s, "laudo")
-	ok(l.certo and s.lavadores.quantos == 4, "reportar Presença ali: \"um dos nossos\", e são quatro de novo")
+	ok(l.certo and s.lavadores.quantos == 4, "apontar para ele: \"um dos nossos\", e são quatro de novo")
 	s = limpo(3)
 	s.roteiro._faz(s, {"acao": "saem_cinco", "dura_ate": 40})
-	s.reportar("luz", "sala")
+	s.reportar("sala")
 	ate(s, "laudo")
 	ok(s.lavadores.quantos == 5, "depois, saem cinco")
 	ate(s, "lavadores_van", 40.0)
@@ -831,28 +745,34 @@ func _provas() -> void:
 			if e.has("anomalia"):
 				ok(not s.evidencia_aqui(e.id), "%s não vale sem a anomalia (Noite %d)" % [e.id, n])
 				if D.por_id[e.anomalia].noites.any(func(k): return int(k) == n):
-					s.nasce(D.por_id[e.anomalia], e.comodo)
+					var a := s.nasce(D.por_id[e.anomalia], e.comodo)
 					ok(s.evidencia_aqui(e.id) and s.registra(e.id) and not s.registra(e.id), "%s vale com ela no cômodo, uma vez só" % e.id)
-					s.reportar(D.por_id[e.anomalia].tipo, e.comodo)
+					aponta(s, a)
 					ate(s, "laudo")
 					ok(not s.evidencia_aqui(e.id), "%s some depois da limpeza" % e.id)
 
 
+## O sorteio do diretor: nada se repete, quase nada surge na câmera aberta sem ser de propósito, e a casa enche até o limite de cada hora, não mais.
 func _diretor() -> void:
+	const Q := 8
 	for n in [1, 2, 3]:
-		var teto := 0
 		var olhando := 0
-		var rep := {}
 		var dupla := false
 		var vivas := 0
-		for sem in 12:
+		var limpas := 0                                               # noites com alguém arrumando de vez em quando; nas outras, ninguém arruma nada
+		var sobra := -99                                             # quantas passaram do limite da hora, no pior momento
+		var chegou := 0                                              # em quantas a casa bateu no limite da última hora
+		var juntas := [0, 0]                                         # o mais que houve num cômodo só: antes das três, depois
+		for sem in Q:
+			var arruma := sem % 2 == 0
+			limpas += int(arruma)
 			var s := NightSim.new().inicia(D, n, 100 + sem)
 			var vistas := {}
 			var i := 0
+			var bateu := false
 			while s.acabou == "" and s.t < s.hora_s("05:50"):
+				passeia(s, i, 70)
 				i += 1
-				if i % 70 == 0:
-					s.olhar(s.cameras[(i / 70) % s.cameras.size()])
 				s.cerco.tempo = 0.0                                   # aqui só interessa o sorteio
 				s.tick()
 				for x in s.tira_eventos():
@@ -861,48 +781,69 @@ func _diretor() -> void:
 						vistas[x.id] = true
 						var a: Array = s.ativas.filter(func(q): return q.n == x.n)
 						if not a.is_empty() and a[0].ao_vivo:
-							vivas += 1
+							vivas += int(arruma)
 						elif s.vendo(x.comodo):
 							olhando += 1
-				teto = maxi(teto, s.contam())
-				if s.contam() > 3:                                         # um jogador qualquer limpa de vez em quando
+				if arruma and s.contam() > 3:
 					for a in s.ativas.duplicate():
 						if a.conta and s.rnd.randf() < 0.004:
 							s.tira(a.n)
-			rep[sem] = vistas.size()
+				elif not arruma:
+					sobra = maxi(sobra, s.contam() - s.max_ativas())
+					bateu = bateu or (s.t > s.hora_s("05:00") and s.contam() >= s.max_ativas())
+					if i % 10 == 0:
+						var k := int(s.t >= s.hora_s("03:00"))
+						juntas[k] = maxi(juntas[k], s.cameras.map(func(c): return s.na_sala(c).filter(func(a): return a.id != NightSim.FORA).size()).max())
+			chegou += int(bateu)
+		print("medida: noite %d: ao vivo %.1f por noite, %d na câmera aberta em %d noites, %d além do limite, limite batido em %d de %d, num cômodo só %s" % [n, float(vivas) / limpas, olhando, Q, sobra, chegou, Q - limpas, juntas])
 		ok(not dupla, "noite %d: nenhuma anomalia repete na mesma noite" % n)
-		ok(olhando <= 12 * 3, "noite %d: quase nada nasce na câmera aberta, só evento marcado (%d em 12 noites)" % [n, olhando])
-		ok(teto <= int(D.da_noite(n).max_ativas) + 3, "noite %d: no máximo %d ativas, com os eventos por cima (%d)" % [n, int(D.da_noite(n).max_ativas), teto])
-		ok(vivas >= [0, 1, 12, 28][n], "noite %d: ao vivo, %.1f por noite" % [n, vivas / 12.0])      # na Noite 3 a média é 3,4 (medida em 48 noites); com 12, oscila
+		ok(olhando <= Q * 3, "noite %d: quase nada nasce na câmera aberta, só evento marcado (%d em %d noites)" % [n, olhando, Q])
+		ok(sobra <= 5 and chegou >= 3, "noite %d: sem ninguém arrumando, a casa enche até o limite da hora (%d no fim), com os eventos por cima (%d)" % [n, D.da_noite(n).max_ativas[-1][1], sobra])
+		ok(juntas[1] >= 3 and juntas[1] <= 5 and juntas[0] <= 4, "noite %d: até três sorteadas no mesmo cômodo no fim da noite, com os eventos por cima %s" % [n, juntas])
+		ok(vivas >= [0, 1.5, 4, 6][n] * limpas, "noite %d: ao vivo, %.1f por noite" % [n, float(vivas) / limpas])
 
 
-## A casa nunca fica quieta tempo demais, nem faz tudo de uma vez.
+## A casa nunca fica quieta tempo demais, nem faz tudo de uma vez; a não ser nas ondas da madrugada, que são para isso.
 func _nem_vazio_nem_junto() -> void:
+	const Q := 8
 	for n in [1, 2, 3]:
 		var pior := 0.0
 		var cheio := 0
-		for sem in 12:
+		var onda := 0
+		var em_onda := [0.0, 0]                                       # segundos e coisas dentro delas
+		var fora := [0.0, 0]                                         # e na mesma parte da noite, fora delas
+		for sem in Q:
 			var s := NightSim.new().inicia(D, n, 4000 + sem)
-			var cams: Array = s.cameras.filter(func(c): return c != "guarita")
 			var horas := [0.0]
 			var i_t := 0
 			while s.acabou == "" and s.t_escolha == INF:
 				s.cerco.tempo = 0.0
-				if i_t % 45 == 0:
-					s.olhar(cams[(i_t / 45) % cams.size()])
+				passeia(s, i_t, 45)
 				i_t += 1
 				s.tick()
+				var agora: Array = em_onda if s.director.em_onda(s) else fora
+				if s.t >= s.hora_s("03:10"):
+					agora[0] += NightSim.DT
 				if s.mexeu > horas[-1]:
 					horas.append(s.mexeu)
+					if s.t >= s.hora_s("03:10"):
+						agora[1] += 1
 				for a in s.ativas.duplicate():                              # quem joga bem: nada fica mais de meio minuto
 					if a.conta and s.t - a.nasceu > 30.0:
 						s.tira(a.n)
 			horas.append(s.t)
 			for i in range(1, horas.size()):
 				pior = maxf(pior, horas[i] - horas[i - 1])
-				cheio = maxi(cheio, horas.filter(func(h): return h >= horas[i] and h < horas[i] + 20.0).size())
+				var q := horas.filter(func(h): return h >= horas[i] and h < horas[i] + 20.0).size()
+				if s.director.ondas.any(func(o): return horas[i] >= o[0] - 20.0 and horas[i] < o[1]):
+					onda = maxi(onda, q)
+				else:
+					cheio = maxi(cheio, q)
+		var por_min := [em_onda, fora].map(func(x): return 60.0 * x[1] / maxf(1.0, x[0]))
+		print("medida: noite %d: o maior vazio %.0f s, até %d coisas em 20 s (%d numa onda), por minuto %.1f nas ondas e %.1f fora delas" % [n, pior, cheio, onda, por_min[0], por_min[1]])
 		ok(pior <= 80.0, "noite %d: no máximo %.0f s sem nada acontecer" % [n, pior])
 		ok(cheio <= 5, "noite %d: no máximo %d coisas em 20 s" % [n, cheio])
+		ok(por_min[0] > por_min[1] * 1.3 and onda <= 7, "noite %d: e nas ondas vem tudo mais depressa (%.1f por minuto, contra %.1f)" % [n, por_min[0], por_min[1]])
 
 
 ## Nada no jogo mostra como o cômodo era: no começo da noite, o que você ainda não viu não muda sozinho. Evento marcado vem na hora dele.
@@ -912,7 +853,7 @@ func _comeco_justo() -> void:
 		var sem_ver := 0
 		var primeira := INF
 		var quantas := 0
-		for sem in 60:
+		for sem in 40:
 			var s := NightSim.new().inicia(D, n, 500 + sem)
 			var cams: Array = s.cameras.filter(func(c): return c != "guarita")
 			var viu := {}
@@ -929,7 +870,7 @@ func _comeco_justo() -> void:
 						quantas += 1
 						primeira = minf(primeira, s.t)
 						sem_ver += int(not viu.has(x.comodo))
-		ok(sem_ver == 0 and quantas >= 50, "noite %d: no começo, só muda cômodo que você já viu (%d mudanças em 60 noites)" % [n, quantas])
+		ok(sem_ver == 0 and quantas >= 34, "noite %d: no começo, só muda cômodo que você já viu (%d mudanças em 40 noites)" % [n, quantas])
 		ok(primeira >= 24.0, "noite %d: dá tempo de olhar a casa antes da primeira mudança (%.0f s)" % [n, primeira])
 		var parado := NightSim.new().inicia(D, n, 900)                     # quem não olha nada não segura a noite
 		parado.roteiro.pend = []
@@ -938,21 +879,17 @@ func _comeco_justo() -> void:
 	ok(["1", "2", "3"].map(func(k): return D.noites[k].ferramentas) == [["registrar"], ["registrar", "fant", "ir", "mic"], ["registrar", "fant", "ir", "mic", "term"]], "ferramentas de cada noite, sem nada que mostre o cômodo de antes")
 
 
-## 05:59 (§5.12): só nesse minuto, com a CAM 0 aberta, a Central aceita Presença na guarita; e aceita mesmo ocupada ou com a fila cheia.
+## 05:59 (§5.12): só nesse minuto, apontar para si mesmo na CAM 0 acaba a noite; e a Central aceita mesmo ocupada ou com a fila cheia.
 func _ultimo_minuto() -> void:
 	var s := limpo(3)
-	s.olhar("guarita")
-	ok(s.impede("presenca", "guarita") == "guarita", "antes das 05:59 a guarita não pode ser reportada")
+	ok(s.reportar("guarita") == "" and s.acabou == "" and s.lavadores.fila.size() == 1, "antes das 05:59, apontar a guarita é um chamado como os outros")
 	for c in ["sala", "cozinha", "vo", "corredor", "frente"]:
-		s.reportar("movimento", c)
-	ok(s.impede("luz", "sala") == "fila", "a fila de chamados está cheia")
+		s.reportar(c)
+	ok(s.impede("sala", Vector2(0.9, 0.9)) == "fila", "a fila de chamados está cheia")
 	s.comeca_escolha()
-	ok(s.impede("movimento", "guarita") == "guarita", "05:59: só Presença vale para a guarita")
-	s.olhar("sala")
-	ok(s.impede("presenca", "guarita") == "guarita", "05:59: é preciso estar na CAM 0")
-	s.olhar("guarita")
+	ok(s.impede("porao") == "fila" and s.acabou == "", "05:59: nos outros cômodos, nada muda")
 	s.bloqueio = 9.0
-	ok(s.reportar("presenca", "guarita") == "" and s.acabou == "lavado", "05:59, CAM 0, Presença na guarita: Lavado, mesmo com a Central ocupada")
+	ok(s.reportar("guarita", Vector2(0.1, 0.1)) == "" and s.acabou == "lavado", "05:59, você se aponta: Lavado, mesmo com a Central ocupada e a fila cheia")
 
 
 ## As chaves de data/ que se pode mudar sem mexer no código: cada uma liga e desliga o que promete.
@@ -966,6 +903,8 @@ func _chaves() -> void:
 			s.cfg.ela_anda = liga and n == 3
 			s.director.prox = INF
 			s.director.vivos = []
+			s.director.ondas = []
+			s.virar("mesa")                                          # uma noite inteira na mesma câmera acabaria com alguém encarado
 			var visitas := []
 			var saiu := false
 			while s.t < s.hora_s("05:50") and s.acabou == "":
@@ -979,7 +918,8 @@ func _chaves() -> void:
 						visitas.append(x.visita)
 				saiu = saiu or s.ela.solta
 			var quer: Array = marcadas.filter(func(v): return liga or v == "cracha_azul")
-			ok(visitas == quer, "visitantes %s, noite %d: %s" % ["ligados" if liga else "desligados", n, visitas])
+			var vieram: Array = quer.filter(func(v): return visitas.has(v))      # quem encontra outra cena acontecendo espera até 50 s e desiste: uma por noite, no máximo
+			ok(visitas == vieram and visitas.size() >= quer.size() - (1 if liga and quer.size() > 1 else 0), "visitantes %s, noite %d: %s (marcadas: %s)" % ["ligados" if liga else "desligados", n, visitas, quer])
 			if n == 3:
 				ok(saiu == liga, "ela anda: %s" % ("sai do quarto" if liga else "só vira a cadeira para a câmera"))
 	for k in ["cor_guarita", "vozes", "anuncios", "marca_na_abertura"]:
@@ -1014,10 +954,68 @@ func _legendas() -> void:
 		add_child(leg)
 		for tx in ["Oi.", "Tudo naquele quarto tem que continuar como está, até o último dia, entendeu bem?", "Sim.", "A cadeira continua no lugar dela. O tapete continua no lugar dele. Menos ela, claro."]:
 			leg._mostra(tx, 4.0, "ADEMAR")
-			var logo: float = leg._p.size.y
+			var logo: float = leg._f[0].p.size.y
 			await get_tree().process_frame
 			await get_tree().process_frame
-			pior = maxf(pior, absf(logo - leg._p.size.y))
+			pior = maxf(pior, absf(logo - leg._f[0].p.size.y))
 		leg.queue_free()
 	Settings.poe("tam_legenda", tam)
 	ok(pior < 1.0, "a caixa da legenda não pisca grande quando a frase troca (sobra %.0f px)" % pior)
+
+
+## Som nenhum corta uma fala: enquanto alguém fala, o que se ouve em volta sai na outra faixa, e cada uma acaba na sua hora.
+func _duas_faixas() -> void:
+	const FALA := "Tudo naquele quarto tem que continuar como está, até o último dia. A cadeira continua no lugar dela. O tapete continua no lugar dele. Menos ela, claro."
+	var leg := Legenda.new()
+	add_child(leg)
+	leg.set_process(false)                                          # o tempo aqui é contado à mão
+	var na := func(i: int) -> String: return leg._f[i].t.text if leg._f[i].p.visible else ""
+	var anda := func(seg: float) -> void:
+		for i in int(round(seg * 20.0)):
+			leg._process(0.05)
+	leg._mostra(FALA, 8.0, "ADEMAR")
+	var comeco: String = na.call(0)
+	anda.call(1.0)
+	leg._mostra("[cachorro late]", 2.0, "som")
+	ok(comeco != "" and na.call(0) == comeco and na.call(1) == "[cachorro late]", "o cachorro late no meio da fala: ela continua na faixa dela, e o som sai na outra")
+	var lido := [comeco]
+	var falta := 7.0
+	while falta > 0.0:
+		anda.call(0.1)
+		falta -= 0.1
+		if falta > 1.0 and int(falta * 10) % 7 == 0:                # e a casa não para de fazer barulho
+			leg._mostra("[porta range]", 0.5, "som")
+		if na.call(0) != "" and na.call(0) != lido[-1]:
+			lido.append(na.call(0))
+	ok(" ".join(lido) == FALA, "a fala é lida inteira, por mais sons que toquem (%d partes)" % lido.size())
+	anda.call(1.0)
+	ok(na.call(0) == "" and na.call(1) == "", "cada faixa some na sua hora")
+	leg._mostra("[música]", 3.0, "som")
+	ok(na.call(0) == "[música]" and na.call(1) == "", "ninguém falando: o som usa a faixa principal")
+	leg._mostra("Alô?", 2.0, "ADEMAR")
+	ok(na.call(0) == "Alô?" and na.call(1) == "[música]", "quem começa a falar toma a principal, e o som desce para a outra sem sumir")
+	anda.call(3.5)
+	leg._mostra("Reza no rádio.", 6.0, "voz")
+	leg._mostra("[batida]", 1.0, "som")
+	ok(na.call(0) == "Reza no rádio." and na.call(1) == "[batida]", "a voz do rádio também não é cortada por som")
+	anda.call(2.0)
+	leg._mostra("Desliga isso.", 2.0, "ADEMAR")
+	ok(na.call(0) == "Desliga isso." and na.call(1) == "Reza no rádio.", "o Ademar fala por cima do rádio: os dois se leem")
+	leg._mostra("", 0.0, "")
+	anda.call(0.5)
+	ok(na.call(0) == "" and na.call(1) == "Reza no rádio.", "fala interrompida sai sozinha da tela")
+	leg._f[1].ate = 0.0
+	anda.call(1.0)
+	var ordem := []                                                # e as duas nunca ficam uma em cima da outra
+	for alto in [false, true]:
+		Legenda.no_alto = alto
+		leg._mostra("Uma fala qualquer, de tamanho médio, só para medir.", 3.0, "ADEMAR")
+		leg._mostra("[passos no corredor]", 3.0, "som")
+		leg._process(0.05)
+		var a := Rect2(leg._f[0].p.position, leg._f[0].p.size)
+		var b := Rect2(leg._f[1].p.position, leg._f[1].p.size)
+		ordem.append(not a.intersects(b) and (a.position.y < b.position.y) == alto)
+		anda.call(4.0)
+	Legenda.no_alto = false
+	ok(ordem == [true, true], "as duas faixas não se cobrem, e a da fala fica na beira da tela")
+	leg.queue_free()

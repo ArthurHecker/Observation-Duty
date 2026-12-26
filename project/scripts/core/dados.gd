@@ -2,7 +2,7 @@ class_name Dados
 extends RefCounted
 ## Tudo que o jogo lê de data/*.json, conferido ao abrir. A simulação não sabe nada desta casa além do que está aqui.
 
-const TIPOS := ["movimento", "sumico", "aparicao", "abertura", "luz", "imagem", "aparelho", "invasor", "marca", "sombra", "presenca", "fantasma", "corpo", "sangue", "som", "interferencia", "buraco"]      # na ordem em que aparecem no painel
+const TIPOS := ["movimento", "sumico", "aparicao", "abertura", "luz", "imagem", "aparelho", "invasor", "marca", "sombra", "presenca", "fantasma", "corpo", "sangue", "som", "interferencia", "buraco"]      # só para o motor: quem joga aponta o lugar, e não o tipo
 const NOVA := {"sala": "sala_roca", "vo": "vo_bau", "davi": "davi_trem", "porao": "por_roda", "frente": "frente_anao", "corredor": "cor_fila"}      # uma imagem que só existe na arte nova de cada cômodo
 var jogo := {}
 var comodos := {}
@@ -22,6 +22,9 @@ var fantasmas := {}                         # quem a câmera fantasma mostra: fi
 var arte := {}
 var exige_arte := true
 var sem_ver: Array = []                    # aparições que este aparelho não consegue mostrar: não nascem
+var chao := {}                             # por onde se pisa em cada cômodo, e a câmera dele (tools/blender/chao_livre.py)
+var roubo := {}                            # o que cada etapa de um roubo pede (core/ladroes.gd)
+var regioes := {}                          # onde cada aparição aparece na imagem, para o alfinete (tools/regioes.py)
 var erros: Array[String] = []
 
 
@@ -51,6 +54,9 @@ func abre() -> Dados:
 	visuais = pega.call("visuais")
 	caminhos = pega.call("paths")
 	fantasmas = pega.call("fantasmas")
+	regioes = pega.call("regioes")
+	chao = pega.call("chao")
+	roubo = pega.call("roubo")
 	var a: Variant = le("res://assets/placas/indice.json")
 	arte = a if a is Dictionary else {}
 	for f in fantasmas.keys():
@@ -68,9 +74,6 @@ func _confere() -> void:
 	for a in anomalias:
 		if not TIPOS.has(a.tipo):
 			erros.append("%s: tipo %s não existe" % [a.id, a.tipo])
-		for t in a.aceita:
-			if not TIPOS.has(t):
-				erros.append("%s: aceita %s, que não existe" % [a.id, t])
 		if a.comodo != "*" and not comodos.has(a.comodo):
 			erros.append("%s: cômodo %s não existe" % [a.id, a.comodo])
 		if not ["S", "M", "O"].has(a.grav):
@@ -159,4 +162,6 @@ func _sala_nova(c: String) -> bool:
 func da_noite(n: int) -> Dictionary:
 	var d: Dictionary = noites.comum.duplicate(true)
 	d.merge(noites[str(n)].duplicate(true), true)
+	if exige_arte:                                                 # câmera cuja imagem ainda não foi feita não aparece no posto
+		d.cameras = d.cameras.filter(func(c): return c == "guarita" or arte.has(c))
 	return d

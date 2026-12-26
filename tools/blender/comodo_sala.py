@@ -130,9 +130,10 @@ def _relogio(N, m, q=0):
     r = N["rel"]; m.mover(r["hora"], giro=(0, -70 - 3.75 * q, 0)); m.mover(r["minuto"], giro=(0, 150 - 45 * q, 0)); m.mover(r["pendulo"], giro=(0, 11, 0)); m.escala(r["minuto"], (1.6, 1, 1.12)); m.escala(r["hora"], (1.4, 1, 1.1))
 
 
-def _porta(N, m, q=0):
+def _porta(N, m, q=1.0):
+    """A porta da rua aberta: q = quanto (0 a 1). São sete instantes, para ela abrir devagar na frente de quem olha."""
     if "arruda" in N: m.esconder(N["arruda"])                                         # o ramo vai com a folha, não fica no ar
-    m.mover(N["porta"]["folha"], giro=(0, 0, 82)); l = area(-0.7, 1.1, 1.9, 16, (1, 0, -0.45), 0.7, "out", (0.8, 0.86, 1.0)); m.novo(l)
+    m.mover(N["porta"]["folha"], giro=(0, 0, 82 * q)); l = area(-0.7, 1.1, 1.9, 16 * q ** 0.7, (1, 0, -0.45), 0.7, "out", (0.8, 0.86, 1.0)); m.novo(l)
 
 
 def _radio(N, m, q=0):
@@ -145,21 +146,9 @@ def cadeira_coz(x, y, rz, pai=None): g = vazio(x, y, 0, rz, "cad", pai); modelo(
 def _cad(N, m, q=0): m.novo(cadeira_coz(3.72, 1.62, 70))
 
 
-def _cauda(x, y, z, rz):
-    """A barra da camisola, comprida demais: desce do assento pela frente do sofá e se espalha no tapete, fazendo a curva da mesinha. Sai do quadril dela para −Y."""
-    g = vazio(x, y, 0, rz, "cauda"); tr = [(-0.13, z + 0.40), (-0.18, z + 0.25), (-0.235, z + 0.12), (-0.34, z + 0.062), (-0.42, z + 0.01), (-0.475, z - 0.16), (-0.51, 0.13), (-0.61, 0.045), (-0.86, 0.036), (-1.12, 0.030)]; ac = [0.0]
-    for a, b in zip(tr, tr[1:]): ac.append(ac[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
-
-    def f(u, v):
-        t_ = v * ac[-1]; k = max(i for i in range(len(tr) - 1) if ac[i] <= t_ + 1e-9); t = (t_ - ac[k]) / (ac[k + 1] - ac[k]); yy, zz = (tr[k][i] + (tr[k + 1][i] - tr[k][i]) * t for i in (0, 1))
-        c = (u - 0.5) * 2; chao = min(1.0, max(0.0, (v - 0.60) / 0.40)); w = 0.23 + 0.08 * v + 0.34 * chao ** 1.2; pr = 0.018 * (0.4 + v) * (math.sin(c * 11 + v * 3) + 0.6 * math.sin(c * 23 - v * 5)); cai = 0.35 < v < 0.62
-        cin = max(0.0, 1 - v / 0.22); w -= 0.05 * cin; return (c * w + 0.62 * chao * chao * (3 - 2 * chao) * 1.0, yy + 0.20 * c * chao + 0.13 * c * c * cin - (0.10 * (1 - c * c) - 0.05 * math.sin(c * 9)) * chao - pr * (0.7 if cai else 0.15), max(0.026, zz + (pr * 0.25 if cai else abs(pr) * 0.9)))
-    grade("cauda", 90, 110, f, camisola_mat("camisola_cauda"), g, 0.004); return g
-
-
 def _mulher(N, m, q=0):
-    """De costas para a câmera, sentada de lado no sofá, as pernas dobradas para o canto."""
-    m.esconder(N["cesto"]); m.novo(figura("ela_sentada", SX + 0.45, SY - 0.04, 0.03, 236, int(q))); m.novo(_cauda(SX + 0.49, SY - 0.02, 0.47, 6))
+    """De costas para a câmera, sentada de lado no sofá, virada para a parede."""
+    m.novo(figura("ela_sentada", SX + 0.45, SY - 0.04, 0.03, 236, int(q)))
 
 
 def _croche(N, m, q=0): m.esconder(*N["croche"][1:])
@@ -204,8 +193,12 @@ def _velorio(N, m, q=0):
 
 
 def _bandidos(N, m, q=0):
-    _porta(N, m); d = 0.18 * q; m.novo(figura("bandido", 1.52 + d, 1.18, 0, 92 - 6 * q, 0)); m.novo(figura("bandido", 2.94, 2.36 + 0.6 * d, 0, 148 + 10 * q, 1))
-    m.novo(foco(1.89 + d, 1.23, 1.18, 90, (4.0, 3.2, 0.9 + 0.3 * q), 34, "out")); m.novo(foco(3.01, 2.76 + 0.6 * d, 1.12, 90, (1.2, 4.1, 1.6 - 0.35 * q), 34, "out"))
+    """O que fica para trás: o cesto de lã virado e os novelos pelo chão, o álbum aberto, papéis, a poltrona e o retrato fora do lugar. Quem revirou anda por cima disto no jogo (core/ladroes.gd)."""
+    m.mover(N["cesto"], (0.02, -0.02, 0.175), (78, 0, 16)); m.mover(N["polt2"], (0.10, 0.07, 0), (0, 0, 31)); m.mover(N["ret"][1], giro=(0, 11, 0)); m.mover(N["album"], (1.10, -0.94, 0.010 - N["tz"]), (0, 0, 52))
+    for k, (x, y, c) in enumerate(((3.20, 1.86, (0.62, 0.58, 0.50)), (3.86, 1.66, (0.18, 0.05, 0.05)), (3.36, 1.34, (0.30, 0.32, 0.36)), (4.12, 2.06, (0.66, 0.63, 0.56)))):
+        r = 0.056; mt = pano("la_s%d" % k, c, 1.0, 30, 0.1); m.novo(bola(r, x, y, r + 0.004, mt, seg=20)); a = 0.6 + k * 1.9
+        m.novo(tubo([(x + (3.50 - x) * t + 0.10 * math.sin(t * 7 + a) * (1 - t), y + (2.12 - y) * t + 0.08 * math.sin(t * 9 + a) * (1 - t), 0.008) for t in [i / 14 for i in range(15)]], 0.0032, mt))
+    papeis(m, [(2.98, 1.12), (3.28, 1.02), (3.62, 1.08), (3.06, 1.52), (3.94, 1.28), (3.70, 1.44), (4.30, 1.58)], 0.006, larg=0.17)
 
 
 def _cracha(N, m, q=0): m.novo(figura("cracha_azul", 2.92, 2.42, 0, 145, int(q)))
@@ -318,15 +311,14 @@ def _buraco(N, m, q=0):
 
 
 def _ladrao_tv(N, m, q=0):
-    """O ladrão atravessando a sala com a televisão nos braços. A porta da rua ficou aberta."""
-    _porta(N, m); g = figura("ladrao_carrega", 1.98, 1.02, 0, -20); m.novo(g); T_ = N["tv"]["g"]; pecas = [o for o in filhos(T_) if o.type == "MESH" and min((T_.matrix_world.inverted() @ o.matrix_world @ v.co).z for v in o.data.vertices) > 0.495]; t = vazio(1.98 - 0.42 * math.sin(rad(20)), 1.02 - 0.42 * math.cos(rad(20)), 0.86 - 0.50, 160, "tv_mao"); bpy.context.view_layer.update()
-    for o in pecas: c = o.copy(); c.data = o.data; bpy.context.scene.collection.objects.link(c); c.parent = t; c.matrix_parent_inverse = Matrix.Identity(4); c.matrix_basis = T_.matrix_world.inverted() @ o.matrix_world; c.hide_render = False
-    m.esconder(*pecas); m.novo(t); p = Vector((1.98 - 0.42 * math.sin(rad(20)), 1.02 - 0.42 * math.cos(rad(20)), 0.96)); m.novo(tubo([(p.x + 0.10, p.y + 0.12, p.z), (p.x + 0.16, p.y + 0.20, 0.42), (p.x + 0.12, p.y + 0.30, 0.02), (p.x - 0.05, p.y + 0.72, 0.008), (p.x - 0.22, p.y + 1.02, 0.008)], 0.005, M("breu")))
+    """O móvel sem a televisão: só o fio arrancado da parede. Quem a leva nos braços anda no jogo (core/ladroes.gd)."""
+    T_ = N["tv"]["g"]; bpy.context.view_layer.update(); m.esconder(*[o for o in filhos(T_) if o.type == "MESH" and min((T_.matrix_world.inverted() @ o.matrix_world @ v.co).z for v in o.data.vertices) > 0.495])
+    m.novo(tubo([(0.30, 3.98, 0.30), (0.36, 3.90, 0.08), (0.52, 3.66, 0.50), (0.72, 3.46, 0.20), (0.84, 3.30, 0.010), (1.02, 3.22, 0.008), (1.20, 3.05, 0.008), (1.12, 2.88, 0.008)], 0.006, M("breu")))
 
 
 def _ladrao_sofa(N, m, q=0):
     """O ladrão morto, sentado no sofá como visita, com uma toalhinha de crochê em cima do rosto."""
-    m.esconder(N["croche"][1]); x, y = SX - 0.03, SY - 0.10; g = figura("ladrao_sofa", x, y, 0.02, 6); m.novo(g); pano_em_cima(m, g, x + 0.01, y + 0.03, 0.38, 0.46, 8, cai=0.34, queda=3.6); clareia(m, g, CAM, 0.035, 0.6)
+    m.esconder(N["croche"][1]); x, y = SX - 0.03, SY - 0.10; g = figura("ladrao_sofa", x, y, 0.02, 6); m.novo(g); pano_cai(m, g, x + 0.01, y + 0.03, 0.34, 0.30, 8, 34); clareia(m, g, CAM, 0.035, 0.6)
 
 
 def _radio_sumiu(N, m, q=0): m.esconder(N["radio"]["g"])
@@ -340,8 +332,8 @@ ANOM = {"sala_poltrona_camera": _polt, "sala_relogio": _relogio, "sala_porta_fre
         "sala_tv": _tv, "sala_tv_rosto": _tv_rosto, "sala_poltrona_voa": _polt_voa, "sala_sofa_virado": _sofa_virado, "sala_sangue_quadro": _sangue, "sala_marca_chao": _marca_chao, "sala_cortina_alguem": _cortina_gente, "sala_santo": _santo, "sala_roca": _roca, "sala_casaco": _casaco, "sala_malas": _malas,
         "sala_tapete": _tapete_gente, "sala_abajur": _abajur, "sala_fios": _fios, "sala_pegadas": _pegadas, "sala_tres_lencois": _tres_lencois,
         "sala_sem_rosto": _sem_rosto, "sala_pendente": _pendente, "sala_buraco": _buraco, "sala_ladrao_tv": _ladrao_tv, "sala_ladrao_sofa": _ladrao_sofa, "sala_radio_sumiu": _radio_sumiu}
-PODE = [("parede_W", "porta"), ("sofa", "cauda"), ("sofa", "ela_sentada"), ("cauda", "ela_sentada"), ("tubo", ""), ("tapete", ""), ("croche", "sofa"), ("croche", "ela_sentada")]; FORA = ("caixa",)
-QUADROS = {"sala_relogio": [0, 1, 2, 3, 4, 5, 6, 7], "sala_velorio": [2], "sala_bandidos": [0, 2], "ela_sala": [0, 1], "sala_cracha_azul": [1], "sala_tv": [0, 1, 2], "sala_tv_rosto": [1], "sala_poltrona_voa": [0, 1, 2], "sala_roca": [0, 1, 2, 3]}
+PODE = [("parede_W", "porta"), ("sofa", "ela_sentada"), ("tubo", ""), ("tapete", ""), ("croche", "sofa"), ("croche", "ela_sentada")]; FORA = ("caixa",)
+QUADROS = {"sala_relogio": [0, 1, 2, 3, 4, 5, 6, 7], "sala_velorio": [2], "sala_porta_frente": [round((k + 1) / 7, 3) for k in range(7)], "ela_sala": [0, 1], "sala_cracha_azul": [1], "sala_tv": [0, 1, 2], "sala_tv_rosto": [1], "sala_poltrona_voa": [0, 1, 2], "sala_roca": [0, 1, 2, 3]}
 NOITES = {"ela_relance_sala": [1], "ela_sala": [3], "davi_coelho_fora": [3], "sala_livro_visitas": [1], "sala_velorio": [3], "sala_bandidos": [2, 3], "sala_cracha_azul": [2],
           "sala_sem_rosto": [2, 3], "sala_pendente": [3], "sala_buraco": [3], "sala_ladrao_tv": [1, 2, 3], "sala_ladrao_sofa": [1, 2, 3], "sala_radio_sumiu": [1, 2]}
 historia(globals())

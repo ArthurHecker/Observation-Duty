@@ -1,0 +1,448 @@
+# CAM 10 · Sótão: as aparições da rodada 7 (só na Noite 3)
+
+[sot_alcapao]
+titulo: O alçapão do sótão abre sozinho
+tipo: abertura
+grav: M
+forca: 2
+noites: 3
+lugar: alcapao
+visual: {"tipo": "sequencia", "dura": 9, "espera": 3}
+laudo: Alçapão fechado e pregado. A escada desce mais do que o corredor tem de altura.
+report: Hatch closed and nailed down. The ladder goes down farther than the hallway is tall.
+
+[sot_janela]
+titulo: A janela redonda abre devagar
+tipo: abertura
+grav: S
+forca: 1
+noites: 3
+lugar: janela
+visual: {"tipo": "sequencia", "dura": 8, "espera": 3}
+laudo: Janela fechada com arame. A marca de mão no vidro é do lado de fora.
+report: Window wired shut. The handprint on the glass is on the outside.
+
+[sot_manequim]
+titulo: O manequim da noiva saiu do canto e vira a cabeça
+tipo: movimento
+grav: O
+forca: 3
+noites: 3
+lugar: manequim chao_meio
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 8, "espera": 3}
+laudo: Manequim devolvido ao canto. A cera do pescoço estava morna.
+report: Dress form returned to its corner. The wax at the neck was warm.
+
+[sot_mala_treze]
+titulo: Uma mala que não estava aqui, com o número 13
+tipo: aparicao
+grav: M
+forca: 2
+noites: 3
+lugar: chao_frente
+historia: 1998 | Aqui ficaram as malas dos doze vigias que vieram antes. Cada uma tem o número de quem não voltou para buscar.
+laudo: Mala retirada. A roupa dentro dela é do tamanho do vigia atual.
+report: Suitcase removed. The clothes inside are the current watcher's size.
+
+[sot_torre]
+titulo: As doze malas empilhadas até o telhado
+tipo: movimento
+grav: O
+forca: 2
+noites: 3
+lugar: malas chao_fundo
+laudo: Malas devolvidas às três pilhas. Ninguém da equipe alcança a altura da última.
+report: Suitcases returned to their three stacks. Nobody on the crew can reach as high as the top one.
+
+[sot_gaiola]
+titulo: A gaiola vazia balança, com a portinha aberta
+tipo: movimento
+grav: S
+forca: 1
+noites: 3
+lugar: gaiola
+visual: {"tipo": "vaivem", "amp": 9, "periodo": 2.6}
+laudo: Gaiola parada e portinha fechada. Havia alpiste novo no comedouro.
+report: Cage steadied and its little door shut. There was fresh birdseed in the feeder.
+
+[sot_cabeca_gaiola]
+titulo: A cabeça do manequim dentro da gaiola
+tipo: aparicao
+grav: M
+forca: 3
+noites: 3
+lugar: gaiola manequim
+olhar: 1
+laudo: Cabeça devolvida ao manequim. Ela é maior do que a portinha da gaiola.
+report: Head returned to the dress form. It is larger than the cage door.
+
+[sot_bonecas]
+titulo: As quatro bonecas no chão viram a cabeça, uma de cada vez
+tipo: movimento
+grav: O
+forca: 3
+noites: 3
+lugar: bonecas chao_frente
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 9, "espera": 3}
+laudo: Bonecas devolvidas à prateleira. São quatro, e a equipe contou cinco sombras.
+report: Dolls returned to the shelf. There are four of them, and the crew counted five shadows.
+
+[sot_boneca_grande]
+titulo: Uma boneca do tamanho de uma pessoa, sentada no chão
+tipo: aparicao
+grav: O
+forca: 3
+noites: 3
+lugar: chao_meio
+olhar: 1
+laudo: Boneca retirada. Por baixo da porcelana havia dentes.
+report: Doll removed. There were teeth under the porcelain.
+
+[sot_presente]
+titulo: Um presente do tamanho de uma pessoa, com os pés de fora
+tipo: corpo
+grav: O
+forca: 3
+noites: 3
+lugar: chao_frente
+olhar: 1
+laudo: Embrulho retirado sem abrir. A etiqueta dizia para abrir no dia 24.
+report: Package removed unopened. The tag said to open it on the 24th.
+
+[sot_projetor]
+titulo: Um projetor passa os slides do Natal de 1979
+tipo: imagem
+grav: O
+forca: 3
+noites: 3
+lugar: tudo_sotao
+visual: {"tipo": "passos", "cada": 2.4}
+historia: 1979 | A Célia tirou uma foto da mãe na cadeira. Na janela atrás dela já tinha alguém olhando.
+laudo: Projetor desligado e lençol recolhido. Não havia nenhum slide no carrossel.
+report: Projector switched off and sheet taken down. There were no slides in the tray.
+
+[sot_caixa_rosto]
+titulo: Um rosto dentro da caixa de papelão
+tipo: corpo
+grav: M
+forca: 3
+noites: 3
+lugar: papelao chao_frente
+olhar: 1
+laudo: Caixa fechada e amarrada. Os jornais em volta do rosto são de amanhã.
+report: Box closed and tied. The newspapers around the face are tomorrow's.
+
+[sot_embala]
+titulo: Uma mulher embala um embrulho de braço comprido
+tipo: presenca
+grav: O
+forca: 3
+noites: 3
+lugar: chao_meio
+olhar: 1
+historia: 1927 | Rosa, a primeira que vigiou, fez o acordo neste ano. Foi vista ninando um embrulho que ela não deixava ninguém abrir.
+laudo: Mantas recolhidas do chão. Estavam vazias e mornas.
+report: Blankets picked up from the floor. They were empty and warm.
+
+[sot_lavador]
+titulo: Um Lavador sentado nas malas, com a mala 13 aberta do lado
+tipo: presenca
+grav: O
+forca: 3
+noites: 3
+lugar: malas chao_frente chao_meio
+olhar: 1
+historia: 1961 | A Véu atende desde este ano. Os Lavadores são vigias antigos, e cada um trouxe a própria mala.
+laudo: Mala 13 fechada e levada. Ninguém da equipe subiu ao sótão hoje.
+report: Suitcase 13 closed and taken away. Nobody from the crew went up to the attic today.
+
+[sot_cabecas]
+titulo: Doze cabeças saindo do assoalho
+tipo: presenca
+grav: O
+forca: 3
+noites: 3
+lugar: chao_frente chao_meio
+olhar: 1
+historia: 1998 | Antes de você foram doze vigias. A casa ficou com todos.
+laudo: Assoalho lavado. Embaixo das tábuas só existe o forro do corredor.
+report: Floor washed. There is nothing under the boards but the hallway ceiling.
+
+[sot_urubus]
+titulo: Urubus dentro do sótão
+tipo: presenca
+grav: O
+forca: 2
+noites: 3
+lugar: poltrona bau chao_meio
+olhar: 1
+laudo: Cinco urubus soltos pela janela. Eles só vêm quando já tem o que comer.
+report: Five vultures let out through the window. They only come when there is already something to eat.
+
+[sot_ninar]
+titulo: Alguém canta de ninar no sótão vazio
+tipo: som
+grav: S
+forca: 2
+noites: 3
+lugar: som_sotao
+visual: {"tipo": "som", "sem_arte": true, "som": "mic_canta"}
+ferramenta: mic
+laudo: Gravação apagada. A voz continuou depois do fim da fita.
+report: Recording erased. The voice went on after the tape ran out.
+
+[sot_luz]
+titulo: O lampião se apagou
+tipo: luz
+grav: M
+forca: 1
+noites: 3
+lugar: tudo_sotao
+visual: {"tipo": "luz", "pesos": {"lamp": 0}, "sem_arte": true}
+laudo: Lampião aceso de novo. Ele estava cheio de querosene.
+report: Lantern lit again. It was full of kerosene.
+
+[sot_bau]
+titulo: O baú do Olavo abre devagar, e tem alguém dentro
+tipo: corpo
+grav: O
+forca: 3
+noites: 3
+lugar: bau
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 10, "espera": 3}
+historia: 1975 | Seu Olavo pregou o alçapão do quarto por dentro e foi achado morto no porão, de olhos abertos. O baú dele veio para cá, e ninguém abriu.
+laudo: Baú esvaziado e fechado. As tábuas do fundo estavam pregadas de dentro para fora.
+report: Chest emptied and closed. The boards at the bottom had been nailed from the inside.
+
+[sot_lencol]
+titulo: Um corpo coberto por um lençol senta de repente
+tipo: corpo
+grav: O
+forca: 3
+noites: 3
+lugar: chao_frente chao_meio
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 2.6, "espera": 4}
+laudo: Corpo retirado. O lençol ficou mais pesado depois que ele saiu.
+report: Body removed. The sheet got heavier once it was gone.
+
+[ela_sotao]
+titulo: Ela, embaixo da janela redonda
+tipo: presenca
+grav: O
+forca: 3
+noites: 3
+lugar: chao_fundo chao_meio
+olhar: 1
+visual: {"tipo": "passos"}
+passos: 2
+laudo: Nada para limpar. As pegadas começam no meio do sótão.
+report: Nothing to clean. The footprints start in the middle of the attic.
+
+[sot_malas_sumiram]
+titulo: As malas 1 a 4 sumiram
+tipo: sumico
+grav: M
+forca: 1
+noites: 3
+lugar: malas
+laudo: Quatro malas repostas. A poeira embaixo delas não tinha marca nenhuma.
+report: Four suitcases put back. There was no mark in the dust beneath them.
+
+[sot_gramofone]
+titulo: O gramofone toca sozinho
+tipo: aparelho
+grav: S
+forca: 1
+noites: 3
+lugar: gramofone
+visual: {"tipo": "passos", "cada": 0.14}
+laudo: Disco retirado do prato. O lado que tocava não tem nada gravado.
+report: Record taken off the turntable. The side that was playing is blank.
+
+[sot_papai_noel]
+titulo: Um Papai Noel sentado na poltrona que estava coberta
+tipo: aparicao
+grav: O
+forca: 3
+noites: 3
+lugar: poltrona
+olhar: 1
+historia: 1979 | No último Natal da Célia nesta casa, a mãe não saiu do quarto nem para a ceia. Ninguém se fantasiou naquele ano.
+laudo: Fantasia retirada da poltrona. Estava vazia, e as luvas ainda seguravam os braços do móvel.
+report: Costume removed from the armchair. It was empty, and the gloves were still gripping the armrests.
+
+[sot_folia]
+titulo: Três mascarados de joelhos em volta do berço
+tipo: presenca
+grav: O
+forca: 3
+noites: 3
+lugar: berco chao_meio chao_fundo
+olhar: 1
+historia: 1960 | No janeiro depois que a Célia nasceu, a Folia de Reis parou no portão e não quis cantar para esta casa.
+laudo: Berço devolvido ao canto. Havia três pares de marcas de joelho na poeira, todos virados para fora.
+report: Cradle returned to its corner. There were three pairs of knee marks in the dust, all facing away.
+
+[sot_corneta]
+titulo: Um braço sai da corneta do gramofone
+tipo: presenca
+grav: O
+forca: 3
+noites: 3
+lugar: gramofone bolas
+olhar: 1
+laudo: Corneta desmontada e limpa. O cano dela tem três centímetros de largura.
+report: Horn taken apart and cleaned. Its neck is three centimeters wide.
+
+[sot_berco_mao]
+titulo: Um braço comprido entra pela janela e balança o berço
+tipo: presenca
+grav: O
+forca: 3
+noites: 3
+lugar: berco janela
+olhar: 1
+visual: {"tipo": "vaivem_q", "ciclo": 3.4}
+historia: 1960 | A Célia nasceu nesta casa. A mãe dizia que o berço balançava sem ninguém, e que por isso ela dormia bem.
+laudo: Berço parado e janela fechada. Do lado de fora não há onde ficar de pé.
+report: Cradle stilled and window shut. There is nowhere to stand outside.
+
+[sot_valsa]
+titulo: O vestido de noiva dança sozinho
+tipo: movimento
+grav: O
+forca: 3
+noites: 3
+lugar: manequim chao_meio
+olhar: 1
+visual: {"tipo": "passos", "cada": 0.28}
+laudo: Vestido devolvido ao manequim. A barra estava gasta, como depois de uma noite inteira de baile.
+report: Dress returned to the form. The hem was worn, as if after a whole night of dancing.
+
+[sot_maquina]
+titulo: A máquina de escrever escreve sozinha
+tipo: aparelho
+grav: O
+forca: 2
+noites: 3
+lugar: maquina chao_frente chao_meio
+visual: {"tipo": "passos", "cada": 0.32}
+laudo: Tira de papel recolhida, onze metros. A última linha ainda não aconteceu.
+report: Paper strip collected, eleven meters of it. The last line has not happened yet.
+
+[sot_farda]
+titulo: A farda do Vigia 12 estendida no chão, vazia
+tipo: aparicao
+grav: O
+forca: 2
+noites: 3
+lugar: chao_frente chao_meio
+historia: 1998 | Jair, o Vigia 12, aguentou duas noites. Na ficha dele está escrito que pediu transferência.
+laudo: Farda dobrada e guardada na mala 12. Os sapatos estavam amarrados por dentro.
+report: Uniform folded and stored in suitcase 12. The shoes had been tied from the inside.
+
+[sot_poltrona]
+titulo: O lençol da poltrona se levanta, com alguém embaixo
+tipo: presenca
+grav: O
+forca: 3
+noites: 3
+lugar: poltrona
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 9, "espera": 3}
+laudo: Lençol trocado. A poltrona estava vazia, com o assento ainda fundo.
+report: Sheet replaced. The armchair was empty, its seat still sunken.
+
+[sot_assoalho]
+titulo: Alguém anda por baixo do assoalho e levanta três tábuas
+tipo: presenca
+grav: O
+forca: 3
+noites: 3
+lugar: chao_frente chao_meio chao_fundo
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 9, "espera": 3}
+laudo: Três tábuas pregadas de volta. Embaixo do assoalho só cabe um palmo.
+report: Three boards nailed back down. The space under the floor is a hand's width deep.
+
+[sot_espelho]
+titulo: Uma mulher sai de dentro do espelho deitado no chão
+tipo: presenca
+grav: O
+forca: 3
+noites: 3
+lugar: espelho chao_frente chao_meio
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 5, "espera": 3}
+laudo: Espelho levantado e coberto de novo. O reflexo demorou a acompanhar.
+report: Mirror stood up and covered again. The reflection was slow to follow.
+
+[sot_marimbondo]
+titulo: A casa de marimbondo cresceu, e tem um braço pendurado nela
+tipo: corpo
+grav: O
+forca: 3
+noites: 3
+lugar: vigas chao_meio
+olhar: 1
+laudo: Casa de marimbondo retirada. Pesava setenta e dois quilos.
+report: Wasp nest removed. It weighed seventy-two kilos.
+
+[sot_tv]
+titulo: Uma televisão mostra este sótão, com alguém no meio
+tipo: imagem
+grav: O
+forca: 3
+noites: 3
+lugar: chao_frente
+olhar: 1
+laudo: Televisão desligada. Não existe tomada no sótão.
+report: Television switched off. There is no outlet in the attic.
+
+[sot_sombra_lua]
+titulo: Alguém passa na frente da lua, e não tem ninguém na janela
+tipo: sombra
+grav: M
+forca: 2
+noites: 3
+lugar: chao_meio
+visual: {"tipo": "vaivem_q", "ciclo": 9}
+laudo: Vidro da janela limpo. A sombra ficou no chão por mais um minuto.
+report: Window glass cleaned. The shadow stayed on the floor for another minute.
+
+[sot_bolas_ar]
+titulo: As doze bolas de Natal no ar, em forma de árvore
+tipo: movimento
+grav: O
+forca: 2
+noites: 3
+lugar: bolas chao_meio
+visual: {"tipo": "flutua", "passo": 1.6}
+laudo: Doze bolas devolvidas à caixa. Cada uma refletia um cômodo diferente.
+report: Twelve baubles returned to the box. Each one reflected a different room.
+
+[sot_terra]
+titulo: A janela redonda está tapada de terra
+tipo: aparicao
+grav: O
+forca: 2
+noites: 3
+lugar: janela chao_fundo tudo_sotao
+laudo: Terra retirada, quatro baldes. A janela fica a seis metros do chão.
+report: Soil removed, four buckets of it. The window is six meters above the ground.
+
+[sot_morcegos]
+titulo: Morcegos pendurados nas vigas
+tipo: presenca
+grav: M
+forca: 1
+noites: 3
+lugar: vigas
+olhar: 1
+visual: {"tipo": "passos", "cada": 0.4}
+laudo: Morcegos espantados para fora. Estavam todos virados para a câmera.
+report: Bats driven outside. They were all facing the camera.

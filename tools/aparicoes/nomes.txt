@@ -1,9 +1,9 @@
 # id | o que se vê (é o título da página na pasta Aparicoes) | onde marcar, só quando a conta sozinha erra (x0,y0,x1,y1 de 0 a 1; de quatro em quatro)
 frente_portao | O portão abre e fecha sozinho
-frente_poste | A luz do poste morre
+frente_poste | A luz do poste morre | 0.843,0.020,0.912,0.225
 frente_vulto_rua | Alguém parado na rua, olhando para a guarita
 frente_pegadas | Pegadas molhadas de um pé só
-frente_janela_acesa | A janela acende e uma sombra passa atrás da cortina
+frente_janela_acesa | A janela acende e uma sombra passa atrás da cortina | 0.272,0.185,0.388,0.395
 frente_balanco | O pneu da árvore balança sozinho
 frente_van_vazia | A van está sem ninguém dentro
 frente_bandidos | Dois homens pulando a grade
@@ -28,7 +28,7 @@ sala_porta_frente | A porta da frente aberta
 sala_radio | O rádio velho ligou sozinho | 0.700,0.380,0.750,0.500
 sala_cadeira_a_mais | Uma cadeira a mais na sala
 sala_luz_respira | A luz sobe e desce, como uma respiração | 0.480,0.090,0.510,0.160
-sala_mulher_sofa | Uma mulher de costas no sofá | 0.510,0.230,0.670,0.640
+sala_mulher_sofa | Uma mulher de costas no sofá | 0.545,0.250,0.645,0.455
 sala_croche | As toalhinhas de crochê sumiram
 sala_retratos | Os retratos virados para a parede
 sala_louca | A louça do armário de boca para baixo
@@ -131,7 +131,7 @@ vo_treze | O número 13 na parede
 vo_velas | Doze velas em volta da cadeira | 0.380,0.470,0.540,0.620
 vo_maos | Mãos saindo de baixo da cama
 vo_bau | O baú atravessado na frente da porta
-vo_lampada | A lâmpada queimada acendeu e balança
+vo_lampada | A lâmpada queimada acendeu e balança | 0.532,0.070,0.606,0.190
 vo_quadros | Os quadros tortos
 vo_tres | Três mulheres de luto em volta da cadeira | 0.400,0.250,0.570,0.670
 vo_cabelo | Metros de cabelo saindo de baixo da cama
@@ -154,11 +154,11 @@ por_mesa_virada | O altar tombado
 por_escrito | Palavras na parede do porão
 por_cavalinho | O cavalinho do Davi no porão
 por_potes | Os potes em roda no chão
-por_vulto | Um vulto parado no fundo do porão
+por_vulto | Um vulto parado no fundo do porão | 0.505,0.050,0.617,0.452
 por_fechado | O poço fechado com tábuas e pedras
 por_pegadas | Pegadas saindo do poço
 por_luz | A luz do porão falha | 0.330,0.040,0.750,0.400
-int_repete | A imagem repete o mesmo minuto | 0.890,0.920,0.980,0.970
+int_repete | A imagem repete o mesmo minuto | 0.818,0.846,0.932,0.928
 int_gira | A câmera gira sozinha
 int_rosto_lente | Um rosto colado na lente
 int_dia | É dia na câmera, no meio da noite | 0.750,0.110,0.970,0.480
@@ -196,7 +196,7 @@ davi_fant_vo | Fantasma: a avó sentada na cama do Davi
 davi_fant_menina | Fantasma: uma menina de outro tempo
 por_fant_vigias | Fantasma: os quatro vigias em volta do poço
 # ── rodada 5: as que ficam paradas, as que somem, as sombras e os roubos ──
-frente_comprida | Uma mulher alta demais, por cima do muro
+frente_comprida | Uma mulher alta demais, por cima do muro | 0.775,0.140,0.905,0.525
 frente_encapuzados | Três pessoas de saco na cabeça, no gramado
 frente_maos_terra | Braços saindo do gramado
 frente_varal_sumiu | Os lençóis do varal sumiram
@@ -240,7 +240,7 @@ vo_ladrao | Um ladrão revirando o baú
 vo_ladrao_bau | O ladrão morto, dobrado dentro do baú
 por_no_canto | Alguém de cara para a parede, no canto
 por_ponte | Uma mulher dobrada para trás, de mãos e pés no chão
-por_grita | Uma mulher de boca aberta demais, atrás do poço
+por_grita | Uma mulher de boca aberta demais, atrás do poço | 0.390,0.100,0.527,0.770
 por_barril | Um barril sumiu
 por_ladrao_poco | O ladrão morto de cabeça para baixo no poço
 ela_relance_sala | Ela, parada num canto da sala
@@ -282,4 +282,4 @@ por_acordo | Uma mulher de mãos dadas com um braço que sai do poço | 0.405,0.
 por_olavo | Um homem morto encostado no poço, de olhos abertos | 0.320,0.420,0.715,0.965
 por_panela | Uma panela descendo numa corda, e duas mãos esperando | 0.525,0.000,0.670,0.610
 por_caixao | O caixão dela saindo do poço, aberto e vazio | 0.355,0.105,0.730,0.900
-por_capa | Uma capa de Lavador num manequim, com o número 13
+por_capa | Uma capa de Lavador num manequim, com o número 13 | 0.352,0.095,0.512,0.805

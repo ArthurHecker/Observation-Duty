@@ -1,0 +1,220 @@
+# CAM 3 · Cozinha: as aparições da rodada 7
+
+[coz_canecas]
+titulo: As quatro canecas do trilho sumiram: ficaram os ganchos
+tipo: sumico
+grav: S
+forca: 1
+noites: 1 2 3
+lugar: canecas parede vassoura
+laudo: Canecas repostas nos ganchos. Estavam lavadas e ainda quentes.
+report: Mugs back on their hooks. They had been washed and were still warm.
+
+[coz_ovos]
+titulo: Ovos em pé no chão, em espiral
+tipo: marca
+grav: M
+forca: 1
+noites: 1 2
+lugar: meio
+laudo: Quarenta ovos recolhidos, nenhum rachado. O do centro estava morno.
+report: Forty eggs collected, none cracked. The one in the center was warm.
+
+[coz_alho]
+titulo: A réstia de alho sumiu da parede, e as treze cabeças estão no chão, em volta da porta
+tipo: marca
+grav: S
+forca: 1
+noites: 1 2 3
+lugar: alho porta
+laudo: Réstia refeita e pendurada. A meia-lua estava virada para prender quem fica do lado de dentro.
+report: Braid remade and hung up. The half circle was facing the wrong way, to hold whoever stays inside.
+
+[coz_torre]
+titulo: As quatro cadeiras empilhadas numa torre, até o teto
+tipo: movimento
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: cadeira cadeiras meio
+laudo: Cadeiras de volta à mesa. No assento da mais alta havia um prato servido.
+report: Chairs back at the table. On the seat of the highest one there was a served plate.
+
+[coz_farinha]
+titulo: Farinha derramada no chão, com o rastro de alguém que passou engatinhando
+tipo: marca
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: meio
+laudo: Farinha varrida. São mãos de adulto, e o rastro só tem a ida.
+report: Flour swept up. The hands are an adult's, and the trail only goes one way.
+
+[coz_vassoura]
+titulo: A vassoura varre sozinha o meio da cozinha
+tipo: movimento
+grav: M
+forca: 1
+noites: 1 2 3
+lugar: meio vassoura
+visual: {"tipo": "vaivem_q", "ciclo": 3.0}
+laudo: Vassoura guardada atrás da porta. No montinho de sujeira havia sete unhas.
+report: Broom put away behind the door. There were seven fingernails in the little pile of dirt.
+
+[coz_panela]
+titulo: A panela ferve com o fogo apagado, e a tampa pula
+tipo: aparelho
+grav: S
+forca: 1
+noites: 1 2 3
+lugar: fogao
+visual: {"tipo": "passos", "cada": 0.15}
+laudo: Panela retirada da chapa fria. Dentro só havia água, e um botão de farda.
+report: Pot removed from the cold stovetop. There was only water inside, and a uniform button.
+
+[coz_talheres]
+titulo: Doze talheres de pé em cima da mesa, apontando para o teto
+tipo: movimento
+grav: M
+forca: 1
+noites: 1 2 3
+lugar: mesa
+laudo: Doze talheres guardados. Na gaveta desta casa só existem onze.
+report: Twelve pieces of cutlery put away. The drawer in this house only holds eleven.
+
+[coz_sacos]
+titulo: Quatro sacos de farinha sentados nas cadeiras, em volta da mesa
+tipo: aparicao
+grav: M
+forca: 1
+noites: 1 2 3
+lugar: cadeira cadeiras mesa
+laudo: Sacos devolvidos à despensa. Cada um pesava o mesmo que um adulto.
+report: Sacks returned to the pantry. Each one weighed as much as a grown adult.
+
+[coz_bolo]
+titulo: Um bolo de aniversário na mesa, e as treze velas apagam uma por uma
+tipo: aparicao
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: mesa
+visual: {"tipo": "sequencia", "dura": 9, "espera": 3}
+historia: 1998 | Um bolo com treze velas é deixado na cozinha no dia em que o vigia 13 assina o contrato.
+laudo: Bolo recolhido. A última vela só apagou quando o vigia prendeu a respiração.
+report: Cake removed. The last candle only went out when the guard held his breath.
+
+[coz_moedor]
+titulo: Um moedor de carne preso na mesa gira sozinho, e o que sai dele é terra
+tipo: aparelho
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: mesa
+visual: {"tipo": "passos", "cada": 0.28}
+laudo: Moedor desmontado. A terra é do quintal, e tinha um anel no meio.
+report: Meat grinder taken apart. The dirt is from the yard, and there was a ring in it.
+
+[coz_tapete_gira]
+titulo: O tapete oval gira devagar, como água descendo por um ralo
+tipo: movimento
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: chao_pia
+visual: {"tipo": "passos", "cada": 0.22}
+laudo: Tapete preso com pregos. A colher que caiu no meio dele não foi encontrada.
+report: Rug nailed down. The spoon that fell into the middle of it was never found.
+
+[coz_massa]
+titulo: A massa de pão cresce em cima da mesa, e tem um rosto
+tipo: aparicao
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: mesa
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 9, "espera": 3}
+laudo: Massa jogada fora. Ela continuou respirando dentro do saco.
+report: Dough thrown out. It kept on breathing inside the bag.
+
+[coz_padeiro]
+titulo: O padeiro da madrugada está sentado à mesa, de touca, esperando
+tipo: presenca
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: mesa cadeiras cadeira
+olhar: 1
+historia: 1998 | O Tião passa todo dia às quatro da manhã com o pão que a Albertina deixou pago antes de morrer.
+laudo: Cadeira vazia e cesta recolhida. O padeiro tocou o interfone enquanto este ainda estava sentado.
+report: Chair empty and basket collected. The baker rang the intercom while this one was still sitting there.
+
+[coz_lavador_louca]
+titulo: Um Lavador de costas lava a louça, e a pilha de pratos já chegou no teto
+tipo: presenca
+grav: O
+forca: 2
+noites: 1 2 3
+lugar: pia chao_pia janela meio
+olhar: 1
+historia: 1998 | "Entram quatro, saem quatro" é a regra da Véu. Ninguém da equipe sabe dizer quem ficou lavando a louça.
+laudo: Louça guardada. Os quatro da equipe estavam na rua, dentro da van.
+report: Dishes put away. All four of the crew were out on the street, inside the van.
+
+[coz_vo_pequena]
+titulo: Uma velha do tamanho de uma jarra, sentada no armário, entre a louça
+tipo: aparicao
+grav: S
+forca: 3
+noites: 2 3
+lugar: guarda
+olhar: 1
+laudo: Armário esvaziado, nada vivo dentro. No pó da prateleira ficou a marca de alguém sentado.
+report: Cabinet emptied, nothing alive inside. The dust on the shelf kept the mark of someone sitting.
+
+[coz_forno]
+titulo: A portinha do forno abre, e um braço comprido demais vem até a fruteira da mesa
+tipo: abertura
+grav: S
+forca: 3
+noites: 2 3
+lugar: fogao mesa
+visual: {"tipo": "sequencia", "dura": 9, "espera": 3}
+laudo: Forno fechado com massa. De manhã, faltava uma maçã na fruteira.
+report: Oven sealed with mortar. In the morning, one apple was missing from the bowl.
+
+[coz_mesa_levanta]
+titulo: A mesa sobe devagar: tem alguém embaixo, com ela nas costas
+tipo: presenca
+grav: O
+forca: 3
+noites: 2 3
+lugar: mesa meio cadeira cadeiras
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 9, "espera": 3}
+laudo: Mesa de volta ao chão. Por baixo, a madeira está gasta no formato de dois ombros.
+report: Table back on the floor. Underneath, the wood is worn in the shape of two shoulders.
+
+[coz_pia_porta]
+titulo: A porta do armário da pia abre, e a mão de quem está lá dentro puxa ela de volta
+tipo: abertura
+grav: M
+forca: 3
+noites: 2 3
+lugar: pia
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 9, "espera": 3}
+laudo: Armário aberto e limpo. O trinco dele fica do lado de dentro.
+report: Cabinet opened and cleaned. Its latch is on the inside.
+
+[coz_gemeas]
+titulo: Três mulheres iguais, de avental, sentadas à mesa, comendo terra com colher
+tipo: presenca
+grav: O
+forca: 3
+noites: 2 3
+lugar: mesa cadeiras cadeira
+olhar: 1
+laudo: Três pratos lavados. Havia um quarto prato no armário, servido e coberto.
+report: Three plates washed. There was a fourth one in the cabinet, served and covered.

@@ -207,6 +207,18 @@ def monta(ano=1998):
     for s in (-1, 1): torno([(0.045, 0), (0.045, 1.05), (0.03, 1.1), (0.05, 1.16), (0.03, 1.22), (0.0, 1.25)], s * 0.77, 0, 0, M("escura"), 16, cab)
     N["bau"] = modelo("treasure_chest", 0.86, 2.80, 0, 0, larg=1.0, tom=0.75)
     N["cruz"] = crucifixo(L - 0.001, 2.18, 1.98, -90, 0.62); N["cobertor"] = cobertor(N) if not novo else None
+    # três santinhos em moldura oval, com vidro abaulado, na parede da esquerda: os mesmos na foto de 1979 (rodada 7). Esta câmera vê a parede quase de lado: o vidro estufado vira a imagem para ela, e a imagem fica puxada para o lado que aparece
+    N["santinhos"] = []; ouro_s = liso("ouro_santo", (0.62, 0.47, 0.24), 0.42, 0.20, brilho=0.5); ax, az, aw, es = 0.128, 0.176, 0.036, 0.050
+    for i, yy in enumerate((1.28, 1.70, 2.14)):
+        s = vazio(0.0, yy, 1.98, 90, "santinho"); N["santinhos"].append(s); sm = foto_mat("santo_%d" % i, os.path.join(TEX, "r7_vo_santo_%d.png" % i), None, "UV", "FLAT", 1.3, 0.30); vis = 1.08 + 0.32 * ax * ax / (2 * es * (yy - 0.3)) / ax
+        o = grade("santo", 56, 16, lambda u, v: (ax * v * math.cos(2 * math.pi * u), -0.016 - es * (1 - v * v), az * v * math.sin(2 * math.pi * u)), sm, s); uv = o.data.uv_layers[0].data
+        for l in o.data.loops: c = o.data.vertices[l.vertex_index].co; uv[l.index].uv = (min(0.995, (c.x / ax + 1) / vis), 0.5 + 0.5 * c.z / az)
+        grade("aro", 72, 10, lambda u, v: ((ax - 0.002 + aw * v) * math.cos(2 * math.pi * u), -0.024 * (1 - v ** 2.2) - 0.002, (az - 0.002 + aw * v) * math.sin(2 * math.pi * u)), ouro_s, s); bola(0.016, 0, -0.014, az + aw + 0.010, ouro_s, sy=0.7, pai=s, seg=14)
+        for o in s.children: o.lightgroup = "amb"
+        for mt, k in ((sm, 0.060), (ouro_s, 0.030)):                                    # uma claridade fraca, já na cor de cada um (não conta como lâmpada: não muda o grão do resto)
+            b = mt.node_tree.nodes["Principled BSDF"]; e = b.inputs["Base Color"]; mt.cycles.emission_sampling = "NONE"; b.inputs["Emission Strength"].default_value = k
+            if e.is_linked: mt.node_tree.links.new(e.links[0].from_socket, b.inputs["Emission Color"])
+            else: b.inputs["Emission Color"].default_value = e.default_value[:]
     # o que ela juntou depois da foto: a costura embaixo da janela, o criado-mudo, a cadeira com a roupa do dia
     if not novo:
         N["costura"] = maquina_costura(0.67, P - 0.49); N["banquinho"] = banquinho(0.70, P - 0.93, 18)
@@ -302,21 +314,9 @@ def _flores(N, m, q=0):
 def _agua(): return liso("agua_vo", (0.010, 0.010, 0.010), 0.05, brilho=1.0)
 
 
-def _barro(): return liso("barro_pe", (0.36, 0.32, 0.25), 0.85)                          # barro do poço, já seco: claro, para se ler na tábua escura
-
-
-def _pe(x, y, rz, g, esc=1.15, comp=1.3, mat=None):
-    """Pegada descalça, comprida demais para o pé dela. A ponta aponta para +Y com rz = 0."""
-    ag = mat or _agua(); p = vazio(x, y, 0.004, rz, "pe", g); p.scale = (esc, esc, 1)
-    for dx, dy, rx, ry in ((0, -0.085, 0.052, 0.062), (0.012, 0.012, 0.042, 0.092), (0.0, 0.095, 0.062, 0.060)): t = torno([(1, 0), (0.93, 0.0016), (0.001, 0.002)], dx, dy * comp, 0, ag, 18, p); t.scale = (rx, ry * comp, 1)
-    for j in range(5): t = torno([(1, 0), (0.001, 0.0018)], -0.050 + j * 0.025, (0.166 - abs(j - 1.2) * 0.011) * comp, 0, ag, 10, p); t.scale = (0.0135, 0.021 * comp, 1)
-
-
 def _chinelos(N, m, q=0):
-    """Sumiram; do tapete até a porta ficou o rastro de barro de quem saiu descalço."""
-    m.esconder(*N["chinelos"]); g = m.novo(vazio(nome="rastro"))
-    for k in range(7):
-        t = k / 6; x, y = 2.34 + 1.92 * t, 1.62 - 0.26 * t; d = -82 + 6 * math.sin(k * 2.0); s = 0.085 if k % 2 else -0.085; _pe(x, y + s, d, g, 1.30, 1.25, _barro())
+    """Sumiram; do tapete até a porta ficou o rastro de barro de quem saiu descalço. O barro vai acabando no caminho."""
+    m.esconder(*N["chinelos"]); pegadas(m, [(2.26, 1.63), (4.34, 1.36)], 0.0045, 0.130, ("pegada_barro_0.png", "pegada_barro_0.png", "pegada_barro_1.png"), 0.95)
 
 
 def _chinelos_porta(N, m, q=0):
@@ -453,11 +453,11 @@ def _maos(N, m, q=0):
 def _bau(N, m, q=0): m.mover(N["bau"], (3.98, 1.30, 0), (0, 0, 96), abs_=True)
 
 
-def _porta_aberta(N, m, q=0):
+def _porta_aberta(N, m, q=1.0):
     """A porta aberta para dentro do quarto, como a câmera do Corredor mostra (cor_porta_vo). A dobradiça é a da beira do lado do crucifixo, que é a de lá; pelo vão se vê
     o Corredor com a lâmpada acesa, e na face da folha que estava virada para ele está o ramo de arruda dele."""
-    p = N["porta"]; f = p["folha"]; w = 0.85; a = rad(86); m.esconder(*p["fundo"], *([N["arruda"]] if "arruda" in N else []))
-    m.mover(f, (w * (math.cos(a) - 1), -w * math.sin(a), 0), (0, 0, -86)); m.novo(corredor_atras(L + 0.12, 1, 3.7, -0.35, 3.0, 60))
+    p = N["porta"]; f = p["folha"]; w = 0.85; a = rad(86 * q); m.esconder(*p["fundo"], *([N["arruda"]] if "arruda" in N else []))
+    m.mover(f, (w * (math.cos(a) - 1), -w * math.sin(a), 0), (0, 0, -86 * q)); m.novo(corredor_atras(L + 0.12, 1, 3.7, -0.35, 3.0, 60))
     if "arruda" in N: m.novo(arruda(-w / 2, 0.028, 1.98, 180, "circulo" in N, f, 1.25))
 
 
@@ -520,9 +520,10 @@ def _encapuzados(N, m, q=0):
 
 
 def _ladrao(N, m, q=0):
-    """Um ladrão de joelhos no baú, com a lanterna, jogando as roupas dela para o lado."""
-    _abre_bau(N, m, 78); m.novo(figura("ladrao_revira", 1.78, 2.86, 0.016, -90)); facho(m, (1.42, 2.86, 0.95), (0.92, 2.80, 0.42), 24, 44); m.esconder(*N["chinelos"]); cl = [pano("roupa_a", (0.50, 0.47, 0.42), 0.4, 70, 0.3), pano("roupa_b", (0.20, 0.18, 0.17), 0.4, 70, 0.3), pano("roupa_c", (0.62, 0.60, 0.55), 0.4, 70, 0.3)]
-    for i, (x, y, a, s) in enumerate(((2.42, 2.20, 0.34, 1), (2.70, 2.62, 0.30, 2), (2.30, 3.02, 0.28, 3), (2.06, 1.86, 0.30, 4))): m.novo(grade("trapo_chao", 26, 26, lambda u, v, x=x, y=y, a=a, s=s: (x + a * (u - 0.5) * 2 * (0.75 + 0.25 * math.sin(v * 5 + s)), y + a * 0.8 * (v - 0.5) * 2 * (0.75 + 0.25 * math.sin(u * 6 + 2 * s)), 0.020 + 0.085 * max(0, 1 - ((u - 0.5) ** 2 + (v - 0.5) ** 2) * 4) ** 0.7 * (0.6 + 0.4 * math.sin(u * 17 + s) * math.sin(v * 15 + 2 * s))), cl[i % 3], None, 0.006))
+    """O baú aberto e as roupas dela jogadas pelo chão. Quem as jogou anda no jogo (core/ladroes.gd)."""
+    from roupas import largada
+    _abre_bau(N, m, 78); m.esconder(*N["chinelos"]); ch = foto_mat("chita", os.path.join(TEX, "chita.png"), (0.40, 0.40), "UV", "FLAT", 1.0, 0.92)
+    for nome, x, y, rz, mat in (("vestido", 2.86, 2.50, 25, ch), ("camisola", 4.05, 3.05, 30, pano("roupa_a", (0.56, 0.53, 0.47), 0.4, 70, 0.3)), ("blusa", 3.10, 1.62, -12, pano("roupa_c", (0.62, 0.60, 0.55), 0.4, 70, 0.3)), ("saia", 2.32, 1.90, 65, pano("roupa_b", (0.15, 0.13, 0.12), 0.4, 70, 0.3))): largada(m, nome, x, y, rz, mat, (N["tapete"],))
 
 
 def _ladrao_bau(N, m, q=0):
@@ -561,7 +562,7 @@ ANOM = {"vo_cadeira_balanca": _balanca, "vo_cortina": _cortina, "vo_flores": _fl
         "vo_cadeira_voa": _cadeira_voa, "vo_sangue_retrato": _sangue, "vo_treze": _treze, "vo_velas": _velas, "vo_maos": _maos, "vo_bau": _bau, "vo_lampada": _lampada, "vo_quadros": _quadros, "vo_tres": _tres, "vo_cabelo": _cabelo, "vo_cruz": _cruz, "vo_colcha_de_pe": _colcha_de_pe, "vo_pegadas_parede": _pegadas_parede,
         "vo_pendente": _pendente, "vo_no_canto": _no_canto, "vo_encapuzados": _encapuzados, "vo_ladrao": _ladrao, "vo_ladrao_bau": _ladrao_bau, "vo_bau_fundo": _bau_fundo, "vo_sombra": _sombra, "vo_costura": _costura}
 # quadros: valores de q. Sem entrada = uma imagem só. Noites: as do catálogo, mais as daqui.
-QUADROS = {"vo_cadeira_balanca": [-9, -6.6, -4.4, -2.2, 2.2, 4.4, 6.6, 9], "vo_ela_sentada": [0, 1, 2, 3, 4], "vo_alcapao_aberto": [0.08, 1], "vo_cadeira_voa": [0, 1, 2], "vo_lampada": [-7, 0, 7]}
+QUADROS = {"vo_porta": [round((k + 1) / 7, 3) for k in range(7)], "vo_cadeira_balanca": [-9, -6.6, -4.4, -2.2, 2.2, 4.4, 6.6, 9], "vo_ela_sentada": [0, 1, 2, 3, 4], "vo_alcapao_aberto": [0.08, 1], "vo_cadeira_voa": [0, 1, 2], "vo_lampada": [-7, 0, 7]}
 NOITES = {"ela_relance_vo": [1], "vo_ela_sentada": [2, 3], "vo_ela_em_pe": [2, 3], "vo_ela_cama": [2, 3], "davi_coelho_fora": [3],
           "vo_pendente": [2, 3], "vo_no_canto": [1, 2, 3], "vo_encapuzados": [2, 3], "vo_ladrao": [1, 2, 3], "vo_ladrao_bau": [2, 3], "vo_bau_fundo": [3], "vo_sombra": [1, 2, 3], "vo_costura": [1, 2, 3]}
 ANOM["vo_porta"] = _porta_aberta; NOITES["vo_porta"] = [1, 2, 3]                           # do outro lado de uma mudança do Corredor, e quando a equipe passa

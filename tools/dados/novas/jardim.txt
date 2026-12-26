@@ -1,0 +1,522 @@
+[jar_torneira]
+titulo: A torneira do tanque abre sozinha e transborda
+tipo: movimento
+grav: M
+forca: 1
+noites: 2 3
+lugar: tanque
+olhar: 0
+visual: {"tipo": "sequencia", "dura": 14, "espera": 3}
+laudo: Registro fechado e quintal enxugado. O cano está seco desde que taparam o poço.
+report: Tap closed and yard dried. That pipe has been dry since the well was covered.
+
+[jar_casinha_porta]
+titulo: A porta da casinha abre devagar
+tipo: abertura
+grav: M
+forca: 1
+noites: 2 3
+lugar: casinha
+olhar: 0
+visual: {"tipo": "sequencia", "dura": 7, "espera": 4}
+laudo: Porta encostada e taramela virada. A taramela só vira pelo lado de fora.
+report: Door shut and latch turned. The latch only turns from the outside.
+
+[jar_levanta]
+titulo: Um homem deitado no chão se senta de repente
+tipo: corpo
+grav: O
+forca: 3
+noites: 2 3
+lugar: chao
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 2.4, "espera": 6}
+laudo: Não havia corpo no quintal quando a equipe chegou. A grama estava amassada, do tamanho de um homem.
+report: There was no body in the yard when the team arrived. The grass was flattened, the size of a man.
+
+[jar_esp_perto]
+titulo: O espantalho sai do lugar e chega mais perto
+tipo: movimento
+grav: M
+forca: 3
+noites: 2 3
+lugar: espantalho chao
+passos: 3
+visual: {"tipo": "passos"}
+laudo: Espantalho devolvido à horta. O furo da estaca na calçada foi feito de baixo para cima.
+report: Scarecrow put back in the garden. The stake hole in the concrete was made from below.
+
+[jar_esp_cabeca]
+titulo: A cabeça do espantalho gira sem parar
+tipo: movimento
+grav: S
+forca: 2
+noites: 2 3
+lugar: espantalho
+visual: {"tipo": "passos", "cada": 0.28}
+laudo: Cabeça presa de novo com arame. Não ventava, e a corda do pescoço não estava torcida.
+report: Head wired back on. There was no wind, and the cord at the neck was not twisted.
+
+[jar_mata]
+titulo: Um homem de terno claro vem chegando da mata
+tipo: presenca
+grav: M
+forca: 3
+noites: 2 3
+lugar: portao trilha chao
+olhar: 1
+passos: 3
+visual: {"tipo": "passos"}
+laudo: Portão fechado e mata revistada. As pegadas entram no quintal, e nenhuma volta.
+report: Gate shut and woods searched. The footprints come into the yard, and none go back.
+historia: 1920 | O Joaquim Faria mandou erguer a casa em cima do poço. Só usava terno de linho claro.
+
+[jar_maos_canteiro]
+titulo: No lugar das couves, doze mãos
+tipo: corpo
+grav: O
+forca: 3
+noites: 2 3
+lugar: horta
+olhar: 1
+visual: {"tipo": "passos", "cada": 0.35}
+laudo: Canteiros revirados até um metro de fundo, sem nada. As couves voltaram para as mesmas covas.
+report: Beds dug one metre deep and nothing found. The cabbages went back into the same holes.
+
+[ela_jardim]
+titulo: Ela está no quintal
+tipo: presenca
+grav: O
+forca: 3
+noites: 3
+lugar: chao trilha
+olhar: 1
+visual: {"tipo": "recorte", "varia": true}
+laudo: Quintal vazio e portão trancado. A porta da cozinha estava aberta para fora.
+report: Yard empty and gate locked. The kitchen door was open, outward.
+
+[jar_galinheiro_aberto]
+titulo: O galinheiro aberto e vazio
+tipo: sumico
+grav: M
+forca: 1
+noites: 2 3
+lugar: galinheiro
+olhar: 0
+laudo: Galinhas achadas no mato e porta fechada. As três estavam em fila, viradas para a casa.
+report: Hens found in the woods and door shut. All three stood in a row, facing the house.
+
+[jar_couves]
+titulo: Arrancaram todas as couves
+tipo: sumico
+grav: M
+forca: 1
+noites: 2 3
+lugar: horta
+olhar: 0
+laudo: Canteiros refeitos e mudas novas plantadas. Não havia folha no chão nem pegada na terra.
+report: Beds remade and new seedlings planted. There was no leaf on the ground and no footprint in the soil.
+
+[jar_carrinho_tombado]
+titulo: O carrinho tombado e a enxada fincada no chão
+tipo: movimento
+grav: M
+forca: 1
+noites: 2 3
+lugar: carrinho chao
+olhar: 0
+laudo: Carrinho levantado e enxada guardada. Foram precisos dois homens para arrancar a enxada.
+report: Wheelbarrow righted and hoe put away. It took two men to pull the hoe out.
+
+[jar_vasos_torre]
+titulo: Os cinco vasos empilhados no meio do quintal
+tipo: movimento
+grav: M
+forca: 1
+noites: 2 3
+lugar: vasos chao
+olhar: 0
+laudo: Vasos devolvidos à mureta. Só um ainda tinha planta, e ela estava regada.
+report: Pots back on the ledge. Only one still had its plant, and it had been watered.
+
+[jar_corrente]
+titulo: A corrente do cachorro esticada no ar
+tipo: movimento
+grav: M
+forca: 2
+noites: 2 3
+lugar: cao
+olhar: 1
+visual: {"tipo": "passos", "cada": 0.16}
+laudo: Corrente enrolada e guardada. A coleira estava fechada, e quente por dentro.
+report: Chain coiled and put away. The collar was buckled, and warm on the inside.
+
+[jar_cabecas]
+titulo: Três pessoas enterradas até o pescoço
+tipo: corpo
+grav: O
+forca: 3
+noites: 2 3
+lugar: chao
+olhar: 1
+laudo: A equipe cavou nos três pontos e não achou ninguém. A terra estava fofa até onde a pá alcançou.
+report: The team dug at all three spots and found no one. The soil was loose as deep as the shovel went.
+
+[jar_varal_capas]
+titulo: Cinco capas de chuva secando num varal
+tipo: aparicao
+grav: M
+forca: 2
+noites: 3
+lugar: varal espantalho
+olhar: 0
+laudo: Varal desmontado e capas recolhidas. A equipe trouxe quatro.
+report: Line taken down and coats collected. The team brought four.
+historia: 1998 | O Jair, Vigia 12, sumiu na terceira noite. Entram quatro Lavadores, e na terceira noite saem cinco.
+
+[jar_terra_sobe]
+titulo: A terra do canteiro sobe com alguma coisa embaixo
+tipo: movimento
+grav: M
+forca: 2
+noites: 2 3
+lugar: horta
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 10, "espera": 3}
+laudo: Terra socada e couves replantadas. O molde embaixo dela tinha joelho e ombro.
+report: Soil packed down and cabbages replanted. The hollow underneath had a knee and a shoulder.
+
+[jar_rede]
+titulo: Dois homens carregam uma rede fechada
+tipo: presenca
+grav: O
+forca: 2
+noites: 2 3
+lugar: varal trilha
+olhar: 1
+visual: {"tipo": "vaivem", "amp": 6, "periodo": 2.8}
+laudo: Não havia ninguém no quintal. O chão tinha marca de dois homens, e o peso era de três.
+report: There was no one in the yard. The ground showed two men, and the weight of three.
+historia: 1935 | Quem não aguentava a fila da Rosa voltava para casa na rede, no ombro dos parentes.
+
+[jar_casinha_afundou]
+titulo: A casinha afundou até o coração da porta
+tipo: movimento
+grav: O
+forca: 2
+noites: 2 3
+lugar: casinha
+olhar: 0
+laudo: Casinha posta de pé em chão firme. Embaixo dela não havia fossa, só um poço de pedra.
+report: Outhouse set upright on firm ground. There was no pit under it, only a stone well.
+
+[jar_urubus]
+titulo: Sete urubus em volta do espantalho
+tipo: aparicao
+grav: M
+forca: 2
+noites: 2 3
+lugar: espantalho horta
+olhar: 1
+laudo: Bando espantado e quintal revistado. Não há bicho morto, e eles só olhavam para a casa.
+report: Birds driven off and yard searched. Nothing had died, and they were only watching the house.
+
+[jar_cobra]
+titulo: Uma cobra grossa atravessa o quintal e não acaba de passar
+tipo: movimento
+grav: M
+forca: 2
+noites: 2 3
+lugar: chao vasos
+olhar: 1
+visual: {"tipo": "passos", "cada": 0.24}
+laudo: Cobra levada pelo mato com um gancho. Contamos oito metros e não chegamos ao rabo.
+report: Snake led into the woods with a hook. We counted eight metres and never reached the tail.
+
+[jar_lanternas]
+titulo: Seis lampiões andam atrás da cerca
+tipo: luz
+grav: M
+forca: 2
+noites: 2 3
+lugar: mata
+visual: {"tipo": "vaivem_q", "ciclo": 7}
+laudo: Mata revistada com lanterna, sem ninguém. O capim atrás da cerca não estava pisado.
+report: Woods searched by flashlight, no one there. The grass behind the fence was not trodden.
+
+[jar_tanque_moca]
+titulo: Uma mulher de cabelo molhado sobe de dentro do tanque
+tipo: fantasma
+grav: O
+forca: 3
+noites: 2 3
+lugar: tanque
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 8, "espera": 4}
+laudo: Tanque esvaziado, com dois palmos de fundo. No ralo havia um chumaço de cabelo comprido.
+report: Tank drained, two hands deep. There was a knot of long hair in the drain.
+
+[jar_cao_gente]
+titulo: Alguém sai da casinha do cachorro
+tipo: presenca
+grav: O
+forca: 3
+noites: 2 3
+lugar: cao
+olhar: 1
+laudo: Casinha vazia e corrente no lugar. O cachorro está latindo, e nunca tivemos cachorro.
+report: Kennel empty and chain in place. The dog is barking, and we never had a dog.
+
+[jar_desce]
+titulo: Um homem desce a casinha de cabeça para baixo
+tipo: presenca
+grav: O
+forca: 3
+noites: 2 3
+lugar: casinha
+olhar: 1
+laudo: Casinha revistada por dentro e por fora. As marcas de mão na tábua apontam para baixo.
+report: Outhouse searched inside and out. The handprints on the boards point downward.
+
+[jar_poleiro]
+titulo: Três pessoas agachadas em cima do galinheiro
+tipo: presenca
+grav: O
+forca: 3
+noites: 2 3
+lugar: galinheiro
+olhar: 1
+laudo: A telha de zinco afundou em três lugares. As galinhas não dormiram mais, e não param de olhar para cima.
+report: The tin roof is dented in three places. The hens have not slept since, and they keep looking up.
+
+[jar_carrinho_corpo]
+titulo: Um homem largado no carrinho de mão, de cabeça para baixo
+tipo: corpo
+grav: O
+forca: 3
+noites: 2 3
+lugar: carrinho chao
+olhar: 1
+laudo: Carrinho vazio, só com a terra. O sulco da roda vem do portão, e é fundo.
+report: Barrow empty, nothing but soil. The wheel track comes from the gate, and it is deep.
+
+[jar_gigante]
+titulo: Um rosto enorme olha por cima da cerca
+tipo: presenca
+grav: O
+forca: 3
+noites: 3
+lugar: mata
+olhar: 1
+laudo: Nada atrás da cerca. As tábuas de cima estavam úmidas, com oito marcas de dedo.
+report: Nothing behind the fence. The top boards were damp, with eight finger marks.
+
+[jar_cava]
+titulo: Um homem cava uma cova no meio do quintal
+tipo: presenca
+grav: O
+forca: 2
+noites: 2 3
+lugar: chao
+olhar: 1
+visual: {"tipo": "vaivem_q", "ciclo": 5}
+laudo: Cova tapada e pá recolhida. Ela tinha sete palmos, e a medida do último vigia.
+report: Grave filled in and shovel taken. It was six feet deep, and the size of the last watchman.
+
+[jar_olavo_tabuas]
+titulo: Um homem leva embora as tábuas da cerca
+tipo: presenca
+grav: O
+forca: 2
+noites: 2 3
+lugar: chao mata
+olhar: 1
+laudo: Vão da cerca fechado com madeira nova. As tábuas velhas estão no porão, em cima do poço.
+report: Gap in the fence closed with new wood. The old boards are in the basement, over the well.
+historia: 1975 | O Olavo tirou tábuas da cerca do quintal para tampar o poço, e pregou o alçapão por dentro.
+
+[jar_rosa_tanque]
+titulo: Uma mulher de costas lava panos no tanque
+tipo: fantasma
+grav: O
+forca: 2
+noites: 2 3
+lugar: tanque
+olhar: 1
+laudo: Tanque seco e nenhum pano no quintal. A água do ralo saiu salgada.
+report: Tank dry and no cloth in the yard. The water in the drain was salty.
+historia: 1935 | A Rosa benzia o dia inteiro, e de madrugada lavava os panos dos doentes com sal grosso.
+
+[jar_esp_treze]
+titulo: O espantalho está vestido de vigia
+tipo: movimento
+grav: M
+forca: 3
+noites: 3
+lugar: espantalho
+laudo: Roupa retirada do espantalho. Era um uniforme novo, com o seu número e o seu tamanho.
+report: Clothes taken off the scarecrow. It was a new uniform, with your number and your size.
+historia: 1998 | O Jair, Vigia 12, deixou o uniforme dobrado na guarita. O seguinte já estava bordado.
+
+[jar_mesa]
+titulo: O espantalho sentado numa mesa posta
+tipo: aparicao
+grav: O
+forca: 3
+noites: 3
+lugar: chao espantalho
+laudo: Mesa recolhida e espantalho amarrado na cruz. A couve do prato estava mordida.
+report: Table put away and scarecrow tied to its cross. The cabbage on the plate had been bitten.
+
+[jar_cadeira_fogo]
+titulo: A cadeira de balanço queima no quintal
+tipo: luz
+grav: O
+forca: 2
+noites: 2 3
+lugar: chao
+olhar: 0
+visual: {"tipo": "passos", "cada": 0.13}
+laudo: Fogo apagado com terra. A cadeira está na sala, sem uma marca, e ainda morna.
+report: Fire put out with earth. The chair is in the living room, unmarked, and still warm.
+historia: 1998 | Depois do enterro da Albertina, a família tentou queimar a cadeira duas vezes.
+
+[jar_escada]
+titulo: Uma escada em pé que não tem fim
+tipo: aparicao
+grav: O
+forca: 2
+noites: 2 3
+lugar: chao
+olhar: 0
+laudo: Escada deitada e serrada em três. Ninguém ouviu a ponta de cima bater no chão.
+report: Ladder laid down and sawn in three. No one heard the top end hit the ground.
+
+[jar_cadeiras]
+titulo: Quatro cadeiras em fila, viradas para a casa
+tipo: movimento
+grav: M
+forca: 1
+noites: 2 3
+lugar: chao
+olhar: 0
+laudo: Cadeiras devolvidas à sala e à cozinha. O assento de uma delas estava quente.
+report: Chairs returned to the living room and the kitchen. The seat of one was still warm.
+
+[jar_escrito]
+titulo: Escreveram no chão que ela está no telhado
+tipo: imagem
+grav: O
+forca: 2
+noites: 2 3
+lugar: chao
+olhar: 0
+laudo: Letras de cal varridas do chão. Ouvimos passos nas telhas enquanto varríamos.
+report: Lime letters swept off the ground. We heard steps on the roof tiles while we swept.
+historia: 1998 | Depois que a bisavó morreu, o Davi, de oito anos, dizia que ela andava em cima da casa.
+
+[jar_cruz_treze]
+titulo: Uma cruz com o número 13 e a cova aberta
+tipo: buraco
+grav: O
+forca: 3
+noites: 3
+lugar: chao
+olhar: 0
+laudo: Cova tapada e cruz arrancada. A tinta do número ainda estava fresca.
+report: Grave filled in and cross pulled out. The paint on the number was still wet.
+
+[jar_mala]
+titulo: Uma moça vai embora com uma mala
+tipo: fantasma
+grav: M
+forca: 2
+noites: 2 3
+lugar: chao trilha portao
+olhar: 1
+passos: 3
+visual: {"tipo": "passos"}
+laudo: Portão fechado e ninguém na mata. Há uma mala vazia embaixo da árvore.
+report: Gate shut and no one in the woods. There is an empty suitcase under the tree.
+historia: 1980 | A Célia foi embora de madrugada, pelo portão dos fundos, para a casa não ver.
+
+[jar_guarda_chuva]
+titulo: Só chove embaixo do guarda-chuva
+tipo: presenca
+grav: O
+forca: 2
+noites: 2 3
+lugar: chao
+olhar: 1
+visual: {"tipo": "passos", "cada": 0.10}
+laudo: Não havia ninguém, e não chove há nove dias. No meio do quintal ficou uma roda molhada.
+report: There was no one, and it has not rained in nine days. A wet circle was left in the middle of the yard.
+
+[jar_portao_pregado]
+titulo: O portãozinho do fundo pregado com tábuas
+tipo: movimento
+grav: S
+forca: 1
+noites: 2 3
+lugar: portao
+olhar: 0
+laudo: Tábuas arrancadas e portão solto. Os pregos foram batidos pelo lado do mato.
+report: Boards pulled off and gate freed. The nails were driven in from the woods side.
+
+[jar_banco]
+titulo: O banco da árvore de frente para a câmera
+tipo: movimento
+grav: M
+forca: 1
+noites: 2 3
+lugar: banco chao
+olhar: 0
+laudo: Banco devolvido à árvore. No chão ficaram duas marcas de calcanhar.
+report: Bench returned to the tree. Two heel marks were left on the ground.
+
+[jar_roupa_chao]
+titulo: Roupa estendida no chão, sem ninguém dentro
+tipo: aparicao
+grav: M
+forca: 1
+noites: 2 3
+lugar: chao
+olhar: 0
+laudo: Roupa recolhida e dobrada. Os botões estavam fechados, e os cadarços também.
+report: Clothes collected and folded. The buttons were done up, and so were the laces.
+
+[jar_poste]
+titulo: O poste do quintal quase caindo
+tipo: movimento
+grav: M
+forca: 1
+noites: 2 3
+lugar: poste tanque
+olhar: 0
+laudo: Poste endireitado e calçado com pedra. O buraco dele não tem fundo.
+report: Post straightened and wedged with stone. Its hole has no bottom.
+
+[jar_luz]
+titulo: As lâmpadas do quintal falham
+tipo: luz
+grav: M
+forca: 1
+noites: 2 3
+lugar: luz
+olhar: 0
+visual: {"tipo": "luz", "onda": {"lamp": [0.12, 1.0, 1.4]}, "sem_arte": true}
+laudo: Fiação refeita da casa até o poste. As lâmpadas piscavam no compasso de alguém respirando.
+report: Wiring redone from the house to the post. The lamps were flickering at the pace of someone breathing.
+
+[jar_som_corrente]
+titulo: Alguém arrasta a corrente do cachorro
+tipo: som
+grav: S
+forca: 1
+noites: 2 3
+lugar: som
+olhar: 0
+ferramenta: mic
+visual: {"tipo": "som", "sem_arte": true, "som": "mic_corrente"}
+laudo: Corrente examinada, sem defeito. Ela está presa, e o som vinha andando.
+report: Chain checked, no fault found. It is bolted down, and the sound was walking.

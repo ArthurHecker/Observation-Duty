@@ -1,0 +1,540 @@
+# CAM 8 · Banheiro: as aparições da rodada 7
+
+[ban_torneira]
+titulo: As torneiras da pia abrem sozinhas e a água transborda
+tipo: movimento
+grav: M
+forca: 1
+noites: 1 2
+lugar: pia chao_pia
+visual: {"tipo": "sequencia", "dura": 8, "espera": 3}
+laudo: Torneiras fechadas e chão enxugado. O registro da rua está fechado há um mês.
+report: Taps closed, floor mopped. The street valve has been shut for a month.
+
+[ban_janela]
+titulo: A janela se abre devagar
+tipo: abertura
+grav: M
+forca: 1
+noites: 1 2
+lugar: janela
+visual: {"tipo": "sequencia", "dura": 7, "espera": 3}
+laudo: Janela fechada. O trinco só abre por dentro.
+report: Window shut. The latch only opens from the inside.
+
+[ban_porta_some]
+titulo: A porta não existe mais
+tipo: sumico
+grav: M
+forca: 2
+noites: 2 3
+lugar: porta
+laudo: Porta no lugar. A equipe ficou quarenta minutos sem achar por onde sair.
+report: Door back in place. The team spent forty minutes looking for a way out.
+
+[ban_cortina]
+titulo: A cortina corre sozinha e mostra uma mulher de pé na banheira
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: cortina banheira
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 7, "espera": 3}
+laudo: Banheira vazia. As argolas da cortina estão travadas de ferrugem: ela não corre.
+report: Bathtub empty. The curtain rings are rusted solid: it can't slide.
+
+[ban_corpo]
+titulo: O corpo na banheira senta de repente, de boca aberta
+tipo: corpo
+grav: O
+forca: 3
+noites: 2 3
+lugar: banheira
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 1.6, "espera": 4}
+laudo: Banheira esvaziada. A água era do poço, com raiz e terra.
+report: Bathtub drained. It was well water, with roots and dirt in it.
+
+[ban_papel]
+titulo: O rolo de papel desceu inteiro e saiu por baixo da porta
+tipo: movimento
+grav: M
+forca: 1
+noites: 1 2
+lugar: papel chao meio fundo
+laudo: Papel recolhido. Do outro lado da porta, a ponta estava rasgada a dente.
+report: Paper picked up. On the other side of the door, the end had been bitten off.
+
+[ban_cesto]
+titulo: O cesto virou e a roupa se espalhou pelo chão
+tipo: movimento
+grav: M
+forca: 1
+noites: 1 2
+lugar: cesto chao fundo chinelos
+laudo: Roupa de volta no cesto. Ainda estava morna, como se tivessem acabado de tirar do corpo.
+report: Clothes back in the hamper. They were still warm, as if someone had just taken them off.
+
+[ban_vidros]
+titulo: Os vidros da prateleira quebrados no chão
+tipo: movimento
+grav: M
+forca: 1
+noites: 1 2
+lugar: vidros chao chao_pia
+laudo: Cacos varridos. Eram cinco vidros, e os cacos davam para montar seis.
+report: Glass swept up. There were five bottles, and enough pieces to make six.
+
+[ban_cobra]
+titulo: Uma cobra sai do vaso
+tipo: aparicao
+grav: M
+forca: 1
+noites: 1 2
+lugar: vaso chao meio
+olhar: 1
+visual: {"tipo": "vaivem_q", "ciclo": 5}
+laudo: Cobra retirada com gancho e solta no mato. Ela fugia de alguma coisa no cano.
+report: Snake removed with a hook and released in the woods. It was getting away from something in the pipe.
+
+[ban_chuveiro]
+titulo: O chuveiro liga sozinho, com água preta
+tipo: movimento
+grav: M
+forca: 1
+noites: 1 2
+lugar: chuveiro banheira
+visual: {"tipo": "passos", "cada": 0.12}
+laudo: Chuveiro fechado. O cano dele não está ligado a nada.
+report: Shower turned off. Its pipe isn't connected to anything.
+
+[ban_baratas]
+titulo: Baratas saem da banheira e sobem pela parede
+tipo: aparicao
+grav: S
+forca: 1
+noites: 1 2
+lugar: banheira chao
+visual: {"tipo": "passos", "cada": 0.3}
+laudo: Veneno passado, sessenta baratas. Morreram todas viradas para a porta.
+report: Sprayed for roaches, sixty of them. They all died facing the door.
+
+[ban_ralo]
+titulo: Cabelo sai do ralo e se espalha pelo chão
+tipo: aparicao
+grav: M
+forca: 2
+noites: 2 3
+lugar: ralo chao meio
+visual: {"tipo": "sequencia", "dura": 8, "espera": 3}
+laudo: Ralo limpo. Tiramos quatro metros de cabelo, e a outra ponta puxou de volta.
+report: Drain cleared. We pulled out thirteen feet of hair, and the other end pulled back.
+
+[ban_galhos]
+titulo: Galhos secos entram pela janela e tomam a parede
+tipo: aparicao
+grav: M
+forca: 2
+noites: 2 3
+lugar: janela
+visual: {"tipo": "sequencia", "dura": 8, "espera": 3}
+laudo: Galhos serrados e janela fechada. Não há árvore desse lado da casa.
+report: Branches sawn off, window shut. There is no tree on that side of the house.
+
+[ban_capas]
+titulo: Três capas cinza penduradas no lugar das toalhas
+tipo: aparicao
+grav: M
+forca: 2
+noites: 2 3
+lugar: toalhas
+laudo: Capas recolhidas. Eram do nosso tamanho e estavam molhadas.
+report: Cloaks collected. They were our size, and wet.
+historia: 1998 | Os Lavadores são vigias que não aguentaram. A quarta capa está sendo costurada.
+
+[ban_olho]
+titulo: O globo da lâmpada vira um olho
+tipo: presenca
+grav: S
+forca: 3
+noites: 2 3
+lugar: lampada
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 5, "espera": 3}
+laudo: Globo trocado. O antigo piscou enquanto a gente descia da escada.
+report: Globe replaced. The old one blinked on our way down the ladder.
+
+[ban_porta]
+titulo: A porta se abre devagar, e há alguém no Corredor
+tipo: abertura
+grav: M
+forca: 2
+noites: 1 2
+lugar: porta fundo
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 8, "espera": 3}
+laudo: Porta fechada. Ninguém no corredor, mas o assoalho foi rangendo até chegar perto da gente.
+report: Door shut. No one in the hallway, but the floorboards creaked all the way up to us.
+
+[ban_tampa]
+titulo: A tampa do vaso se levanta sozinha
+tipo: movimento
+grav: M
+forca: 1
+noites: 1 2
+lugar: vaso
+visual: {"tipo": "sequencia", "dura": 6, "espera": 3}
+laudo: Tampa abaixada. Tinham acabado de puxar a descarga, e a caixa está seca desde novembro.
+report: Lid lowered. It had just been flushed, and the tank has been dry since November.
+
+[ban_embacado]
+titulo: O espelho se embaça e alguém desenha uma cara nele
+tipo: marca
+grav: M
+forca: 2
+noites: 1 2
+lugar: espelho
+visual: {"tipo": "sequencia", "dura": 9, "espera": 3}
+laudo: Espelho enxugado. O desenho foi feito pelo lado de dentro do vidro.
+report: Mirror wiped. The face had been drawn from inside the glass.
+
+[ban_mariposas]
+titulo: Mariposas em volta da lâmpada
+tipo: aparicao
+grav: S
+forca: 1
+noites: 1 2
+lugar: lampada
+visual: {"tipo": "passos", "cada": 0.18}
+laudo: Mariposas postas para fora. Deixaram pó nas toalhas, no formato de uma mão.
+report: Moths let out. They left dust on the towels in the shape of a hand.
+
+[ban_pilha]
+titulo: A pilha de toalhas cresce sozinha até o teto
+tipo: movimento
+grav: M
+forca: 2
+noites: 2 3
+lugar: banquinho fundo
+visual: {"tipo": "sequencia", "dura": 9, "espera": 3}
+laudo: Toalhas guardadas. Eram quarenta e sete, uma para cada ano que ela ficou de vigia.
+report: Towels put away. There were forty-seven, one for each year she kept watch.
+
+[ban_jarro]
+titulo: O jarro e a bacia no ar
+tipo: movimento
+grav: M
+forca: 2
+noites: 2 3
+lugar: bacia
+visual: {"tipo": "flutua", "passo": 1.6}
+laudo: Jarro e bacia de volta ao chão. Estavam cheios, e não caiu uma gota.
+report: Pitcher and basin back on the floor. They were full, and not a drop had spilled.
+
+[ban_chinelos]
+titulo: Os chinelos andam na direção da câmera
+tipo: movimento
+grav: S
+forca: 2
+noites: 1 2
+lugar: chinelos meio
+visual: {"tipo": "passos"}
+passos: 3
+laudo: Chinelos de volta à beira da banheira. Andam sempre para o lado de quem olha.
+report: Slippers back beside the tub. They always walk toward whoever is looking.
+
+[ban_roupao]
+titulo: O roupão pendurado se enche e levanta os braços
+tipo: presenca
+grav: O
+forca: 2
+noites: 2 3
+lugar: roupao
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 6, "espera": 3}
+laudo: Roupão de volta ao gancho. Foi preciso desatar o cinto para ele soltar a nossa colega.
+report: Robe back on its hook. We had to untie the belt before it would let go of our colleague.
+
+[ban_balanca]
+titulo: Uma trouxa amarrada se mexe em cima da balança
+tipo: presenca
+grav: S
+forca: 2
+noites: 1 2
+lugar: balanca
+visual: {"tipo": "vaivem_q", "ciclo": 4}
+laudo: Trouxa retirada da balança. Dentro só havia sal, e ela marcava cinquenta e dois quilos.
+report: Bundle taken off the scale. There was only salt inside, and it weighed a hundred and fifteen pounds.
+historia: 11-11-1998 | A Dona Albertina morreu às 03:33. No atestado, pesava cinquenta e dois quilos.
+
+[ban_tapete]
+titulo: Alguma coisa se mexe embaixo do tapete
+tipo: movimento
+grav: S
+forca: 1
+noites: 1 2
+lugar: tapete
+visual: {"tipo": "vaivem_q", "ciclo": 5}
+laudo: Tapete sacudido. Nada embaixo, só o ladrilho morno.
+report: Bath mat shaken out. Nothing under it, just a warm patch of tile.
+
+[ban_doze]
+titulo: O Vigia 12 sentado no chão, de olhos enfaixados
+tipo: presenca
+grav: O
+forca: 2
+noites: 2 3
+lugar: tapete banheira meio
+olhar: 1
+laudo: Banheiro vazio. Na última noite, o Doze enrolou papel nos olhos e cumpriu o turno aqui dentro.
+report: Bathroom empty. On his last night, Twelve wrapped paper over his eyes and spent the shift in here.
+historia: 16-12-1998 | Jair, o Vigia 12, entrou na casa e enfaixou os olhos para não olhar no nascer do sol.
+
+[ban_velhas]
+titulo: Três velhas iguais sentadas na banheira
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: banheira
+olhar: 1
+laudo: Banheira esvaziada. Na borda, trinta marcas de dedo, todas iguais.
+report: Bathtub drained. On the rim, thirty fingerprints, all the same.
+
+[ban_vaso]
+titulo: Uma cabeça sobe de dentro do vaso
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: vaso
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 6, "espera": 3}
+laudo: Vaso tampado com cimento. O cano tem dez centímetros.
+report: Toilet sealed with cement. The pipe is four inches wide.
+
+[ela_banheiro]
+titulo: Ela, de pé no banheiro
+tipo: presenca
+grav: O
+forca: 3
+noites: 3
+lugar: ela meio fundo
+olhar: 1
+agenda: 1
+laudo: Ninguém no banheiro. O espelho demorou a ficar vazio.
+report: No one in the bathroom. The mirror took a while to empty.
+
+[ela_relance_banheiro]
+titulo: Ela, de cabeça baixa na frente da porta
+tipo: presenca
+grav: M
+forca: 3
+noites: 1 3
+lugar: ela porta fundo
+olhar: 1
+laudo: Ninguém na porta. O trinco estava molhado e cheirava a arruda.
+report: No one at the door. The latch was wet and smelled of rue.
+
+[ban_toalha]
+titulo: Falta uma das três toalhas
+tipo: sumico
+grav: S
+forca: 1
+noites: 1 2
+lugar: toalhas
+laudo: Toalha não encontrada. Voltou sozinha ao gancho, úmida.
+report: Towel not found. It came back to its hook on its own, damp.
+
+[ban_espelho]
+titulo: No espelho há uma mulher que não está no banheiro
+tipo: presenca
+grav: M
+forca: 3
+noites: 2 3
+lugar: espelho
+olhar: 1
+visual: {"tipo": "passos"}
+passos: 3
+laudo: Espelho coberto com um pano. Quando a gente saiu, o pano já estava no chão, dobrado.
+report: Mirror covered with a cloth. Before we got to the door, the cloth was on the floor, folded.
+
+[ban_luz]
+titulo: A luz do banheiro apagou
+tipo: luz
+grav: M
+forca: 1
+noites: 1 2
+lugar: lampada
+visual: {"tipo": "luz", "pesos": {"lamp": 0}, "sem_arte": true}
+laudo: Lâmpada trocada. A queimada acendeu na nossa mão.
+report: Bulb replaced. The dead one lit up in our hands.
+
+[ban_pinga]
+titulo: Barulho de goteira no banheiro seco
+tipo: som
+grav: S
+forca: 1
+noites: 2 3
+lugar: som
+ferramenta: mic
+visual: {"tipo": "som", "sem_arte": true, "som": "mic_pinga"}
+laudo: Registro fechado, torneiras secas. O pingo respondia quando a gente batia no cano.
+report: Valve shut, taps dry. The dripping answered when we knocked on the pipe.
+
+[ban_barba]
+titulo: Um homem faz a barba, e o espelho não mostra ninguém
+tipo: fantasma
+grav: O
+forca: 2
+noites: 2 3
+lugar: pia espelho chao_pia
+olhar: 1
+laudo: Navalha recolhida e pia enxugada. O sabão ainda estava morno.
+report: Razor taken away and sink dried. The lather was still warm.
+historia: 1975 | Olavo fez a barba, vestiu a camisa limpa e desceu para fechar o poço. Não subiu.
+
+[ban_davi]
+titulo: A tampa do cesto sobe e um menino espia
+tipo: presenca
+grav: M
+forca: 2
+noites: 1 2
+lugar: cesto
+visual: {"tipo": "sequencia", "dura": 5, "espera": 3}
+olhar: 1
+laudo: Cesto vazio. Em novembro o neto se escondia aqui, e a vó comprida contava até cem.
+report: Hamper empty. In November the grandson hid in here, and long Grandma counted to a hundred.
+historia: 11-1998 | Davi, de oito anos, se escondia da vó comprida no cesto do banheiro, de olhos fechados.
+
+[ban_sal]
+titulo: Na banheira cheia de sal afunda a forma de um corpo
+tipo: marca
+grav: M
+forca: 2
+noites: 2 3
+lugar: banheira
+visual: {"tipo": "sequencia", "dura": 8, "espera": 3}
+laudo: Sal recolhido, onze sacos. A Rezadeira avisou que ele não segura o que vem, segura quem deita.
+report: Salt removed, eleven sacks. The prayer woman warned us it doesn't hold what comes. It holds whoever lies down.
+historia: 12-1998 | A Rezadeira encheu a banheira de sal grosso e deitou ali para ver se segurava. Saiu sem dizer nada.
+
+[ban_canta]
+titulo: Alguém cantarola no banheiro vazio
+tipo: som
+grav: S
+forca: 2
+noites: 2 3
+lugar: som
+ferramenta: mic
+visual: {"tipo": "som", "sem_arte": true, "som": "mic_canta"}
+laudo: Silêncio no banheiro. Era a cantiga que a avó cantava para o neto no banho.
+report: Bathroom silent. It was the tune the grandmother sang to the boy at bath time.
+
+[ban_bandeira]
+titulo: Um rosto sobe no vidro em cima da porta
+tipo: presenca
+grav: M
+forca: 3
+noites: 2 3
+lugar: porta
+visual: {"tipo": "sequencia", "dura": 6, "espera": 3}
+olhar: 1
+laudo: Vidro coberto com papel. Do lado do corredor não há onde subir.
+report: Glass papered over. There is nothing to stand on out in the hallway.
+
+[ban_cocoras]
+titulo: Um homem de terno, de cócoras em cima do vaso
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: vaso
+olhar: 1
+laudo: Tampa do vaso limpa. As marcas de sapato continuavam pela parede, até o teto.
+report: Toilet lid wiped down. The shoe prints kept going, up the wall and onto the ceiling.
+
+[ban_maos]
+titulo: Mãos vão se abrindo no vidro da janela, do lado de fora
+tipo: presenca
+grav: M
+forca: 3
+noites: 2 3
+lugar: janela
+visual: {"tipo": "sequencia", "dura": 7, "espera": 3}
+olhar: 1
+laudo: Vidro lavado por fora. Contamos seis marcas de mão, todas da esquerda.
+report: Glass washed from outside. We counted six handprints, all of them left hands.
+
+[ban_lavada]
+titulo: A Dona Albertina coberta, na tábua em cima da banheira
+tipo: corpo
+grav: M
+forca: 3
+noites: 3
+lugar: banheira
+olhar: 1
+laudo: Banheira vazia. Foi aqui que a lavaram em novembro, e os olhos não quiseram fechar.
+report: Bathtub empty. This is where they washed her in November, and her eyes would not close.
+historia: 11-11-1998 | Lavaram a Dona Albertina no banheiro, antes do velório. Os olhos não fecharam.
+
+[ban_em_pe]
+titulo: A banheira de pé, como um altar, com alguém dentro
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: banheira cortina tapete chinelos
+olhar: 1
+laudo: Banheira deitada de novo. Foram precisos quatro homens, e a cera ainda estava mole.
+report: Bathtub laid back down. It took four men, and the wax was still soft.
+
+[ban_penteia]
+titulo: Uma mulher de costas penteia o cabelo na beira da banheira
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: banheira tapete
+olhar: 1
+visual: {"tipo": "passos", "cada": 0.9}
+laudo: Banheira vazia. No pente havia cabelo preto, cabelo branco e o de alguém da equipe.
+report: Bathtub empty. The comb held black hair, white hair and some of ours.
+
+[ban_vultos]
+titulo: Vultos de pé atrás da cortina, cada vez mais
+tipo: sombra
+grav: O
+forca: 3
+noites: 2 3
+lugar: cortina banheira
+olhar: 1
+visual: {"tipo": "passos"}
+passos: 3
+laudo: Cortina aberta, ninguém atrás. Na poeira da banheira, dez pés marcados.
+report: Curtain opened, no one behind it. In the dust of the tub, ten footprints.
+
+[ban_bruxa]
+titulo: Uma mariposa enorme na parede abre e fecha as asas
+tipo: presenca
+grav: M
+forca: 2
+noites: 1 2
+lugar: parede_fundo
+olhar: 1
+visual: {"tipo": "vaivem_q", "ciclo": 7}
+laudo: Mariposa posta para fora pela janela. A janela tem metade da largura dela.
+report: Moth let out through the window. The window is half as wide as the moth.
+
+[ban_morcegos]
+titulo: Morcegos pendurados no varão da cortina
+tipo: aparicao
+grav: M
+forca: 1
+noites: 1 2
+lugar: cortina banheira
+olhar: 1
+visual: {"tipo": "passos", "cada": 0.7}
+laudo: Oito morcegos soltos no quintal. Antes de a gente fechar a janela, voltaram nove.
+report: Eight bats let go in the yard. Before we got the window shut, nine had come back.

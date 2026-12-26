@@ -8,7 +8,7 @@ GX0, GX1, GY0, GY1, GZ = -7.70, -5.50, 7.25, 9.45, 0.12                         
 GRUPOS_EXT = dict(poste="lamp", janela="out", guarita="out", van="out")
 LIVRES = [(1.75, 4.20, 1.18), (0.55, 5.15, 0.42), (0.66, 3.72, 0.52), (3.15, 4.95, 0.62), (0.95, 2.36, 0.52), (3.5, 6.25, 0.60), (2.6, 6.25, 0.45), (-1.45, 4.63, 0.50)]          # (x, y, raio): onde o capim não nasce, para nada brotar por dentro de um objeto
 CAM0 = (0.70, 8.12, 2.90)                                                               # a câmera que filma a guarita, presa no poste da rua
-TELAS = ["guarita", "frente", "sala", "cozinha", "corredor", "davi", "vo", "porao"]     # as telinhas do posto: CAM 0 a 3 na coluna da esquerda, 4 a 7 na da direita
+TELAS = ["guarita", "frente", "sala", "cozinha", "corredor", "davi", "vo", "porao", "banheiro", "jardim", "sotao"]     # as telinhas do posto: CAM 0 a 5 na coluna da esquerda, 6 a 10 na da direita; a 12ª é a de reserva
 
 
 def luz_img(nome, arq, forca, tom_=(1, 0.86, 0.62)):
@@ -261,18 +261,19 @@ def tubo_imagem(larg, alt, L, H, prof, sobe, pai, x, z, nome, bojo, pl, mat):
 
 
 def posto(N, gr, x, y, z, rz, pai, tela=None, minis=None):
-    """O posto de vigia: a tela grande no meio e oito telinhas em duas colunas, numa estante de cantoneira. tela e minis = os materiais acesos."""
+    """O posto de vigia: a tela grande no meio e doze telinhas em duas colunas, numa estante de cantoneira; a etiqueta e os botões de cada uma ficam do lado de fora. Com a grande, são treze telas.
+    tela e minis = os materiais acesos; a última telinha é a de reserva e fica apagada."""
     g = vazio(x, y, z, rz, "posto", pai); pl = liso("plast_m", (0.105, 0.105, 0.102), 0.50, brilho=0.4); cz = liso("plast_c", (0.052, 0.054, 0.055), 0.42, brilho=0.4); pa = liso("painel_m", (0.040, 0.041, 0.042), 0.6); fe = liso("metal_cz", (0.20, 0.21, 0.20), 0.5, 0.2); L, H, w, h = 0.62, 0.44, 0.56, 0.315; zc = 0.1035 + h / 2
-    ac = luz_mat("tela_acesa", 0.9, (0.80, 0.88, 0.92)); base_ = 0.018; caixa(L + 0.333, 0.36, base_, 0, 0.18, 0, fe, 0.003, pai=g)
+    ac = luz_mat("tela_acesa", 0.9, (0.80, 0.88, 0.92)); re = liso("tela_reserva", (0.012, 0.014, 0.016), 0.12, brilho=0.6); base_ = 0.018; caixa(L + 0.333, 0.36, base_, 0, 0.18, 0, fe, 0.003, pai=g)
     N["quadros_tela"] = [(0.0, zc, w / 2, h / 2, 0.022)]; N["tela"] = _tela_grande(g, w, h, L, H, zc, pl, tela or ac); N["tela"].lightgroup = gr["guarita"]; caixa(0.575, 0.006, 0.060, 0, -0.001, 0.0265, pa, 0.003, pai=g)
     [torno([(0.0045, 0), (0.004, 0.0015), (0.001, 0.002)], sx * 0.2985, -0.001, 0.0565 + sz * 0.022, M("ferro"), 10, g, rx=90) for sx in (-1, 1) for sz in (-1, 1)]; b = bola(0.0035, 0.2985, -0.002, 0.0565, luz_mat("led", 18, (1, 0.12, 0.08)), pai=g, seg=8); b.lightgroup = gr["guarita"]
-    N["minis"] = []; cx = L / 2 + 0.010 + 0.075; [caixa(0.008, 0.012, 0.462, s * (cx + t * 0.0785), 0.007, 0, fe, 0.001, pai=g) for s in (-1, 1) for t in (-1, 1)]
-    for k in range(8):
-        s = -1 if k < 4 else 1; i = k % 4; z0 = base_ + 0.004 + (3 - i) * 0.1105; caixa(0.152, 0.16, 0.003, s * cx, 0.085, z0 - 0.003, fe, 0, pai=g)
-        t = tubo_imagem(0.128, 0.072, 0.148, 0.102, 0.150, 0.008, g, s * cx, z0 + 0.059, "mini", 0.0035, cz, (minis or {}).get(TELAS[k], ac)); t.lightgroup = gr["guarita"]; N["minis"].append(t); N["quadros_tela"].append((s * cx, z0 + 0.059, 0.064, 0.036, 0.030 * 0.148 / 0.66 + 0.004))
-        et = os.path.join(TEX, f"etiqueta_{k}.png")
-        if os.path.isfile(et): papel_plano(f"etiqueta_{k}.png", s * cx - 0.040, -0.0012, z0 + 0.0115, 0.048, 0.0105, 90, 0, g)
-        [torno([(0.0042, 0), (0.0038, 0.005)], s * cx + 0.030 + 0.014 * q, 0.0, z0 + 0.0115, M("ferro"), 10, g, rx=90) for q in range(2)]
+    N["minis"] = []; cx = L / 2 + 0.010 + 0.075; [caixa(0.008, 0.012, 0.462, s * (cx + t * 0.0785), 0.007, 0, fe, 0.001, pai=g) for s in (-1, 1) for t in (-1, 1)]; PASSO = 0.0737; mw, mh = 0.1000, 0.0563; et_x = 0.4538
+    for k in range(12):
+        s = -1 if k < 6 else 1; i = k % 6; z0 = base_ + 0.003 + (5 - i) * PASSO; xm = s * 0.3798; zm = z0 + 0.0365; caixa(0.152, 0.16, 0.0022, s * cx, 0.085, z0 - 0.0022, fe, 0, pai=g)
+        t = tubo_imagem(mw, mh, 0.1165, 0.0705, 0.150, 0.0, g, xm, zm, "mini", 0.0030, cz, (minis or {}).get(TELAS[k], ac) if k < len(TELAS) else re); t.lightgroup = gr["guarita"]; N["minis"].append(t); N["quadros_tela"].append((xm, zm, mw / 2, mh / 2, 0.030 * 0.1165 / 0.66 + 0.004))
+        caixa(0.0310, 0.120, 0.0700, s * et_x, 0.0625, z0 + 0.0002, cz, 0.0015, pai=g); et = os.path.join(TEX, f"etiq_{k}.png")
+        if os.path.isfile(et): papel_plano(f"etiq_{k}.png", s * et_x, 0.0018, zm + 0.0125, 0.0280, 0.0210, 90, 0, g)
+        [torno([(0.0042, 0), (0.0038, 0.005)], s * et_x + (q - 0.5) * 0.0145, 0.0025, zm - 0.0150, M("ferro"), 12, g, rx=90) for q in range(2)]; [torno([(0.0014, 0), (0.0010, 0.0008)], s * et_x + (q - 0.5) * 0.0250, 0.0025, zm + (r_ - 0.5) * 0.0630, M("ferro"), 8, g, rx=90) for q in range(2) for r_ in range(2)]
     [tubo([(s * 0.30, 0.36, 0.30 - 0.05 * j), (s * (0.36 + 0.03 * j), 0.40, 0.14 - 0.02 * j), (s * (0.44 + 0.04 * j), 0.37, 0.012)], 0.0045, M("breu"), g) for s in (-1, 1) for j in range(3)]; N["monitor"] = g; return g
 
 

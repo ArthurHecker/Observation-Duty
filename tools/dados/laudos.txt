@@ -183,14 +183,14 @@ ela_anda | Levada de volta ao quarto. Não pesa nada. | Taken back to her room. 
 ELA_JA | Ela já estava aqui. | She was already here.
 lav_quarto | Encontrado: um dos nossos. | Found: one of ours.
 sala_cracha_azul | Ninguém na sala. Um crachá azul no chão, sem foto. | No one in the room. A blue badge on the floor, no photo.
+sala_bandidos_1 | (polícia) Um detido na sala. Saiu de lá agradecendo. | (police) One man arrested in the living room. He thanked us on the way out.
 sala_bandidos | (polícia) Dois detidos na sala. Saíram de lá agradecendo. | (police) Two men arrested in the living room. They thanked us on the way out.
-POLICIA_NADA | (polícia) Ninguém no local. Não ligue à toa. | (police) No one on site. Don't call for nothing.
-POLICIA_OUTRO | (polícia) Não tem gente nenhuma. Mas ninguém aqui quer ficar. | (police) Nobody here. But none of us wants to stay.
-POLICIA_VIU | (polícia) Vimos. Não é caso de polícia. | (police) We saw it. Not a police matter.
 E_GENTE | Aí dentro tem gente viva. Isso é com a polícia. | There are living people in there. That's for the police.
 NAO_SAI | Vimos também. Isso não sai com água. | We saw it too. Water won't wash that off.
-TIPO_ERRADO | Não era isso. Mas tem coisa errada aqui: olhe de novo. | That wasn't it. But something is wrong in here: look again.
-PORTA_JA | A porta já estava no lugar. É a mesma, vista do outro cômodo. | The door was already back as it should be. Same door, seen from the other room.
+PORTA_JA | Já estava no lugar quando chegamos. | It was already back in place when we got there.
+LUGAR_ERRADO | Não era aí. Mas tem coisa errada neste cômodo: olhe de novo. | Not there. But something is wrong in this room: look again.
+VISITA_FALSA | Ninguém na porta. A maçaneta estava gelada. | No one at the door. The handle was ice cold.
+cam_fora | Câmera religada. O cabo tinha marca de dente. | Camera back on. There were tooth marks on the cable.
 PORTA_NOS | Fomos nós que passamos por ali. | That was us going through.
 NADA_1 | Nada encontrado. | Nothing found.
 NADA_2 | Nada encontrado. A luz estava acesa. | Nothing found. The light was on.
@@ -210,8 +210,7 @@ cor_fant_doze | Corredor vazio. Um dos nossos parou e não quis entrar. | Hallwa
 davi_fant_vo | Senhora retirada da cama do menino. Estava contando uma história. | Old woman removed from the boy's bed. She was telling a story.
 davi_fant_menina | Criança levada pela mão. Não sabia em que ano estava. | Child led away by the hand. She didn't know what year it was.
 por_fant_vigias | Quatro vigias dispensados. Nenhum quis sair de perto do poço. | Four watchmen dismissed. None would step away from the well.
-ERA | Tipo certo: %s. | Right type: %s.
-frente_bandidos_1 | (polícia) Um homem detido em cima do muro. Chorava. | (police) One man arrested on top of the wall. He was crying.
+frente_bandidos_1 | (polícia) Um homem detido no alpendre. Chorava. | (police) One man arrested on the porch. He was crying.
 POLICIA_TARDE | (polícia) Porta arrombada. Ninguém na casa. Uma lanterna no chão, acesa. | (police) Door forced. No one in the house. A flashlight on the floor, still on.
 frente_comprida | Ninguém na calçada. As plantas do muro estão quebradas a dois metros e meio do chão. | No one on the sidewalk. The plants on the wall are broken eight feet up.
 frente_encapuzados | Três sacos de pano no gramado, vazios. Quentes por dentro. | Three cloth sacks on the lawn, empty. Warm inside.

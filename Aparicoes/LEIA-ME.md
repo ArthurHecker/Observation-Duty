@@ -1,12 +1,54 @@
 # Aparições do Vigia 13
 
-São **247 aparições que valem reporte**, uma imagem para cada uma. Na imagem: a foto da câmera com a mudança marcada em vermelho, o cômodo como era antes e, do lado direito, como reportar. ⭐ marca as evidências: registre antes de reportar.
+São **282 aparições que valem reporte**, uma imagem para cada uma. Na imagem: a foto da câmera com a mudança marcada em vermelho, o cômodo como era antes e, do lado direito, como reportar. ⭐ marca as evidências: registre antes de reportar.
 
 O retângulo vermelho e a foto do cômodo normal só existem aqui. No jogo, nada mostra como era antes.
 
 Cada partida sorteia quais aparecem e a que horas.
 
-## Na guarita (21)
+## As 35 cenas da história
+
+Cada uma é um instante do que aconteceu nesta casa, ou do que está para acontecer, parado na frente da câmera. O laudo do dia seguinte dá o fato em poucas palavras. **Aqui embaixo está tudo contado.**
+
+| O que aparece | Câmera | Noites | De quando é | O que conta |
+|---|---|---|---|---|
+| [Um poço de pedra no meio do gramado](1_frente/32_frente_poco.jpg) | CAM 1 | 1, 2 | 1920 | O poço é mais velho que a casa. Em 1920 construíram o casarão em cima dele. |
+| [Seis pessoas doentes em fila, esperando na porta](1_frente/33_frente_fila.jpg) | CAM 1 | 2, 3 | por volta de 1935 | As rezas da Rosa curavam de verdade, e vinha gente de longe. De noite ela não atendia: tinha de olhar o alçapão. |
+| [Um corpo enrolado num lençol, ao lado de um buraco](1_frente/34_frente_respiro.jpg) | CAM 1 | 2, 3 | 1975 | Em 1975 o Olavo, marido da Albertina, foi achado morto no porão. Tiraram o corpo por fora, pelo respiro, e cimentaram a abertura. |
+| [Um vigia de costas, com a mão na maçaneta da porta](1_frente/35_frente_doze.jpg) | CAM 1 | 3 | 17-12-1998 | Na terceira noite o Doze largou a guarita e entrou na casa. Ninguém o viu sair. |
+| [Uma porta em pé no gramado, com uma cadeira na frente](1_frente/36_frente_porta_fundos.jpg) | CAM 1 | 3 | hoje, na casa do Ademar | O Ademar foi o Vigia 4. A coisa que ele transferiu mora no quarto dos fundos da casa dele, e toda noite ele senta na frente da porta com o rádio ligado. |
+| [Uma árvore de Natal acesa na sala](2_sala/45_sala_natal.jpg) | CAM 2 | 1, 2 | 24-12-1979 | O Natal de 1979 foi o último da Célia na casa. A mãe não saiu do quarto nem para a ceia. Foi nessa noite que a filha tirou a foto. |
+| [Uma mulher benzendo um homem de olhos vendados](2_sala/46_sala_benze.jpg) | CAM 2 | 2, 3 | por volta de 1935 | Rosa, a mãe da Albertina, era benzedeira. As curas começaram depois do acordo com a coisa do poço. |
+| [Ela no caixão, com uma moeda em cima de cada olho](2_sala/47_sala_moedas.jpg) | CAM 2 | 2, 3 | 12-11-1998 | No velório, na sala, os olhos da Albertina não fecharam de jeito nenhum. |
+| [Cinco câmeras arrancadas no chão, viradas para você](2_sala/48_sala_cameras.jpg) | CAM 2 | 3 | 17-12-1998 | Na manhã em que o Doze sumiu, as câmeras dele estavam todas arrancadas. As de hoje são novas por isso. |
+| [Um caixote com o número 13, e dedos saindo pelas frestas](2_sala/49_sala_caixote.jpg) | CAM 2 | 3 | 24-12-1998 | A Véu nunca destruiu nada desde 1961: muda as coisas de casa em casa, e o destino é o vigia. |
+| [Sete relógios na mesa, todos parados em 03:33](3_cozinha/38_coz_relogios.jpg) | CAM 3 | 1, 2 | 1951 e 1998 | 03:33 é a hora da casa: a Rosa morreu às 03:33 em 1951, e a Albertina às 03:33 em 1998. |
+| [Um homem com um martelo, e tábuas em cima da mesa](3_cozinha/39_coz_tabuas.jpg) | CAM 3 | 2, 3 | 1975 | Em 1975 o Olavo quis acabar com aquilo: cortou tábuas para tampar o poço e desceu. |
+| [Um menino tomando café, e a avó de pé atrás dele](3_cozinha/40_coz_cafe.jpg) | CAM 3 | 2, 3 | novembro de 1998 | Nas semanas depois do enterro, a avó continuou cuidando do Davi. Foi quando a mãe levou o menino embora. |
+| [Um encapuzado costurando a boca de um vigia](3_cozinha/41_coz_boca_costurada.jpg) | CAM 3 | 3 | 17-12-1998 | Os Lavadores já foram vigias. O Doze não pediu transferência: virou um deles, e a boca é costurada com a linha da Véu. |
+| [A sua cadeira dentro de um círculo de sal](3_cozinha/42_coz_sal_cadeira.jpg) | CAM 3 | 3 | hoje | A Dona Zefa, que reza a casa de dia, avisou: o sal não prende a coisa, prende quem vigia. |
+| [O espelho coberto com um pano preto](4_corredor/39_cor_espelho_coberto.jpg) | CAM 4 | 1, 2 | 12-11-1998 | No velório cobriram os espelhos da casa, como é costume. Faz quarenta dias. |
+| [Mãos, pés e cabeças de madeira pendurados no teto](4_corredor/40_cor_promessas.jpg) | CAM 4 | 2, 3 | por volta de 1940 | Quem a Rosa curava deixava uma peça da parte curada, como nas salas de milagres. O preço era outro: olhos. |
+| [Uma mulher ao telefone, e outra alta demais atrás dela](4_corredor/41_cor_ligacao.jpg) | CAM 4 | 2, 3 | dezembro de 1998 | Dali a Célia ligou para o anúncio da Véu: "Saneamento Espiritual. Discrição. Desde 1961." |
+| [Um vigia sentado no chão, tapando os olhos](4_corredor/42_cor_doze_olhos.jpg) | CAM 4 | 3 | 17-12-1998 | O Doze entendeu a saída: não olhar no nascer do sol. Quase conseguiu. |
+| [Quatro pessoas de costas em fila, e um lugar vazio](4_corredor/43_cor_quatro_costas.jpg) | CAM 4 | 3 | 1927 a 1998 | São os quatro das fotos pregadas no porão, na mesma ordem e do mesmo jeito: de costas. A quinta foto é do jogador. |
+| [O coelho numa cadeirinha de balanço, vigiando um tapete](5_davi/29_davi_cadeirinha.jpg) | CAM 5 | 2, 3 | 1998 | Alguém da família sempre tem de olhar. O Davi estava sendo preparado sem saber: por isso a última página do diário pede perdão a ele. |
+| [Três desenhos: em cada um, a avó é mais alta](5_davi/30_davi_tres_desenhos.jpg) | CAM 5 | 2, 3 | novembro de 1998 | Depois do enterro o Davi via "a vó comprida", e a cada semana ela crescia. |
+| [Uma cabana de lençol com um menino dentro, e a avó do lado](5_davi/31_davi_cabana.jpg) | CAM 5 | 2, 3 | novembro de 1998 | O Davi se salvou porque não olhou. É a pista do final verdadeiro: fechar os olhos. |
+| [Uma casinha igual a esta, com um boneco na guarita](5_davi/32_davi_casinha.jpg) | CAM 5 | 3 | hoje | Quem vigia é vigiado. A coisa olha para a guarita do mesmo jeito que o vigia olha para a casa. |
+| [Um encapuzado sentado no chão, com o trenzinho na frente](5_davi/33_davi_lavador.jpg) | CAM 5 | 3 | hoje | Cada Lavador já foi um vigia, com nome e família. É o que acontece com quem não aguenta. |
+| [Pilhas de pratos em volta do tapete](6_vo/44_vo_pratos.jpg) | CAM 6 | 1, 2 | 1951 a 1998 | A Albertina dava de comer ao que mora debaixo do quarto, todas as noites. |
+| [Uma mulher morta na cadeira, e a filha de pé ao lado](6_vo/45_vo_rosa_morta.jpg) | CAM 6 | 2 | 1951 | Rosa morreu vigiando em 1951, às 03:33. Na noite seguinte a Albertina sentou no lugar dela, por quarenta e sete anos. |
+| [Alguém coberto na cadeira, e um menino sentado no chão](6_vo/46_vo_coberta.jpg) | CAM 6 | 2 | 11-11-1998 | Foi o Davi, de 8 anos, que achou a avó de manhã. Os olhos dela já não fechavam. |
+| [Um homem entrando no alçapão com um martelo](6_vo/47_vo_olavo_desce.jpg) | CAM 6 | 3 | 1975 | Em 1975 o Olavo desceu para tampar o poço e pregou o alçapão pelo lado de dentro. |
+| [Um vigia sentado na cadeira da Vó, olhando o alçapão](6_vo/48_vo_vigia_cadeira.jpg) | CAM 6 | 3 | 24-12-1998 | O final normal do jogo: quem olha no nascer do sol herda a cadeira e passa a vigiar até morrer. |
+| [Uma mulher de mãos dadas com um braço que sai do poço](7_porao/27_por_acordo.jpg) | CAM 7 | 3 | 1927 | Em 1927 a Rosa fez o trato: toda noite alguém da família olha para ele, e em troca as rezas dela funcionam. |
+| [Um homem morto encostado no poço, de olhos abertos](7_porao/28_por_olavo.jpg) | CAM 7 | 3 | 1975 | O Olavo foi achado morto no porão em 1975. O laudo disse que foi queda. As tábuas estavam arrombadas de baixo para cima. |
+| [Uma panela descendo numa corda, e duas mãos esperando](7_porao/29_por_panela.jpg) | CAM 7 | 3 | 1951 a 1998 | A Albertina cozinhava para ele e descia a comida pelo alçapão. É a resposta dos pratos em volta do tapete. |
+| [O caixão dela saindo do poço, aberto e vazio](7_porao/30_por_caixao.jpg) | CAM 7 | 3 | novembro de 1998 | A mulher comprida é a coisa do poço usando o corpo da dona Albertina. |
+| [Uma capa de Lavador num manequim, com o número 13](7_porao/31_por_capa.jpg) | CAM 7 | 3 | 24-12-1998 | Quem não aguenta a última noite vira Lavador, como o Doze. O lugar do Treze já está pronto. |
+
+## Na guarita (26)
 
 Isto não se reporta. Cada página diz o que fazer.
 
@@ -23,20 +65,25 @@ Isto não se reporta. Cada página diz o que fazer.
 | 7 | [Seu Nelson, apavorado](0_guarita/07_nelson_2.jpg) | Abra: ele se salva e segura a porta | 3 |
 | 8 | [O homem do crachá azul](0_guarita/08_cracha.jpg) | Peça o crachá e olhe bem a foto | 2, 3 |
 | 9 | [A voz do Davi](0_guarita/09_davi_voz.jpg) | Não abra | 2, 3 |
-| 10 | [O telefone toca três vezes e para](0_guarita/10_telefone.jpg) | Não atenda a ligação seguinte | 1, 2, 3 |
-| 11 | [Recado da Célia](0_guarita/11_recado.jpg) | Só escutar: é parte da história | 1, 2, 3 |
-| 12 | [Uma voz no rádio](0_guarita/12_voz.jpg) | Vá à mesa e desligue o rádio | 1, 2, 3 |
-| 13 | [A voz do Doze no rádio](0_guarita/13_voz_doze.jpg) | Não desligue | 2 |
-| 14 | [Queda de luz](0_guarita/14_queda.jpg) | Vá à mesa e abra o quadro de luz | 1, 2, 3 |
-| 15 | [O ladrão no seu vidro](0_guarita/15_bandido.jpg) | Antes disso: reporte Invasor na Frente ou na Sala, e a polícia vem | 2, 3 |
-| 16 | [O monitor troca de câmera sozinho](0_guarita/16_troca.jpg) | Procure ali: é uma pista de graça | 1, 2, 3 |
-| 17 | [Todas as câmeras chiam](0_guarita/17_chuvisco.jpg) | Quando voltar, olhe de novo: mudou alguma coisa na câmera que você estava vendo | 1, 2, 3 |
-| 18 | [A hora morta](0_guarita/18_morta.jpg) | Espere voltar | 1, 2, 3 |
-| 19 | [O relógio para às 03:33](0_guarita/19_trava.jpg) | Espere: o relógio volta sozinho | 1, 2, 3 |
-| 20 | [A luminária da mesa pisca](0_guarita/20_lampada.jpg) | Não precisa fazer nada | 1, 2, 3 |
-| 21 | [Saem cinco Lavadores](0_guarita/21_cinco.jpg) | Abra a CAM 1 e dê zoom na van | 3 |
+| 10 | [Tião, o padeiro](0_guarita/10_padeiro.jpg) | Pode abrir: gente viva no portão faz ela recuar um pouco | 1, 2 |
+| 11 | [Marta, a moça do carro](0_guarita/11_moca.jpg) | Pergunte do carro | 1, 2, 3 |
+| 12 | [Célia no portão](0_guarita/12_celia_porta.jpg) | Pergunte do Davi | 2, 3 |
+| 13 | [A Onze](0_guarita/13_onze.jpg) | Pode abrir: ela é viva e avisa como terminar a última noite | 3 |
+| 14 | [Quem tocou, visto pela CAM 1](0_guarita/14_visita.jpg) | Tocou? Abra a CAM 1 antes de atender | 1, 2, 3 |
+| 15 | [O telefone toca três vezes e para](0_guarita/15_telefone.jpg) | Não atenda a ligação seguinte | 1, 2, 3 |
+| 16 | [Recado da Célia](0_guarita/16_recado.jpg) | Só escutar: é parte da história | 1, 2, 3 |
+| 17 | [Uma voz no rádio](0_guarita/17_voz.jpg) | Vá à mesa e desligue o rádio | 1, 2, 3 |
+| 18 | [A voz do Doze no rádio](0_guarita/18_voz_doze.jpg) | Não desligue | 2 |
+| 19 | [Queda de luz](0_guarita/19_queda.jpg) | Vá à mesa e abra o quadro de luz | 1, 2, 3 |
+| 20 | [O ladrão no seu vidro](0_guarita/20_bandido.jpg) | Antes disso: reporte Invasor na Frente ou na Sala, e a polícia vem | 2, 3 |
+| 21 | [O monitor troca de câmera sozinho](0_guarita/21_troca.jpg) | Procure ali: é uma pista de graça | 1, 2, 3 |
+| 22 | [Todas as câmeras chiam](0_guarita/22_chuvisco.jpg) | Quando voltar, olhe de novo: mudou alguma coisa na câmera que você estava vendo | 1, 2, 3 |
+| 23 | [A hora morta](0_guarita/23_morta.jpg) | Espere voltar | 1, 2, 3 |
+| 24 | [O relógio para às 03:33](0_guarita/24_trava.jpg) | Espere: o relógio volta sozinho | 1, 2, 3 |
+| 25 | [A luminária da mesa pisca](0_guarita/25_lampada.jpg) | Não precisa fazer nada | 1, 2, 3 |
+| 26 | [Saem cinco Lavadores](0_guarita/26_cinco.jpg) | Abra a CAM 1 e dê zoom na van | 3 |
 
-## CAM 1: Frente (31)
+## CAM 1: Frente (36)
 
 ![frente](1_frente/00_todas.jpg)
 
@@ -73,8 +120,13 @@ Isto não se reporta. Cada página diz o que fazer.
 | 29 | [Os lençóis do varal sumiram](1_frente/29_frente_varal_sumiu.jpg) | **Sumiço** | – | 1, 2 |
 | 30 | [Uma sombra de gente no gramado, sem ninguém](1_frente/30_frente_sombra.jpg) | **Sombra** | Presença, Marca, Objeto a mais, Fantasma | 1, 2, 3 |
 | 31 | [O ladrão morto no gramado, com velas em volta](1_frente/31_frente_ladrao_morto.jpg) | **Corpo** | Invasor, Presença, Objeto a mais | 2, 3 |
+| 32 | [Um poço de pedra no meio do gramado](1_frente/32_frente_poco.jpg) | **Objeto a mais** | Buraco, Presença | 1, 2 |
+| 33 | [Seis pessoas doentes em fila, esperando na porta](1_frente/33_frente_fila.jpg) | **Presença** | Invasor, Fantasma, Objeto a mais | 2, 3 |
+| 34 | [Um corpo enrolado num lençol, ao lado de um buraco](1_frente/34_frente_respiro.jpg) | **Corpo** | Buraco, Presença, Objeto a mais | 2, 3 |
+| 35 | [Um vigia de costas, com a mão na maçaneta da porta](1_frente/35_frente_doze.jpg) | **Presença** | Invasor, Fantasma, Objeto a mais | 3 |
+| 36 | [Uma porta em pé no gramado, com uma cadeira na frente](1_frente/36_frente_porta_fundos.jpg) | **Objeto a mais** | Abertura, Presença | 3 |
 
-## CAM 2: Sala (44)
+## CAM 2: Sala (49)
 
 ![sala](2_sala/00_todas.jpg)
 
@@ -124,8 +176,13 @@ Isto não se reporta. Cada página diz o que fazer.
 | 42 | [Ela, parada num canto da sala](2_sala/42_ela_relance_sala.jpg) | **Presença** | Objeto a mais, Fantasma | 1 |
 | 43 | [Um ladrão levando a televisão](2_sala/43_sala_ladrao_tv.jpg) | **Invasor** | – | 1, 2, 3 |
 | 44 | [O ladrão morto no sofá, com um pano no rosto](2_sala/44_sala_ladrao_sofa.jpg) | **Corpo** | Invasor, Presença, Objeto a mais | 1, 2, 3 |
+| 45 | [Uma árvore de Natal acesa na sala](2_sala/45_sala_natal.jpg) | **Objeto a mais** | Luz, Presença | 1, 2 |
+| 46 | [Uma mulher benzendo um homem de olhos vendados](2_sala/46_sala_benze.jpg) | **Presença** | Fantasma, Invasor, Objeto a mais | 2, 3 |
+| 47 | [Ela no caixão, com uma moeda em cima de cada olho](2_sala/47_sala_moedas.jpg) | **Corpo** | Presença, Objeto a mais | 2, 3 |
+| 48 | [Cinco câmeras arrancadas no chão, viradas para você](2_sala/48_sala_cameras.jpg) | **Objeto a mais** | Aparelho, Movimento | 3 |
+| 49 | [Um caixote com o número 13, e dedos saindo pelas frestas](2_sala/49_sala_caixote.jpg) | **Objeto a mais** | Presença, Corpo | 3 |
 
-## CAM 3: Cozinha (37)
+## CAM 3: Cozinha (42)
 
 ![cozinha](3_cozinha/00_todas.jpg)
 
@@ -168,8 +225,13 @@ Isto não se reporta. Cada página diz o que fazer.
 | 35 | [Ela, parada num canto da cozinha](3_cozinha/35_ela_relance_cozinha.jpg) | **Presença** | Objeto a mais, Fantasma | 1 |
 | 36 | [Um ladrão de joelhos, mexendo no armário](3_cozinha/36_coz_ladrao.jpg) | **Invasor** | – | 1, 2, 3 |
 | 37 | [O ladrão morto no chão, com as facas em volta](3_cozinha/37_coz_ladrao_facas.jpg) | **Corpo** | Invasor, Presença, Objeto a mais | 2, 3 |
+| 38 | [Sete relógios na mesa, todos parados em 03:33](3_cozinha/38_coz_relogios.jpg) | **Objeto a mais** | Aparelho, Movimento | 1, 2 |
+| 39 | [Um homem com um martelo, e tábuas em cima da mesa](3_cozinha/39_coz_tabuas.jpg) | **Presença** | Invasor, Fantasma, Objeto a mais | 2, 3 |
+| 40 | [Um menino tomando café, e a avó de pé atrás dele](3_cozinha/40_coz_cafe.jpg) | **Presença** | Fantasma, Invasor, Objeto a mais | 2, 3 |
+| 41 | [Um encapuzado costurando a boca de um vigia](3_cozinha/41_coz_boca_costurada.jpg) | **Presença** | Corpo, Fantasma, Objeto a mais | 3 |
+| 42 | [A sua cadeira dentro de um círculo de sal](3_cozinha/42_coz_sal_cadeira.jpg) | **Objeto a mais** | Marca, Movimento, Presença | 3 |
 
-## CAM 4: Corredor (38)
+## CAM 4: Corredor (43)
 
 ![corredor](4_corredor/00_todas.jpg)
 
@@ -213,8 +275,13 @@ Isto não se reporta. Cada página diz o que fazer.
 | 36 | [Ela, parada no fundo do corredor](4_corredor/36_ela_relance_corredor.jpg) | **Presença** | Objeto a mais, Fantasma | 1 |
 | 37 | [Um ladrão mexendo na gaveta do telefone](4_corredor/37_cor_ladrao.jpg) | **Invasor** | – | 1, 2, 3 |
 | 38 | [O ladrão morto, preso no teto](4_corredor/38_cor_ladrao_teto.jpg) | **Corpo** | Invasor, Presença, Objeto a mais | 2, 3 |
+| 39 | [O espelho coberto com um pano preto](4_corredor/39_cor_espelho_coberto.jpg) | **Objeto a mais** | Sumiço, Movimento | 1, 2 |
+| 40 | [Mãos, pés e cabeças de madeira pendurados no teto](4_corredor/40_cor_promessas.jpg) | **Objeto a mais** | Corpo, Presença | 2, 3 |
+| 41 | [Uma mulher ao telefone, e outra alta demais atrás dela](4_corredor/41_cor_ligacao.jpg) | **Presença** | Fantasma, Aparelho, Objeto a mais | 2, 3 |
+| 42 | [Um vigia sentado no chão, tapando os olhos](4_corredor/42_cor_doze_olhos.jpg) | **Presença** | Fantasma, Invasor, Objeto a mais | 3 |
+| 43 | [Quatro pessoas de costas em fila, e um lugar vazio](4_corredor/43_cor_quatro_costas.jpg) | **Presença** | Fantasma, Invasor, Objeto a mais | 3 |
 
-## CAM 5: Quarto do Davi (28)
+## CAM 5: Quarto do Davi (33)
 
 ![davi](5_davi/00_todas.jpg)
 
@@ -248,8 +315,13 @@ Isto não se reporta. Cada página diz o que fazer.
 | 26 | [O cavalinho sumiu](5_davi/26_davi_cavalinho_sumiu.jpg) | **Sumiço** | – | 2, 3 |
 | 27 | [A sombra de uma mulher curvada em cima da cama](5_davi/27_davi_sombra.jpg) | **Sombra** | Presença, Marca, Objeto a mais, Fantasma | 2, 3 |
 | 28 | [O ladrão morto dentro do guarda-roupa](5_davi/28_davi_ladrao_armario.jpg) | **Corpo** | Invasor, Presença, Objeto a mais | 2, 3 |
+| 29 | [O coelho numa cadeirinha de balanço, vigiando um tapete](5_davi/29_davi_cadeirinha.jpg) | **Objeto a mais** | Movimento, Presença | 2, 3 |
+| 30 | [Três desenhos: em cada um, a avó é mais alta](5_davi/30_davi_tres_desenhos.jpg) | **Objeto a mais** | Quadro, Marca | 2, 3 |
+| 31 | [Uma cabana de lençol com um menino dentro, e a avó do lado](5_davi/31_davi_cabana.jpg) | **Presença** | Objeto a mais, Luz, Fantasma | 2, 3 |
+| 32 | [Uma casinha igual a esta, com um boneco na guarita](5_davi/32_davi_casinha.jpg) | **Objeto a mais** | Presença, Luz | 3 |
+| 33 | [Um encapuzado sentado no chão, com o trenzinho na frente](5_davi/33_davi_lavador.jpg) | **Presença** | Fantasma, Invasor, Objeto a mais | 3 |
 
-## CAM 6: Quarto da Vó (43)
+## CAM 6: Quarto da Vó (48)
 
 ![vo](6_vo/00_todas.jpg)
 
@@ -298,8 +370,13 @@ Isto não se reporta. Cada página diz o que fazer.
 | 41 | [Ela, parada no quarto](6_vo/41_ela_relance_vo.jpg) | **Presença** | Objeto a mais, Fantasma | 1 |
 | 42 | [Um ladrão revirando o baú](6_vo/42_vo_ladrao.jpg) | **Invasor** | – | 1, 2, 3 |
 | 43 | [O ladrão morto, dobrado dentro do baú](6_vo/43_vo_ladrao_bau.jpg) | **Corpo** | Invasor, Presença, Objeto a mais | 2, 3 |
+| 44 | [Pilhas de pratos em volta do tapete](6_vo/44_vo_pratos.jpg) | **Objeto a mais** | Movimento, Presença | 1, 2 |
+| 45 | [Uma mulher morta na cadeira, e a filha de pé ao lado](6_vo/45_vo_rosa_morta.jpg) | **Corpo** | Presença, Fantasma, Objeto a mais | 2 |
+| 46 | [Alguém coberto na cadeira, e um menino sentado no chão](6_vo/46_vo_coberta.jpg) | **Corpo** | Presença, Fantasma, Objeto a mais | 2 |
+| 47 | [Um homem entrando no alçapão com um martelo](6_vo/47_vo_olavo_desce.jpg) | **Presença** | Abertura, Fantasma, Objeto a mais | 3 |
+| 48 | [Um vigia sentado na cadeira da Vó, olhando o alçapão](6_vo/48_vo_vigia_cadeira.jpg) | **Presença** | Fantasma, Invasor, Objeto a mais | 3 |
 
-## CAM 7: Porão (26)
+## CAM 7: Porão (31)
 
 ![porao](7_porao/00_todas.jpg)
 
@@ -331,6 +408,11 @@ Isto não se reporta. Cada página diz o que fazer.
 | 24 | [Uma mulher de boca aberta demais, atrás do poço](7_porao/24_por_grita.jpg) | **Presença** | Objeto a mais, Fantasma | 3 |
 | 25 | [Um barril sumiu](7_porao/25_por_barril.jpg) | **Sumiço** | Sangue | 3 |
 | 26 | [O ladrão morto de cabeça para baixo no poço](7_porao/26_por_ladrao_poco.jpg) | **Corpo** | Invasor, Presença, Objeto a mais | 3 |
+| 27 | [Uma mulher de mãos dadas com um braço que sai do poço](7_porao/27_por_acordo.jpg) | **Presença** | Fantasma, Buraco, Objeto a mais | 3 |
+| 28 | [Um homem morto encostado no poço, de olhos abertos](7_porao/28_por_olavo.jpg) | **Corpo** | Presença, Invasor, Objeto a mais | 3 |
+| 29 | [Uma panela descendo numa corda, e duas mãos esperando](7_porao/29_por_panela.jpg) | **Presença** | Objeto a mais, Movimento, Fantasma | 3 |
+| 30 | [O caixão dela saindo do poço, aberto e vazio](7_porao/30_por_caixao.jpg) | **Objeto a mais** | Corpo, Abertura | 3 |
+| 31 | [Uma capa de Lavador num manequim, com o número 13](7_porao/31_por_capa.jpg) | **Objeto a mais** | Presença, Fantasma | 3 |
 
 ## Sons, sem imagem
 

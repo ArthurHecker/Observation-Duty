@@ -1,6 +1,7 @@
 extends Control
-## A pasta Aparicoes: uma página por aparição que vale reporte. De um lado a foto da câmera, com a mudança marcada; do outro, como reportar.
-##   tools/aparicoes.sh [comodo=sala] [so=id,id]        (as frases vêm de tools/aparicoes/nomes.txt)
+## A pasta Aparicoes: uma página por aparição que vale reporte. De um lado a foto da câmera, com a mudança marcada e o alfinete no melhor lugar;
+## do outro, como reportar.
+##   tools/aparicoes.sh [comodo=sala] [so=id,id]        (as frases vêm de tools/aparicoes/nomes.txt e das fichas em tools/dados/novas: ver tools/aparicoes/junta.py)
 ##   cego=1: só a foto com a marca, sem nome nem resposta, e o cômodo normal de cada noite, para alguém dizer o que vê sem saber o que é
 
 const PAG := Vector2(1600, 900)
@@ -15,6 +16,7 @@ var mon: MonitorCam
 var let: Letreiro
 var pag: Control
 var ficha := []
+var roubo := {}                                                     # o plano do roubo desta página: quem anda, por onde e quando
 var epoca := {}                                                      # cenas da história: de quando é cada uma (tools/aparicoes/historia.txt)
 
 
@@ -22,15 +24,16 @@ func _ready() -> void:
 	for x in OS.get_cmdline_user_args():
 		a[x.get_slice("=", 0)] = x.get_slice("=", 1)
 	theme = Tema.pega()
+	Router.medidor(false)
 	get_window().content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
 	size = PAG
 	var raiz := ProjectSettings.globalize_path("res://").path_join("..")
-	for l in FileAccess.get_file_as_string(raiz.path_join("tools/aparicoes/nomes.txt")).split("\n"):
+	for l in FileAccess.get_file_as_string(raiz.path_join("build/aparicoes/nomes.txt")).split("\n"):
 		if l.contains(" | ") and not l.begins_with("#"):
 			nomes[l.get_slice(" | ", 0)] = l.get_slice(" | ", 1).strip_edges()
 			if l.get_slice_count(" | ") > 2:
 				marcas[l.get_slice(" | ", 0)] = l.get_slice(" | ", 2).split_floats(",")
-	for l in FileAccess.get_file_as_string(raiz.path_join("tools/aparicoes/historia.txt")).split("\n"):
+	for l in FileAccess.get_file_as_string(raiz.path_join("build/aparicoes/historia.txt")).split("\n"):
 		if l.contains(" | ") and not l.begins_with("#"):
 			epoca[l.get_slice(" | ", 0)] = l.get_slice(" | ", 1).strip_edges()
 	var sai: String = a.get("saida", raiz.path_join("Aparicoes"))
@@ -56,7 +59,7 @@ func _ready() -> void:
 		if not DB.dados.tem_visual(d.id) or not Placas.existe(c):
 			print("SEM ARTE ", d.id)
 			continue
-		var pasta := sai.path_join("%d_%s" % [int(DB.dados.comodos[c].cam), c])
+		var pasta := sai.path_join("0_camera_zero" if c == "guarita" else "%d_%s" % [int(DB.dados.comodos[c].cam), c])      # 0_guarita é das páginas do que não se reporta (tools/aparicoes/guarita.py)
 		DirAccess.make_dir_recursive_absolute(pasta)
 		var arq := pasta.path_join("%02d_%s.jpg" % [int(conta[c]), d.id])
 		await _pagina(d, c)
@@ -108,13 +111,15 @@ func _pagina(d: Dictionary, c: String) -> void:
 	var vis: Dictionary = DB.dados.visuais.get(d.id, {})
 	mon.noite = n
 	mon.mostra(c, false)
+	roubo = Ladroes.ensaio(DB.dados, d.id) if d.tipo == "invasor" else {}
 	var base := await _retrata(d, c, n, fer, -1.0)
 	var melhor := -1.0
-	var t_bom := float(TEMPOS[0])
+	var tempos: Array = TEMPOS if roubo.is_empty() else range(4, int(roubo.dura) - 2, 3)
+	var t_bom := float(tempos[0])
 	if fer != "mic":
-		for t in TEMPOS:
+		for t in tempos:
 			var com := await _retrata(d, c, n, fer, t)
-			var m := _muda(base, com)
+			var m := _muda(base, com) * (1.0 + 2.0 * _homens(c, float(t)))          # no roubo, o instante em que todos aparecem bem
 			if m > melhor * 1.08:
 				melhor = m
 				t_bom = t
@@ -133,13 +138,21 @@ func _pagina(d: Dictionary, c: String) -> void:
 		_so_som()
 	else:
 		var rs := _onde_mudou(base, com)
-		if marcas.has(d.id):
+		if marcas.has(d.id) and roubo.is_empty():
 			rs.clear()
 			for k in range(0, marcas[d.id].size(), 4):
 				rs.append(Rect2(marcas[d.id][k], marcas[d.id][k + 1], marcas[d.id][k + 2] - marcas[d.id][k], marcas[d.id][k + 3] - marcas[d.id][k + 1]))
 		for r in rs:
 			_marca(Rect2(FOTO.position + r.position * FOTO.size, r.size * FOTO.size))
-	_coluna(d, c, fer, not vis.get("fantasma", {}).is_empty() and vis.get("tipo", "") != "fantasma")
+	var lugar := Mira.onde(DB.dados, c, _imagem(d, c), n)
+	var ponta := Vector2(0.5, 0.5) if lugar.is_empty() else Vector2(lugar[0], lugar[1])
+	if not roubo.is_empty():
+		var p := Ladroes.alvo_de(DB.dados, c, Ladroes.do_ensaio(DB.dados, roubo, d.id, t_bom).atores)
+		if p.x >= 0.0:
+			ponta = p
+	if not a.has("cego"):
+		_alfinete(d, c, n, ponta)
+	_coluna(d, c, fer, not vis.get("fantasma", {}).is_empty() and vis.get("tipo", "") != "fantasma", lugar.is_empty())
 	_pe(d, normal, quem)
 	_para_fita(true)
 	for i in 3:
@@ -167,6 +180,7 @@ func _estado(d: Dictionary, c: String, n: int, fer: String, t: float) -> Diction
 	if t >= 0.0:
 		var x := s.nasce(d, c, {"quantos": 2})
 		x.passo = clampi(int(t / 4.0), 0, 2)
+		x.olhada = t                                                   # cena que só começa com alguém olhando: a página mostra como ela termina
 		if d.id == "ela_anda":
 			s.ela.solta = true
 		var q := 0.0
@@ -180,8 +194,17 @@ func _estado(d: Dictionary, c: String, n: int, fer: String, t: float) -> Diction
 	var e := cena.estado(s, c)
 	if d.id == "ela_anda" and t >= 0.0:
 		e.anoms = [{"id": "ela_anda", "t": t, "vira": 0.0, "pos": 1}]
+	if t >= 0.0 and not roubo.is_empty():
+		e = Ladroes.do_ensaio(DB.dados, roubo, d.id, t)
 	e["falha"] = 0.0
 	return e
+
+
+## Quantos ladrões aparecem inteiros na imagem neste instante.
+func _homens(c: String, t: float) -> int:
+	if roubo.is_empty():
+		return 0
+	return Ladroes.do_ensaio(DB.dados, roubo, "", t).atores.filter(func(f): return Ladroes.alvo_de(DB.dados, c, [f]).x >= 0.0).size()
 
 
 func _retrata(d: Dictionary, c: String, n: int, fer: String, t: float) -> Image:
@@ -296,6 +319,24 @@ func _metade(x: Image) -> PackedByteArray:
 	return i.get_data()
 
 
+## O nome da imagem desta aparição em data/regioes.json: Ela tem uma por cômodo.
+func _imagem(d: Dictionary, c: String) -> String:
+	return "ela_" + c if d.id == "ela_anda" else d.id
+
+
+## O alfinete do jogo, do tamanho de verdade: o anel mostra até onde ele alcança.
+func _alfinete(d: Dictionary, c: String, n: int, p: Vector2) -> void:
+	var x := Alfinete.new()
+	x.sim = NightSim.new().inicia(DB.dados, n, 77, {})
+	x.sim.camera = c
+	x.mon = mon
+	x.feitos = [{"c": c, "p": p, "gente": d.tipo == "invasor", "est": "vai", "t": 0.0}]
+	x.position = FOTO.position
+	x.size = FOTO.size
+	x.set_process(false)
+	pag.add_child(x)
+
+
 func _marca(r: Rect2) -> void:
 	var p := Panel.new()
 	p.add_theme_stylebox_override("panel", Tema.caixa(Color.TRANSPARENT, Color(0.92, 0.16, 0.18, 0.95), 18, 4, 0))
@@ -315,7 +356,8 @@ func _so_som() -> void:
 	p.position = FOTO.get_center() - p.size / 2
 
 
-func _coluna(d: Dictionary, c: String, fer: String, tem_quem: bool) -> void:
+func _coluna(d: Dictionary, c: String, fer: String, tem_quem: bool, inteira: bool) -> void:
+	var gente: bool = d.tipo == "invasor"
 	var l := Tema.coluna(12)
 	l.position = COL.position
 	l.custom_minimum_size.x = COL.size.x
@@ -324,6 +366,10 @@ func _coluna(d: Dictionary, c: String, fer: String, tem_quem: bool) -> void:
 	var diz := func(tx: String) -> void:
 		num[0] += 1
 		l.add_child(Tema.texto("%d. %s" % [num[0], tx], COL.size.x, 25, Tema.CINZA, "uib"))
+	diz.call("Abra a câmera")
+	var com := Tema.botao(tr("COMODO_" + c) if d.comodo != "*" else "Onde ela aparecer", func(): pass, false, 32)
+	com.custom_minimum_size = Vector2(COL.size.x, 72)
+	l.add_child(com)
 	if fer != "" or tem_quem:
 		diz.call("Ligue a ferramenta" if fer != "" else "Para ver quem está mexendo")
 		var b := BotaoIc.novo(fer if fer != "" else "fant", tr("F_" + (fer if fer != "" else "fant").to_upper()), Vector2(COL.size.x, 86))
@@ -331,32 +377,22 @@ func _coluna(d: Dictionary, c: String, fer: String, tem_quem: bool) -> void:
 		b.aceso = true
 		b._arruma()
 		l.add_child(b)
-	diz.call("Toque em REPORTAR e confira o cômodo")
-	var com := Tema.botao(tr("COMODO_" + c) if d.comodo != "*" else "Onde ela aparecer", func(): pass, false, 32)
-	com.custom_minimum_size = Vector2(COL.size.x, 72)
-	l.add_child(com)
-	diz.call("Escolha o tipo")
-	var t := BotaoIc.novo(d.tipo, tr("TIPO_" + d.tipo), Vector2(COL.size.x, 140))
-	t.aceso = true
-	l.add_child(t)
-	if not d.aceita.is_empty():
-		l.add_child(Tema.rotulo("Também vale", 24, Tema.CINZA, "ui"))
-		for k in range(0, d.aceita.size(), 3):
-			var h := Tema.linha(10)
-			for q in d.aceita.slice(k, k + 3):
-				var o := BotaoIc.novo(q, tr("TIPO_" + q), Vector2((COL.size.x - 20) / 3.0, 100 if d.aceita.size() <= 3 else 86))
-				h.add_child(o)
-				var tam := 20 if tr("TIPO_" + q).length() < 12 else 16         # "Objeto a mais" e "Interferência" não cabem no tamanho dos outros
-				o.resized.connect(func(): o.rot.add_theme_font_size_override("font_size", tam), CONNECT_DEFERRED)
-				o.rot.add_theme_font_size_override("font_size", tam)
-			l.add_child(h)
+	diz.call("Toque aqui" if not inteira else "Toque em qualquer lugar da imagem")
+	var ic := Icone.novo("alfinete", 96, Tema.CLARO)
+	ic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	l.add_child(ic)
+	if not inteira:
+		l.add_child(Tema.texto("O alfinete na foto está no melhor lugar. O anel mostra até onde ele alcança.", COL.size.x, 24, Tema.CINZA, "ui"))
+	diz.call("Espere o anel se fechar: a polícia é chamada sozinha" if gente else "Espere o anel se fechar: a equipe sai sozinha")
+	var avisos := []
+	match int(d.get("encara", 0)):
+		1: avisos.append("Percebe quem olha. Aponte logo e troque de câmera: quem fica olhando não volta.")
+		2: avisos.append("É gente viva. Se você ficar olhando, quebra a câmera.")
 	if d.has("viz"):                                                # a porta é a mesma dos dois lados
 		var la: Array = d.viz.map(func(v): return "CAM\u00a0%d (%s)" % [int(DB.dados.comodos[v[0]].cam), tr("COMODO_" + v[0])])
-		l.add_child(Tema.texto(("A porta aberta também aparece na %s. Ali, chame a polícia." if d.tipo == "invasor" else "A porta também aparece na %s. Reportar Abertura de lá vale o mesmo.") % " e na ".join(la), COL.size.x, 24, Tema.CLARO, "ui"))
-	diz.call("Segure o botão até encher")
-	var e := Tema.botao("Chamar a polícia" if d.tipo == "invasor" else "Segure para enviar", func(): pass, true, 30)
-	e.custom_minimum_size = Vector2(COL.size.x, 80)
-	l.add_child(e)
+		avisos.append(("A porta aberta também aparece na %s. Apontar a porta de lá também chama a polícia." if gente else "A porta também aparece na %s. Apontar de lá vale o mesmo.") % " e na ".join(la))
+	for x in avisos:
+		l.add_child(Tema.texto(x, COL.size.x, 24, Color(0.95, 0.45, 0.42) if x == avisos[0] and int(d.get("encara", 0)) > 0 else Tema.CINZA, "uib" if x == avisos[0] and int(d.get("encara", 0)) > 0 else "ui"))
 	pag.add_child(l)
 
 
@@ -380,20 +416,34 @@ func _pe(d: Dictionary, normal: ImageTexture, quem: ImageTexture) -> void:
 	var w := FOTO.end.x - x - 8
 	var c := Tema.coluna(8)
 	c.position = Vector2(x + 8, y - 4)
-	c.add_child(Tema.texto(nomes.get(d.id, d.id), w, 38 if quem == null else 32, Tema.CLARO, "uib"))
+	var tx := [[nomes.get(d.id, d.id), 38 if quem == null else 32, Tema.CLARO, "uib"]]
 	var ln := tr("LAUDO_" + d.id)
 	if not ln.begins_with("LAUDO_"):
-		c.add_child(Tema.texto("Laudo: " + ln, w, 25, Tema.CINZA, "maq"))
-	c.add_child(Tema.texto("Noite" + ("s " if d.noites.size() > 1 else " ") + ", ".join(d.noites.map(func(k): return str(int(k)))) + ("" if not epoca.has(d.id) else ".  Cena da história: " + epoca[d.id]), w, 24, Tema.CINZA, "ui"))
+		tx.append(["Laudo: " + ln, 25, Tema.CINZA, "maq"])
+	tx.append(["Noite" + ("s " if d.noites.size() > 1 else " ") + ", ".join(d.noites.map(func(k): return str(int(k)))) + ("" if not epoca.has(d.id) else ".  Cena da história: " + epoca[d.id]), 24, Tema.CINZA, "ui"])
 	if d.get("evidencia", "") != "":
-		c.add_child(Tema.texto("É evidência: dê zoom e segure para registrar antes de reportar.", w, 24, Color(0.95, 0.45, 0.42), "uib"))
+		tx.append(["É evidência: dê zoom e segure para registrar antes de apontar.", 24, Color(0.95, 0.45, 0.42), "uib"])
+	var cabe := 900.0 - 14.0 - c.position.y                                    # título e laudo de duas linhas empurravam o aviso para fora da página: a letra diminui até caber tudo
+	var k_ := 1.0
+	while k_ > 0.6:
+		var alt := 8.0 * (tx.size() - 1)
+		for t in tx:
+			var tam := roundi(t[1] * k_)
+			var f := Tema.fonte(t[3])
+			var q := f.get_multiline_string_size(t[0], HORIZONTAL_ALIGNMENT_LEFT, w, tam).y
+			alt += q + 3.0 * roundf(q / f.get_height(tam))
+		if alt <= cabe:
+			break
+		k_ -= 0.04
+	for t in tx:
+		c.add_child(Tema.texto(t[0], w, roundi(t[1] * k_), t[2], t[3]))
 	pag.add_child(c)
 
 
-## Uma hora em que isto pode mesmo acontecer na noite da foto: na primeira, o sobrenatural só aparece depois das 3.
+## Uma hora em que isto pode mesmo acontecer na noite da foto: na primeira, o mais forte só aparece depois das 3.
 func _hora(d: Dictionary, n: int) -> int:
 	var cfg: Dictionary = DB.dados.noites[str(n)]
-	var de := maxi(1, String(cfg.get("tipos_depois", {}).get(d.tipo, "00:00")).get_slice(":", 0).to_int())
+	var de := 1
 	for l in cfg.forca:
 		if float(l[int(d.forca)]) > 0.0:
 			de = maxi(de, String(l[0]).get_slice(":", 0).to_int())

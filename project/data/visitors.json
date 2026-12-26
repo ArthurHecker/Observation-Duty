@@ -2,18 +2,19 @@
 	"nelson_1": {
 		"gente": true,
 		"rosto": "nelson",
+		"cam0": "gua_visita_nelson",
 		"perguntas": [
 			"QUEM",
 			"QUER",
 			"DOCUMENTO"
 		],
 		"abrir": {},
-		"nao_abrir": {},
-		"evidencia_cam1": true
+		"nao_abrir": {}
 	},
 	"cracha_azul": {
 		"gente": false,
 		"rosto": "cracha",
+		"cam0": "gua_visita_cracha",
 		"perguntas": [
 			"QUEM",
 			"CRACHA",
@@ -46,6 +47,7 @@
 	"nelson_2": {
 		"gente": true,
 		"rosto": "nelson_medo",
+		"cam0": "gua_visita_nelson",
 		"perguntas": [
 			"QUEM",
 			"JANELA"
@@ -61,6 +63,7 @@
 	"padeiro": {
 		"gente": true,
 		"rosto": "padeiro",
+		"cam0": "gua_visita_padeiro",
 		"perguntas": [
 			"QUEM",
 			"QUER",
@@ -74,6 +77,7 @@
 	"moca": {
 		"gente": false,
 		"rosto": "moca",
+		"cam0": "gua_visita_moca",
 		"perguntas": [
 			"QUEM",
 			"CARRO",
@@ -88,6 +92,7 @@
 	"celia_porta": {
 		"gente": false,
 		"rosto": "celia_porta",
+		"cam0": "gua_visita_celia",
 		"perguntas": [
 			"QUEM",
 			"DAVI",
@@ -103,6 +108,7 @@
 	"onze": {
 		"gente": true,
 		"rosto": "onze",
+		"cam0": "gua_visita_onze",
 		"perguntas": [
 			"QUEM",
 			"CRACHA",

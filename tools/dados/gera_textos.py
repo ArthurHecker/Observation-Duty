@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """tools/dados/textos.txt + laudos.txt → project/localization/translations.csv (o arquivo que o Godot lê). Confere repetição e o que falta."""
 import csv, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import novas
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); D = os.path.join(R, "tools", "dados"); T = {}
 
 
@@ -16,6 +18,9 @@ def le(arq, pre=""):
 
 
 le("textos.txt"); le("laudos.txt", "LAUDO_")
+for b in novas.le():                                                                      # o laudo das aparições novas vem na ficha de cada uma
+    if "LAUDO_" + b["id"] in T: sys.exit("laudo repetido: " + b["id"])
+    T["LAUDO_" + b["id"]] = [b["laudo"], b["report"]]
 for k, (a, b) in T.items():
     if a.count("%") != b.count("%"): sys.exit("quantidade de % diferente: " + k)
 fal = [a["id"] for a in json.load(open(os.path.join(R, "project", "data", "anomalies.json"), encoding="utf-8")) if "LAUDO_" + a["id"] not in T]

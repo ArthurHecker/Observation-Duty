@@ -53,10 +53,6 @@
 		"cada": 0.8,
 		"som": "mic_relogio"
 	},
-	"sala_bandidos": {
-		"tipo": "recorte",
-		"varia": true
-	},
 	"sala_cracha_azul": {
 		"tipo": "recorte",
 		"q": -1
@@ -68,6 +64,25 @@
 	"coz_gavetas": {
 		"tipo": "sequencia",
 		"dura": 7.0
+	},
+	"frente_bandidos": {
+		"tipo": "gente",
+		"sem_arte": true
+	},
+	"sala_bandidos": {
+		"tipo": "funde"
+	},
+	"sala_ladrao_tv": {
+		"tipo": "funde"
+	},
+	"coz_ladrao": {
+		"tipo": "funde"
+	},
+	"cor_ladrao": {
+		"tipo": "funde"
+	},
+	"vo_ladrao": {
+		"tipo": "funde"
 	},
 	"coz_mastigar": {
 		"tipo": "som",
@@ -216,6 +231,14 @@
 	},
 	"guarita_telas": {
 		"tipo": "recorte"
+	},
+	"sala_porta_frente": {
+		"tipo": "sequencia",
+		"dura": 6.5
+	},
+	"cor_porta_vo": {
+		"tipo": "sequencia",
+		"dura": 8.0
 	},
 	"frente_porta": {
 		"tipo": "aberta"
@@ -392,6 +415,11 @@
 		"modo": "dia",
 		"sem_arte": true
 	},
+	"cam_fora": {
+		"tipo": "camera",
+		"modo": "fora",
+		"sem_arte": true
+	},
 	"ela_anda": {
 		"tipo": "ela_anda",
 		"sem_arte": true
@@ -399,6 +427,725 @@
 	"lav_quarto": {
 		"tipo": "ator",
 		"sem_arte": true
+	},
+	"ban_torneira": {
+		"tipo": "sequencia",
+		"dura": 8,
+		"espera": 3
+	},
+	"ban_janela": {
+		"tipo": "sequencia",
+		"dura": 7,
+		"espera": 3
+	},
+	"ban_cortina": {
+		"tipo": "sequencia",
+		"dura": 7,
+		"espera": 3
+	},
+	"ban_corpo": {
+		"tipo": "sequencia",
+		"dura": 1.6,
+		"espera": 4
+	},
+	"ban_cobra": {
+		"tipo": "vaivem_q",
+		"ciclo": 5
+	},
+	"ban_chuveiro": {
+		"tipo": "passos",
+		"cada": 0.12
+	},
+	"ban_baratas": {
+		"tipo": "passos",
+		"cada": 0.3
+	},
+	"ban_ralo": {
+		"tipo": "sequencia",
+		"dura": 8,
+		"espera": 3
+	},
+	"ban_galhos": {
+		"tipo": "sequencia",
+		"dura": 8,
+		"espera": 3
+	},
+	"ban_olho": {
+		"tipo": "sequencia",
+		"dura": 5,
+		"espera": 3
+	},
+	"ban_porta": {
+		"tipo": "sequencia",
+		"dura": 8,
+		"espera": 3
+	},
+	"ban_tampa": {
+		"tipo": "sequencia",
+		"dura": 6,
+		"espera": 3
+	},
+	"ban_embacado": {
+		"tipo": "sequencia",
+		"dura": 9,
+		"espera": 3
+	},
+	"ban_mariposas": {
+		"tipo": "passos",
+		"cada": 0.18
+	},
+	"ban_pilha": {
+		"tipo": "sequencia",
+		"dura": 9,
+		"espera": 3
+	},
+	"ban_jarro": {
+		"tipo": "flutua",
+		"passo": 1.6
+	},
+	"ban_chinelos": {
+		"tipo": "passos"
+	},
+	"ban_roupao": {
+		"tipo": "sequencia",
+		"dura": 6,
+		"espera": 3
+	},
+	"ban_balanca": {
+		"tipo": "vaivem_q",
+		"ciclo": 4
+	},
+	"ban_tapete": {
+		"tipo": "vaivem_q",
+		"ciclo": 5
+	},
+	"ban_vaso": {
+		"tipo": "sequencia",
+		"dura": 6,
+		"espera": 3
+	},
+	"ban_espelho": {
+		"tipo": "passos"
+	},
+	"ban_luz": {
+		"tipo": "luz",
+		"pesos": {
+			"lamp": 0
+		},
+		"sem_arte": true
+	},
+	"ban_pinga": {
+		"tipo": "som",
+		"sem_arte": true,
+		"som": "mic_pinga"
+	},
+	"ban_davi": {
+		"tipo": "sequencia",
+		"dura": 5,
+		"espera": 3
+	},
+	"ban_sal": {
+		"tipo": "sequencia",
+		"dura": 8,
+		"espera": 3
+	},
+	"ban_canta": {
+		"tipo": "som",
+		"sem_arte": true,
+		"som": "mic_canta"
+	},
+	"ban_bandeira": {
+		"tipo": "sequencia",
+		"dura": 6,
+		"espera": 3
+	},
+	"ban_maos": {
+		"tipo": "sequencia",
+		"dura": 7,
+		"espera": 3
+	},
+	"ban_penteia": {
+		"tipo": "passos",
+		"cada": 0.9
+	},
+	"ban_vultos": {
+		"tipo": "passos"
+	},
+	"ban_bruxa": {
+		"tipo": "vaivem_q",
+		"ciclo": 7
+	},
+	"ban_morcegos": {
+		"tipo": "passos",
+		"cada": 0.7
+	},
+	"cor_guarda_chuva": {
+		"tipo": "sequencia",
+		"dura": 5,
+		"espera": 3
+	},
+	"cor_cuco": {
+		"tipo": "passos",
+		"cada": 0.25
+	},
+	"cor_passadeira_puxada": {
+		"tipo": "sequencia",
+		"dura": 7,
+		"espera": 3
+	},
+	"cor_bengala": {
+		"tipo": "passos"
+	},
+	"cor_escada_sotao": {
+		"tipo": "sequencia",
+		"dura": 6,
+		"espera": 3
+	},
+	"cor_retrato_sai": {
+		"tipo": "sequencia",
+		"dura": 6,
+		"espera": 4
+	},
+	"cor_mao_fundo": {
+		"tipo": "sequencia",
+		"dura": 7,
+		"espera": 3
+	},
+	"coz_vassoura": {
+		"tipo": "vaivem_q",
+		"ciclo": 3.0
+	},
+	"coz_panela": {
+		"tipo": "passos",
+		"cada": 0.15
+	},
+	"coz_bolo": {
+		"tipo": "sequencia",
+		"dura": 9,
+		"espera": 3
+	},
+	"coz_moedor": {
+		"tipo": "passos",
+		"cada": 0.28
+	},
+	"coz_tapete_gira": {
+		"tipo": "passos",
+		"cada": 0.22
+	},
+	"coz_massa": {
+		"tipo": "sequencia",
+		"dura": 9,
+		"espera": 3
+	},
+	"coz_forno": {
+		"tipo": "sequencia",
+		"dura": 9,
+		"espera": 3
+	},
+	"coz_mesa_levanta": {
+		"tipo": "sequencia",
+		"dura": 9,
+		"espera": 3
+	},
+	"coz_pia_porta": {
+		"tipo": "sequencia",
+		"dura": 9,
+		"espera": 3
+	},
+	"davi_bola": {
+		"tipo": "passos",
+		"cada": 0.09
+	},
+	"davi_cortina": {
+		"tipo": "vaivem_q",
+		"ciclo": 6
+	},
+	"davi_soldadinhos": {
+		"tipo": "passos"
+	},
+	"davi_corda": {
+		"tipo": "passos",
+		"cada": 0.14
+	},
+	"davi_palhaco": {
+		"tipo": "sequencia",
+		"dura": 9,
+		"espera": 3,
+		"som": "mic_caixinha"
+	},
+	"davi_balao": {
+		"tipo": "vaivem_q",
+		"ciclo": 12
+	},
+	"davi_bichos_sombra": {
+		"tipo": "passos",
+		"cada": 0.36
+	},
+	"davi_marionete": {
+		"tipo": "passos",
+		"cada": 0.28
+	},
+	"davi_roupas_pes": {
+		"tipo": "sequencia",
+		"dura": 8,
+		"espera": 3
+	},
+	"davi_montado": {
+		"tipo": "vaivem",
+		"amp": 7,
+		"periodo": 3.0,
+		"som": "mic_cavalinho"
+	},
+	"frente_regador": {
+		"tipo": "vaivem_q",
+		"ciclo": 8
+	},
+	"frente_vaso": {
+		"tipo": "sequencia",
+		"dura": 6,
+		"espera": 3
+	},
+	"frente_vizinho": {
+		"tipo": "sequencia",
+		"dura": 9,
+		"espera": 4
+	},
+	"frente_lua": {
+		"tipo": "sequencia",
+		"dura": 14,
+		"espera": 5
+	},
+	"frente_peixes": {
+		"tipo": "passos",
+		"cada": 0.16
+	},
+	"frente_varre": {
+		"tipo": "vaivem_q",
+		"ciclo": 2
+	},
+	"frente_rosto_arvore": {
+		"tipo": "sequencia",
+		"dura": 8,
+		"espera": 5
+	},
+	"frente_mula": {
+		"tipo": "passos",
+		"cada": 0.14
+	},
+	"frente_quatro": {
+		"tipo": "passos"
+	},
+	"frente_moca_pneu": {
+		"tipo": "vaivem_q",
+		"ciclo": 1.9
+	},
+	"frente_roda": {
+		"tipo": "passos",
+		"cada": 0.28
+	},
+	"gua_sino": {
+		"tipo": "vaivem",
+		"amp": 26,
+		"periodo": 1.7
+	},
+	"gua_telefone": {
+		"tipo": "vaivem",
+		"amp": 11,
+		"periodo": 2.2
+	},
+	"gua_leite": {
+		"tipo": "sequencia",
+		"dura": 6
+	},
+	"gua_vira": {
+		"tipo": "sequencia",
+		"dura": 8
+	},
+	"gua_macaneta": {
+		"tipo": "sequencia",
+		"dura": 7
+	},
+	"gua_porta_dedos": {
+		"tipo": "sequencia",
+		"dura": 9
+	},
+	"gua_tres": {
+		"tipo": "sequencia",
+		"dura": 8,
+		"espera": 2
+	},
+	"gua_estatua": {
+		"tipo": "passos"
+	},
+	"gua_abraco": {
+		"tipo": "sequencia",
+		"dura": 9
+	},
+	"gua_mesa": {
+		"tipo": "sequencia",
+		"dura": 7,
+		"espera": 3
+	},
+	"gua_sentado": {
+		"tipo": "sequencia",
+		"dura": 8,
+		"espera": 3
+	},
+	"gua_virado": {
+		"tipo": "sequencia",
+		"dura": 9,
+		"espera": 2
+	},
+	"gua_telhado": {
+		"tipo": "sequencia",
+		"dura": 8
+	},
+	"gua_van": {
+		"tipo": "sequencia",
+		"dura": 9
+	},
+	"gua_cabelo": {
+		"tipo": "sequencia",
+		"dura": 9
+	},
+	"gua_crianca": {
+		"tipo": "sequencia",
+		"dura": 8,
+		"espera": 3
+	},
+	"gua_duplo": {
+		"tipo": "sequencia",
+		"dura": 9
+	},
+	"gua_silencio": {
+		"tipo": "sequencia",
+		"dura": 10,
+		"espera": 2
+	},
+	"gua_velha": {
+		"tipo": "sequencia",
+		"dura": 9,
+		"espera": 3
+	},
+	"jar_torneira": {
+		"tipo": "sequencia",
+		"dura": 14,
+		"espera": 3
+	},
+	"jar_casinha_porta": {
+		"tipo": "sequencia",
+		"dura": 7,
+		"espera": 4
+	},
+	"jar_levanta": {
+		"tipo": "sequencia",
+		"dura": 2.4,
+		"espera": 6
+	},
+	"jar_esp_perto": {
+		"tipo": "passos"
+	},
+	"jar_esp_cabeca": {
+		"tipo": "passos",
+		"cada": 0.28
+	},
+	"jar_mata": {
+		"tipo": "passos"
+	},
+	"jar_maos_canteiro": {
+		"tipo": "passos",
+		"cada": 0.35
+	},
+	"ela_jardim": {
+		"tipo": "recorte",
+		"varia": true
+	},
+	"jar_corrente": {
+		"tipo": "passos",
+		"cada": 0.16
+	},
+	"jar_terra_sobe": {
+		"tipo": "sequencia",
+		"dura": 10,
+		"espera": 3
+	},
+	"jar_rede": {
+		"tipo": "vaivem",
+		"amp": 6,
+		"periodo": 2.8
+	},
+	"jar_cobra": {
+		"tipo": "passos",
+		"cada": 0.24
+	},
+	"jar_lanternas": {
+		"tipo": "vaivem_q",
+		"ciclo": 7
+	},
+	"jar_tanque_moca": {
+		"tipo": "sequencia",
+		"dura": 8,
+		"espera": 4
+	},
+	"jar_cava": {
+		"tipo": "vaivem_q",
+		"ciclo": 5
+	},
+	"jar_cadeira_fogo": {
+		"tipo": "passos",
+		"cada": 0.13
+	},
+	"jar_mala": {
+		"tipo": "passos"
+	},
+	"jar_guarda_chuva": {
+		"tipo": "passos",
+		"cada": 0.1
+	},
+	"jar_luz": {
+		"tipo": "luz",
+		"onda": {
+			"lamp": [
+				0.12,
+				1.0,
+				1.4
+			]
+		},
+		"sem_arte": true
+	},
+	"jar_som_corrente": {
+		"tipo": "som",
+		"sem_arte": true,
+		"som": "mic_corrente"
+	},
+	"por_cesto": {
+		"tipo": "passos",
+		"cada": 0.3
+	},
+	"por_potes_acesos": {
+		"tipo": "sequencia",
+		"dura": 8,
+		"espera": 3
+	},
+	"por_corda": {
+		"tipo": "sequencia",
+		"dura": 8,
+		"espera": 3
+	},
+	"por_sapo": {
+		"tipo": "vaivem_q",
+		"ciclo": 5
+	},
+	"por_pesca": {
+		"tipo": "passos",
+		"cada": 0.4
+	},
+	"por_empurra": {
+		"tipo": "vaivem_q",
+		"ciclo": 4
+	},
+	"sala_novelos": {
+		"tipo": "sequencia",
+		"dura": 7,
+		"espera": 3
+	},
+	"sala_relogio_porta": {
+		"tipo": "sequencia",
+		"dura": 6,
+		"espera": 3
+	},
+	"sala_cortina_fecha": {
+		"tipo": "sequencia",
+		"dura": 7,
+		"espera": 3
+	},
+	"sala_cartas": {
+		"tipo": "sequencia",
+		"dura": 12,
+		"espera": 2
+	},
+	"sala_tv_pilha": {
+		"tipo": "passos",
+		"cada": 0.12
+	},
+	"sala_sofa_senta": {
+		"tipo": "sequencia",
+		"dura": 6,
+		"espera": 3
+	},
+	"sala_piano": {
+		"tipo": "passos",
+		"cada": 0.55
+	},
+	"sala_copo": {
+		"tipo": "sequencia",
+		"dura": 9,
+		"espera": 2
+	},
+	"sala_jornal": {
+		"tipo": "sequencia",
+		"dura": 7,
+		"espera": 3
+	},
+	"sala_coruja": {
+		"tipo": "sequencia",
+		"dura": 6,
+		"espera": 3
+	},
+	"sala_retratos_gritam": {
+		"tipo": "sequencia",
+		"dura": 7,
+		"espera": 3
+	},
+	"sala_relogio_rosto": {
+		"tipo": "sequencia",
+		"dura": 6,
+		"espera": 4
+	},
+	"sala_danca": {
+		"tipo": "vaivem_q",
+		"ciclo": 9
+	},
+	"sala_boi": {
+		"tipo": "vaivem_q",
+		"ciclo": 5
+	},
+	"sala_atras_sofa": {
+		"tipo": "sequencia",
+		"dura": 9,
+		"espera": 3
+	},
+	"sot_alcapao": {
+		"tipo": "sequencia",
+		"dura": 9,
+		"espera": 3
+	},
+	"sot_janela": {
+		"tipo": "sequencia",
+		"dura": 8,
+		"espera": 3
+	},
+	"sot_manequim": {
+		"tipo": "sequencia",
+		"dura": 8,
+		"espera": 3
+	},
+	"sot_gaiola": {
+		"tipo": "vaivem",
+		"amp": 9,
+		"periodo": 2.6
+	},
+	"sot_bonecas": {
+		"tipo": "sequencia",
+		"dura": 9,
+		"espera": 3
+	},
+	"sot_projetor": {
+		"tipo": "passos",
+		"cada": 2.4
+	},
+	"sot_ninar": {
+		"tipo": "som",
+		"sem_arte": true,
+		"som": "mic_canta"
+	},
+	"sot_luz": {
+		"tipo": "luz",
+		"pesos": {
+			"lamp": 0
+		},
+		"sem_arte": true
+	},
+	"sot_bau": {
+		"tipo": "sequencia",
+		"dura": 10,
+		"espera": 3
+	},
+	"sot_lencol": {
+		"tipo": "sequencia",
+		"dura": 2.6,
+		"espera": 4
+	},
+	"ela_sotao": {
+		"tipo": "passos"
+	},
+	"sot_gramofone": {
+		"tipo": "passos",
+		"cada": 0.14
+	},
+	"sot_berco_mao": {
+		"tipo": "vaivem_q",
+		"ciclo": 3.4
+	},
+	"sot_valsa": {
+		"tipo": "passos",
+		"cada": 0.28
+	},
+	"sot_maquina": {
+		"tipo": "passos",
+		"cada": 0.32
+	},
+	"sot_poltrona": {
+		"tipo": "sequencia",
+		"dura": 9,
+		"espera": 3
+	},
+	"sot_assoalho": {
+		"tipo": "sequencia",
+		"dura": 9,
+		"espera": 3
+	},
+	"sot_espelho": {
+		"tipo": "sequencia",
+		"dura": 5,
+		"espera": 3
+	},
+	"sot_sombra_lua": {
+		"tipo": "vaivem_q",
+		"ciclo": 9
+	},
+	"sot_bolas_ar": {
+		"tipo": "flutua",
+		"passo": 1.6
+	},
+	"sot_morcegos": {
+		"tipo": "passos",
+		"cada": 0.4
+	},
+	"vo_biblia": {
+		"tipo": "passos",
+		"cada": 0.2
+	},
+	"vo_trico": {
+		"tipo": "passos",
+		"cada": 0.3
+	},
+	"vo_dentadura": {
+		"tipo": "vaivem_q",
+		"ciclo": 2.4
+	},
+	"vo_pano_respira": {
+		"tipo": "vaivem_q",
+		"ciclo": 4
+	},
+	"vo_duas_cadeiras": {
+		"tipo": "vaivem",
+		"amp": 8,
+		"periodo": 2.9
+	},
+	"vo_papel_olhos": {
+		"tipo": "vaivem_q",
+		"ciclo": 8
+	},
+	"vo_mosquiteiro": {
+		"tipo": "sequencia",
+		"dura": 8,
+		"espera": 3
+	},
+	"vo_tapete_sobe": {
+		"tipo": "sequencia",
+		"dura": 8,
+		"espera": 3
 	},
 	"vo_fant_olavo": {
 		"tipo": "fantasma",

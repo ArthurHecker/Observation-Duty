@@ -7,9 +7,7 @@ import comodo_davi as C
 def _cadeirinha(N, m, q=0):
     """Uma cadeira de balanço como a da avó, do tamanho de uma criança. O coelho, sentado nela, vigia um tapetinho redondo."""
     from comodo_vo import cadeira_balanco
-    m.esconder(N["coelho"]); x, y, rz = 2.72, 2.42, -46; b = cadeira_balanco(x, y, rz, False)["base"]; b.scale = (0.62,) * 3; m.novo(b); c = coelho(0, -0.045, 0.348, 0, None, 1.16); c.parent = b; c.scale = (1.16 / 0.62,) * 3; c.location = (0, -0.03, 0.345 / 0.62)
-    for o in c.children:                                                               # aqui ele está reto, de cabeça erguida e orelhas em pé
-        if o.name.startswith("cabeca"): o.rotation_euler = (rad(-4), rad(3), 0)
+    m.esconder(N["coelho"]); x, y, rz = 2.72, 2.42, -46; b = cadeira_balanco(x, y, rz, False)["base"]; b.scale = (0.62,) * 3; m.novo(b); c = coelho(0, -0.045, 0.348, 0, None, 1.16, "reto"); c.parent = b; c.scale = (1.16 / 0.62,) * 3; c.location = (0, -0.03, 0.345 / 0.62)
     tx, ty = 2.26, 1.99; t = tapete_trancado(tx, ty, 0.30, 0.30, 0, [(0.66, 0.62, 0.52), (0.40, 0.35, 0.27), (0.62, 0.58, 0.48), (0.30, 0.25, 0.19)], 6); m.novo(t); clareia(m, b, CAM, 0.05, 1.0, alvo=(x, y, 0.4)); clareia(m, c, CAM, 0.05, 1.0, alvo=(x, y, 0.5))
 
 

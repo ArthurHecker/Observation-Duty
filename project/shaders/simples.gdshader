@@ -14,6 +14,7 @@ uniform vec4 onde = vec4(0.0, 0.0, 1.0, 1.0);              // e o pedaço da tel
 uniform vec4 tom = vec4(0.0987, 0.7568, 0.82, 0.0);        // piso, contraste, brilho, térmica (0 ou 1)
 uniform vec4 jeito = vec4(1.0, 0.0, 0.0, 0.0);             // quanto aparece, só onde mudou (0 ou 1), chiado, canto redondo (0 ou 1)
 uniform vec4 cor = vec4(1.0);
+uniform float fura = 0.0;                                  // 1 = quem estava aqui saiu do lugar: o recorte fica sem ela
 uniform float t = 0.0;
 varying vec4 tinta;                                        // a cor do nó (modulate)
 
@@ -31,15 +32,15 @@ void fragment() {
 	float s = tom.x + tom.y * clamp(2.259 * sqrt(r) - 0.902 * r - 0.533 * r * r, 0.0, 1.0);
 	s = mix(s, 0.16 + 0.42 * s, tom.w);
 	vec2 q = mix(onde.xy, onde.zw, UV);
-	float n = fract(sin(dot(floor(q * vec2(200.0, 112.0)) + floor(t * 12.0) * vec2(1.7, 3.1), vec2(12.9898, 78.233))) * 43758.5453);
-	s = mix(s + (n - 0.5) * 0.05, 0.10 + 0.40 * n, jeito.z);
-	s *= 0.97 + 0.03 * step(0.5, fract(q.y * 120.0));
+	float n = fract(sin(dot(floor(q * vec2(960.0, 540.0)) + mod(floor(t * 12.0), 89.0) * vec2(1.7, 3.1), vec2(12.9898, 78.233))) * 43758.5453);
+	s = mix(s + (n - 0.5) * 0.054, 0.10 + 0.40 * n, jeito.z);
+	s *= 1.0 - 0.018 * step(0.5, fract(q.y * 360.0));
 	vec2 c = q * 2.0 - 1.0;
 	c *= c;
-	s *= 1.0 - 0.13 * (c.x + c.y);
+	s *= 1.0 - 0.18 * smoothstep(0.45, 1.9, c.x + c.y);
 	c *= c;
 	c *= c;
 	float m = jeito.x * mix(1.0, muda, jeito.y) * (1.0 - jeito.w * smoothstep(0.86, 1.0, c.x + c.y));
-	m *= tinta.a;
+	m *= tinta.a * (1.0 - fura * texture(img, p).g);
 	COLOR = vec4(cor.rgb * tinta.rgb * s * tom.z * m, m * cor.a);
 }

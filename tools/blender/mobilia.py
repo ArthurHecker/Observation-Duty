@@ -108,6 +108,32 @@ def prato(x, y, z, r=0.11, pai=None, inclina=0, rz=0, mat=None):
     return p
 
 
+LOUCA = {"raso": ((0.075, 0), (0.080, 0.003), (0.092, 0.006), (0.120, 0.016), (0.137, 0.021), (0.138, 0.0232), (0.135, 0.0238), (0.117, 0.0192), (0.088, 0.0090), (0.002, 0.0080)),
+      "fundo": ((0.055, 0), (0.060, 0.004), (0.082, 0.020), (0.093, 0.034), (0.116, 0.041), (0.117, 0.0432), (0.114, 0.0438), (0.090, 0.0372), (0.077, 0.0225), (0.050, 0.0085), (0.002, 0.0075)),
+      "tigela": ((0.036, 0), (0.038, 0.006), (0.058, 0.022), (0.072, 0.048), (0.076, 0.064), (0.0745, 0.0655), (0.0725, 0.0640), (0.068, 0.047), (0.053, 0.024), (0.030, 0.0115), (0.001, 0.0105)),
+      "pires": ((0.040, 0), (0.043, 0.0025), (0.058, 0.0090), (0.074, 0.0150), (0.0745, 0.0168), (0.0725, 0.0172), (0.056, 0.0118), (0.040, 0.0060), (0.001, 0.0052))}
+
+
+def face_louca(tipo, cima):
+    """Altura da louça em função do raio: por cima (onde a de cima encosta) ou por baixo."""
+    p = LOUCA[tipo]; k = max(range(len(p)), key=lambda i: p[i][0]); q = sorted(p[k:] if cima else p[:k + 1]); return [a for a, _ in q], [b for _, b in q]
+
+
+def louca_filete(tipo, pai=None, lados=44):
+    """Peça de louça branca com o filete azul perto da borda, assentada em z = 0: (corpo, filete)."""
+    lo = liso("louca_p", (0.66, 0.65, 0.61), 0.30, brilho=0.5); fil = liso("filete_p", (0.030, 0.055, 0.105), 0.32, brilho=0.5); a = torno(list(LOUCA[tipo]), 0, 0, 0, lo, lados, pai, "prato_" + tipo); ru, hu = face_louca(tipo, True); e = ru[-1]
+    h = lambda r: float(sum(hu[i] + (hu[i + 1] - hu[i]) * (r - ru[i]) / (ru[i + 1] - ru[i]) for i in range(len(ru) - 1) if ru[i] <= r < ru[i + 1])); c = 2 * math.pi / lados
+    return a, malha("filete_" + tipo, [(e * f * math.cos(c * k), e * f * math.sin(c * k), h(e * f) + 0.0005) for f in (0.90, 0.93, 0.965) for k in range(lados)], [(i * lados + k, i * lados + (k + 1) % lados, (i + 1) * lados + (k + 1) % lados, (i + 1) * lados + k) for i in (0, 1) for k in range(lados)], fil, True, pai)
+
+
+def comida(x, y, z, pai=None):
+    """Arroz, feijão e um pedaço de carne servidos num prato cuja base está em (x, y, z)."""
+    rnd = random.Random(4); g = vazio(x, y, z, 0, "comida", pai); ar, fe, ca = pano("arroz", (0.62, 0.60, 0.53), 0.9, 90, 0.05), pano("feijao", (0.060, 0.030, 0.020), 0.9, 70, 0.0), pano("carne_p", (0.20, 0.115, 0.070), 0.9, 40, 0.3)
+    bola(0.052, -0.025, 0.022, 0.022, ar, sx=1.15, sy=0.95, sz=0.62, pai=g, seg=26); bola(0.050, 0.027, 0.022, 0.018, fe, sx=1.0, sy=1.05, sz=0.45, pai=g, seg=26); bola(0.045, 0, -0.045, 0.020, ca, sx=1.35, sy=0.75, sz=0.40, pai=g, seg=24)
+    for k in range(60): a = rnd.uniform(0, 6.28); t = rnd.random() ** 0.5; bola(0.0042, -0.025 + 0.055 * t * math.cos(a), 0.022 + 0.046 * t * math.sin(a), 0.022 + 0.031 * math.sqrt(max(0, 1 - t * t)), ar, sx=1.9, pai=g, seg=6)
+    return g
+
+
 def escorredor(x, y, z, rz=0):
     """Escorredor de arame com cinco pratos em pé e dois copos."""
     g = vazio(x, y, z, rz, "escorredor"); a = aluminio(); w, d = 0.36, 0.25
@@ -434,8 +460,27 @@ def sangue_mat(): return liso("sangue_f", (0.020, 0.003, 0.002), 0.26, brilho=0.
 
 
 def marca(m, img, x, y, z, larg, alt, rx=0, rz=0, rugos=0.35):
-    """Mancha, escrito ou marca de build/tex colada numa superfície. rx = 90: na parede, virada para −Y girada por rz; rx = 0: no chão."""
-    o = papel_plano(img, x, y, z, larg, alt, rx, rz, None, True, rugos); o.name = "mancha_nova"; m.novo(o); return o
+    """Mancha, escrito ou marca de build/tex colada numa superfície. rx = 90: na parede, virada para −Y girada por rz; rx = 0: no chão. Não faz sombra: a folha fica a milímetros da parede, e com luz rasante a sombra denunciava o vão (parecia descolada)."""
+    o = papel_plano(img, x, y, z, larg, alt, rx, rz, None, True, rugos); o.name = "mancha_nova"; o.visible_shadow = False; m.novo(o); return o
+
+
+def mancha_deitada(m, sobre, img, x0, x1, y0, y1, chao=0.0045, rugos=0.9, ganho=1.0, vira=False, nome="mancha_nova", folga=0.0025, brilho=None):
+    """Imagem de build/tex deitada, acompanhando o degrau e a onda do que está embaixo (sobre = tapete ou toalha; uma folha reta some debaixo da onda e fica no ar na beira). u cresce com x, v com y; vira = meia-volta. Onde não há pano, fica na altura chao. brilho = quanto reflete (sangue num corredor claro reflete a parede e fica cinza: use pouco)."""
+    from mathutils.bvhtree import BVHTree
+    bpy.context.view_layer.update(); dep = bpy.context.evaluated_depsgraph_get(); V, F = [], []
+    for o in filhos(sobre):
+        if o.type == "MESH" and not o.hide_render: e = o.evaluated_get(dep); k = len(V); V += [e.matrix_world @ q.co for q in e.data.vertices]; F += [[k + i for i in p.vertices] for p in e.data.polygons]
+    bv = BVHTree.FromPolygons(V, F)
+
+    def f(u, v):
+        u, v = (1 - u, 1 - v) if vira else (u, v); p = Vector((x0 + (x1 - x0) * u, y0 + (y1 - y0) * v, 1.6))
+        for d in ((0, 0), (-0.013, 0), (0.013, 0), (0, -0.013), (0, 0.013)):                # um passo para fora da beira ainda fica por cima: senão a quina do pano fura a imagem
+            h = bv.ray_cast(p + Vector((*d, 0)), Vector((0, 0, -1)))[0]
+            if h: return (p.x, p.y, max(chao, h.z + folga))
+        return (p.x, p.y, chao)
+    mt = foto_mat("tx_" + img, os.path.join(TEX, img), None, "UV", "FLAT", ganho, rugos, alfa="canal")
+    if brilho is not None: next(q for q in mt.node_tree.nodes if q.type == "BSDF_PRINCIPLED").inputs["Specular IOR Level"].default_value = brilho
+    n = lambda t: max(48, round(t / 0.012)); o = grade(nome, n(x1 - x0), n(y1 - y0), f, mt); o.visible_shadow = False; m.novo(o); return o
 
 
 def veste_cor(f, peca_, mat, so=None):
@@ -596,14 +641,14 @@ def cortina_com_gente(x0, x1, y, z0, z1, cx, mat, alt=1.72, fundo=0.22):
     return grade("cortina_gente", 150, 110, f, mat, None, 0.006)
 
 
-def pegadas(m, pontos, z=0.004, larg=0.115, cor="pegada.png"):
-    """Rastro de pés descalços: pontos = o caminho, em linhas retas; um pé a cada 34 cm, esquerdo e direito alternados."""
-    r = 0.0; pe = 1; acc = 0.0
+def pegadas(m, pontos, z=0.004, larg=0.115, cor="pegada.png", rugos=0.3):
+    """Rastro de pés descalços: pontos = o caminho, em linhas retas; um pé a cada 34 cm, esquerdo e direito alternados. cor = uma imagem, ou várias, da mais carregada à mais gasta: vão se trocando ao longo do caminho."""
+    cores = (cor,) if isinstance(cor, str) else cor; total = sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pontos, pontos[1:])); feito = 0.0; pe = 1; acc = 0.0
     for (ax, ay), (bx, by) in zip(pontos, pontos[1:]):
         L_ = math.hypot(bx - ax, by - ay); dx, dy = (bx - ax) / L_, (by - ay) / L_; t = -acc if acc < 0 else (0.34 - acc) % 0.34
         while t < L_:
-            x, y = ax + dx * t - dy * 0.085 * pe, ay + dy * t + dx * 0.085 * pe; o = marca(m, cor, x, y, z + 0.0004 * (pe > 0), larg, larg * 2.13, 0, math.degrees(math.atan2(dy, dx)) - 90 - 7 * pe, 0.3); o.scale.x = pe; pe = -pe; t += 0.34
-        acc = (L_ - t + 0.34) % 0.34
+            x, y = ax + dx * t - dy * 0.085 * pe, ay + dy * t + dx * 0.085 * pe; o = marca(m, cores[min(len(cores) - 1, int((feito + t) / total * len(cores)))], x, y, z + 0.0004 * (pe > 0), larg, larg * 2.13, 0, math.degrees(math.atan2(dy, dx)) - 90 - 7 * pe, rugos); o.scale.x = pe; pe = -pe; t += 0.34
+        acc = (L_ - t + 0.34) % 0.34; feito += L_
 
 
 def mala(x, y, rz, alt=0.42, pai=None, tom=0.8): return modelo("vintage_suitcase", x, y, 0, rz, alt=alt, pai=pai, tom=tom)

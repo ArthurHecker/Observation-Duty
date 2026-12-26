@@ -28,13 +28,15 @@ def godot_aberto():
 
 
 def fecha(c, tudo):
-    cam = json.load(open(os.path.join(R, "project", "data", "rooms.json"), encoding="utf-8"))["comodos"][c]["cam"]
+    cam = json.load(open(os.path.join(R, "project", "data", "rooms.json"), encoding="utf-8"))["comodos"].get(c, {}).get("cam")
+    if cam is None:                                                                         # cena que não é câmera do jogo (a casa 13 do final): só empacota e importa
+        ok = roda("empacota " + c, sys.executable, "tools/empacota.py", c).returncode == 0; roda("importa", GODOT, "--headless", "--path", "project", "--import"); print("FECHADO", c, "sem páginas", flush=True); return ok
     if tudo:
-        roda("confere " + c, sys.executable, "tools/confere_resto.py", c)
+        roda("confere " + c, sys.executable, "tools/confere_resto.py", c); roda("recortes " + c, "blender", "-b", "--factory-startup", "-P", "tools/blender/recorte.py", "--", c)      # a silhueta de quem percebe o olhar
         vg = os.path.join(PLACAS, c + ".vg"); antes = os.path.join(R, "build", "placas_antigas", "vg"); os.makedirs(antes, exist_ok=True)
         if os.path.isfile(vg) and not os.path.isfile(os.path.join(antes, c + ".vg")): shutil.copy2(vg, antes)
         if roda("empacota " + c, sys.executable, "tools/empacota.py", c).returncode: return False
-        roda("mistura " + c, sys.executable, "tools/cruza.py", "grava", c); roda("dados", sys.executable, "tools/dados/gera_dados.py")      # o que não cabe na mesma imagem não sai junto
+        roda("mistura " + c, sys.executable, "tools/cruza.py", "grava", c); roda("dados", sys.executable, "tools/dados/gera_dados.py"); roda("regiões " + c, sys.executable, "tools/regioes.py", c)      # o que não cabe na mesma imagem não sai junto; e onde cada aparição está, para o alfinete
         roda("telinhas", sys.executable, "tools/arte/telinhas.py"); roda("importa", GODOT, "--headless", "--path", "project", "--import")
     pasta = os.path.join(R, "Aparicoes", f"{int(cam)}_{c}")
     with tempfile.TemporaryDirectory() as t:

@@ -27,6 +27,7 @@ func _ready() -> void:
 			var res := 0
 			var err := 0
 			var mortes := []
+			var olhou := 0                                         # destas, quantas foi por encarar alguém tempo demais
 			var letras := {}
 			for i in q:
 				var x := Robo.joga(D, int(n), r, int(a.ini) + i, {"robo": JSON.parse_string(a.get("robo", "{}"))})
@@ -38,6 +39,7 @@ func _ready() -> void:
 				letras[x.nota.letra] = letras.get(x.nota.letra, 0) + (1 if x.venceu else 0)
 				if not x.venceu:
 					mortes.append(x.sim.hora())
+					olhou += int(x.causa == "encarou")
 			mortes.sort()
-			print("BAL ", JSON.stringify({"n": int(n), "r": r, "q": q, "vence": v, "perto": perto, "anom": snappedf(float(tot) / q, 0.1), "resolve": snappedf(100.0 * res / maxf(1, tot), 0.1), "erros": snappedf(float(err) / q, 0.01), "morre": snappedf(mortes[mortes.size() / 2], 0.01) if mortes.size() else 0, "letras": letras}))
+			print("BAL ", JSON.stringify({"n": int(n), "r": r, "q": q, "vence": v, "perto": perto, "anom": snappedf(float(tot) / q, 0.1), "resolve": snappedf(100.0 * res / maxf(1, tot), 0.1), "erros": snappedf(float(err) / q, 0.01), "morre": snappedf(mortes[mortes.size() / 2], 0.01) if mortes.size() else 0, "olhou": olhou, "letras": letras}))
 	get_tree().quit()

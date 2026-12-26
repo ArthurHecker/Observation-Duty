@@ -71,15 +71,20 @@ def pano_foto(nome, alvo=None, media=1.0, cor=0.4, suja=0.35, rugos=0.88, relevo
 
 
 def _partes(P, p):
-    """As peças soltas da roupa (jaqueta, camisa, calça…): para cada face, o número da sua; e, por número, a altura média e a área."""
+    """As peças soltas da roupa (jaqueta, camisa, calça…): para cada face, o número da sua; e, por número, a altura média e a área.
+    Camisa e calça numa malha só: quem separa são as costuras da foto (sem isso as duas saíam da mesma cor, e de longe a pessoa parecia sem roupa)."""
     if "partes" in P: return P["partes"]
-    n = len(p); pai = np.arange(n)
-    def raiz(i):
-        while pai[i] != i: pai[i] = pai[pai[i]]; i = pai[i]
-        return i
-    for f in P["f"]:
-        for k in f[1:]: a, b_ = raiz(f[0]), raiz(k); pai[b_] = a
-    r = np.array([raiz(f[0]) for f in P["f"]]); q = sorted(set(r), key=lambda k: -(r == k).sum()); num = {k: i for i, k in enumerate(q)}; r = np.array([num[k] for k in r]); z = np.array([p[f, 2].mean() for f in P["f"]]); P["partes"] = (r, {i: (float(z[r == i].mean()), int((r == i).sum())) for i in range(len(q))}); return P["partes"]
+    def soltas(F, n):
+        pai = np.arange(n)
+        def raiz(i):
+            while pai[i] != i: pai[i] = pai[pai[i]]; i = pai[i]
+            return i
+        for f in F:
+            for k in f[1:]: a, b_ = raiz(f[0]), raiz(k); pai[b_] = a
+        r = np.array([raiz(f[0]) for f in F]); q = sorted(set(r), key=lambda k: -(r == k).sum()); num = {k: i for i, k in enumerate(q)}; return np.array([num[k] for k in r])
+    r = soltas(P["f"], len(p))
+    if (r == 0).mean() > 0.9: r = soltas(P["fu"], len(P["uv"]))
+    z = np.array([p[f, 2].mean() for f in P["f"]]); P["partes"] = (r, {i: (float(z[r == i].mean()), int((r == i).sum())) for i in range(r.max() + 1)}); return P["partes"]
 
 
 def _alisa(P, viz, n, k=0.6):

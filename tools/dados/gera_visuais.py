@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Escreve project/data/visuais.json: como cada anomalia aparece (o que não está aqui é troca simples de imagem)."""
-import json, os
+import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import novas
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 FIXA = {"tipo": "recorte", "q": -1}                                                    # parada, no último quadro (o de frente para a câmera)
 UMA = {"tipo": "recorte", "varia": True}                                               # parada, numa das poses, sorteada quando nasce
@@ -13,9 +15,11 @@ V = {
  "vo_alcapao_aberto": {"tipo": "sequencia", "dura": 6.0},
  # Sala
  "sala_luz_respira": {"tipo": "luz", "onda": {"lamp": [0.10, 1.05, 4.2]}, "sem_arte": True},
- "sala_relogio": {"tipo": "passos", "cada": 0.8, "som": "mic_relogio"}, "sala_bandidos": UMA, "sala_cracha_azul": FIXA, "sala_velorio": FIXA,
+ "sala_relogio": {"tipo": "passos", "cada": 0.8, "som": "mic_relogio"}, "sala_cracha_azul": FIXA, "sala_velorio": FIXA,
  # Cozinha
  "coz_gavetas": {"tipo": "sequencia", "dura": 7.0},
+ # Roubo: na imagem só fica o que eles reviraram, e vai aparecendo quando um deles chega ali. Os homens andam de verdade (core/ladroes.gd)
+ "frente_bandidos": {"tipo": "gente", "sem_arte": True}, **{i: {"tipo": "funde"} for i in ("sala_bandidos", "sala_ladrao_tv", "coz_ladrao", "cor_ladrao", "vo_ladrao")},
  "coz_mastigar": {"tipo": "som", "sem_arte": True, "som": "mic_mastiga"}, "coz_agachado": FIXA,
  # Corredor
  "cor_vulto": {"tipo": "passos"},
@@ -40,6 +44,8 @@ V = {
  **{"fim_" + k: {"tipo": "funde"} for k in ("vidro", "porta", "entra", "atras", "maos", "vira")},      # a derrota, vista pela CAM 0 (tela_gameover.gd)
  **{"gua_ela_%d" % k: {"tipo": "funde"} for k in (3, 4, 5, 6)},                                        # ela na rua, pelas costas, chegando na sua janela (cena_cam.gd)
  "guarita_outro": FIXA, "guarita_vazia": {"tipo": "recorte"}, "guarita_inclina": {"tipo": "recorte"}, "guarita_porta": {"tipo": "recorte"}, "guarita_telas": {"tipo": "recorte"},
+ # Portas que se abrem devagar na sua frente
+ "sala_porta_frente": {"tipo": "sequencia", "dura": 6.5}, "cor_porta_vo": {"tipo": "sequencia", "dura": 8.0},
  # Portas por onde a equipe passa
  "frente_porta": {"tipo": "aberta"},
  # A mesma porta, vista do outro cômodo (rooms.json, "portas"): a do Quarto da Vó aberta; a do Davi, que fica entreaberta, fechada
@@ -61,6 +67,7 @@ V = {
  # Interferência
  "int_repete": {"tipo": "camera", "modo": "repete", "sem_arte": True}, "int_gira": {"tipo": "camera", "modo": "gira", "sem_arte": True},
  "int_rosto_lente": {"tipo": "camera", "modo": "rosto", "sem_arte": True}, "int_dia": {"tipo": "camera", "modo": "dia", "sem_arte": True},
+ "cam_fora": {"tipo": "camera", "modo": "fora", "sem_arte": True},                      # sem vídeo, até alguém reportar
  "ela_anda": {"tipo": "ela_anda", "sem_arte": True}, "lav_quarto": {"tipo": "ator", "sem_arte": True},
 }
 # ── câmera fantasma ──
@@ -74,6 +81,8 @@ QUEM = {"vo_cadeira_balanca": F("vo_balanca", "balanca", livre=True, noites={"2"
         "sala_roca": F("sala_roca"), "cor_cadeira_rodas": F("cor_rodas", "passos", livre=True), "sala_tv": F("sala_poltrona", quadros=[2, 1], livre=True), "sala_tv_rosto": F("sala_poltrona", quadros=[2, 1], livre=True), "coz_fogao": F("coz_rosa"), "coz_bule": F("coz_rosa"),
         "sala_natal": F("sala_celia79", livre=True), "coz_sal_cadeira": F("coz_voce", livre=True), "vo_pratos": F("vo_braco", livre=True), "frente_porta_fundos": F("frente_ademar", livre=True),      # quatro cenas da história com alguém que só a câmera fantasma mostra
         "vo_1979": F("vo_dois", livre=True)}                                                 # a noite da foto: na imagem comum só ela; na câmera fantasma, os dois que ninguém convidou, como em assets/foto/dois.webp
+for b in novas.le():                                                                      # as fichas novas dizem elas mesmas como se mexem
+    if "visual" in b: V[b["id"]] = b["visual"]
 for k, f in SO.items(): V[k] = {"tipo": "fantasma", "sem_arte": True, "fantasma": f}
 for k, f in QUEM.items(): V.setdefault(k, {"tipo": "recorte"})["fantasma"] = f
 json.dump(V, open(os.path.join(R, "project", "data", "visuais.json"), "w", encoding="utf-8"), ensure_ascii=False, indent="\t"); print(len(V), "visuais")

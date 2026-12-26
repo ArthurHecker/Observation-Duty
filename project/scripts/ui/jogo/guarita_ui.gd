@@ -434,7 +434,7 @@ func toca(k: String) -> void:
 		"manual":
 			_fecha_painel()
 			Sfx.toca("papel", 0.8)
-			var m := ManualUI.novo(sim.noite, sim.db, sim.tipos)
+			var m := ManualUI.novo(sim.noite, sim.db)
 			m.fechou.connect(_fecha_painel)
 			painel = m
 			add_child(m)

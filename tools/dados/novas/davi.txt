@@ -1,0 +1,225 @@
+# CAM 5 · Quarto do Davi: as aparições da rodada 7
+
+[davi_bola]
+titulo: A bola quica sozinha, sempre no mesmo lugar
+tipo: movimento
+grav: M
+forca: 1
+noites: 2 3
+lugar: bola
+visual: {"tipo": "passos", "cada": 0.09}
+laudo: Bola guardada no armário. Continuou quicando lá dentro até amanhecer.
+report: Ball put away in the wardrobe. It kept bouncing in there until dawn.
+
+[davi_carrinhos]
+titulo: Falta um dos quatro carrinhos da prateleira
+tipo: sumico
+grav: S
+forca: 1
+noites: 2 3
+lugar: prateleira
+laudo: Carrinho achado embaixo da cama. As rodas ainda giravam.
+report: Toy car found under the bed. Its wheels were still spinning.
+
+[davi_duas_camas]
+titulo: Há duas camas iguais, com o mesmo coelho em cima
+tipo: aparicao
+grav: O
+forca: 1
+noites: 2 3
+lugar: cama cubos trem lousa banquinho meio
+laudo: Segunda cama retirada. As duas estavam mornas.
+report: Second bed taken out. Both of them were warm.
+
+[davi_cortina]
+titulo: As cortinas sopram para dentro, com a janela fechada
+tipo: movimento
+grav: M
+forca: 1
+noites: 2 3
+lugar: cortina janela
+visual: {"tipo": "vaivem_q", "ciclo": 6}
+laudo: Janela conferida: trancada. O vento vinha da parede.
+report: Window checked: locked. The wind was coming from the wall.
+
+[davi_soldadinhos]
+titulo: Uma fila de soldadinhos sai da cama e cresce até a porta
+tipo: aparicao
+grav: M
+forca: 1
+noites: 2 3
+lugar: chao_porta porta
+passos: 3
+visual: {"tipo": "passos"}
+laudo: Treze soldadinhos recolhidos. A caixa diz doze.
+report: Thirteen toy soldiers collected. The box says twelve.
+
+[davi_fuga]
+titulo: Lençóis amarrados um no outro, da cama até o lado de fora da janela
+tipo: aparicao
+grav: M
+forca: 1
+noites: 2 3
+lugar: janela cortina cama
+laudo: Lençóis desamarrados e dobrados. Os nós foram dados pelo lado de fora.
+report: Sheets untied and folded. The knots had been tied from the outside.
+historia: 1998 | Na noite depois do velório da avó, o Davi amarrou os lençóis e tentou sair de casa pela janela.
+
+[davi_sem_brinquedos]
+titulo: Todos os brinquedos do chão sumiram
+tipo: sumico
+grav: M
+forca: 1
+noites: 2 3
+lugar: trem cubos cavalinho bola
+laudo: Brinquedos devolvidos. Estavam em roda no quarto da avó, em volta da cama dela.
+report: Toys returned. They were in a circle in the grandmother's room, around her bed.
+
+[davi_regua]
+titulo: A régua de altura subiu até o teto, com uma marca nova lá no alto: "vó"
+tipo: marca
+grav: M
+forca: 2
+noites: 2 3
+lugar: regua
+laudo: Marca apagada. A letra é do menino, a mais de dois metros do chão.
+report: Mark erased. It is the boy's handwriting, more than two metres off the floor.
+historia: 1998 | Nas noites depois do velório, o Davi mediu a avó na régua dele. Ela já não cabia no quarto.
+
+[davi_corda]
+titulo: Uma corda de pular gira sozinha no meio do quarto
+tipo: movimento
+grav: M
+forca: 2
+noites: 2 3
+lugar: meio banquinho
+visual: {"tipo": "passos", "cada": 0.14}
+laudo: Corda enrolada e guardada. No chão, a poeira tinha marca de pés pulando.
+report: Jump rope coiled and put away. The dust on the floor showed jumping feet.
+
+[davi_latinha]
+titulo: Um telefone de latinha na cama, com o barbante esticado por baixo da porta
+tipo: aparicao
+grav: S
+forca: 2
+noites: 2 3
+lugar: cama porta chao_porta
+laudo: Barbante recolhido: onze metros. Do outro lado, alguém puxou de volta.
+report: String pulled in: eleven metres. On the other end, someone pulled back.
+historia: 1997 | O Davi e a avó conversavam por um telefone de lata, de um quarto para o outro, depois da hora de dormir.
+
+[davi_coelhos]
+titulo: Cinco coelhos de pelúcia iguais, sentados na cama
+tipo: aparicao
+grav: M
+forca: 2
+noites: 2 3
+lugar: coelho cama
+olhar: 1
+laudo: Quatro coelhos recolhidos. Ninguém sabe dizer se ficou o certo.
+report: Four rabbits removed. No one can say whether the right one stayed.
+
+[davi_palhaco]
+titulo: A caixinha em cima do guarda-roupa se abre, e um palhaço de mola sobe bem devagar
+tipo: movimento
+grav: M
+forca: 2
+noites: 2 3
+lugar: caixinha
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 9, "espera": 3, "som": "mic_caixinha"}
+laudo: Caixinha fechada e amarrada. É de música: nunca teve palhaço dentro.
+report: Box shut and tied up. It is a music box: there was never a clown in it.
+
+[davi_balao]
+titulo: Um balão anda pelo quarto, na altura de uma cabeça
+tipo: movimento
+grav: M
+forca: 2
+noites: 2 3
+lugar: meio lousa
+visual: {"tipo": "vaivem_q", "ciclo": 12}
+laudo: Balão esvaziado. O ar de dentro estava quente, como respiração.
+report: Balloon deflated. The air inside was warm, like breath.
+
+[davi_bichos_sombra]
+titulo: Sombras de bichos andam na parede, e nada faz a sombra
+tipo: sombra
+grav: M
+forca: 2
+noites: 2 3
+lugar: parede pipa
+visual: {"tipo": "passos", "cada": 0.36}
+laudo: Parede coberta com um lençol. As sombras passaram por cima dele.
+report: Wall covered with a sheet. The shadows walked right across it.
+
+[davi_marionete]
+titulo: Uma marionete dança, e os fios sobem até uma mão comprida que sai do teto
+tipo: presenca
+grav: O
+forca: 3
+noites: 2 3
+lugar: meio
+olhar: 1
+visual: {"tipo": "passos", "cada": 0.28}
+laudo: Fios cortados. O boneco ainda deu quatro passos.
+report: Strings cut. The puppet still took four more steps.
+
+[davi_reza]
+titulo: Uma mulher comprida demais reza de joelhos ao lado da cama, com a cabeça quase no teto
+tipo: presenca
+grav: O
+forca: 3
+noites: 3
+lugar: meio lousa banquinho cama pipa
+olhar: 1
+laudo: Esperamos ela terminar. A reza pedia pelo vigia, pelo número.
+report: We waited for her to finish. The prayer was for the watchman, by his number.
+historia: 1929 | A Rosa ensinou a Albertina, aos oito anos, a rezar assim ao lado da cama, sem fechar os olhos.
+
+[davi_roupas_pes]
+titulo: O guarda-roupa se abre devagar, e as roupas penduradas têm pés
+tipo: abertura
+grav: O
+forca: 3
+noites: 2 3
+lugar: guarda_roupa
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 8, "espera": 3}
+laudo: Roupas retiradas, guarda-roupa vazio. Lá dentro ficaram três pares de pegadas.
+report: Clothes removed, wardrobe empty. Three pairs of footprints were left inside.
+
+[davi_mascaras]
+titulo: Três crianças sentadas no tapete, com a mesma máscara de velha
+tipo: presenca
+grav: O
+forca: 3
+noites: 3
+lugar: cubos meio
+olhar: 1
+laudo: Três máscaras de papel recolhidas. Por dentro, estavam úmidas de respiração.
+report: Three paper masks collected. Inside, they were damp with breath.
+
+[davi_montado]
+titulo: Um homem grande demais balança no cavalinho
+tipo: presenca
+grav: O
+forca: 3
+noites: 2 3
+lugar: cavalinho
+olhar: 1
+visual: {"tipo": "vaivem", "amp": 7, "periodo": 3.0, "som": "mic_cavalinho"}
+laudo: Cavalinho vazio quando a equipe entrou. O selim estava afundado e quente.
+report: Rocking horse empty when the team went in. The saddle was sunken and warm.
+historia: 1962 | O Olavo fez o cavalinho para a Célia, e montou nele primeiro, para ver se aguentava.
+
+[davi_boca_cama]
+titulo: Alguém deitado, coberto até os olhos, e os pés dele saem lá na porta
+tipo: presenca
+grav: O
+forca: 3
+noites: 3
+lugar: cama coelho porta chao_porta
+olhar: 1
+laudo: Cama desfeita: vazia. Da cabeceira até a porta são quatro metros.
+report: Bed stripped: empty. From the headboard to the door it is four metres.

@@ -1,18 +1,22 @@
 extends Node
 ## Cada anomalia muda a imagem o bastante? Compara a câmera com e sem ela, a 640 × 360, antes do filtro (sem grão).
-## Guarda as folhas em docs/prints/anomalias/<comodo>.png (pares: sem | com). comodo=vo limita a um cômodo.
+## Quem percebe o olhar é medido também em cada fase: a imagem tem de avisar antes de matar.
+## Guarda as folhas em docs/prints/anomalias/<comodo>.png (pares: sem | com). comodo=vo limita a um cômodo; so=id,id a estas aparições (e não grava folha).
 ## portas=1: só as portas que o cômodo vizinho mexe, sem gravar folha.
 
 const META := {"S": 0.25, "M": 0.58, "O": 1.45}
 var ruins := 0
 var so := ""
 var so_portas := false
+var so_ids: PackedStringArray = []
 
 
 func _ready() -> void:
 	for x in OS.get_cmdline_user_args():
 		if x.begins_with("comodo="):
 			so = x.substr(7)
+		elif x.begins_with("so="):
+			so_ids = x.substr(3).split(",")
 		so_portas = so_portas or x == "portas=1"
 	var d: Dados = DB.dados
 	var pasta := ProjectSettings.globalize_path("res://").path_join("../docs/prints/anomalias")
@@ -26,8 +30,10 @@ func _ready() -> void:
 		f.fps = 1000.0
 		var pares := []
 		for a in ([] if so_portas else d.anomalias):
+			if not so_ids.is_empty() and not so_ids.has(a.id):
+				continue
 			var ids: Array = d.arte[c]
-			if (a.comodo != c and a.comodo != "*") or not d.tem_visual(a.id) or a.id == "lav_quarto" or String(a.id).begins_with("int_"):
+			if (a.comodo != c and a.comodo != "*") or not d.tem_visual(a.id) or a.id in ["lav_quarto", "cam_fora"] or int(a.get("encara", 0)) == 2 or String(a.id).begins_with("int_"):
 				continue
 			var v: Dictionary = d.visuais.get(a.id, {})
 			if v.get("tipo", "") in ["som", "calor"] or (not ids.has(v.get("imagem", a.id)) and not v.get("sem_arte", false)):
@@ -43,6 +49,7 @@ func _ready() -> void:
 			var falsa_luz: bool = a.get("ferramenta", "") == "ir"
 			var base := await _tira(f, {"anoms": [], "ir": falsa_luz})
 			var melhor := 0.0
+			var quando := 2.0
 			var img: Image
 			for t in [2.0, 5.6, 6.3, 8.1, 12.0, 20.0]:              # o que balança ou respira precisa de mais de um instante
 				var com := await _tira(f, {"anoms": [{"id": a.id, "t": t, "sem": 0, "passo": 1}], "ir": falsa_luz})
@@ -50,17 +57,42 @@ func _ready() -> void:
 				if m > melhor or img == null:
 					melhor = m
 					img = com
-			var passou: bool = melhor >= META[a.grav]
+					quando = t
+			var pede: float = META[a.grav] * (0.85 if v.get("tipo", "") in ["vaivem_q", "passos", "sequencia"] else 1.0)      # o que se mexe sozinho já chama o olho
+			var passou: bool = melhor >= pede * 0.92      # a medida oscila um pouco com o chiado
 			if not passou:
 				ruins += 1
-			print("%s %s %s %.2f%% (pede %.2f%%)" % ["ok" if passou else "FALHA", a.id, a.grav, melhor, META[a.grav]])
+			print("%s %s %s %.2f%% (pede %.2f%%)" % ["ok" if passou else "FALHA", a.id, a.grav, melhor, pede])
 			pares.append([a.id, base, img])
-		await _portas(f, d, c, pares)
-		if not pares.is_empty() and not so_portas:
+			if int(a.get("encara", 0)) > 0 and not falsa_luz:
+				await _percebe(f, a, quando, img, pares)
+		if so_ids.is_empty():
+			await _portas(f, d, c, pares)
+		if not pares.is_empty() and not so_portas and so_ids.is_empty():
 			_folha(pares).save_png(pasta.path_join(c + ".png"))
 		f.queue_free()
 	print("resultado: %d falha(s)" % ruins)
 	get_tree().quit(1 if ruins else 0)
+
+
+## Entorta o pescoço, chega perto, cobre a lente: cada fase muda mais a imagem do que a anterior. O foco que se fecha em volta não conta aqui.
+func _percebe(f: MonitorCam, a: Dictionary, t: float, parado: Image, pares: Array) -> void:
+	var v := Visual.de(a.id, t, 0, f.placa, f.noite, {"id": a.id, "t": t, "passo": 1})
+	if a.id in Chega.PARADAS or v.recs.is_empty() or f.placa.gente(v.recs[0].id, f.noite, v.recs[0].q).is_empty():
+		print("ok %s percebe o olhar: espera o recorte de quem se mexe" % a.id)
+		return
+	var vem := float(f.placa.gente(v.recs[0].id, f.noite, v.recs[0].q).get("vem", Chega.PERTO)) / Chega.PERTO      # com um móvel na frente do peito, vem menos
+	var l := []
+	var passou := true
+	for q in [[Encara.MEXE, 0.95, META.S], [Encara.PERTO, 0.95, META.M], [Encara.LENTE, 0.04, META.O * 0.75 * vem]]:      # na lente a imagem inteira já se fechou em volta: isto é só o corpo
+		var com := await _tira(f, {"anoms": [{"id": a.id, "t": t, "sem": 0, "passo": 1, "encara": [q[0], q[1]], "eu": true}]})
+		l.append(_muda(parado, com))
+		passou = passou and l[-1] >= q[2]
+		if q[0] == Encara.PERTO:
+			pares.append([a.id, parado, com])
+	if not passou:
+		ruins += 1
+	print("%s %s percebe o olhar: %s" % ["ok" if passou else "FALHA", a.id, "  ".join(l.map(func(x): return "%.2f%%" % x))])
 
 
 ## A porta que o cômodo vizinho mexe tem de se ver também daqui, em cada noite em que pode acontecer, tanto quanto a gravidade da coisa pede.

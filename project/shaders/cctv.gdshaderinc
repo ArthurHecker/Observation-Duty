@@ -36,11 +36,11 @@ float escorrega(vec2 uv, float q) {
 
 float grava(float s, vec2 uv, float raio, float q) {
 	float lin = floor(uv.y * 360.0);
-	s *= 1.0 - 0.26 * smoothstep(0.35, 1.9, raio);
-	s *= 1.0 - 0.035 * step(1.0, mod(lin, 2.0));
-	vec2 p = floor(uv * vec2(640.0, 360.0));
+	s *= 1.0 - 0.18 * smoothstep(0.45, 1.9, raio);
+	s *= 1.0 - 0.018 * step(1.0, mod(floor(uv.y * 720.0), 2.0));
+	vec2 p = floor(uv * vec2(1280.0, 720.0));
 	float g = h21(p + vec2(q * 1.7, q * 3.1)) + h21(p + vec2(q * 5.3, q * 0.7)) - 1.0;
-	s += g * grao * 1.7 * (1.0 + 0.25 * step(1.3, zoom));
+	s += g * grao * 1.7;
 	if (chiado > 0.0) {
 		float n = h21(vec2(floor(uv.x * 320.0) + q * 17.3, floor(lin * 0.5) + q * 7.9));
 		float b = smoothstep(0.35, 0.65, sin(uv.y * 5.0 + t * 7.0) * 0.5 + 0.5);

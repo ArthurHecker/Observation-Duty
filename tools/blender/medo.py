@@ -33,26 +33,36 @@ def abre_tapete(m, o, y0, y1, folga=0.03):
     bmesh.ops.delete(b, geom=[v for v in b.verts if y0 - folga * rnd.random() < (w @ v.co).y < y1 + folga * rnd.random()], context="VERTS"); b.to_mesh(c.data); b.free(); m.novo(c); return c
 
 
-def pano_em_cima(m, g, cx, cy, larg, comp, rz=0, mat=None, folga=0.007, cai=0.17, queda=2.4, n=46, bico=0.010):
-    """Um pano largado em cima de g (a toalhinha no rosto de um morto): assenta no que encontra embaixo e cai dos lados."""
+def pano_cai(m, g, cx, cy, larg, comp, rz=0, tomba=0, mat=None, mais=(), quadros=28, n=30, bico=0.009, dobra=1.0, massa=0.24, molde=0.20, passa=0.03):
+    """A toalhinha no rosto de um morto, com queda de pano de verdade. (cx, cy) = perto da cabeça: a beira de cima pousa no ponto mais alto dali (a testa) e o resto cai pelo rosto, para −Y de rz.
+    tomba = a inclinação do rosto, em graus; passa = quanto do pano passa da testa para trás; mais = outros móveis em que ele bate; molde = quanto da cabeça, de cima para baixo, vira um casco liso só para a queda (gorro, cabelo e orelha furavam o pano)."""
+    import bmesh
     from mathutils.bvhtree import BVHTree
-    bpy.context.view_layer.update(); dep = bpy.context.evaluated_depsgraph_get(); V, F = [], []
-    for o in filhos(g):
+    from gente import simula, veste as veste_
+    bpy.context.view_layer.update(); dep = bpy.context.evaluated_depsgraph_get(); V, F = [], []; r = 0.5 * math.hypot(larg, comp) + 0.22; dele = 0
+    for d, o in [(d, q) for d in (g, *mais) for q in filhos(d)]:
         if o.type != "MESH" or o.hide_render: continue
-        e = o.evaluated_get(dep); k = len(V); V += [e.matrix_world @ v.co for v in e.data.vertices]; F += [[k + i for i in p.vertices] for p in e.data.polygons]
-    bv = BVHTree.FromPolygons(V, F); c, s = math.cos(rad(rz)), math.sin(rad(rz)); du, dv = larg / n, comp / n; Z = np.full((n + 1, n + 1), -9.0); X = np.zeros((n + 1, n + 1, 2))
-    for i in range(n + 1):
-        for j in range(n + 1):
-            a, b = (i / n - 0.5) * larg, (j / n - 0.5) * comp; X[i, j] = (cx + a * c - b * s, cy + a * s + b * c); h = bv.ray_cast(Vector((X[i, j, 0], X[i, j, 1], 4.0)), Vector((0, 0, -1)))[0]; Z[i, j] = h.z + folga if h else -9.0
-    base = Z.copy(); Z = np.maximum(Z, Z.max() - cai)
-    for _ in range(n):                                                                 # pano não despenca: a inclinação tem limite
-        for ax, d in ((0, du), (1, dv)):
-            for sinal in (1, -1): W = np.roll(Z, sinal, ax) - queda * d; idx = [slice(None)] * 2; idx[ax] = 0 if sinal == 1 else -1; W[tuple(idx)] = -9.0; Z = np.maximum(Z, W)
-    for _ in range(4): Q = np.pad(Z, 1, mode="edge"); Z = np.maximum(base, (Q[:-2, 1:-1] + Q[2:, 1:-1] + Q[1:-1, :-2] + Q[1:-1, 2:] + 2 * Z) / 6)
+        e = o.evaluated_get(dep); W = [e.matrix_world @ v.co for v in e.data.vertices]; novo = {}
+        for p_ in e.data.polygons:
+            if all(abs(W[k].x - cx) < r and abs(W[k].y - cy) < r for k in p_.vertices): F.append([novo[k] if k in novo else novo.setdefault(k, len(V) + len(novo)) for k in p_.vertices])
+        V += [W[k] for k in novo]; dele = len(V) if d is g else dele
+    alto = lambda x, y: (bv.ray_cast(Vector((x, y, 4.0)), Vector((0, 0, -1)))[0] or Vector((x, y, -9.0))).z
+    bv = BVHTree.FromPolygons(V, F); z, cx, cy = max((alto(cx + 0.02 * i, cy + 0.02 * k), cx + 0.02 * i, cy + 0.02 * k) for i in range(-7, 8) for k in range(-7, 8))
+    if molde:                                                                          # o casco entra no lugar de tudo o que ele cobre
+        b = bmesh.new(); [b.verts.new(v) for v in V[:dele] if v.z > z - molde and math.hypot(v.x - cx, v.y - cy) < 0.19]; bmesh.ops.delete(b, geom=[v for v in bmesh.ops.convex_hull(b, input=b.verts)["geom_interior"] if isinstance(v, bmesh.types.BMVert)], context="VERTS")
+        bmesh.ops.recalc_face_normals(b, faces=b.faces); b.verts.index_update(); F = [f for f in F if not all(k < dele and V[k].z > z - molde and math.hypot(V[k].x - cx, V[k].y - cy) < 0.19 for k in f)]; k0 = len(V); V += [v.co.copy() for v in b.verts]; F += [[k0 + v.index for v in f.verts] for f in b.faces]; b.free(); bv = BVHTree.FromPolygons(V, F)
+    c, s, ct, st = math.cos(rad(rz)), math.sin(rad(rz)), math.cos(rad(tomba)), math.sin(rad(tomba)); rnd = random.Random(5); nv = round(n * comp / larg); d = comp / 2 - passa; mx, my, mz = cx + d * ct * s, cy - d * ct * c, z - d * st      # o meio do pano
+
+    def plano_(u, v, b=0.0): a_, b_ = (u - 0.5) * (larg + 2 * b), (v - 0.5) * (comp + 2 * b); return mx + a_ * c - b_ * ct * s, my + a_ * s + b_ * ct * c, mz + b_ * st
+    sobe = max(alto(x, y) - h for x, y, h in (plano_(i / n, k / nv) for i in range(n + 1) for k in range(nv + 1)))                     # sobe até só encostar
 
     def p(u, v):
-        i, j = min(n, round(u * n)), min(n, round(v * n)); x, y = X[i, j]; b = bico * abs(math.sin((u if v in (0, 1) else v) * math.pi * 7)) if u in (0, 1) or v in (0, 1) else 0.0; return (x + (x - cx) * b * 6, y + (y - cy) * b * 6, Z[i, j] - b)
-    o = grade("pano_em_cima", n, n, p, mat or pano("croche_b", (0.74, 0.72, 0.66), 0.9, 60, 0.12), None, 0.004); m.novo(o); return o
+        t = u if v in (0, 1) else v; b = bico * abs(math.sin(t * math.pi * 9)) if u in (0, 1) or v in (0, 1) else 0.0; x, y, h = plano_(u, v, b); h += sobe + 0.011; f_ = max(0.0, min(1.0, (v - 0.70) / 0.18)); return (x, y, h + (max(alto(x, y) + 0.011, h - 0.045) - h) * f_ + rnd.uniform(0, 0.001))
+
+    def preso(q): v = (-(q.x - mx) * s + (q.y - my) * c) / ct / comp + 0.5; return 1.0 if v > 0.90 and q.z - alto(q.x, q.y) < 0.030 else 0.0
+    col = malha("pano_col", [tuple(v) for v in V], F, None, True); o = grade("pano_cai", n, nv, p, None); o.modifiers.clear()
+    simula(o, [col], quadros, preso, massa=massa, tensao=15, dobra=dobra, qualidade=8, folga=0.004, atrito=14.0)
+    bpy.data.objects.remove(col, do_unlink=True); veste_(o, mat or pano("croche_b", (0.74, 0.72, 0.66), 0.9, 60, 0.12), 0.003, 2); m.novo(o); return o
 
 
 def escurece(g, k=0.5, so=None):

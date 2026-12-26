@@ -45,15 +45,8 @@ def _doze(N, m, q=0):
 
 
 def _giz(N, m, img, x, y, lado, ganho):
-    """Desenho riscado na passadeira: acompanha a onda do tapete (uma folha reta some debaixo dele)."""
-    from mathutils.bvhtree import BVHTree
-    bpy.context.view_layer.update(); dep = bpy.context.evaluated_depsgraph_get(); V, F = [], []
-    for o in filhos(N["passadeira"]):
-        if o.type == "MESH": e = o.evaluated_get(dep); k = len(V); V += [e.matrix_world @ q.co for q in e.data.vertices]; F += [[k + i for i in p.vertices] for p in e.data.polygons]
-    bv = BVHTree.FromPolygons(V, F)
-
-    def f(u, v): p = Vector((x - (u - 0.5) * lado, y - (v - 0.5) * lado, 0.5)); h = bv.ray_cast(p, Vector((0, 0, -1)))[0]; return (p.x, p.y, (h.z if h else 0.014) + 0.0025)
-    o = grade("papel_giz", 48, 48, f, foto_mat("tx_" + img, os.path.join(TEX, img), None, "UV", "FLAT", ganho, 0.9, alfa="canal")); o.visible_shadow = False; m.novo(o)
+    """Desenho riscado na passadeira, de cabeça para a câmera."""
+    mancha_deitada(m, N["passadeira"], img, x - lado / 2, x + lado / 2, y - lado / 2, y + lado / 2, 0.0165, 0.9, ganho, True, "papel_giz")
 
 
 FILA = [("rosa_costas", 0.80, 1.10, 0), ("albertina_costas", 1.08, 2.25, 3), ("olavo_costas", 0.42, 2.75, -2), ("doze_costas", 1.07, 4.02, 2)]

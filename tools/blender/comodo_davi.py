@@ -1,5 +1,6 @@
 """CAM 5 · Quarto do Davi. Medidas da maquete aprovada: 3,6 × 3,4 × 3,0 m."""
 from medo import *
+from cavalinho import cavalinho
 
 L, P, H = 3.6, 3.4, 3.0
 CAM = dict(pos=(3.4, 0.2, 2.85), alvo=(0.9, 2.5), lente=16, inclina=37, ir=42)
@@ -13,20 +14,6 @@ def grade_cama(x, y, larg, alt, rz=0):
     for z in (alt - 0.02, 0.40): cil(0.014, larg, 0, 0, z, m, "X", 10, pai=g)
     for k in range(7): cil(0.008, alt - 0.44, -larg / 2 + larg * (k + 1) / 8, 0, 0.40 + (alt - 0.44) / 2, m, lados=8, pai=g)
     return g
-
-
-def cavalinho(x, y, rz):
-    """Cavalinho de balanço de madeira pintada. Pivô no chão."""
-    b = vazio(x, y, 0, rz, "cav_base"); p = vazio(0, 0, 0, 0, "cav", b); m = madeira("cavalo", (0.42, 0.37, 0.30), (0.26, 0.21, 0.16), 0, 0.5); e = madeira("cav_e", (0.10, 0.055, 0.032), (0.05, 0.028, 0.017), 0, 0.4)
-    for s in (-1, 1): tubo([(xx, s * 0.13, 0.02 + 0.11 * (abs(xx) / 0.5) ** 2) for xx in [-0.5 + 0.1 * k for k in range(11)]], 0.020, e, p)
-    for xx in (-0.27, 0.27): caixa(0.05, 0.30, 0.022, xx, 0, 0.045, e, 0.004, pai=p)
-    bola(0.165, 0, 0, 0.50, m, sx=1.75, sy=0.78, sz=0.82, pai=p)
-    for sx in (-1, 1):
-        for s in (-1, 1): tubo([(sx * 0.19, s * 0.07, 0.46), (sx * 0.27, s * 0.105, 0.28), (sx * 0.29, s * 0.125, 0.07)], 0.030, m, p)
-    grade("pescoco", 18, 12, lambda u, v: (0.20 + 0.20 * v + math.cos(u * 6.2832) * (0.105 - 0.045 * v), math.sin(u * 6.2832) * (0.075 - 0.02 * v), 0.54 + 0.28 * v), m, p); bola(0.075, 0.45, 0, 0.845, m, sx=1.75, sy=0.75, sz=0.85, pai=p).rotation_euler[1] = rad(28)
-    [torno([(0.018, 0), (0.014, 0.03), (0.002, 0.065)], 0.385, s * 0.035, 0.90, m, 10, p) for s in (-1, 1)]; [bola(0.010, 0.475, s * 0.052, 0.865, M("breu"), pai=p, seg=10) for s in (-1, 1)]; cil(0.013, 0.30, 0.36, 0, 0.74, e, "Y", 12, pai=p)
-    cr = pano("crina", (0.07, 0.055, 0.045), 0.9, 30, 0.2); rnd = random.Random(6); [tubo([(0.36 - 0.017 * k, 0, 0.90 - 0.026 * k), (0.33 - 0.017 * k, rnd.uniform(-0.07, 0.07), 0.86 - 0.026 * k), (0.31 - 0.017 * k, rnd.uniform(-0.09, 0.09), 0.79 - 0.026 * k)], 0.009, cr, p, res=3) for k in range(12)]; [tubo([(-0.28, 0, 0.55), (-0.37, rnd.uniform(-0.03, 0.03), 0.50), (-0.40 + rnd.uniform(-0.02, 0.02), rnd.uniform(-0.05, 0.05), 0.33)], 0.008, cr, p, res=3) for _ in range(10)]
-    grade("sela", 16, 10, lambda u, v: ((v - 0.5) * 0.24, math.cos(math.pi * u) * 0.138, 0.505 + math.sin(math.pi * u) * 0.150), pano("sela", (0.20, 0.06, 0.05), 0.3, 60, 0.3), p, 0.012); return dict(base=b, piv=p)
 
 
 def caixinha(x, y, z, rz):
@@ -93,6 +80,7 @@ def monta():
     N["tapete_d"] = tapete_trancado(1.80, 1.42, 0.50, 0.36, 0); N["trem"] = trem(1.62, 0.66, -8, 1.0); N["trem"]["poe"](0.62)
     N["lousa"] = lousa(1.68, 2.84, 20); N["pipa"] = pipa(0.80, P - 0.004, 2.12, 0, -22, 1.0); N["banquinho"] = modelo("painted_wooden_stool", 2.02, 2.55, 0, 20, alt=0.30, tom=0.8)
     N["bola"] = bola_brinquedo(3.17, 1.93, 0, 20)
+    from novas_davi import pecas_novas; pecas_novas(N)                                 # prateleira com os carrinhos e a régua de altura
     mundo(0.30, (0.62, 0.62, 0.62)); camera(**CAM); return N
 
 

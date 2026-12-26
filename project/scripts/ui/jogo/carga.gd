@@ -26,6 +26,8 @@ func prepara(cameras: Array, noite: int, antes: Array, depois: Array) -> void:
 			_fila.append(func(): Placas.abre(c).aquece_base(noite))
 	for i in 5:
 		_fila.append(func(): Atores.aquece("lavador%d" % i))
+	for f in ["ladrao0", "ladrao1", "ladrao_tv"]:
+		_fila.append(func(): Atores.aquece(f))
 	for p in [ARTE, Fantasma.PASTA]:
 		for a in ResourceLoader.list_directory(p):
 			if not a.ends_with("/"):

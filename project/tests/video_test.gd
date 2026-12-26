@@ -13,7 +13,8 @@ func _ready() -> void:
 	_medidas()
 	await _vidro()
 	await _abertura()
-	for id in ["guarita", "frente", "sala", "cozinha", "corredor", "davi", "vo", "porao"]:
+	var feitos: Array = DB.dados.ordem.filter(func(c): return Placas.existe(c))
+	for id in feitos:
 		await _compara(id, 1, {"anoms": []}, "vazia", 0.05)
 	await _compara("corredor", 3, {"anoms": [], "ir": true}, "infravermelho", 0.06)
 	for id in ["cozinha", "corredor", "vo", "davi"]:
@@ -51,7 +52,7 @@ func _vidro() -> void:
 	vidro.decompress()
 	vidro = vidro.get_region(Rect2i(Vector2i(Vector2(vidro.get_size()) * Vector2(0.33, 0.33)), Vector2i(Vector2(vidro.get_size()) * Vector2(0.34, 0.26))))
 	var notas := {}
-	for c in ["frente", "sala", "cozinha", "corredor", "davi", "vo"]:      # guarita e porão ficam fora da prova: o vidro se parece com elas (tela_jogo.gd)
+	for c in DB.dados.ordem.filter(func(x): return Placas.existe(x) and not x in ["guarita", "porao"]):      # guarita e porão ficam fora da prova: o vidro se parece com elas (tela_jogo.gd)
 		for n in [1, 3]:
 			var mon := _mon(c, n, "sub")
 			mon.atualiza({"anoms": []})

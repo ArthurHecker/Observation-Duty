@@ -4,9 +4,9 @@ extends Control
 ## Cada câmera entra torta e fora de foco, com um Lavador na frente da lente. Depois do corte, o cômodo do jeito que deve ficar. Um toque passa adiante.
 
 signal acabou
-const QUAIS := ["frente", "sala", "cozinha", "corredor", "vo"]
-const FALAS := {"frente": ["MANHA_1", "MANHA_2"], "sala": ["MANHA_3"], "cozinha": ["MANHA_4"], "corredor": ["MANHA_5"], "vo": ["MANHA_6", "MANHA_7"]}
-const HORAS := {"frente": 8.62, "sala": 8.81, "cozinha": 8.98, "corredor": 9.17, "vo": 9.55}
+const QUAIS := ["frente", "sala", "cozinha", "banheiro", "corredor", "vo"]
+const FALAS := {"frente": ["MANHA_1", "MANHA_2"], "sala": ["MANHA_3"], "cozinha": ["MANHA_4"], "banheiro": ["MANHA_9"], "corredor": ["MANHA_5"], "vo": ["MANHA_6", "MANHA_7"]}
+const HORAS := {"frente": 8.62, "sala": 8.81, "cozinha": 8.98, "banheiro": 9.08, "corredor": 9.21, "vo": 9.55}
 const AJUSTE := 2.9                        # segundos mexendo na lente
 const DESCE := 1.3                         # segundos descendo a escada
 const ROSTO := 1.68                        # altura da máscara de quem instala
@@ -15,6 +15,7 @@ const GENTE := {
 	"frente": [[["zefa1", 0.30, 7.36, -0.6, 2.0], ["lavador1", -0.75, 5.1, -0.6, 0.0]], [["escada", -0.05, 3.55, -0.6, 7.0], ["lavador0", -0.95, 4.25, -0.6, 0.0]]],
 	"sala": [[["lavador3", 2.1, 1.05, 0.0, 1.1]], [["escada", 4.42, 2.30, 5.0, 0.2]]],
 	"cozinha": [[["zefa0", 0.80, 1.25, 0.0, 1.3]], [["lavador1", 3.35, 2.45, 2.3, 1.8]]],
+	"banheiro": [[["zefa0", 1.00, 1.12, 0.1, 0.72]], [["lavador1", 2.36, 2.82, 1.3, 1.5]]],
 	"corredor": [[["lavador0", 0.60, 2.4, 0.75, 6.8]], [["escada", 0.62, 2.1, 0.75, 6.8], ["lavador3", 0.98, 4.25, 0.0, 5.0]]],
 	"vo": [[], []]}
 
@@ -24,6 +25,7 @@ var _dica: Label
 var _teste: Label
 var _avisa: Label                          # "toque de novo para passar"
 var _passou := false                       # já pulou uma vez: os toques seguintes passam direto
+var _quais := []                           # as que já têm imagem
 var _qual := ""
 var _t := 0.0                              # segundos nesta câmera
 var _depois := false                       # já houve o corte
@@ -35,6 +37,7 @@ var _semente := 0.0
 
 func _ready() -> void:
 	Tema.cheio(self)
+	_quais = QUAIS.filter(func(c): return Placas.existe(c))
 	add_child(Tema.fundo(Color.BLACK))
 	var janela := Control.new()
 	janela.clip_contents = true
@@ -93,7 +96,10 @@ func _tocou() -> void:
 		_avisa.visible = false
 		return
 	_avisa.visible = true
-	await get_tree().create_timer(3.0).timeout
+	var ate := Time.get_ticks_msec() + 3000
+	while is_instance_valid(_avisa) and _avisa.visible and Time.get_ticks_msec() < ate:      # sobe para não ficar por baixo da fala
+		_avisa.position.y = minf(size.y - _avisa.size.y - 40, Legenda.topo - _avisa.size.y - 16)
+		await get_tree().process_frame
 	if is_instance_valid(_avisa):
 		_avisa.visible = false
 
@@ -111,7 +117,7 @@ func _roda() -> void:
 	Sfx.laco("amb_guarita", 0.22, 1.2)
 	await _segue(2.2)
 	_dica.visible = false
-	for i in QUAIS.size():
+	for i in _quais.size():
 		if _sai:
 			return
 		_adiante = false
@@ -150,7 +156,7 @@ func _roda() -> void:
 
 
 func _abre(i: int) -> void:
-	_qual = QUAIS[i]
+	_qual = _quais[i]
 	_t = 0.0
 	_depois = false
 	_semente = i * 1.7
@@ -158,7 +164,7 @@ func _abre(i: int) -> void:
 	_mon._troca = 0.55
 	_let.visible = true
 	_let.titulo = "CAM %d  %s" % [int(DB.dados.comodos[_qual].cam), tr("CAM_" + _qual)]
-	_teste.text = tr("MANHA_TESTE") % (i + 1)
+	_teste.text = tr("MANHA_TESTE") % [i + 1, _quais.size()]
 	Sfx.toca("troca_cam", 0.7)
 	Sfx.toca("parafuso", 0.7, 0.94 + 0.03 * i, 0.0, 0.7)
 

@@ -1,11 +1,12 @@
 class_name Posto
 extends Control
-## O posto do vigia, visto da cadeira: a tela grande no meio, quatro telinhas de cada lado, ao vivo, e o painel de botões embaixo.
+## O posto do vigia, visto da cadeira: a tela grande no meio, seis telinhas de cada lado, ao vivo, e o painel de botões embaixo. A última é a de reserva: nunca acende.
 ## "perto" vai de 0 (sentado, vendo tudo) a 1 (debruçado na tela: só a câmera aberta).
 
 const IMG := Vector2(2400, 1800)                 # a imagem do posto: num celular comprido aparece só a faixa do meio
 const ARTE := "res://assets/guarita/"
-const ORDEM := ["guarita", "frente", "sala", "cozinha", "corredor", "davi", "vo", "porao"]
+const ORDEM := ["guarita", "frente", "sala", "cozinha", "corredor", "davi", "vo", "porao", "banheiro", "jardim", "sotao"]
+const FILA := 6                                  # telinhas em cada coluna
 var sim: NightSim
 var perto := 0.0
 var quer := 0.0
@@ -35,9 +36,9 @@ func _ready() -> void:
 		tela = _pontos(m.tela)
 		painel = _pontos(m.painel)
 	for i in ORDEM.size():
-		var x := 0.0288 if i < 4 else 0.8398
-		var y := 0.2053 + 0.1512 * (i % 4)
-		_lugar[ORDEM[i]] = _pontos(m.minis[i]) if m.has("minis") else _pontos([x, y, x + 0.1314, y + 0.0986])
+		var x := 0.0590 if i < FILA else 0.8300
+		var y := 0.2010 + 0.1010 * (i % FILA)
+		_lugar[ORDEM[i]] = _pontos(m.minis[i]) if m.get("minis", []).size() > i else _pontos([x, y, x + 0.1110, y + 0.0833])
 	_fundo = TextureRect.new()
 	_fundo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_fundo.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -92,9 +93,11 @@ func liga() -> void:
 
 # ── onde fica cada coisa ──
 func _sentado() -> Rect2:
-	var k := minf(maxf(size.x / IMG.x, size.y / IMG.y), (size.y - 26.0) / (painel.end.y - tela.position.y))
-	var sobra := size.y - (painel.end.y - tela.position.y) * k
-	var y := maxf(minf(74.0, sobra - 12.0), sobra / 2.0) - tela.position.y * k          # em cima cabe a tira dos Lavadores
+	var alto := tela.position.y                                                     # da primeira telinha até a faixa de botões: num celular comprido, é isso que tem de caber
+	for c in _lugar:
+		alto = minf(alto, _lugar[c].position.y)
+	var k := minf(maxf(size.x / IMG.x, size.y / IMG.y), (size.y - 26.0) / (painel.end.y - alto))
+	var y := (size.y - (painel.end.y - alto) * k) / 2.0 - alto * k
 	if IMG.y * k >= size.y:
 		y = clampf(y, size.y - IMG.y * k, 0.0)
 	return Rect2(Vector2((size.x - IMG.x * k) / 2.0, y), IMG * k)
@@ -134,13 +137,14 @@ func chega(p: bool) -> void:
 		Settings.poe("tela_perto", p)
 
 
-## Que telinha está debaixo do dedo ("" = nenhuma). O alvo vai até a etiqueta.
+## Que telinha está debaixo do dedo ("" = nenhuma). O alvo vai até a etiqueta, que fica do lado de fora.
 func em(p: Vector2) -> String:
 	if perto > 0.5:
 		return ""
 	for c in minis:
 		var r: Rect2 = _lugar[c]
-		if ret(r.grow_individual(26, 22, 26, 44)).has_point(p):
+		var fora := r.get_center().x < IMG.x / 2
+		if ret(r.grow_individual(96.0 if fora else 16.0, 15, 16.0 if fora else 96.0, 15)).has_point(p):
 			return c
 	return ""
 
@@ -149,6 +153,7 @@ func arruma() -> void:
 	var q := quadro()
 	_fundo.position = q.position
 	_fundo.size = q.size
+	_mat.set_shader_parameter("beira", clampf((size.x - q.size.x) / 24.0, 0.0, 1.0))
 	for c in minis:
 		var r := ret(_lugar[c])
 		minis[c].position = r.position

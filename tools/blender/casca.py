@@ -60,6 +60,14 @@ def _alisa(V, F, n, k):
     return V
 
 
+def _beira(V, F, voltas=30):
+    """A borda da casca seguia a grade, em degraus (dava para ver em volta da máscara): alisa só o contorno."""
+    a = np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 3]], F[:, [3, 0]]]); u, c = np.unique(np.sort(a, 1), axis=0, return_counts=True); u = u[c == 1]; g = np.bincount(u.ravel(), minlength=len(V)); b = np.flatnonzero(g == 2)
+    u = np.concatenate([u, u[:, ::-1]]); V = V.copy()
+    for _ in range(voltas): s = np.zeros_like(V); np.add.at(s, u[:, 0], V[u[:, 1]]); V[b] += 0.5 * (s[b] / 2 - V[b])
+    return V
+
+
 def casca(panos, tampas, outros=(), h=0.011, r=3, tris=5600):
     """panos: objetos que viram a pele. tampas: o que só fecha buraco (o corpo por dentro). outros: peças que já cobrem o que têm perto (máscara, luva, bota). Devolve (malha simplificada, KD da malha densa, normais)."""
     dg = bpy.context.evaluated_depsgraph_get(); G = [triangulos(o, dg) for o in panos]; Q = [triangulos(o, dg) for o in tampas]; P = np.concatenate([_pontos(V, T, h * 0.6) for V, T in G + Q])
@@ -91,7 +99,7 @@ def casca(panos, tampas, outros=(), h=0.011, r=3, tris=5600):
         ox = np.cumsum([0] + [len(V_) for V_, _ in X[:-1]]); bx = BVHTree.FromPolygons(np.concatenate([V_ for V_, _ in X]).astype(float).tolist(), np.concatenate([T + o for (_, T), o in zip(X, ox)]).astype(int).tolist())
         alto = float(V[:, 2].max()) - 0.42                                             # no rosto a folga é maior: a borda do capuz fica aberta em volta da máscara
         perto = np.array([D[i] > 0.018 and bx.find_nearest(Vector(v), 0.048 if v[2] > alto else 0.022)[0] is not None for i, v in enumerate(V)]); F = F[~perto[F].all(1)]
-    F = F[~((V[F][:, :, 2] < 0.012).all(1))]; us = np.unique(F); mp = np.full(len(V), -1); mp[us] = np.arange(len(us)); V, F = V[us], mp[F]
+    F = F[~((V[F][:, :, 2] < 0.012).all(1))]; us = np.unique(F); mp = np.full(len(V), -1); mp[us] = np.arange(len(us)); V, F = V[us], mp[F]; V = _beira(V, F)
     me = bpy.data.meshes.new("casca"); me.from_pydata(V.astype(float).tolist(), [], F.astype(int).tolist()); me.update(); from mathutils.kdtree import KDTree
     nd = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get("normal", nd); nd = nd.reshape(-1, 3); kd = KDTree(len(V)); [kd.insert(Vector(v), i) for i, v in enumerate(V)]; kd.balance()
     vol = float((V[F[:, 0]] * np.cross(V[F[:, 1]], V[F[:, 2]])).sum())                    # sinal do volume: as faces olham para fora?

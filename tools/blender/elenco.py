@@ -45,7 +45,7 @@ for _n in ("rosa_foto", "olavo_foto"):
     FIG[_n] = lambda n=_n: getattr(G4(), n)()                                           # rodada 6: a família e os vigias de antes, em carne e osso
 
 
-for _m in ("gente5a", "gente5b"):                                                       # as cenas da história (lore_*.py): cada arquivo diz, em FIGURAS = "...", quem ele sabe montar
+for _m in ("gente5a", "gente5b", *sorted(f[:-3] for f in os.listdir(os.path.dirname(os.path.abspath(__file__))) if re.match(r"gente7_\w+\.py$", f))):                                                       # as cenas da história (lore_*.py): cada arquivo diz, em FIGURAS = "...", quem ele sabe montar
     _a = os.path.join(os.path.dirname(os.path.abspath(__file__)), _m + ".py")
     if os.path.isfile(_a):
         _q = re.search(r'^FIGURAS = "([^"]*)"', open(_a, encoding="utf-8").read(), re.M)
@@ -59,7 +59,7 @@ def figura(nome, x=0, y=0, z=0, rz=0, v=0, pai=None):
     with bpy.data.libraries.load(arq) as (de, para): para.objects = list(de.objects)
     novos = [o for o in para.objects if o]
     for o in novos: bpy.context.scene.collection.objects.link(o)
-    r = [o for o in novos if o.parent is None][0]; g = vazio(x, y, z, rz, nome, pai); r.parent = g
+    r = [o for o in novos if o.parent is None][0]; g = vazio(x, y, z, rz, nome, pai); r.parent = g; g["gente"] = nome
     variante(g, v)
     if nome.startswith("ela_") and nome not in DE_FRENTE: _olhos_acesos(novos)
     return g

@@ -3,7 +3,7 @@ No esqueleto a frente é +X e a esquerda +Y; na cena a frente é −Y e os pés 
 import copy
 from gente import *
 from gente import _malha_grupo, _braco_len, _camisola, _vestido_sentado, _alonga_ela, recorta
-from gente2 import fita, roupa, bracos_baixos, tenis, _cats, HOMEM, cabelo_curto
+from gente2 import fita, roupa, bracos_baixos, tenis, _cats, HOMEM, cabelo_curto, _alisa_beira
 from gente3 import _leva, _centra, _piso, _grito, _olhos_ocos, _sem_feicoes, _listrado, _pele_morta
 from gente4 import rosa_corpo, veste_rosa, olavo_corpo, veste_olavo, olho_no_fundo, sapatos, _tecido, _saia, _cos, _sentado
 import assombra as A_
@@ -464,9 +464,9 @@ def lavador_chao(sobe=-24, vira=-9):
     g = vazio(nome="lavador_chao"); H = Corpo(dict(age=45, male=1.0, muscle=0.45, weight=0.45, height=0.6), 1.80); _de_indio(H, 50); H.gira("spine05", (0, 1, 0), 9); H.gira("spine02", (0, 1, 0), 10); H.gira("neck01", (0, 1, 0), 6); ce = camisola_mat("lona_lavador", (0.225, 0.225, 0.215), 0.85)
     for l, s in (("L", 1), ("R", -1)): H.braco(l, np.array([0.290, s * 0.365, 0.262]), (-0.5, 1.0, -0.1)); _mao(H, l, (0.42, -s * 0.80, -0.22), (0.10, -s * 0.62, -0.70), 0.30)
     c = corpo_malha(H, pele_mat()); P = _pontos(H, ("uleg", "lleg", "foot", "hips")); m_ = P.mean(0); R_ = np.linalg.norm(P - m_, axis=1, keepdims=True); E = P[P[:, 2] < 0.20] - m_; E[:, 2] = 0; barra = m_ + E * (1.0 + 0.13 / np.maximum(0.10, np.linalg.norm(E, axis=1, keepdims=True))); barra[:, 2] = 0.004; q0 = P[P[:, 2] < 0.20]; meio = m_ + E * (1.0 + 0.05 / np.maximum(0.10, np.linalg.norm(E, axis=1, keepdims=True))); meio[:, 2] = 0.05; casco = _casco(np.concatenate([P + (P - m_) / R_ * 0.026, meio, barra]))
-    cam = _manto(H, c, casco, lambda p, n: n.z < -0.6 and p.z < 0.05, 0.90, 18, raio=(0.090, 0.088, 0.105), massa=0.30, dobra=0.10); hd = H.junta("head"); om = (H.junta("upperarm01.L") + H.junta("upperarm01.R")) / 2; q = hd + Vector((0, 0.0, 0.10))
+    cam = _manto(H, c, casco, lambda p, n: n.z < -0.6 and p.z < 0.05, 0.90, 18, folga=0.080, raio=(0.090, 0.088, 0.105), massa=0.30, dobra=0.10); hd = H.junta("head"); om = (H.junta("upperarm01.L") + H.junta("upperarm01.R")) / 2; q = hd + Vector((0, 0.0, 0.10))
     cz = funil((0, 0), [(om.z - 0.26, 0.330, 0.240, om.x, om.y + 0.005), (om.z - 0.14, 0.320, 0.222, om.x, om.y), (om.z - 0.02, 0.285, 0.190, om.x, om.y), (om.z + 0.045, 0.190, 0.150, om.x, (om.y + q.y) / 2), (q.z - 0.115, 0.126, 0.140, q.x, q.y + 0.01), (q.z + 0.01, 0.136, 0.158, q.x, q.y + 0.014), (q.z + 0.10, 0.116, 0.150, q.x, q.y + 0.034), (q.z + 0.160, 0.045, 0.085, q.x, q.y + 0.070)], 64, sobe=4, pregas=0.012); cz = volume([cz], 0.0125, "capuz", 4)
-    recorta(cz, lambda p, n: (p.y < q.y - 0.045 and ((p.x - q.x) / 0.098) ** 2 + ((p.z - (q.z - 0.010)) / 0.145) ** 2 < 1) or (n.z < -0.6 and p.z < om.z - 0.20)); pv = Vector((q.x, q.y + 0.045, q.z - 0.13)); _tomba_topo(cz, pv, sobe, vira, om.z + 0.02, q.z - 0.06); veste(cam, ce, 0.004, 1, g); veste(cz, ce, 0.007, 1, g)
+    recorta(cz, lambda p, n: (p.y < q.y - 0.045 and ((p.x - q.x) / 0.098) ** 2 + ((p.z - (q.z - 0.010)) / 0.145) ** 2 < 1) or (n.z < -0.6 and p.z < om.z - 0.20)); _alisa_beira(cz, 24); pv = Vector((q.x, q.y + 0.045, q.z - 0.13)); _tomba_topo(cz, pv, sobe, vira, om.z + 0.02, q.z - 0.06); veste(cam, ce, 0.004, 1, g); veste(cz, ce, 0.007, 1, g)
     cab = vazio(*pv, 0, "cab_lav", g); cab.rotation_euler = (rad(sobe), 0, rad(vira)); d = q - pv; bola(0.1, d.x, d.y + 0.034, d.z + 0.058, ce, 1.0, 1.32, 0.95, cab).name = "manto_alto"; ms = camisola_mat("mascara_lav", (0.50, 0.485, 0.44), 0.45); ln = liso("linha_m", (0.018, 0.016, 0.015), 0.7)
 
     def rosto(u, w, sai=0.0):

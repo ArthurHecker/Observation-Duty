@@ -110,6 +110,20 @@ def monta():
     N["escorredor"] = escorredor(3.36, P - 0.28, 0.901, 4); N["fruteira"] = fruteira(MX - 0.43, MY + 0.16, MZ + 0.006, 20); N["pao"] = pao_tabua(MX - 0.36, MY - 0.24, MZ + 0.006, 14); N["xic"] = [xicara(MX + 0.40, MY + 0.20, MZ + 0.006, 40, cor=(0.045, 0.055, 0.11)), xicara(MX + 0.14, MY - 0.27, MZ + 0.006, 200, cor=(0.045, 0.055, 0.11))]
     N["vaso_j"] = modelo("planter_pot_clay", 3.34, P - 0.052, 1.1205, 0, alt=0.074, tom=0.9); N["planta_j"] = modelo("anthurium_botany_01", 3.335, P - 0.062, 0, 200, larg=0.15, so="_f"); N["planta_j"].parent = N["vaso_j"]; N["planta_j"].location = (0, -0.008, 0.060)
     N["tap_pia"] = tapete_trancado(3.72, 2.72, 0.44, 0.25); N["engradado"] = engradado(4.36, 2.52, 90); N["vassoura"] = modelo("wooden_broom", 0.10, 0.52, 0, 90, alt=1.42); N["balde"] = modelo("wooden_bucket_01", 0.36, 0.36, 0, 25, alt=0.44)
+    # parede de azulejo da esquerda: três peneiras de palha e, em cima do azulejo, o trilho com quatro canecas esmaltadas (presos à vassoura: somem com ela no contorno queimado)
+    def peneira(y, z, r):
+        g = vazio(0.0125, y, z, 90, "peneira"); aro = madeira("aro_pen", (0.150, 0.092, 0.048), (0.085, 0.050, 0.026), 0, 0.7); torno([(r - 0.006, 0), (r, 0.002), (r, 0.048), (r - 0.003, 0.053), (r - 0.010, 0.053), (r - 0.013, 0.049), (r - 0.013, 0.002)], 0, 0, 0, aro, 48, g, "aro", 90)
+        R = r - 0.012; po = [(R * i / 6 * math.cos(math.pi * k / 24), R * i / 6 * math.sin(math.pi * k / 24)) for i in range(7) for k in range(48)]; malha("palha_pen", [(a, -0.010 - 0.012 * (1 - (a * a + b * b) / R ** 2), b) for a, b in po], [(i * 48 + k, i * 48 + (k + 1) % 48, i * 48 + 48 + (k + 1) % 48, i * 48 + 48 + k) for i in range(6) for k in range(48)], foto_mat("tx_r7_cozinha_palha.png", os.path.join(TEX, "r7_cozinha_palha.png"), None, "UV", "FLAT", 1.0, 0.9), True, g, [(0.5 + a / 0.4, 0.5 + b / 0.4) for a, b in po])
+        cil(0.0045, 0.034, 0, -0.016, r + 0.030, M("ferro"), "Y", 8, pai=g); tubo([(-0.010, -0.026, r - 0.004), (-0.006, -0.028, r + 0.024), (0, -0.028, r + 0.037), (0.006, -0.028, r + 0.024), (0.010, -0.026, r - 0.004)], 0.0022, liso("barbante", (0.40, 0.33, 0.21), 0.95), g, res=3); return g
+
+    def caneca(k, pai):
+        g = vazio((-0.255, -0.085, 0.085, 0.255)[k], -0.068, -0.050, (-46, -34, -52, -40)[k], "caneca", pai); g.scale = (1.14,) * 3; br, az_ = liso("agata_b", (0.68, 0.67, 0.63), 0.25, brilho=0.55), liso("agata_f", (0.018, 0.024, 0.050), 0.3, brilho=0.55); c = vazio(-0.048, 0, -0.086, 0, "copo", g); c.rotation_euler[1] = rad(90 - 7)
+        torno([(0.040, 0), (0.046, 0.004), (0.0475, 0.010), (0.0475, 0.095), (0.0445, 0.095), (0.0440, 0.012), (0.001, 0.009)], 0, 0, 0, br, 30, c, "caneca_c"); torno([(0.0470, 0.0905), (0.0510, 0.0920), (0.0512, 0.0985), (0.0470, 0.1000), (0.0436, 0.0975), (0.0442, 0.0900)], 0, 0, 0, az_, 30, c, "caneca_f").data.polygons[-1].use_smooth = False
+        tubo([(-0.026, 0, -0.042), (-0.030, 0, -0.012), (0, 0, 0.004), (0.030, 0, -0.012), (0.026, 0, -0.042)], 0.0050, az_, g, res=4); return g
+    N["peneiras"] = [peneira(0.225, 1.185, 0.180), peneira(0.205, 0.815, 0.140), peneira(0.215, 0.520, 0.100)]; tr = N["trilho"] = vazio(0.001, 0.410, 1.735, 90, "trilho"); caixa(0.70, 0.018, 0.060, 0, -0.009, -0.030, M("escura_x"), 0.004, pai=tr); vara((-0.335, -0.055, 0), (0.335, -0.055, 0), 0.006, M("ferro"), tr); [vara((s * 0.315, -0.016, 0), (s * 0.315, -0.055, 0), 0.006, M("ferro"), tr) for s in (-1, 1)]
+    [tubo([(x, -0.046, -0.012), (x, -0.046, 0.010), (x, -0.062, 0.012), (x, -0.066, -0.010), (x, -0.058, -0.034), (x, -0.062, -0.056), (x, -0.080, -0.054), (x, -0.082, -0.036)], 0.0030, M("ferro"), tr, "gancho", res=4) for x in (-0.255, -0.085, 0.085, 0.255)]; N["canecas"] = [caneca(k, tr) for k in range(4)]
+    bpy.context.view_layer.update(); mi = N["vassoura"].matrix_world.inverted()
+    for g in (*N["peneiras"], tr): g.parent = N["vassoura"]; g.matrix_parent_inverse = mi
     mundo(0.32, (0.62, 0.62, 0.62)); camera(**CAM); return N
 
 
@@ -133,12 +147,22 @@ def _gel(N, m, q=0): _abre_gel(N, m)
 def _cad(N, m, q=0): m.mover(N["cad"][1], (3.42, 1.08, 0), abs_=True); N["cad"][1].rotation_euler[2] = rad(48)
 
 
+def _usado(p):
+    """O prato de quem já jantou: o caldo raspado, uns grãos de arroz, o osso roído e o garfo largado em cima."""
+    rnd = random.Random(9); al = aluminio(); os_ = liso("osso", (0.50, 0.42, 0.31), 0.45, brilho=0.4); ar = pano("arroz", (0.62, 0.60, 0.53), 0.9, 90, 0.05); cal = liso("caldo", (0.075, 0.034, 0.018), 0.22, brilho=0.7)
+    raio = lambda a: 0.046 + 0.017 * math.sin(3 * a + 1.0) + 0.010 * math.sin(5 * a + 2.2) + 0.006 * math.sin(11 * a); n = 72; v = [(-0.010, 0.012, 0.0112)] + [(-0.010 + raio(2 * math.pi * k / n) * math.cos(2 * math.pi * k / n), 0.012 + raio(2 * math.pi * k / n) * math.sin(2 * math.pi * k / n), 0.0112) for k in range(n)]
+    malha("caldo", v, [(0, k + 1, (k + 1) % n + 1) for k in range(n)], cal, True, p); [bola(rnd.uniform(0.002, 0.0055), 0.075 * math.cos(a), 0.075 * math.sin(a), 0.0105, cal, sz=0.25, pai=p, seg=10) for a in (0.4, 1.3, 2.9, 3.4, 4.6, 5.5)]
+    for k in range(16): a = rnd.uniform(0, 6.28); r = 0.062 * rnd.random() ** 0.5; bola(0.0044, -0.012 + r * math.cos(a), 0.010 + r * math.sin(a), 0.0135, ar, sx=1.9, sz=0.8, pai=p, seg=8).rotation_euler[2] = rnd.uniform(0, 3.1)
+    tubo([(-0.052, 0.030, 0.018), (-0.030, 0.040, 0.020), (0.002, 0.043, 0.018)], 0.0050, os_, p); [bola(0.0078, x, y, 0.018, os_, pai=p, seg=12) for x, y in ((-0.054, 0.024), (-0.057, 0.033), (0.004, 0.038), (0.007, 0.047))]
+    tubo([(0.085, -0.120, 0.029), (0.040, -0.052, 0.021), (0.012, -0.012, 0.015)], 0.0036, al, p); [tubo([(0.012 + 0.0055 * j, -0.012 - 0.0036 * j, 0.015), (0.002 + 0.0060 * j, 0.006 - 0.0040 * j, 0.0165), (-0.010 + 0.0060 * j, 0.024 - 0.0040 * j, 0.0135)], 0.0013, al, p) for j in (-1.5, -0.5, 0.5, 1.5)]
+
+
 def _posta(N, m, q=0):
-    m.esconder(N["fruteira"], N["pao"], *N["xic"]); g = vazio(MX, MY, MZ + 0.008, 0, "posta"); lo = M("louca"); aco = liso("aco", (0.62, 0.62, 0.62), 0.3, 0.5)
+    m.esconder(N["fruteira"], N["pao"], *N["xic"]); g = vazio(MX, MY, MZ + 0.008, 0, "posta"); aco = liso("aco", (0.62, 0.62, 0.62), 0.3, 0.5)
     for x, y, a in ((-0.42, 0, 90), (0.42, 0, -90), (0, -0.26, 0), (0.02, 0.27, 180)):
-        p = vazio(x, y, 0, a, "prato", g); caixa(0.44, 0.29, 0.004, 0, 0, -0.002, pano("jogo", (0.10, 0.045, 0.035), 0.5, 160, 0.3), 0.001, pai=p); torno([(0.06, 0), (0.08, 0.004), (0.125, 0.018), (0.128, 0.022), (0.08, 0.010), (0.002, 0.008)], 0, 0, 0, lo, 30, p); [caixa(0.016, 0.19, 0.005, sx * 0.165, 0, 0.002, aco, 0.002, pai=p) for sx in (-1, 1)]
+        p = vazio(x, y, 0, a, "prato", g); caixa(0.44, 0.29, 0.004, 0, 0, -0.002, pano("jogo", (0.10, 0.045, 0.035), 0.5, 160, 0.3), 0.001, pai=p); louca_filete("raso", vazio(0, 0, 0.002, 0, "raso", p)); [caixa(0.016, 0.19, 0.005, sx * 0.165, 0, 0.002, aco, 0.002, pai=p) for sx in ((-1, 1) if y != -0.26 else (1,))]
         torno([(0.03, 0), (0.034, 0.10), (0.031, 0.10), (0.028, 0.01), (0.002, 0.01)], 0.15, 0.17, 0, liso("copo", (0.55, 0.57, 0.58), 0.1, brilho=0.8), 18, p)
-    q0 = [c for c in g.children][2]; bola(0.05, 0.01, 0, 0.012, liso("resto", (0.06, 0.035, 0.022), 0.6), sz=0.35, pai=q0, seg=12); m.novo(g); m.mover(N["bule"], (MX + 0.02, MY + 0.02, MZ + 0.008), abs_=True)
+    _usado([c for c in g.children][2]); m.novo(g); m.mover(N["bule"], (MX + 0.02, MY + 0.02, MZ + 0.008), abs_=True)
 
 
 def _fogao(N, m, q=0): m.mostrar(N["fog"]["brasa"]); m.novo(ponto(1.18, P - 0.86, 0.46, 9.0, "out", 0.06, (1.0, 0.62, 0.3)))
@@ -175,8 +199,7 @@ def _faca(N, m, q=0):
     m.esconder(*N["xic"]); x, y = MX + 0.31, MY + 0.03; g = vazio(x, y, MZ + 0.004, olha_camera(CAM, x, y) + 8, "faca"); f = vazio(0, 0, 0, 0, "f", g); f.rotation_euler = (rad(8), rad(13), 0); w, h = 0.064, 0.215
     v = [(0.55 * w, 0, -0.03), (-0.10 * w, 0, -0.03), (-0.55 * w, 0, 0.035), (-0.86 * w, 0, 0.09), (-w, 0, 0.15), (-w, 0, h), (0.55 * w, 0, h)]; o = malha("lamina", v, [tuple(range(7))], liso("aco_f", (0.62, 0.62, 0.63), 0.38, 0.35), False, f); s = o.modifiers.new("e", "SOLIDIFY"); s.thickness = 0.005; s.offset = 0
     cb = liso("cabo_f", (0.035, 0.026, 0.020), 0.55); caixa(0.040, 0.026, 0.018, 0.10 * w, 0, h - 0.002, liso("virola_f", (0.45, 0.44, 0.42), 0.35, 0.5), 0.003, pai=f); caixa(0.036, 0.027, 0.150, 0.08 * w, 0, h + 0.014, cb, 0.010, pai=f); caixa(0.044, 0.030, 0.026, 0.02 * w, 0, h + 0.150, cb, 0.010, pai=f); m.novo(g)
-    mt = liso("mancha_faca", (0.045, 0.016, 0.012), 0.6); zt = MZ + 0.0112
-    for dx, dy, rx, ry, k in ((-0.02, -0.05, 0.270, 0.190, 5), (-0.22, -0.15, 0.115, 0.066, 8), (0.12, -0.21, 0.070, 0.100, 3), (-0.38, -0.22, 0.036, 0.026, 2), (0.10, -0.345, 0.020, 0.036, 7), (-0.14, 0.18, 0.050, 0.030, 4)): m.novo(poca(x + dx, y + dy, rx, ry, zt + 0.0002 * k, k, 30 * k, mt))
+    mancha_deitada(m, N["toalha"], "sangue_toalha.png", x - 0.47, x + 0.43, y - 0.42, y + 0.38, MZ + 0.0105, 0.7)
 
 
 def _potes(N, m, q=0):
@@ -210,7 +233,7 @@ def _armarios(N, m, q=0):
 def _sangue_pia(N, m, q=0):
     """A pia transbordou: a cuba cheia, o pano do móvel lavado de escuro, a poça no chão e no tapete."""
     x, y = 3.72 + CUBA[0], P - 0.30 + CUBA[1]; sg = sangue_mat(); o = caixa(CUBA[2] - 0.026, CUBA[3] - 0.026, 0.004, x, y, 0.896, sg, 0); o.name = "sangue_c"; m.novo(o); m.novo(poca(x, y - 0.225, 0.235, 0.062, 0.9012, 5, 0, sg)); marca(m, "sangue_parede.png", x - 0.02, P - 0.30 - 0.309, 0.505, 0.62, 0.79, 90, 0, 0.12)
-    m.novo(poca(4.02, 2.98, 0.46, 0.25, 0.0045, 3, 0, sg)); m.novo(poca(3.86, 2.76, 0.34, 0.20, 0.0125, 8, 20, sg)); m.novo(poca(3.40, 2.44, 0.13, 0.08, 0.0048, 2, 40, sg)); m.novo(poca(3.22, 2.30, 0.05, 0.04, 0.0048, 6, 0, sg))
+    mancha_deitada(m, N["tap_pia"], "sangue_pia.png", 3.00, 4.58, 2.10, 3.20, 0.0045, 0.42)
 
 
 def _fuligem(N, m, q=0):
@@ -234,7 +257,7 @@ def _pratos_voam(N, m, q=0):
     for k in range(13):
         a = 2 * math.pi * k / 13 + rad(7 * q) + rnd.uniform(-0.08, 0.08); r = 0.62 + 0.20 * (k % 3) / 2 + 0.05 * math.sin(k); z = 1.62 + 0.34 * math.sin(k * 2.1) + 0.03 * math.sin(q * 2.1 + k); p = vazio(r * math.cos(a), r * math.sin(a), z, math.degrees(a), "solto", g); p.rotation_euler[0] = rad(rnd.uniform(-75, 75) + 6 * q); p.rotation_euler[1] = rad(rnd.uniform(-60, 60) - 5 * q)
         if k % 4 == 3: xicara(0, 0, -0.02, 0, p)
-        else: prato(0, 0, -0.01, 0.105 if k % 2 else 0.085, p)
+        else: louca_filete(("raso", "fundo", "raso", "tigela")[k % 4] if k != 6 else "pires", vazio(0, 0, -0.01, 0, "louca", p))
     m.novo(g)
 
 
@@ -268,7 +291,7 @@ def _mulher_fogao(N, m, q=0):
 def _cabeca(N, m, q=0):
     """No lugar da fruteira, a cabeça cortada de um boi, virada para a câmera, no meio do sangue."""
     m.esconder(N["fruteira"], N["pao"], N["bule"], *N["xic"]); x, y = MX - 0.04, MY + 0.04; sg = sangue_mat(); b = modelo("bull_head", x, y, MZ - 0.156, olha_camera(CAM, x, y), alt=0.86); fosca(b, (0.16, 0.115, 0.08)); m.novo(b)             # a base do pescoço fica abaixo do tampo
-    m.novo(poca(x + 0.03, y - 0.05, 0.40, 0.29, MZ + 0.0085, 4, 12, sg)); marca(m, "sangue_parede.png", x + 0.10, MY - 0.462, 0.655, 0.34, 0.26, 90, 0, 0.12)
+    mancha_deitada(m, N["toalha"], "sangue_cabeca.png", MX - 0.61, MX + 0.59, MY - 0.42, MY + 0.40, MZ + 0.0105, 0.42); marca(m, "sangue_parede.png", x + 0.10, MY - 0.462, 0.655, 0.34, 0.26, 90, 0, 0.12)
 
 
 def _garrafas(N, m, q=0):
@@ -296,8 +319,8 @@ def _grita(N, m, q=0):
 
 
 def _ladrao(N, m, q=0):
-    """Um ladrão de joelhos na frente da pia, com a lanterna, revirando as gavetas."""
-    _gavetas(N, m, 1.0); m.novo(figura("ladrao_revira", 3.62, 2.62, 0.013, 172)); facho(m, (3.50, 2.95, 0.85), (3.46, 3.5, 0.70), 24, 44); m.novo(gaveta(2.96, 2.72, 0.004, 0.34, 0.40, 0.10, M("escura_x"), 36)); p = liso("aco_t", (0.62, 0.62, 0.63), 0.35, 0.4)
+    """As gavetas da pia abertas, uma no chão, os talheres espalhados. Quem as revirou anda no jogo (core/ladroes.gd)."""
+    _gavetas(N, m, 1.0); m.novo(gaveta(2.96, 2.72, 0.004, 0.34, 0.40, 0.10, M("escura_x"), 36)); p = liso("aco_t", (0.62, 0.62, 0.63), 0.35, 0.4)
     for x, y, a in ((3.02, 2.30, 20), (3.22, 2.22, 75), (2.86, 2.42, -40), (3.30, 2.44, 10), (3.10, 2.06, 130)): m.novo(caixa(0.018, 0.19, 0.006, x, y, 0.003, p, 0.002, rz=a))
 
 

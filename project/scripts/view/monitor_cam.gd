@@ -4,11 +4,13 @@ extends Control
 ## Não sabe nada das regras: recebe um retrato do cômodo (atualiza) e mostra.
 ## No aparelho em que isso sai preto (Video.simples), quem desenha é CamSimples, direto na tela, com contas mínimas.
 
-const TAM := Vector2i(640, 360)
+const TAM := Vector2i(1280, 720)
 const MAXR := 5
 const VIRA := 1.7                             # a câmera que gira sozinha: quanto ela fecha o quadro, para mostrar só o que existe de verdade no cômodo
 const PORTA := {"corredor": Vector2(1.0, 0.35), "davi": Vector2(0.0, 0.1), "vo": Vector2(1.0, 0.1)}      # e para que canto da imagem aponta: é sempre uma porta (sem nada aqui, a do alto, à esquerda)
 const FRIOS := ["vo_ela_", "ela_", "gua_ela_", "cor_vulto", "cor_teto"]       # na térmica, gelados
+const GENTE := ["presenca", "fantasma", "invasor", "corpo"]                    # no mesmo ponto da imagem, valem mais do que coisa
+const SEM_SINAL := 0.70                       # a câmera que saiu do ar: só chiado
 
 var noite := 1
 var comodo := ""
@@ -26,6 +28,7 @@ var no_tubo := false                         # dentro do vidro do monitor, e nã
 var _vp: SubViewport                         # nulo no jeito simples
 var _s: CamSimples                           # nulo no jeito normal
 var _tela: ColorRect
+var _extras: Array[ColorRect] = []           # as mudanças que passaram das que o shader junta de uma vez
 var _mat: ShaderMaterial
 var _img: Control
 var _cc: ShaderMaterial
@@ -62,6 +65,7 @@ func refaz() -> void:
 			n.queue_free()
 	_vp = null
 	_s = null
+	_extras.clear()
 	_monta()
 	move_child(_img, 0)
 	if comodo != "":
@@ -157,7 +161,7 @@ func mostra(qual: String, com_chiado := true) -> void:
 		_troca = 0.22
 	if placa == null:
 		return
-	_atores.cena(placa)
+	_atores.cena(placa, noite)
 	_acc = 1.0
 	if _s != null:
 		return
@@ -208,6 +212,8 @@ func _passo_simples() -> void:
 
 
 func _chiado() -> float:
+	if _estado.get("fora", false) and not _estado.get("queda", false):
+		return SEM_SINAL + 0.12 * sin(_t * 2.3) * sin(_t * 0.7)
 	if _estado.get("sinal", false) or _estado.get("queda", false):
 		return 1.0 if not _estado.get("queda", false) else 0.0
 	return clampf(maxf(_troca / 0.22 * 1.3, chiado_extra), 0.0, 1.0)
@@ -218,26 +224,40 @@ func _desenha() -> void:
 	var p := Placas._v4(_lista_pesos(placa.cab.pesos))
 	var luz: Vector4 = e.get("luz", Vector4.ONE)
 	p *= luz
-	var recs := []
-	var gr := []                                               # recorte → de qual anomalia ele é
-	var pri := [1.0, 1.0, 1.0, 1.0, 1.0]
+	var grupos := []                                           # cada mudança: {recs, pri (quem ganha no mesmo ponto), frio}
 	var cam := ""
 	var calor := []
 	var bulbo := Vector4.ZERO
-	for a in e.get("anoms", []):
+	var anoms: Array = e.get("anoms", []) if not e.get("fora", false) else []
+	var vai := Chega.qual(anoms)
+	var pose := {}
+	if vai > 0:                                                 # quem percebeu você vai no primeiro recorte: é o único que sabe sair do lugar
+		anoms = [anoms[vai]] + anoms.slice(0, vai) + anoms.slice(vai + 1)
+	for i in anoms.size():
+		var a: Dictionary = anoms[i]
 		var v := Visual.de(a.id, a.t, a.get("sem", 0), placa, noite, a)
 		p *= v.pesos
+		if i == 0 and vai >= 0 and not v.recs.is_empty():
+			var r: Dictionary = _maior(v.recs)
+			pose = Chega.pose(placa, placa.gente(r.id, noite, r.q), int(a.encara[0]), float(a.encara[1]), _q, int(a.get("sem", hash(a.id) % 97)), e.get("ir", false), a.id)
+			if not pose.is_empty():
+				v.recs = [{"id": r.id, "q": r.q, "m": 1.0}]
 		if not v.recs.is_empty():
-			var k := mini(MAXR - 1, gr[-1] + 1 if not gr.is_empty() else 0)
 			var td: String = DB.dados.por_id.get(a.id, {}).get("tipo", "presenca")
-			pri[k] = 3.0 if td in ["presenca", "fantasma", "invasor", "corpo"] and DB.dados.visuais.get(a.id, {}).get("tipo", "") != "aberta" else 1.0      # porta não é gente
-			for x in v.recs:
-				gr.append(k)
-			recs.append_array(v.recs)
+			grupos.append({"recs": v.recs, "pri": 3.0 if td in GENTE and DB.dados.visuais.get(a.id, {}).get("tipo", "") != "aberta" else 1.0})      # porta não é gente
 		calor.append_array(v.calor)
 		bulbo = v.get("bulbo", bulbo)
 		if v.camera != "":
 			cam = v.camera
+	var resto := _aperta(grupos, not pose.is_empty())
+	var recs := []
+	var gr := []                                               # recorte → de qual mudança ele é
+	var pri := []
+	for g in grupos:
+		for x in g.recs:
+			gr.append(pri.size())
+			recs.append(x)
+		pri.append(g.pri)
 	if e.get("ir", false):
 		p = Vector4(0.22, 0.0, 0.0, 1.0)
 	elif e.get("fant", false):                                    # a casa escurece e esfria: quem está ali é que acende
@@ -248,7 +268,7 @@ func _desenha() -> void:
 	var de_dia: bool = e.get("dia", false) or cam == "dia"
 	if de_dia:
 		p = Placas._v4(placa.cab.sol) * float(e.get("sol", 1.0))
-	var tom := Vector4(float(placa.cab.expo), float(placa.cab.pivo), float(placa.cab.get("suave", 0.88)), 0.0 if e.get("queda", false) else float(e.get("ganho", 1.0)))
+	var tom := Vector4(float(placa.cab.expo), float(placa.cab.pivo), float(placa.cab.get("suave", 0.88)), 0.0 if e.get("queda", false) or e.get("fora", false) else float(e.get("ganho", 1.0)))
 	var ce := centro
 	var zo := zoom
 	if cam == "gira":
@@ -258,14 +278,12 @@ func _desenha() -> void:
 		zo = zoom * zg
 	var ats: Array = e.get("atores", []) if Video.tem_imagem() else []
 	_atores.mostra(ats, p, de_dia)
-	var imgs := []
-	for i in mini(MAXR, recs.size()):
-		imgs.append(placa.recorte(recs[i].id, noite, recs[i].q) if recs[i].m > 0.0 and (not mini or placa.pronto(recs[i].id, noite, recs[i].q)) else {})      # a telinha nunca trava o jogo para abrir uma imagem
+	var imgs := recs.map(_imagem_de)
 	if _s != null:
 		var ord := range(imgs.size())
 		ord.sort_custom(func(x, y): return pri[gr[x]] < pri[gr[y]] or (pri[gr[x]] == pri[gr[y]] and x < y))      # gente na frente de coisa
-		_s.pinta({"base": placa.base(noite), "ganho": placa.ganho(), "recs": ord.map(func(i): return [imgs[i], recs[i].m]), "pesos": p, "tom": tom, "centro": ce, "zoom": zo,
-			"gente": _atores.textura() if not ats.is_empty() else null, "calor": float(e.get("fig_quente", 1.0)), "term": e.get("term", false), "fant": e.get("fant", false)})
+		_s.pinta({"base": placa.base(noite), "ganho": placa.ganho(), "recs": resto.map(func(x): return [_imagem_de(x), x.m]) + ord.map(func(i): return [imgs[i], recs[i].m, 1.0 if i == 0 and not pose.is_empty() else 0.0]), "pesos": p, "tom": tom, "centro": ce, "zoom": zo,
+			"gente": _atores.textura() if not ats.is_empty() else null, "calor": float(e.get("fig_quente", 1.0)), "term": e.get("term", false), "fant": e.get("fant", false), "vai": pose, "rosto": float(e.get("rosto_lente", 0.0)) if not mini else 0.0})
 		_passo_simples()                                           # a força de cada recorte chega no mesmo quadro que a imagem dele
 		_fantasmas(e.get("fantasmas", []), ce, zo)
 		return
@@ -279,6 +297,10 @@ func _desenha() -> void:
 		_mat.set_shader_parameter("esc%d" % i, r.esc)
 		_mat.set_shader_parameter("lim%d" % i, r.lim)
 		_mat.set_shader_parameter("inf%d" % i, Vector4(recs[i].m, 1.0 if i > 0 and gr[i] == gr[i - 1] else 0.0, pri[gr[i]], -1.0 if FRIOS.any(func(k): return String(recs[i].id).begins_with(k)) else 0.0))
+	_mat.set_shader_parameter("vai_s", Vector4.ZERO)
+	for k in pose:
+		_mat.set_shader_parameter(k, pose[k])
+	_poe_extras(resto.map(func(x): return [_imagem_de(x), x.m]) if not e.get("term", false) else [], p, tom, ce, zo)      # na térmica, coisa parada não aparece
 	_mat.set_shader_parameter("bulbo", bulbo)
 	_mat.set_shader_parameter("pesos", p)
 	_mat.set_shader_parameter("tom", tom)
@@ -287,7 +309,7 @@ func _desenha() -> void:
 		_mat.set_shader_parameter("quente%d" % i, Vector4(calor[i][0], calor[i][1], calor[i][2], calor[i][3]))
 		graus[i] = float(calor[i][4])
 	_mat.set_shader_parameter("graus", graus)
-	_mat.set_shader_parameter("modos", Vector4(1.0 if e.get("term", false) else 0.0, float(e.get("fig_quente", 1.0)), 1.0 if zoom > 1.3 else 0.0, 0.0))
+	_mat.set_shader_parameter("modos", Vector4(1.0 if e.get("term", false) else 0.0, float(e.get("fig_quente", 1.0)), 0.0, 0.0))
 	_mat.set_shader_parameter("vista", Vector4(ce.x, ce.y, zo, 0.0 if ats.is_empty() else 1.0))
 	_mat.set_shader_parameter("fig", _atores.textura() if not ats.is_empty() else _preto)
 	_fantasmas(e.get("fantasmas", []), ce, zo)
@@ -304,9 +326,62 @@ func _desenha() -> void:
 	_cc.set_shader_parameter("lente", lente if _cc.get_shader_parameter("rosto") != null else 0.0)
 	_cc.set_shader_parameter("bafo", float(e.get("bafo", 0.0)))
 	_cc.set_shader_parameter("desfoco", float(e.get("desfoco", 0.0)))
-	_cc.set_shader_parameter("grao", 0.028 * grao_x)
+	_cc.set_shader_parameter("grao", 0.017 * grao_x)
 	_cc.set_shader_parameter("zoom", zoom)
 	_cc.set_shader_parameter("chiado", _chiado())
+
+
+func _imagem_de(x: Dictionary) -> Dictionary:
+	return placa.recorte(x.id, noite, x.q) if x.m > 0.0 and (not mini or placa.pronto(x.id, noite, x.q)) else {}      # a telinha nunca trava o jogo para abrir uma imagem
+
+
+static func _maior(l: Array) -> Dictionary:
+	var r: Dictionary = l[0]
+	for x in l:
+		if x.m > r.m:
+			r = x
+	return r
+
+
+## O shader junta MAXR recortes de uma vez. Passou disso: primeiro cada mudança fica com um quadro só, depois as de menor peso saem da conta
+## (de "grupos") e são devolvidas, para irem por cima, cada uma no seu retângulo.
+static func _aperta(grupos: Array, primeiro_fica: bool) -> Array:
+	var conta := func() -> int: return grupos.reduce(func(n, g): return n + g.recs.size(), 0)
+	if conta.call() > MAXR:
+		for g in grupos:
+			if g.recs.size() > 1:
+				var r := _maior(g.recs)
+				g.recs = [{"id": r.id, "q": r.q, "m": 1.0 if g.recs.reduce(func(n, x): return n + x.m, 0.0) > 0.9 else r.m}]
+	var fora := []
+	while conta.call() > MAXR:
+		var k := grupos.size() - 1
+		for i in range(1 if primeiro_fica else 0, grupos.size()):
+			if grupos[i].pri < grupos[k].pri:
+				k = i
+		fora.append_array(grupos.pop_at(k).recs)
+	return fora
+
+
+func _poe_extras(l: Array, p: Vector4, tom: Vector4, ce: Vector2, zo: float) -> void:
+	while _extras.size() < l.size():
+		var m := ShaderMaterial.new()
+		m.shader = preload("res://shaders/placa_extra.gdshader")
+		var c := _novo_rect(_vp, m)
+		_vp.move_child(c, 1 + _extras.size())                        # por cima da placa, por baixo de quem não está vivo
+		_extras.append(c)
+	for i in _extras.size():
+		var tem: bool = i < l.size() and not l[i][0].is_empty()
+		_extras[i].visible = tem
+		if not tem:
+			continue
+		var d: Dictionary = l[i][0]
+		var b := placa.base(noite)
+		var r: Vector4 = d.ret
+		_extras[i].position = ((Vector2(r.x, r.y) - ce) * zo + Vector2(0.5, 0.5)) * Vector2(tam)
+		_extras[i].size = Vector2(r.z - r.x, r.w - r.y) * zo * Vector2(tam)
+		var par := {"img": d.tex, "lim": d.lim, "luz": d.esc * p, "chao": b.tex, "lim2": b.lim, "luz2": b.esc * p, "ret": r, "tom": tom, "quanto": l[i][1]}
+		for k in par:
+			_extras[i].material.set_shader_parameter(k, par[k])
 
 
 ## fantasmas: [{id, fig, p: [x, y, z do pé] e alt, ou ret: [x0, y0, x1, y1] e dist; forca, luz, corpo, desfaz, ondula, halo, espelho, livre (não se esconde atrás de nada)}]
@@ -324,8 +399,18 @@ func _fantasmas(lista: Array, ce: Vector2, zo: float) -> void:
 		var f: Fantasma = _fants[g.id]
 		f.veste(g.fig)
 		var r: Rect2
+		var some := 1.0
+		var giro := 0.0
+		var dist := float(g.get("dist", 0.0))
 		if g.has("ret"):
-			r = Rect2(g.ret[0], g.ret[1], g.ret[2] - g.ret[0], g.ret[3] - g.ret[1])
+			var rr: Array = g.ret
+			if g.has("encara"):                                      # também percebe quem olha: não pisa no chão, vem inteira
+				var z := Chega.paira(rr, dist, int(g.encara[0]), float(g.encara[1]), _q, int(g.get("sem", 0)))
+				rr = z[0]
+				dist = z[1]
+				giro = z[2]
+				some = z[3]
+			r = Rect2(rr[0], rr[1], rr[2] - rr[0], rr[3] - rr[1])
 		else:
 			var pe := placa.na_tela(g.p)
 			var topo := placa.na_tela([g.p[0], g.p[1], float(g.p[2]) + float(g.alt)])
@@ -337,7 +422,7 @@ func _fantasmas(lista: Array, ce: Vector2, zo: float) -> void:
 		f.pivot_offset = f.size * Vector2(g.get("eixo", [0.5, 1.0])[0], g.get("eixo", [0.5, 1.0])[1])
 		f.rotation = float(g.get("gira", 0.0))
 		var termica: bool = _estado.get("term", false)
-		f.p({"onde": Vector4(r.position.x, r.position.y, r.end.x, r.end.y), "dist": -1.0 if g.get("livre", false) else (float(g.dist) if g.has("dist") else placa.longe(g.p)), "t": _q, "forca": float(g.get("forca", 1.0)) * (1.0 - _chiado() if _s != null else 1.0) * (0.0 if _estado.get("queda", false) else clampf(float(_estado.get("ganho", 1.0)), 0.0, 1.0)),
+		f.p({"onde": Vector4(r.position.x, r.position.y, r.end.x, r.end.y), "dist": -1.0 if g.get("livre", false) else (dist if g.has("dist") else placa.longe(g.p)), "t": _q, "pesc": Vector4(g.get("pesc", [0.5, 0.17, 0.16])[0], g.get("pesc", [0.5, 0.17, 0.16])[1], g.get("pesc", [0.5, 0.17, 0.16])[2], giro), "asp": r.size.y * 0.5625 / maxf(r.size.x, 0.001), "forca": some * float(g.get("forca", 1.0)) * (1.0 - _chiado() if _s != null else 1.0) * (0.0 if _estado.get("queda", false) else clampf(float(_estado.get("ganho", 1.0)), 0.0, 1.0)),
 			"luz": 0.05 if termica else float(g.get("luz", 1.0)), "corpo": 0.8 if termica else float(g.get("corpo", 0.95)), "desfaz": float(g.get("desfaz", 0.30)),
 			"ondula": float(g.get("ondula", 1.0)), "halo": 0.0 if termica else float(g.get("halo", 0.18)), "espelho": 1.0 if g.get("espelho", false) else 0.0})
 	for k in _fants.keys():
@@ -358,4 +443,7 @@ static func _lista_pesos(d: Dictionary) -> Array:
 
 ## Imagem parada do que está na tela (laudo, Arquivo).
 func retrato() -> Image:
-	return null if _vp == null else _vp.get_texture().get_image()
+	var i: Image = null if _vp == null else _vp.get_texture().get_image()
+	if i != null and not i.is_empty():
+		i.convert(Image.FORMAT_RGB8)                                # a transparência só diz onde há gente
+	return i

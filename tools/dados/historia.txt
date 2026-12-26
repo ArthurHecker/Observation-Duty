@@ -1,38 +1,38 @@
 # As cenas da história: um instante do que aconteceu nesta casa, parado na frente da câmera. Cinco por cômodo.
-# id | cômodo | tipo | tipos que também valem | força (1 leve, 2 estranha, 3 medonha) | noites | lugares que ocupa
+# id | cômodo | tipo | força (1 leve, 2 estranha, 3 medonha) | noites | lugares que ocupa
 # Vêm só pela agenda (grupo "historia" em gera_dados.py). A imagem está em tools/blender/lore_<cômodo>.py; o laudo, em laudos.txt; o título da página, em tools/aparicoes/nomes.txt.
-frente_poco | frente | aparicao | buraco presenca | 2 | 1 2 | gramado
-frente_fila | frente | presenca | invasor fantasma | 3 | 2 3 | caminho gramado balanco
-frente_respiro | frente | corpo | buraco presenca | 3 | 2 3 | gramado
-frente_doze | frente | presenca | invasor fantasma | 3 | 3 | porta_frente
-frente_porta_fundos | frente | aparicao | abertura presenca | 2 | 3 | gramado
-sala_natal | sala | aparicao | luz presenca | 1 | 1 2 | frente_cam canto
-sala_benze | sala | presenca | fantasma invasor | 3 | 2 3 | frente_cam meio
-sala_moedas | sala | corpo | presenca aparicao | 3 | 2 3 | frente_cam meio
-sala_cameras | sala | aparicao | aparelho movimento | 2 | 3 | frente_cam
-sala_caixote | sala | aparicao | presenca corpo | 3 | 3 | frente_cam meio
-coz_relogios | cozinha | aparicao | aparelho movimento | 2 | 1 2 | mesa
-coz_tabuas | cozinha | presenca | invasor fantasma | 2 | 2 3 | mesa meio cadeiras
-coz_cafe | cozinha | presenca | fantasma invasor | 3 | 2 3 | mesa cadeiras
-coz_boca_costurada | cozinha | presenca | corpo fantasma | 3 | 3 | meio mesa cadeiras
-coz_sal_cadeira | cozinha | aparicao | marca movimento presenca | 2 | 3 | meio cadeira
-cor_espelho_coberto | corredor | aparicao | sumico movimento | 1 | 1 2 | espelho
-cor_promessas | corredor | aparicao | corpo presenca | 3 | 2 3 | teto lampada
-cor_ligacao | corredor | presenca | fantasma aparelho | 3 | 2 3 | mesinha passadeira fundo
-cor_doze_olhos | corredor | presenca | fantasma invasor | 3 | 3 | passadeira
-cor_quatro_costas | corredor | presenca | fantasma invasor | 3 | 3 | passadeira fundo
-davi_cadeirinha | davi | aparicao | movimento presenca | 2 | 2 3 | meio coelho
-davi_tres_desenhos | davi | aparicao | imagem marca | 2 | 2 3 | parede pipa
-davi_cabana | davi | presenca | aparicao luz | 3 | 2 3 | cama coelho banquinho meio
-davi_casinha | davi | aparicao | presenca luz | 2 | 3 | meio
-davi_lavador | davi | presenca | fantasma invasor | 3 | 3 | meio trem
-vo_pratos | vo | aparicao | movimento presenca | 2 | 1 2 | tapete tapete_pe
-vo_rosa_morta | vo | corpo | presenca fantasma | 3 | 2 | cadeira tapete ela
-vo_coberta | vo | corpo | presenca fantasma | 3 | 2 | cadeira tapete ela
-vo_olavo_desce | vo | presenca | abertura fantasma | 3 | 3 | tapete ela
-vo_vigia_cadeira | vo | presenca | fantasma invasor | 3 | 3 | cadeira ela
-por_acordo | porao | presenca | fantasma buraco | 3 | 3 | poco balde
-por_olavo | porao | corpo | presenca invasor | 3 | 3 | poco balde frente_cam
-por_panela | porao | presenca | aparicao movimento | 3 | 3 | poco
-por_caixao | porao | aparicao | corpo abertura | 3 | 3 | poco balde
-por_capa | porao | aparicao | presenca fantasma | 3 | 3 | frente_cam ela
+frente_poco | frente | aparicao | 2 | 1 2 | gramado
+frente_fila | frente | presenca | 3 | 2 3 | caminho gramado balanco
+frente_respiro | frente | corpo | 3 | 2 3 | gramado
+frente_doze | frente | presenca | 3 | 3 | porta_frente
+frente_porta_fundos | frente | aparicao | 2 | 3 | gramado
+sala_natal | sala | aparicao | 1 | 1 2 | frente_cam canto
+sala_benze | sala | presenca | 3 | 2 3 | frente_cam meio
+sala_moedas | sala | corpo | 3 | 2 3 | frente_cam meio
+sala_cameras | sala | aparicao | 2 | 3 | frente_cam
+sala_caixote | sala | aparicao | 3 | 3 | frente_cam meio
+coz_relogios | cozinha | aparicao | 2 | 1 2 | mesa
+coz_tabuas | cozinha | presenca | 2 | 2 3 | mesa meio cadeiras
+coz_cafe | cozinha | presenca | 3 | 2 3 | mesa cadeiras
+coz_boca_costurada | cozinha | presenca | 3 | 3 | meio mesa cadeiras
+coz_sal_cadeira | cozinha | aparicao | 2 | 3 | meio cadeira
+cor_espelho_coberto | corredor | aparicao | 1 | 1 2 | espelho
+cor_promessas | corredor | aparicao | 3 | 2 3 | teto lampada
+cor_ligacao | corredor | presenca | 3 | 2 3 | mesinha passadeira fundo
+cor_doze_olhos | corredor | presenca | 3 | 3 | passadeira
+cor_quatro_costas | corredor | presenca | 3 | 3 | passadeira fundo
+davi_cadeirinha | davi | aparicao | 2 | 2 3 | meio coelho
+davi_tres_desenhos | davi | aparicao | 2 | 2 3 | parede pipa
+davi_cabana | davi | presenca | 3 | 2 3 | cama coelho banquinho meio
+davi_casinha | davi | aparicao | 2 | 3 | meio
+davi_lavador | davi | presenca | 3 | 3 | meio trem
+vo_pratos | vo | aparicao | 2 | 1 2 | tapete tapete_pe
+vo_rosa_morta | vo | corpo | 3 | 2 | cadeira tapete ela
+vo_coberta | vo | corpo | 3 | 2 | cadeira tapete ela
+vo_olavo_desce | vo | presenca | 3 | 3 | tapete ela
+vo_vigia_cadeira | vo | presenca | 3 | 3 | cadeira ela
+por_acordo | porao | presenca | 3 | 3 | poco balde
+por_olavo | porao | corpo | 3 | 3 | poco balde frente_cam
+por_panela | porao | presenca | 3 | 3 | poco
+por_caixao | porao | aparicao | 3 | 3 | poco balde
+por_capa | porao | aparicao | 3 | 3 | frente_cam ela

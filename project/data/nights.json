@@ -1,13 +1,6 @@
 {
 	"comum": {
 		"cerco": {
-			"passos": [
-				1,
-				2,
-				3,
-				3,
-				4
-			],
 			"vidro_seg": 32,
 			"vem": 6,
 			"volta": 4,
@@ -19,22 +12,35 @@
 			"qualquer": 14,
 			"igual": 70
 		},
-		"erros_max": 2,
-		"erros_janela": 60,
+		"erros_max": 3,
+		"erros_janela": 90,
 		"bloqueio": 30,
-		"fila_max": 3,
-		"por_comodo": 2,
+		"fila_max": 4,
+		"por_comodo": [
+			[
+				"00:00",
+				2
+			],
+			[
+				"03:00",
+				3
+			]
+		],
 		"respiro": [
-			28,
-			42
+			24,
+			38
 		],
 		"calma": [
 			42,
 			58
 		],
-		"decora": 110,
-		"vazio": 76,
+		"decora": 130,
+		"vazio": 80,
 		"vivo_de": 0.14,
+		"ritmo": [
+			0.88,
+			1.14
+		],
 		"ela_quarto": [
 			110,
 			165
@@ -58,17 +64,22 @@
 	},
 	"1": {
 		"data": "22-12-1998",
-		"segundos_por_hora": 200,
+		"segundos_por_hora": 300,
 		"intervalo": [
 			[
 				"00:00",
-				125,
-				160
+				92,
+				124
 			],
 			[
 				"03:00",
-				116,
-				148
+				72,
+				96
+			],
+			[
+				"05:00",
+				48,
+				66
 			]
 		],
 		"forca": [
@@ -107,20 +118,52 @@
 			8,
 			12
 		],
-		"max_ativas": 5,
-		"cerco": {
-			"passos": [
-				1,
-				2,
-				3,
-				3,
+		"max_ativas": [
+			[
+				"00:00",
 				4
 			],
+			[
+				"03:00",
+				6
+			],
+			[
+				"05:00",
+				8
+			]
+		],
+		"cerco": {
 			"vidro_seg": 30,
 			"vem": 6,
 			"volta": 4,
 			"sem_radio": 1.4,
 			"nelson": 0.6,
+			"passos": [
+				[
+					"00:00",
+					1,
+					2,
+					3,
+					4,
+					5
+				],
+				[
+					"03:00",
+					2,
+					3,
+					4,
+					5,
+					6
+				],
+				[
+					"05:00",
+					2,
+					3,
+					4,
+					6,
+					7
+				]
+			],
 			"teto": [
 				[
 					"00:00",
@@ -132,40 +175,45 @@
 				]
 			]
 		},
+		"encara": {
+			"fases": [
+				11,
+				19,
+				27,
+				35
+			],
+			"esquece": 0.5
+		},
+		"ondas": {
+			"quantas": [
+				1,
+				2
+			],
+			"de": "03:10",
+			"dura": [
+				60,
+				90
+			],
+			"x": 0.45
+		},
 		"cameras": [
 			"guarita",
 			"frente",
 			"sala",
 			"cozinha",
 			"corredor",
-			"vo"
+			"vo",
+			"banheiro"
 		],
-		"tipos": [
-			"movimento",
-			"sumico",
-			"aparicao",
-			"abertura",
-			"luz",
-			"imagem",
-			"aparelho",
-			"invasor"
-		],
-		"tipos_depois": {
-			"marca": "03:00",
-			"sombra": "03:00",
-			"presenca": "03:00",
-			"fantasma": "03:00",
-			"corpo": "03:00"
-		},
 		"ferramentas": [
 			"registrar"
 		],
 		"alucinacao": 99,
 		"ao_vivo": [
-			0,
-			1
+			2,
+			4
 		],
-		"vivo_de": 0.55,
+		"vivo_de": 0.2,
 		"ela_anda": false,
 		"visitantes": true,
 		"evidencias": [
@@ -180,17 +228,21 @@
 				1,
 				1
 			],
+			"evidencia": [
+				2,
+				3
+			],
 			"roubo": [
 				0,
 				1
 			],
 			"visita": [
-				0,
-				1
+				1,
+				2
 			],
 			"voz": [
 				1,
-				2
+				3
 			],
 			"telefone": [
 				0,
@@ -198,55 +250,64 @@
 			],
 			"grande": [
 				1,
-				1
+				2
 			],
 			"cena": [
-				0,
-				1
+				1,
+				2
 			],
 			"natural": [
 				4,
-				5
+				6
 			],
 			"som": [
-				3,
-				4
+				4,
+				6
 			],
 			"truque": [
-				2,
-				3
+				3,
+				4
 			],
 			"recado": [
 				0,
 				1
 			],
 			"conversa": [
-				3,
-				3
+				4,
+				4
 			],
 			"fantasma": [
 				1,
-				1
+				2
 			],
 			"historia": [
 				1,
+				2
+			],
+			"camera": [
+				0,
 				1
 			]
 		}
 	},
 	"2": {
 		"data": "23-12-1998",
-		"segundos_por_hora": 200,
+		"segundos_por_hora": 300,
 		"intervalo": [
 			[
 				"00:00",
-				88,
-				114
+				70,
+				92
 			],
 			[
 				"03:00",
-				72,
-				96
+				54,
+				72
+			],
+			[
+				"05:00",
+				36,
+				50
 			]
 		],
 		"forca": [
@@ -279,20 +340,73 @@
 			8,
 			12
 		],
-		"max_ativas": 7,
-		"cerco": {
-			"passos": [
-				1,
-				2,
-				3,
-				3,
-				4
+		"max_ativas": [
+			[
+				"00:00",
+				7
 			],
-			"vidro_seg": 30,
+			[
+				"03:00",
+				9
+			],
+			[
+				"05:00",
+				12
+			]
+		],
+		"cerco": {
+			"vidro_seg": 26,
 			"vem": 6,
 			"volta": 4,
 			"sem_radio": 1.4,
-			"nelson": 0.6
+			"nelson": 0.6,
+			"passos": [
+				[
+					"00:00",
+					1,
+					2,
+					3,
+					4,
+					5
+				],
+				[
+					"03:00",
+					2,
+					3,
+					4,
+					5,
+					6
+				],
+				[
+					"05:00",
+					2,
+					3,
+					5,
+					6,
+					8
+				]
+			]
+		},
+		"encara": {
+			"fases": [
+				9,
+				16,
+				23,
+				30
+			],
+			"esquece": 0.5
+		},
+		"ondas": {
+			"quantas": [
+				2,
+				3
+			],
+			"de": "03:10",
+			"dura": [
+				60,
+				90
+			],
+			"x": 0.4
 		},
 		"cameras": [
 			"guarita",
@@ -301,24 +415,9 @@
 			"cozinha",
 			"corredor",
 			"davi",
-			"vo"
-		],
-		"tipos": [
-			"movimento",
-			"sumico",
-			"aparicao",
-			"abertura",
-			"luz",
-			"imagem",
-			"aparelho",
-			"invasor",
-			"marca",
-			"sombra",
-			"presenca",
-			"fantasma",
-			"corpo",
-			"sangue",
-			"som"
+			"vo",
+			"banheiro",
+			"jardim"
 		],
 		"ferramentas": [
 			"registrar",
@@ -328,8 +427,8 @@
 		],
 		"alucinacao": 4,
 		"ao_vivo": [
-			2,
-			3
+			6,
+			8
 		],
 		"ela_anda": false,
 		"visitantes": true,
@@ -345,17 +444,21 @@
 				1,
 				1
 			],
-			"roubo": [
-				1,
-				1
-			],
-			"visita": [
+			"evidencia": [
 				2,
 				3
 			],
-			"voz": [
+			"roubo": [
 				1,
 				2
+			],
+			"visita": [
+				2,
+				4
+			],
+			"voz": [
+				2,
+				3
 			],
 			"telefone": [
 				0,
@@ -363,60 +466,69 @@
 			],
 			"grande": [
 				2,
-				2
+				3
 			],
 			"cena": [
-				1,
-				2
-			],
-			"natural": [
 				2,
 				3
 			],
-			"som": [
+			"natural": [
 				3,
 				4
 			],
+			"som": [
+				5,
+				7
+			],
 			"truque": [
-				2,
-				3
+				3,
+				4
 			],
 			"recado": [
 				0,
 				1
 			],
 			"conversa": [
-				3,
-				3
+				4,
+				4
 			],
 			"fantasma": [
 				3,
-				3
+				5
 			],
 			"historia": [
-				3,
-				3
+				4,
+				5
+			],
+			"camera": [
+				1,
+				2
 			]
 		}
 	},
 	"3": {
 		"data": "24-12-1998",
-		"segundos_por_hora": 200,
+		"segundos_por_hora": 300,
 		"intervalo": [
 			[
 				"00:00",
-				112,
-				144
+				70,
+				94
 			],
 			[
 				"01:30",
-				92,
-				120
+				59,
+				79
 			],
 			[
 				"03:00",
-				76,
-				102
+				50,
+				68
+			],
+			[
+				"05:00",
+				32,
+				45
 			]
 		],
 		"forca": [
@@ -449,20 +561,73 @@
 			8,
 			12
 		],
-		"max_ativas": 8,
-		"cerco": {
-			"passos": [
-				1,
-				2,
-				3,
-				3,
-				4
+		"max_ativas": [
+			[
+				"00:00",
+				8
 			],
-			"vidro_seg": 34,
+			[
+				"03:00",
+				12
+			],
+			[
+				"05:00",
+				15
+			]
+		],
+		"cerco": {
+			"vidro_seg": 40,
 			"vem": 6,
 			"volta": 4,
 			"sem_radio": 1.4,
-			"nelson": 0.6
+			"nelson": 0.6,
+			"passos": [
+				[
+					"00:00",
+					2,
+					3,
+					4,
+					5,
+					6
+				],
+				[
+					"03:00",
+					2,
+					4,
+					5,
+					7,
+					8
+				],
+				[
+					"05:00",
+					3,
+					4,
+					6,
+					8,
+					10
+				]
+			]
+		},
+		"encara": {
+			"fases": [
+				8,
+				14,
+				20,
+				26
+			],
+			"esquece": 0.5
+		},
+		"ondas": {
+			"quantas": [
+				3,
+				4
+			],
+			"de": "03:10",
+			"dura": [
+				60,
+				90
+			],
+			"x": 0.4
 		},
 		"cameras": [
 			"guarita",
@@ -472,26 +637,10 @@
 			"corredor",
 			"davi",
 			"vo",
-			"porao"
-		],
-		"tipos": [
-			"movimento",
-			"sumico",
-			"aparicao",
-			"abertura",
-			"luz",
-			"imagem",
-			"aparelho",
-			"invasor",
-			"marca",
-			"sombra",
-			"presenca",
-			"fantasma",
-			"corpo",
-			"sangue",
-			"som",
-			"interferencia",
-			"buraco"
+			"porao",
+			"banheiro",
+			"jardim",
+			"sotao"
 		],
 		"ferramentas": [
 			"registrar",
@@ -502,8 +651,8 @@
 		],
 		"alucinacao": 3,
 		"ao_vivo": [
-			4,
-			6
+			7,
+			10
 		],
 		"ela_anda": true,
 		"visitantes": true,
@@ -519,57 +668,65 @@
 				1,
 				1
 			],
+			"evidencia": [
+				1,
+				2
+			],
 			"roubo": [
 				1,
 				2
 			],
 			"visita": [
-				0,
-				1
+				1,
+				3
 			],
 			"voz": [
-				1,
-				2
+				2,
+				3
 			],
 			"telefone": [
 				0,
 				1
 			],
 			"grande": [
-				2,
-				2
-			],
-			"cena": [
-				1,
-				2
-			],
-			"natural": [
-				1,
-				2
-			],
-			"som": [
 				3,
 				4
 			],
+			"cena": [
+				2,
+				3
+			],
+			"natural": [
+				2,
+				3
+			],
+			"som": [
+				5,
+				7
+			],
 			"truque": [
-				1,
-				2
+				2,
+				4
 			],
 			"recado": [
 				0,
 				1
 			],
 			"conversa": [
-				3,
-				3
-			],
-			"fantasma": [
-				2,
-				3
-			],
-			"historia": [
 				4,
 				4
+			],
+			"fantasma": [
+				3,
+				4
+			],
+			"historia": [
+				5,
+				6
+			],
+			"camera": [
+				1,
+				2
 			]
 		}
 	},

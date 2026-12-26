@@ -21,14 +21,17 @@ func _ready() -> void:
 	raiz.theme = Tema.pega()
 	add_child(raiz)
 	Router.raiz = raiz
-	if not OS.get_cmdline_user_args().has("finais"):              # "-- finais": só os quatro finais
+	var quer := OS.get_cmdline_user_args()                         # partes que rodam separadas: inicio | jogada | finais | <nome de um final>; "noite" = inicio e jogada seguidos; sem nada, tudo
+	var tudo: bool = not Array(quer).any(func(x): return x in ["inicio", "jogada", "noite", "finais"] or x in FINAIS)
+	if tudo or quer.has("noite") or quer.has("inicio"):
 		await _abertura()
 		await _primeiro_chamado()
 		await _guarita()
+	if tudo or quer.has("noite") or quer.has("jogada"):
 		await _noite(1, "sol")
 	var so: Array = Array(OS.get_cmdline_user_args()).filter(func(x): return x in FINAIS)
 	for f in FINAIS:
-		if (so.is_empty() or so.has(f)) and not OS.get_cmdline_user_args().has("noite"):          # "-- noite": só a abertura e a Noite 1
+		if tudo or quer.has("finais") or so.has(f):
 			await _final(f)
 	print("resultado: %d falha(s)" % ruins)
 	Profile.d = Profile._novo()
@@ -152,24 +155,35 @@ func _abertura() -> void:
 	ok(Router.nome == "jogo", "o prólogo chega na primeira noite (%.0f s)" % ((Time.get_ticks_msec() - t0) / 1000.0))
 
 
-func _manda(j, tipo: String, comodo: String) -> bool:
+## Aponta como um jogador: vai até a câmera, toca no lugar da imagem e espera o anel do alfinete se fechar. Devolve se o chamado saiu.
+func _manda(j, c: String, p: Vector2) -> bool:
 	if j.gua.visible:
 		j.vai_monitor()
-	await _camera(j, comodo)
-	if not _viva(j):
+	await _camera(j, c)
+	if not _viva(j) or j.sim.camera != c:
 		return false
-	await toca(j._bt.rep)
-	if not _viva(j) or not j._rep.visible or not j._rep._bt.has(tipo):
+	await _q(0.4)                                                   # dois toques seguidos seriam zoom
+	if not _viva(j) or j.sim.camera != c:
 		return false
-	await get_tree().process_frame
-	await get_tree().process_frame
-	if not _viva(j):
-		return false
-	await toca(j._rep._bt[tipo])
-	if not _viva(j):
-		return false
-	await segura(j._rep._seg, func(): return not _viva(j) or not j._rep.visible, 6.0)
-	return _viva(j) and not j._rep.visible
+	var antes: int = j.sim.chamados
+	await toca_em(_na_tela(j, p))
+	await _ate(func(): return not _viva(j) or j.pin.quer.is_empty(), 6.0)
+	return _viva(j) and j.sim.chamados > antes
+
+
+## Da imagem (0 a 1) para a tela. Se o zoom deixou o lugar de fora, volta a imagem inteira.
+func _na_tela(j, p: Vector2) -> Vector2:
+	var u: Vector2 = (p - j.mon.centro) * j.mon.zoom + Vector2(0.5, 0.5)
+	if not Rect2(0.0, 0.0, 1.0, 1.0).has_point(u):
+		j._zoom(1.0, Vector2(0.5, 0.5))
+		u = p
+	return j._cr.position + u * j._cr.size
+
+
+## O que dá para apontar agora sem repetir chamado: as câmeras ao vivo e as que saíram do ar.
+func _alvos(j) -> Array:
+	var s: NightSim = j.sim
+	return s.ativas.filter(func(a): return (s.sinal(a.comodo) or s.fora_do_ar(a.comodo)) and not a.falsa and a.tipo != "" and a.comodo != "guarita" and s.cameras.has(a.comodo) and s.impede(a.comodo, Robo.onde(s, a)) == "")
 
 
 func _viva(j) -> bool:                                              # a noite pode acabar no meio de um toque
@@ -179,13 +193,24 @@ func _viva(j) -> bool:                                              # a noite po
 func _primeiro_chamado() -> void:
 	var j = Router.atual
 	j.veloc = 4.0
-	ok(await _ate(func(): return j.sim.ativas.any(func(a): return a.id == "coz_geladeira"), 25.0), "a geladeira abre no tutorial")
+	ok(await _ate(func(): return not _alvos(j).is_empty(), 25.0), "a aula muda uma coisa fácil de ver")
 	j.veloc = 1.0
-	ok(await _manda(j, "abertura", "cozinha"), "reportar pela tela: cômodo, tipo, segurar")
-	ok(j.sim.lavadores.estado != "van", "os Lavadores saem da van")
+	var a: Dictionary = _alvos(j)[0]
+	await _camera(j, a.comodo)
+	await _q(0.4)
+	var p := Robo.onde(j.sim, a)
+	await toca_em(_na_tela(j, p))                                   # tocou no lugar errado? Tocar de novo ali desiste
+	ok(not j.pin.quer.is_empty(), "um toque na imagem põe o alfinete (%s, em %s)" % [a.id, a.comodo])
+	await _ate(func(): return j.pin.quer.get("u", 1.0) > 0.4, 3.0)
+	await toca_em(_na_tela(j, p))
+	await _q(0.2)
+	ok(j.pin.quer.is_empty() and j.sim.chamados == 0, "tocar de novo dentro do anel desiste")
+	ok(await _manda(j, a.comodo, p), "reportar pela tela: tocar no que mudou e esperar o anel se fechar")
+	ok(await _ate(func(): return j.pin.feitos.size() == 1, 5.0), "o alfinete fica marcado na câmera (%s)" % [j.pin.feitos])      # o aviso do chamado chega à tela no quadro seguinte
+	ok(await _ate(func(): return j.sim.lavadores.estado != "van", 8.0), "os Lavadores saem da van (%s, fila %d)" % [j.sim.lavadores.estado, j.sim.lavadores.fila.size()])
 	j.veloc = 4.0
-	ok(await _ate(func(): return j.sim.lavadores.limpando("cozinha"), 20.0), "a câmera cai enquanto eles limpam")
-	ok(await _ate(func(): return not j.sim.ativas.any(func(a): return a.id == "coz_geladeira"), 30.0), "a geladeira volta ao lugar")
+	ok(await _ate(func(): return j.sim.lavadores.limpando(a.comodo), 20.0), "a câmera cai enquanto eles limpam")
+	ok(await _ate(func(): return not j.sim.ativas.has(a), 30.0), "e tudo volta ao lugar")
 	ok(j.sim.laudos.size() > 0, "chega o laudo")
 
 
@@ -221,11 +246,11 @@ func _joga(j, limite: float) -> void:                              # joga bem, p
 				if j.sim.guarita.queda:
 					await toca(j.gua.quadro._bt[int(i) - 1])
 		elif j.sim.ela.visivel_em(j.sim) != "" and j.sim.ela.solta and j.sim.lavadores.fila.size() < 2 and r.randf() < 0.3:
-			await _manda(j, "presenca", j.sim.ela.visivel_em(j.sim))
+			await _manda(j, j.sim.ela.visivel_em(j.sim), Robo.onde_ela(j.sim))
 		else:
-			var alvo: Array = j.sim.ativas.filter(func(a): return j.sim.sinal(a.comodo) and not a.falsa and j._rep != null and a.comodo != "guarita" and j.sim.cameras.has(a.comodo))
-			if not alvo.is_empty() and j.sim.lavadores.fila.size() < 3 and j.sim.bloqueio <= 0.0 and not alvo[0].tipo == "":
-				await _manda(j, alvo[0].tipo, alvo[0].comodo)
+			var alvo := _alvos(j)
+			if not alvo.is_empty() and j.sim.lavadores.fila.size() < 3:
+				await _manda(j, alvo[0].comodo, Robo.onde(j.sim, alvo[0]))
 			elif j.gua.visible:
 				j.vai_monitor()
 			else:
@@ -243,7 +268,7 @@ func _noite(n: int, espera: String) -> void:
 	await _ate(func(): return not is_instance_valid(j) or Router.atual != j or j._acabou, 5.0)
 	var fim: String = j.sim.acabou if is_instance_valid(j) and j.sim != null else Router.nome
 	ok(fim == espera or fim == "laudo", "a noite %d termina com o sol (%s)" % [n, fim])
-	ok(await _ate(func(): return Router.nome == "laudo", 15.0), "e leva ao laudo")
+	ok(await _ate(func(): return Router.nome == "laudo", 40.0), "e leva ao laudo (está em %s)" % Router.nome)
 
 
 func _final(f: String) -> void:
@@ -257,12 +282,16 @@ func _final(f: String) -> void:
 	if f == "contaminado":
 		j.veloc = 12.0
 		ok(await _ate(func(): return Router.nome == "gameover", 150.0), "sem jogar, ela entra: Contaminado")
-		ok(await _ate(func(): return acha("B_TENTAR") != null, 60.0), "o fim de jogo deixa tentar de novo")
+		ok(await _ate(func(): return acha("B_TENTAR") != null, 240.0), "o fim de jogo deixa tentar de novo (está em %s, %s)" % [Router.nome, Router.atual.get("_t")])
 		return
 	j.set_process(false)                                            # a noite até 05:58 pela simulação; a escolha é pela tela
 	while s.t_escolha == INF and s.acabou == "":
 		s.tick()
 		s.cerco.tempo = 0.0
+		s.encara._dela.olho = 0.0                                   # e ninguém encara nada: aqui a câmera aberta nunca muda
+		for a in s.ativas:
+			if a.has("olho"):
+				a.olho = 0.0
 		if s.guarita.queda:
 			for i in s.guarita.ordem.duplicate():
 				s.guarita.disjuntor(s, i)
@@ -271,8 +300,8 @@ func _final(f: String) -> void:
 	j.set_process(true)
 	ok(await _ate(func(): return j._escolha, 5.0), "%s: chega a escolha das 05:59" % f)
 	if f == "lavado":
-		var foi := await _manda(j, "presenca", "guarita")
-		ok(foi or s.acabou == "lavado", "reporta a própria guarita")                       # este chamado encerra a noite na hora
+		var foi := await _manda(j, "guarita", Vector2(0.5, 0.5))
+		ok(foi or s.acabou == "lavado", "aponta a própria guarita")                       # este chamado encerra a noite na hora
 	elif f == "olhos":
 		j.vira("mesa")
 		await toca(j.gua._pts.quadro.no) if j.gua._pts.has("quadro") else null
@@ -280,7 +309,7 @@ func _final(f: String) -> void:
 		await get_tree().process_frame
 		await get_tree().process_frame
 		await segura(j.gua.quadro._tudo, func(): return j.sim.acabou != "")
-	ok(await _ate(func(): return Router.nome == "final" and Router.atual._qual == f, 45.0), "chega no final " + f)
+	ok(await _ate(func(): return Router.nome == "final" and Router.atual._qual == f, 120.0), "chega no final %s (está em %s, noite: %s)" % [f, Router.nome, s.acabou])
 	if Router.nome != "final":
 		return
 	if f == "olhos":

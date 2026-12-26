@@ -1,0 +1,218 @@
+# CAM 7 · Porão: as aparições da rodada 7 (só na Noite 3)
+
+[por_sem_tabuas]
+titulo: As tábuas do poço sumiram
+tipo: sumico
+grav: M
+forca: 1
+noites: 3
+lugar: poco balde
+laudo: Poço tampado com tábuas novas. As velhas boiavam lá embaixo, sem nenhum prego.
+report: Well covered with new boards. The old ones were floating down there, without a single nail.
+
+[por_monte]
+titulo: Um monte de terra fresca com a pá fincada
+tipo: aparicao
+grav: M
+forca: 1
+noites: 3
+lugar: frente_cam chao pa
+laudo: Terra retirada e pá guardada. Não há nenhum buraco de onde ela tenha saído.
+report: Soil removed and shovel put away. There is no hole it could have come from.
+
+[por_desenhos]
+titulo: Desenhos do Davi pregados na parede de pedra
+tipo: imagem
+grav: M
+forca: 1
+noites: 3
+lugar: parede
+laudo: Desenhos recolhidos para a pasta do menino. Em todos, alguém olha de dentro do poço.
+report: Drawings collected for the boy's file. In every one of them, someone is looking out from inside the well.
+historia: 11-1998 | Davi desenhou o poço muitas vezes, com alguém dentro. Ele nunca tinha descido ao porão.
+
+[por_lampioes]
+titulo: Os três lampiões da parede estão acesos
+tipo: luz
+grav: O
+forca: 1
+noites: 3
+lugar: tudo_porao lampioes
+laudo: Três lampiões apagados. Nenhum dos três tinha querosene.
+report: Three lamps put out. None of the three had any kerosene in it.
+
+[por_cesto]
+titulo: O cesto está de boca para baixo e se mexe
+tipo: movimento
+grav: M
+forca: 1
+noites: 3
+lugar: cesto
+visual: {"tipo": "passos", "cada": 0.3}
+laudo: Cesto desvirado. Embaixo dele só havia o chão, e o chão estava quente.
+report: Basket turned over. There was only floor under it, and the floor was warm.
+
+[por_foice]
+titulo: A foice sumiu e ficou a marca na pedra
+tipo: sumico
+grav: M
+forca: 1
+noites: 3
+lugar: foice
+laudo: Foice de volta ao gancho. Estava lavada e afiada.
+report: Scythe back on its hook. It had been washed and sharpened.
+
+[por_potes_acesos]
+titulo: Os potes de conserva acendem por dentro
+tipo: luz
+grav: O
+forca: 2
+noites: 3
+lugar: tudo_porao prateleira escada
+visual: {"tipo": "sequencia", "dura": 8, "espera": 3}
+laudo: Potes apagados, um por um. Dentro só havia água do poço.
+report: Jars put out, one by one. There was only well water inside.
+
+[por_muitas_fotos]
+titulo: Dezenas de fotos de gente de costas nas vigas
+tipo: imagem
+grav: O
+forca: 2
+noites: 3
+lugar: fotos velas tigelas mesa
+laudo: Retiradas vinte e três fotos. Nenhuma daquelas pessoas sabia que estava sendo fotografada.
+report: Twenty-three photos taken down. Not one of those people knew they were being photographed.
+historia: 1961 a 1998 | Um retrato para cada vigia das outras casas da Véu, sempre de costas. Na viga ainda sobra um lugar vazio.
+
+[por_corda]
+titulo: A corda é puxada para dentro do poço e leva o balde
+tipo: movimento
+grav: M
+forca: 2
+noites: 3
+lugar: balde chao poco
+visual: {"tipo": "sequencia", "dura": 8, "espera": 3}
+laudo: Balde e corda repostos. A corda que puxamos de volta tinha o dobro do comprimento.
+report: Bucket and rope replaced. The rope we pulled back up was twice as long.
+
+[por_raizes]
+titulo: Raízes furam o teto e descem para dentro do poço
+tipo: aparicao
+grav: O
+forca: 2
+noites: 3
+lugar: poco balde
+laudo: Raízes cortadas rente ao teto. Logo em cima fica a cadeira de balanço, e as raízes são dela.
+report: Roots cut flush with the ceiling. The rocking chair is right above, and the roots belong to it.
+historia: 1927 a 1998 | A cadeira de balanço de onde a Rosa e a Albertina vigiavam fica bem em cima do poço.
+
+[por_santos]
+titulo: Seis santos sem cabeça em fila na frente do poço
+tipo: aparicao
+grav: O
+forca: 2
+noites: 3
+lugar: frente_cam balde chao poco pedra
+laudo: Santos devolvidos à igreja. As seis cabeças estavam no fundo do poço, olhando para cima.
+report: Statues sent back to the church. All six heads were at the bottom of the well, looking up.
+
+[por_escadaria]
+titulo: Uma escada de pedra que desce, no chão do porão
+tipo: buraco
+grav: O
+forca: 2
+noites: 3
+lugar: frente_cam chao pedra
+laudo: Escada fechada com terra e laje. Contamos treze degraus na descida e catorze na volta.
+report: Stairs filled in and sealed. We counted thirteen steps going down and fourteen coming back.
+
+[por_sua_mesa]
+titulo: A sua mesa da guarita, com a cadeira virada para o poço
+tipo: aparicao
+grav: O
+forca: 2
+noites: 3
+lugar: frente_cam chao pedra
+laudo: Mesa e monitor retirados. A cadeira ainda estava quente.
+report: Desk and monitor removed. The chair was still warm.
+historia: 24-12-1998 | É aqui que senta o próximo vigia: de frente para o poço, e não para as câmeras.
+
+[por_sapo]
+titulo: Um sapo enorme de boca costurada na beira do poço
+tipo: presenca
+grav: O
+forca: 2
+noites: 3
+lugar: poco balde
+olhar: 1
+visual: {"tipo": "vaivem_q", "ciclo": 5}
+laudo: Sapo levado num saco. A boca foi costurada com a linha da Véu.
+report: Toad taken away in a sack. Its mouth had been sewn with Véu thread.
+
+[por_ceu]
+titulo: O poço está cheio até a boca e reflete um céu de dia
+tipo: aparicao
+grav: O
+forca: 2
+noites: 3
+lugar: poco balde
+laudo: A água do poço baixou sozinha. Na gravação passam nuvens, e eram três da manhã.
+report: The well water went down on its own. Clouds go by in the recording, and it was three in the morning.
+
+[por_dentes]
+titulo: As pedras da beirada do poço viraram dentes
+tipo: aparicao
+grav: O
+forca: 3
+noites: 3
+lugar: poco balde
+laudo: Pedras da beirada trocadas. Os dentes retirados são de leite.
+report: Rim stones replaced. The teeth we removed are milk teeth.
+
+[por_emparedado]
+titulo: Alguém preso na parede, só o rosto e as mãos para fora
+tipo: presenca
+grav: O
+forca: 3
+noites: 3
+lugar: parede lampioes
+olhar: 1
+laudo: Parede aberta e fechada de novo. Do outro lado só havia terra.
+report: Wall opened and closed again. There was only soil on the other side.
+
+[por_guardados]
+titulo: Cinco Lavadores encostados na parede do fundo
+tipo: presenca
+grav: O
+forca: 3
+noites: 3
+lugar: barril pa fotos foice mesa
+olhar: 1
+laudo: Equipe contada três vezes. Os cinco que estavam na parede não eram nossos.
+report: Team counted three times. The five against the wall were not ours.
+historia: 1961 a 1998 | Os Lavadores que sobram ficam guardados em pé, no escuro, até a próxima casa.
+
+[por_pesca]
+titulo: Um velho sentado na beira, pescando no poço
+tipo: presenca
+grav: O
+forca: 3
+noites: 3
+lugar: poco balde
+olhar: 1
+visual: {"tipo": "passos", "cada": 0.4}
+laudo: Vara de pescar recolhida. A linha tinha quarenta metros e ainda puxava.
+report: Fishing rod collected. The line was forty metres long and still pulling.
+historia: 1920 | Joaquim Faria ergueu a casa em cima do poço. Diziam que de noite ele descia para pescar.
+
+[por_empurra]
+titulo: Mãos empurram as tábuas do poço por baixo
+tipo: movimento
+grav: O
+forca: 3
+noites: 3
+lugar: poco balde
+olhar: 1
+visual: {"tipo": "vaivem_q", "ciclo": 4}
+laudo: Tábuas pregadas de novo. As batidas só pararam quando apagamos a luz.
+report: Boards nailed down again. The knocking only stopped when we turned off the light.

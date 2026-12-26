@@ -1,9 +1,9 @@
 class_name InterfoneUI
 extends Control
-## Quem está no portão: rosto, perguntas, abrir ou não. A noite continua enquanto você decide.
+## Quem está na porta da guarita: rosto, perguntas, abrir ou não. A noite continua enquanto você decide.
 
 signal fechou
-signal espiar                                                      # olhar a CAM 1 sem responder
+signal espiar                                                      # olhar a CAM 0 sem responder
 var sim: NightSim
 var _rosto: TextureRect
 var _mat: ShaderMaterial
@@ -77,7 +77,7 @@ func abre(s: NightSim) -> void:
 		var ch := "V_P_%s_%s" % [_vis, k]                              # com o menino e com o homem do crachá, é "você"
 		var b := Tema.botao(tr(ch) if tr(ch) != ch else tr("V_P_" + k), _pergunta.bind(k))
 		b.custom_minimum_size = Vector2(860, 100)
-		b.disabled = s.guarita.visita.feitas.has(k)                    # voltou da CAM 1: o que já perguntou continua perguntado
+		b.disabled = s.guarita.visita.feitas.has(k)                    # voltou da CAM 0: o que já perguntou continua perguntado
 		_perg.add_child(b)
 		_bt[k] = b
 	visible = true

@@ -1,5 +1,6 @@
 """CAM 2 · Sala: as cinco cenas da história. Cada uma é um instante parado, posto na frente da câmera.
 1979, a árvore de Natal · 1935, a Rosa benze · 1998, ela no caixão com as moedas · as câmeras do Doze · o caixote com o seu número."""
+import bmesh
 import numpy as np
 import carne
 from comodo_sala import *
@@ -95,7 +96,10 @@ def _castical(x, y, h=0.76, energia=7.0, semente=1):
 
 def _moedas(N, m, q=0):
     """Ela no caixão, atravessada na frente da câmera, com uma moeda em cima de cada olho."""
-    x, y, a = 3.55, 0.96, -50; z0 = 0.52; g, zf = _caixao_aberto(x, y, z0, a); m.novo(g); f = figura("morta_moedas", x, y, zf + 0.012, a); m.novo(f); m.novo(_castical(2.60, 0.78, semente=2)); m.novo(_castical(4.02, 2.02, semente=5))
+    x, y, a = 3.55, 0.96, -50; z0 = 0.52; g, zf = _caixao_aberto(x, y, z0, a); m.novo(g); f = figura("morta_moedas", x, y, zf + 0.012, a); m.novo(f)
+    for o in filhos(f):                                                                # sem a faixa do queixo: vista de cima ela virava um aro em volta do rosto
+        if any(k.material and k.material.name.startswith("lenco_m") for k in o.material_slots): o.hide_render = True
+    m.novo(_castical(2.60, 0.78, semente=2)); m.novo(_castical(4.02, 2.02, semente=5))
 
 
 # ── 17-12-1998 ─────────────────────────────────────────────────────
@@ -157,7 +161,11 @@ def _caixote(N, m, q=0):
     xk = -0.262; tubo([(xk, -b - 0.008, 0.02), (xk, -b - 0.010, 0.53), (xk, -b - 0.010, 1.80), (xk, -b - 0.006, H_ + 0.030), (xk, b, H_ + 0.030)], 0.0095, co, g, res=1)
     for z in (0.53, 1.80): bola(0.021, xk, -b - 0.010, z, co, sx=1.2, sy=0.7, pai=g, seg=12); [tubo([(xk, -b - 0.012, z), (xk + s * 0.035, -b - 0.020, z - 0.035), (xk + s * 0.050, -b - 0.012, z - 0.105)], 0.0070, co, g, res=3) for s in (-1, 1)]
     beira = lambda i: 0.012 + pas * i + alt                                              # a beira de cima da tábua i: é nela que os dedos se seguram
-    for i, xx, esp in ((5, 0.150, 1), (4, -0.100, -1)): f = figura("dedos_fresta", xx, -D / 2, beira(i), 0, 0, g); f.scale = (1.55 * esp, 1.50, 1.50); clareia(m, f, CAM, 1.3, 1.2, alvo=(x, y, 1.0))
+    for i, xx, esp in ((5, 0.150, 1), (4, -0.100, -1)):
+        f = figura("dedos_fresta", xx, -D / 2 - 0.014, beira(i) + 0.004, 0, 0, g); f.scale = (1.55 * esp, 1.50, 1.50); bpy.context.view_layer.update()
+        for o in filhos(f):                                                            # o polegar fica do lado de dentro: a ponta dele furava a tábua
+            if o.type == "MESH": b = bmesh.new(); b.from_mesh(o.data); M_ = f.matrix_world.inverted() @ o.matrix_world; bmesh.ops.delete(b, geom=[v for v in b.verts if (M_ @ v.co).x < -0.066 and (M_ @ v.co).z < 0.045], context="VERTS"); b.to_mesh(o.data); b.free()
+        clareia(m, f, CAM, 1.3, 1.2, alvo=(x, y, 1.0))
     rng = np.random.default_rng(3); nf = 260; z0 = beira(3) + 0.012; t = np.linspace(0, 1, 26); x0 = 0.205 + rng.normal(0, 0.018, nf); L_ = rng.uniform(0.30, 0.46, nf); P = np.zeros((nf, 26, 3)); fa = rng.uniform(0, 6.28, nf)      # a mecha: sai da fresta, dobra na beira e cai
     for j, s in enumerate(t): c = s * L_; fora = np.clip(c / 0.060, 0, 1); P[:, j, 0] = x0 + 0.014 * np.sin(s * 5 + fa * 0.25) * s + (x0 - 0.205) * -0.35 * s; P[:, j, 1] = -D / 2 + 0.045 - 0.062 * np.sin(fora * math.pi / 2) - rng.uniform(0, 0.006, nf) - 0.004 * np.sin(s * 9 + fa); P[:, j, 2] = z0 - np.maximum(0, c - 0.045)
     h = vazio(nome="mecha_c", pai=g); carne.fitas(P, 0.00065, cabelo_branco(), rng, None, "mecha", h, 0.35); clareia(m, h, CAM, 1.0, 1.2, alvo=(x, y, 0.8))

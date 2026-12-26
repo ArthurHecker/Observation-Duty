@@ -7,6 +7,7 @@ const FOLHA := Vector2i(960, 540)
 const MARGEM := Vector2(0.078, 0.092)      # a área segura de um televisor: mais para fora, o canto redondo do tubo come a letra
 const LETRA := 0.045                       # a altura da letra, em partes da altura da imagem
 const COR := Color(0.95, 0.95, 0.94)
+const HORA_X := {"CAM 1": 0.086}           # quanto a hora recua para a esquerda: na Frente ela caía em cima do poste aceso e não se lia
 
 var titulo := ""
 var data := ""
@@ -104,7 +105,7 @@ func _pinta(c: CanvasItem, q: Vector2) -> void:
 	if extra != "":
 		_txt(c, Vector2(m.x, m.y + t * 2.1), extra, int(t * 0.80))
 	_txt(c, Vector2(m.x, y), data, t)
-	_txt(c, Vector2(q.x - m.x, m.y + t * 1.18), so_hora(hora), int(t * 1.6), true)
+	_txt(c, Vector2(q.x * (1.0 - float(HORA_X.get(titulo.left(5), 0.0))) - m.x, m.y + t * 1.18), so_hora(hora), int(t * 1.6), true)
 	if rec or play:
 		var o := "PLAY" if play else "REC"
 		_txt(c, Vector2(q.x - m.x, y), o, t, true)

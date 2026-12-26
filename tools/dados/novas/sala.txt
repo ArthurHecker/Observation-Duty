@@ -1,0 +1,232 @@
+# CAM 2 · Sala: as aparições da rodada 7. A sala parada não mudou.
+
+[sala_novelos]
+titulo: Os novelos saem do cesto e rolam pelo chão, deixando a linha esticada
+tipo: movimento
+grav: M
+forca: 1
+noites: 1 2 3
+lugar: cesto frente_cam
+visual: {"tipo": "sequencia", "dura": 7, "espera": 3}
+laudo: Cinco novelos enrolados e postos de volta no cesto. Pararam em fila, com a mesma distância entre um e outro.
+report: Five balls of yarn rewound and put back in the basket. They had stopped in a row, evenly spaced.
+
+[sala_quinto_retrato]
+titulo: Tem cinco retratos na parede. O quinto é de uma cadeira vazia
+tipo: imagem
+grav: S
+forca: 1
+noites: 1 2 3
+lugar: retratos
+laudo: Retrato a mais retirado da parede. Atrás da moldura está escrito o nome de quem vigia hoje.
+report: Extra portrait taken off the wall. On the back of the frame is the name of tonight's guard.
+historia: 1998 | A cadeira vazia do retrato é a de balanço. Desde que a Albertina morreu, em novembro, ninguém mais sentou nela.
+
+[sala_relogio_porta]
+titulo: A porta do relógio de pé abre devagar, e o pêndulo não está lá
+tipo: abertura
+grav: M
+forca: 1
+noites: 1 2 3
+lugar: relogio
+visual: {"tipo": "sequencia", "dura": 6, "espera": 3}
+laudo: Porta do relógio fechada e pêndulo no lugar. Sem o pêndulo, ele continuou batendo as horas.
+report: Clock door closed, pendulum back in place. Without it, the clock had kept striking the hours.
+historia: 1951 e 1998 | Os ponteiros param em 03:33. É a hora em que a Rosa morreu, em 1951, e a Albertina, em 1998.
+
+[sala_tacas]
+titulo: As taças do armário no chão, em cunha, cheias até a boca
+tipo: movimento
+grav: M
+forca: 1
+noites: 1 2 3
+lugar: cristaleira frente_cam
+laudo: Treze taças lavadas e guardadas. No armário só cabem onze.
+report: Thirteen glasses washed and put away. The cabinet only holds eleven.
+
+[sala_cortina_fecha]
+titulo: A cortina da janela se fecha devagar
+tipo: movimento
+grav: M
+forca: 1
+noites: 1 2 3
+lugar: cortina janela
+visual: {"tipo": "sequencia", "dura": 7, "espera": 3}
+laudo: Cortinas abertas e amarradas. Os nós estavam dados pelo lado de fora do vidro.
+report: Curtains opened and tied back. The knots had been tied from outside the glass.
+
+[sala_cartas]
+titulo: Cartas entram por baixo da porta da frente, uma atrás da outra
+tipo: movimento
+grav: M
+forca: 1
+noites: 1 2 3
+lugar: porta
+visual: {"tipo": "sequencia", "dura": 12, "espera": 2}
+laudo: Cinquenta cartas recolhidas, todas fechadas. O carimbo da última é de amanhã.
+report: Fifty letters collected, all sealed. The last one is postmarked tomorrow.
+historia: 1980 a 1998 | São as cartas que a Célia escreveu para a mãe depois que foi embora. A Albertina não abriu nenhuma: lendo, ela tiraria o olho do tapete.
+
+[sala_tv_pilha]
+titulo: Quatro televisões empilhadas no meio da sala, todas no chiado
+tipo: aparelho
+grav: O
+forca: 1
+noites: 1 2 3
+lugar: frente_cam meio
+visual: {"tipo": "passos", "cada": 0.12}
+laudo: Quatro televisores levados embora. Nenhum tinha fio.
+report: Four television sets removed. None of them had a power cord.
+
+[sala_sofa_senta]
+titulo: O assento do sofá afunda, como se alguém pesado sentasse
+tipo: presenca
+grav: S
+forca: 2
+noites: 1 2 3
+lugar: sofa
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 6, "espera": 3}
+laudo: Almofada do sofá batida e virada. Estava morna.
+report: Sofa cushion beaten and turned over. It was warm.
+
+[sala_piano]
+titulo: Um piano que ninguém tem, e as teclas descem sozinhas
+tipo: aparelho
+grav: O
+forca: 2
+noites: 1 2 3
+lugar: frente_cam meio
+visual: {"tipo": "passos", "cada": 0.55}
+laudo: Piano desmontado e levado em partes. Não passa pela porta inteiro, nem pela janela.
+report: Piano taken apart and removed in pieces. It would not fit through the door whole, or through the window.
+
+[sala_copo]
+titulo: Letras em roda no chão, e um copo que anda sozinho de uma para outra
+tipo: movimento
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: frente_cam
+visual: {"tipo": "sequencia", "dura": 9, "espera": 2}
+laudo: Letras, velas e copo recolhidos. Por dentro o copo estava embaçado, como se alguém respirasse nele.
+report: Letters, candles and glass collected. The glass was fogged on the inside, as if someone were breathing in it.
+
+[sala_jornal]
+titulo: Alguém lê o jornal na poltrona. O jornal abaixa, e não tem ninguém atrás
+tipo: presenca
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: poltrona1
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 7, "espera": 3}
+laudo: Jornal e chapéu retirados. O jornal é de 1975, e a palavra cruzada foi feita hoje.
+report: Newspaper and hat removed. The paper is from 1975. The crossword was done today.
+
+[sala_coruja]
+titulo: Uma coruja branca na poltrona vira a cabeça toda para trás
+tipo: aparicao
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: poltrona
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 6, "espera": 3}
+laudo: Coruja solta no quintal. Janelas, porta e forro estavam fechados.
+report: Owl released in the yard. The windows, the door and the ceiling were all closed.
+historia: 10-11-1998 | É a rasga-mortalha. Dizem que ela só pousa em casa onde alguém vai morrer. Uma passou a noite no telhado na véspera da morte da Albertina.
+
+[sala_retratos_gritam]
+titulo: As pessoas dos quatro retratos abrem a boca devagar, ao mesmo tempo
+tipo: imagem
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: retratos
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 7, "espera": 3}
+laudo: Retratos trocados pelas cópias do arquivo. Nas cópias as bocas já estavam meio abertas.
+report: Portraits replaced with the copies on file. In the copies, the mouths were already slightly open.
+
+[sala_lencois]
+titulo: Os móveis cobertos com lençol, e um dos volumes não é móvel
+tipo: presenca
+grav: O
+forca: 2
+noites: 1 2 3
+lugar: sofa poltrona poltrona1 mesinha meio frente_cam
+olhar: 1
+laudo: Lençóis dobrados e guardados. Eram quatro móveis e cinco lençóis.
+report: Sheets folded and put away. There were four pieces of furniture and five sheets.
+
+[sala_sal]
+titulo: O chão coberto de sal, com pegadas que param no meio da sala
+tipo: marca
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: frente_cam porta
+laudo: Sal varrido e chão lavado. As pegadas vêm da porta, param no meio e não voltam.
+report: Salt swept up and floor washed. The footprints come from the door, stop halfway and do not go back.
+historia: 1998 | Foi a Dona Zefa quem espalhou o sal, de dia. O bilhete dela avisava: o sal não segura ele, segura você.
+
+[sala_relogio_rosto]
+titulo: O relógio de pé veio para o meio da sala, com um rosto no lugar do mostrador. Os olhos abrem
+tipo: presenca
+grav: O
+forca: 3
+noites: 2 3
+lugar: relogio frente_cam roca
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 6, "espera": 4}
+laudo: Relógio de volta ao canto, com o mostrador de antes. A equipe pediu para ele ficar virado para a parede.
+report: Clock back in its corner, with the old dial. The team asked for it to be kept facing the wall.
+
+[sala_danca]
+titulo: Um casal antigo dança de rosto colado, sem música, sem encostar os pés no chão
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: frente_cam meio
+olhar: 1
+visual: {"tipo": "vaivem_q", "ciclo": 9}
+laudo: Sala vazia quando a equipe entrou. O chão estava encerado, e só tinha marca de sapato no teto.
+report: Room empty when the team went in. The floor was freshly waxed, and the only shoe marks were on the ceiling.
+historia: 1975 | Olavo e Albertina. Ele está com o terno em que foi enterrado, e ela com o vestido de moça.
+
+[sala_boi]
+titulo: Um boi de festa, de pano e caveira, com quatro pés de gente embaixo
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: frente_cam meio
+olhar: 1
+visual: {"tipo": "vaivem_q", "ciclo": 5}
+laudo: Boi desmontado e queimado no quintal. Debaixo do pano só havia dois pares de calças.
+report: Ox taken apart and burned in the yard. Under the cloth there were only two pairs of trousers.
+
+[sala_armario_gente]
+titulo: O armário de louça no meio da sala, com uma mulher dobrada dentro
+tipo: corpo
+grav: O
+forca: 3
+noites: 2 3
+lugar: cristaleira frente_cam meio
+olhar: 1
+laudo: Armário de volta à parede e louça no lugar. As marcas das mãos estão entre os dois lados do vidro.
+report: Cabinet back against the wall, china in place. The handprints are between the two sides of the glass.
+
+[sala_atras_sofa]
+titulo: Uma velha sobe devagar de trás da poltrona, sorrindo
+tipo: aparicao
+grav: M
+forca: 3
+noites: 2 3
+lugar: poltrona
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 9, "espera": 3}
+laudo: Poltrona examinada e devolvida. Atrás do encosto tem marcas de unha, contando os dias.
+report: Armchair examined and returned. There are fingernail marks behind the backrest, counting the days.

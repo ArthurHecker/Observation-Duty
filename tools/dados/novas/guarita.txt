@@ -1,0 +1,287 @@
+[gua_sino]
+titulo: O sino da porta toca sozinho
+tipo: movimento
+grav: M
+forca: 1
+noites: 1 2 3
+lugar: parede_gua
+visual: {"tipo": "vaivem", "amp": 26, "periodo": 1.7}
+laudo: Sino parado com a mão. Não ventava na rua.
+report: Bell stopped by hand. There was no wind in the street.
+
+[gua_telefone]
+titulo: O telefone está do lado de fora da janela, com o fone pendurado
+tipo: movimento
+grav: M
+forca: 1
+noites: 1 2 3
+lugar: janela_gua
+visual: {"tipo": "vaivem", "amp": 11, "periodo": 2.2}
+laudo: Telefone de volta na mesa. O fio não chega até a janela.
+report: Phone back on the desk. The cord doesn't reach the window.
+
+[gua_leite]
+titulo: A garrafa de leite tomba, e o leite desce pela parede
+tipo: movimento
+grav: M
+forca: 1
+noites: 1 2 3
+lugar: janela_gua
+visual: {"tipo": "sequencia", "dura": 6}
+laudo: Garrafa em pé e cheia de novo. O lacre nunca foi aberto.
+report: Bottle upright and full again. The seal was never broken.
+
+[gua_placa]
+titulo: A placa da guarita diz 14
+tipo: imagem
+grav: S
+forca: 2
+noites: 1 2 3
+lugar: parede_gua
+laudo: Placa do 13 de volta no lugar. A do 14 já tinha os furos gastos.
+report: Plate 13 back in place. The 14 already had worn screw holes.
+historia: 1998 | O Doze sumiu na madrugada do dia 17. O 13 foi pregado aqui cinco dias depois.
+
+[gua_vassoura]
+titulo: A vassoura trancando a porta pelo lado de fora
+tipo: movimento
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: porta_gua
+laudo: Vassoura tirada da porta. Ninguém entrou nem saiu da guarita esta noite.
+report: Broom taken off the door. No one went in or out of the booth tonight.
+
+[gua_retratos]
+titulo: Dez fotos suas pregadas na porta, cada uma tirada de mais perto
+tipo: imagem
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: porta_gua
+laudo: Dez fotos retiradas. Na última dá para ler a sua tela.
+report: Ten photos taken down. In the last one you can read your screen.
+historia: 1998 | Cada vigia desta casa foi fotografado de costas, sem saber.
+
+[gua_vira]
+titulo: Alguém risca uma palavra na sua porta
+tipo: marca
+grav: M
+forca: 2
+noites: 2 3
+lugar: porta_gua
+visual: {"tipo": "sequencia", "dura": 8}
+laudo: Porta lixada. Os riscos foram feitos com unha.
+report: Door sanded down. The scratches were made with fingernails.
+
+[gua_muro]
+titulo: A porta da guarita foi murada, e tem dedos na falha do tijolo
+tipo: buraco
+grav: O
+forca: 3
+noites: 2 3
+lugar: porta_gua
+laudo: Porta desimpedida. A massa foi alisada pelo lado de dentro.
+report: Doorway cleared. The mortar was smoothed from the inside.
+
+[gua_macaneta]
+titulo: Uma mão comprida gira a maçaneta da sua porta
+tipo: corpo
+grav: M
+forca: 3
+noites: 1 2 3
+lugar: porta_gua
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 7}
+laudo: Porta trancada com duas voltas. A maçaneta ainda estava morna.
+report: Door locked, two turns. The handle was still warm.
+
+[gua_porta_dedos]
+titulo: A porta abre um palmo atrás de você, e tem alguém nela
+tipo: abertura
+grav: O
+forca: 3
+noites: 1 2 3
+lugar: porta_gua
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 9}
+laudo: Porta fechada. Ela só abre por dentro.
+report: Door closed. It only opens from the inside.
+
+[gua_tres]
+titulo: Três vigias de antes olhando você pela janela
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: janela_gua
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 8, "espera": 2}
+laudo: Ninguém na janela. Ficaram três testas marcadas no vidro.
+report: No one at the window. Three foreheads left their marks on the glass.
+historia: 1998 | Olavo, Albertina e o Doze vigiaram esta casa antes de você. Nenhum pediu demissão.
+
+[gua_estatua]
+titulo: Uma santa de pedra, mais perto a cada visita
+tipo: aparicao
+grav: O
+forca: 3
+noites: 1 2 3
+lugar: rua_gua
+visual: {"tipo": "passos"}
+passos: 3
+laudo: Estátua devolvida ao cemitério. Havia terra fresca embaixo dos pés dela.
+report: Statue returned to the cemetery. There was fresh soil under its feet.
+
+[gua_guarda_chuva]
+titulo: Alguém parado na sua janela, embaixo do seu guarda-chuva
+tipo: aparicao
+grav: O
+forca: 2
+noites: 1 2 3
+lugar: janela_gua
+olhar: 1
+laudo: Guarda-chuva de volta no prego. Estava molhado, e não choveu.
+report: Umbrella back on its nail. It was wet, and it hasn't rained.
+
+[gua_abraco]
+titulo: Dois braços compridos abraçam você e a cadeira
+tipo: corpo
+grav: M
+forca: 3
+noites: 2 3
+lugar: dentro_gua
+visual: {"tipo": "sequencia", "dura": 9}
+laudo: Nada embaixo da mesa. O encosto da cadeira tem dez marcas de dedo.
+report: Nothing under the desk. There are ten finger marks on the back of the chair.
+
+[gua_mesa]
+titulo: Um homem de terno agachado em cima da sua mesa
+tipo: aparicao
+grav: O
+forca: 3
+noites: 1 2 3
+lugar: dentro_gua
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 7, "espera": 3}
+laudo: Mesa vazia. As marcas de sapato começam em cima dela, sem subir.
+report: Desk clear. The shoe prints start on top of it, with none leading up.
+
+[gua_sentado]
+titulo: Um vigia de olhos vendados levanta a cabeça na sua porta
+tipo: aparicao
+grav: O
+forca: 3
+noites: 1 2 3
+lugar: porta_gua
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 8, "espera": 3}
+laudo: Ninguém na porta. No degrau ficou uma venda, ainda amarrada.
+report: No one at the door. A blindfold was left on the step, still tied.
+historia: 1998 | O Doze deixou um aviso antes de sumir: não olhe no nascer do sol.
+
+[gua_virado]
+titulo: Você está virado para a câmera, e a sua boca vai abrindo
+tipo: imagem
+grav: O
+forca: 3
+noites: 2 3
+lugar: dentro_gua
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 9, "espera": 2}
+laudo: Cadeira de frente para as telas. Você não se lembra de ter virado.
+report: Chair facing the screens. You don't remember turning it.
+historia: 1951 | Rosa morreu na cadeira às 03:33. Albertina sentou no lugar dela antes de amanhecer.
+
+[gua_telhado]
+titulo: Dois braços sem fim descem do telhado, dos dois lados da sua cabeça
+tipo: corpo
+grav: O
+forca: 3
+noites: 1 2 3
+lugar: telhado_gua
+visual: {"tipo": "sequencia", "dura": 8}
+laudo: Telhado vistoriado, ninguém. A laje estava quente no formato de um corpo.
+report: Roof checked, no one there. The slab was warm in the shape of a body.
+
+[gua_van]
+titulo: Um encapuzado sobe por trás da van para olhar a guarita
+tipo: aparicao
+grav: M
+forca: 3
+noites: 1 2 3
+lugar: van_gua
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 9}
+laudo: Atrás da van, ninguém. Os quatro continuam sentados dentro dela.
+report: No one behind the van. The four of them are still sitting inside.
+
+[gua_cabelo]
+titulo: Uma cabeça sai pelo postigo da porta, e o cabelo vai até o chão
+tipo: corpo
+grav: O
+forca: 3
+noites: 2 3
+lugar: porta_gua
+visual: {"tipo": "sequencia", "dura": 9}
+laudo: Cabelo cortado e queimado. Crescia enquanto era cortado.
+report: Hair cut and burned. It kept growing while it was being cut.
+
+[gua_crianca]
+titulo: Uma menina aponta para a sua nuca e vira o rosto para a câmera
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: dentro_gua janela_gua
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 8, "espera": 3}
+laudo: Ninguém atrás da cadeira. As marcas de sapatinho param a um palmo de você.
+report: No one behind the chair. The little shoe prints stop a hand's width from you.
+
+[gua_duplo]
+titulo: A lâmpada da porta apaga. Quando volta, você está lá fora
+tipo: aparicao
+grav: O
+forca: 3
+noites: 1 2 3
+lugar: porta_gua
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 9}
+laudo: Lâmpada apertada no bocal. Na gravação, você aparece nos dois lugares.
+report: Bulb tightened. On the recording, you are in both places.
+
+[gua_silencio]
+titulo: Um homem passa agachado embaixo da sua janela e pede silêncio
+tipo: aparicao
+grav: O
+forca: 3
+noites: 1 2 3
+lugar: janela_gua
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 10, "espera": 2}
+laudo: Calçada vazia. Na fita ele entra no quadro e não sai.
+report: Sidewalk clear. On the tape he walks into the frame and never leaves it.
+
+[gua_velha]
+titulo: Uma velha na calçada assiste você pela janela, e a cabeça dela cai para trás
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: janela_gua
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 9, "espera": 3}
+laudo: Cadeira de plástico recolhida. O vizinho diz que ela vinha toda noite, até morrer em 1979.
+report: Plastic chair taken away. The neighbor says she came every night, until she died in 1979.
+
+
+[gua_fita]
+titulo: A guarita está isolada com fita de polícia
+tipo: imagem
+grav: O
+forca: 2
+noites: 1 2 3
+lugar: porta_gua janela_gua
+laudo: Fita retirada. O boletim preso nela tem a data de amanhã.
+report: Tape removed. The police report pinned to it is dated tomorrow.

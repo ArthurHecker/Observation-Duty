@@ -1,0 +1,217 @@
+# CAM 4 · Corredor, rodada 7. Formato no topo de tools/dados/novas.py
+
+[cor_chave]
+titulo: A chave do Porão não está no quadro
+tipo: sumico
+grav: S
+forca: 1
+noites: 1 2 3
+lugar: chaves
+historia: 1975 | Olavo desceu ao porão neste ano e pregou o alçapão por dentro. A chave ficou no quadro, e ninguém mais tirou do gancho.
+laudo: Chave do porão devolvida ao gancho. Tinha terra fresca nos dentes.
+report: Basement key back on its hook. There was fresh dirt on its teeth.
+
+[cor_chapeu]
+titulo: Um quarto chapéu no cabideiro, preto e com véu
+tipo: aparicao
+grav: M
+forca: 1
+noites: 1 2 3
+lugar: cabideiro parede
+laudo: Chapéu de luto recolhido. O véu ainda guardava o formato de um rosto.
+report: Mourning hat taken away. The veil still held the shape of a face.
+
+[cor_guarda_chuva]
+titulo: O guarda-chuva se abre sozinho no gancho
+tipo: movimento
+grav: M
+forca: 1
+noites: 1 2 3
+lugar: cabideiro parede crucifixo quadro
+visual: {"tipo": "sequencia", "dura": 5, "espera": 3}
+laudo: Guarda-chuva fechado e pendurado. O pano estava molhado por dentro.
+report: Umbrella closed and hung back up. The cloth was wet on the inside.
+
+[cor_cuco]
+titulo: A portinha do cuco abre e fecha sem parar
+tipo: movimento
+grav: M
+forca: 1
+noites: 1 2 3
+lugar: cuco
+visual: {"tipo": "passos", "cada": 0.25}
+laudo: Portinha travada com um prego. Lá dentro só tem a mola, sem o passarinho.
+report: Little door nailed shut. Inside there is only the spring, no bird.
+
+[cor_plantas]
+titulo: As espadas-de-são-jorge do fundo foram cortadas
+tipo: sumico
+grav: M
+forca: 1
+noites: 1 2 3
+lugar: plantas fundo passadeira
+laudo: Folhas recolhidas do chão. O corte é liso, e nenhuma faca saiu da cozinha.
+report: Leaves picked up from the floor. The cut is clean, and no knife left the kitchen.
+
+[cor_lampadas]
+titulo: Cinco lâmpadas no teto do corredor
+tipo: aparicao
+grav: M
+forca: 1
+noites: 1 2 3
+lugar: lampada teto
+laudo: Quatro lâmpadas retiradas. Não havia fiação no forro para nenhuma delas.
+report: Four bulbs taken down. There was no wiring in the ceiling for any of them.
+
+[cor_cadeira_macaneta]
+titulo: Uma cadeira escora a maçaneta da porta da Vó
+tipo: aparicao
+grav: M
+forca: 1
+noites: 1 2
+lugar: porta_vo passadeira
+laudo: Cadeira retirada da porta. Ela estava do lado de fora, para prender alguém lá dentro.
+report: Chair taken from the door. It was on the outside, to keep someone in.
+
+[cor_portas_a_mais]
+titulo: Três portas a mais na parede da esquerda
+tipo: aparicao
+grav: O
+forca: 2
+noites: 1 2 3
+lugar: parede crucifixo quadro quadros cabideiro rodape
+laudo: Parede batida com a mão, sem oco atrás. Uma das três estava trancada por dentro.
+report: Wall knocked on by hand, nothing hollow behind it. One of the three was locked from the inside.
+
+[cor_passadeira_puxada]
+titulo: A passadeira está sendo puxada para o escuro do fundo
+tipo: movimento
+grav: O
+forca: 2
+noites: 1 2 3
+lugar: passadeira fundo
+visual: {"tipo": "sequencia", "dura": 7, "espera": 3}
+laudo: Passadeira esticada de volta no lugar. A outra ponta veio mordida.
+report: Runner pulled back into place. The far end came back bitten.
+
+[cor_bengala]
+titulo: A bengala da Albertina em pé, sozinha, e cada vez mais perto
+tipo: movimento
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: passadeira
+visual: {"tipo": "passos"}
+passos: 3
+historia: 1998 | Albertina vigiou a casa por quarenta e sete anos. Nos últimos, quem estava no corredor ouvia a bengala antes de ver a Vó.
+laudo: Bengala recolhida da passadeira. Ela foi enterrada com a dona.
+report: Cane picked up from the runner. It was buried with its owner.
+
+[cor_gato]
+titulo: Um gato preto com sombra de gente
+tipo: sombra
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: passadeira
+olhar: 1
+laudo: Gato posto para fora pela porta da frente. A sombra ficou na passadeira por mais um minuto.
+report: Cat let out through the front door. The shadow stayed on the runner for another minute.
+
+[cor_porta_costurada]
+titulo: A porta da Vó foi costurada na parede
+tipo: marca
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: porta_vo
+laudo: Pontos cortados um por um. A linha é de cabelo branco trançado.
+report: Stitches cut one by one. The thread is braided white hair.
+
+[cor_escada_sotao]
+titulo: Um alçapão se abre no teto e a escada desce
+tipo: abertura
+grav: O
+forca: 2
+noites: 2 3
+lugar: teto passadeira lampada fundo
+visual: {"tipo": "sequencia", "dura": 6, "espera": 3}
+laudo: Escada empurrada para cima e forro fechado. Os últimos degraus estavam quentes.
+report: Ladder pushed back up and ceiling closed. The last rungs were warm.
+
+[cor_fio]
+titulo: O fone sumiu por baixo da porta da Vó
+tipo: sumico
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: mesinha porta_vo
+laudo: Fone puxado de volta para o gancho. Do outro lado, alguém puxou também.
+report: Receiver pulled back onto its hook. On the other side, someone was pulling too.
+
+[cor_sem_fim]
+titulo: Depois do corredor há outro corredor igual
+tipo: abertura
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: fundo
+laudo: Fundo do corredor fechado de novo. No outro também havia uma câmera, ligada.
+report: End of the hallway closed again. The other one had a camera too, and it was on.
+
+[cor_retrato_sai]
+titulo: A mulher do quadro está saindo da moldura
+tipo: imagem
+grav: O
+forca: 3
+noites: 2 3
+lugar: quadro parede
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 6, "espera": 4}
+historia: 1951 | Rosa vigiou a casa por vinte e quatro anos e morreu sentada na cadeira, às 3h33. Este retrato já estava na parede.
+laudo: Quadro virado para a parede. A moldura pesava como uma pessoa.
+report: Picture turned to face the wall. The frame weighed as much as a person.
+
+[cor_mao_fundo]
+titulo: Uma mão do tamanho da porta tateia o chão
+tipo: presenca
+grav: O
+forca: 3
+noites: 2 3
+lugar: fundo passadeira plantas
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 7, "espera": 3}
+laudo: Passagem do fundo fechada. As digitais no assoalho são do tamanho de um prato.
+report: Passage at the back closed. The fingerprints on the floor are the size of a plate.
+
+[cor_cacos]
+titulo: O espelho rachou, e cada caco tem um olho aberto
+tipo: imagem
+grav: O
+forca: 3
+noites: 2 3
+lugar: espelho
+olhar: 1
+laudo: Cacos recolhidos num pano. São doze pedaços, e nenhum olho se repete.
+report: Shards gathered in a cloth. There are twelve pieces, and no two eyes are alike.
+
+[cor_noiva]
+titulo: Uma noiva de costas, com o véu por todo o corredor
+tipo: presenca
+grav: O
+forca: 3
+noites: 2 3
+lugar: fundo passadeira
+olhar: 1
+laudo: Véu recolhido, seis metros de pano. A barra estava molhada de água de poço.
+report: Veil gathered up, twenty feet of cloth. The hem was wet with well water.
+
+[cor_teto_casa]
+titulo: A passadeira, a mesinha e o banco estão no teto
+tipo: movimento
+grav: O
+forca: 3
+noites: 2 3
+lugar: passadeira mesinha fundo teto plantas
+laudo: Móveis descidos do teto. O telefone tocou enquanto ainda estava lá em cima.
+report: Furniture brought down from the ceiling. The phone rang while it was still up there.

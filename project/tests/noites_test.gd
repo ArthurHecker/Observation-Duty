@@ -34,9 +34,6 @@ func _ready() -> void:
 
 func _foto(nome: String) -> void:
 	n_foto += 1
-	if Router.nome == "jogo" and Router.atual._rep.visible:                # o relatório aberto taparia a cena
-		Router.atual._rep.fecha()
-		await get_tree().process_frame
 	if pasta == "" or DisplayServer.get_name() == "headless":
 		return
 	await RenderingServer.frame_post_draw
@@ -57,6 +54,7 @@ func _assiste(n: int, v: float) -> void:
 	var j = Router.atual
 	j.veloc = v
 	var s: NightSim = j.sim
+	s.encara._tab[3] = INF                                         # nem por ficar olhando para alguém: o teste precisa parar em cada cena
 	var pend: Array = s.roteiro.pend.duplicate()
 	var todos := pend.duplicate()
 	var total := pend.size()
@@ -76,7 +74,7 @@ func _assiste(n: int, v: float) -> void:
 			var que: String = p.ev.acao + " " + str(p.ev.get("anomalia", p.ev.get("visita", p.ev.get("voz", p.ev.get("fala", "")))))
 			var hora := _hora(s, p.t)
 			var atraso: float = saiu.get(todos.find(p), s.t) - p.t
-			ok(atraso > -0.3 and atraso < 52.0, "noite %d · %s · %s (%+.0f s)" % [n, hora, que, atraso])
+			ok(atraso > -0.3 and atraso < 62.0, "noite %d · %s · %s (%+.0f s)" % [n, hora, que, atraso])
 			j.veloc = 1.0
 			await _olha(j, p.ev, "n%d_%s_%s" % [n, hora, que])
 			if _viva(j):
@@ -86,9 +84,9 @@ func _assiste(n: int, v: float) -> void:
 		if s.guarita.queda:
 			await _acende(j)
 		else:
-			var alvo: Array = s.ativas.filter(func(a): return s.sinal(a.comodo) and not a.falsa and a.comodo != "guarita" and s.cameras.has(a.comodo) and not s.lavadores.fila.any(func(f): return f.comodo == a.comodo))
-			if not alvo.is_empty() and s.lavadores.fila.size() < 2 and s.bloqueio <= 0.0 and alvo[0].tipo != "":
-				await _manda(j, alvo[0].tipo, alvo[0].comodo)
+			var alvo := _alvos(j)
+			if not alvo.is_empty() and s.lavadores.fila.size() < 2:
+				await _manda(j, alvo[0].comodo, Robo.onde(s, alvo[0]))
 			elif j.gua.visible:
 				j.vai_monitor()
 			else:

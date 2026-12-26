@@ -50,8 +50,12 @@ func estado(s: NightSim, c: String, mini := false) -> Dictionary:
 	var tela: float = s.roteiro.tela(s.t)
 	var e := {"anoms": [], "sinal": s.lavadores.limpando(c), "queda": s.guarita.queda or tela <= 0.0, "ganho": tela, "ir": ve_ir, "term": ve_term, "fant": ve_fant, "atores": [], "luz": Vector4.ONE}
 	viu_fant = "" if not mini else viu_fant
+	if s.fora_do_ar(c):                                            # não há imagem nenhuma, nem com as ferramentas: só chiado, até alguém reportar
+		e["fora"] = true
+		_antes = {} if not mini else _antes
+		return e
 	for a in s.ativas:
-		if a.comodo != c or (a.falsa and ve_ir):
+		if a.comodo != c or (a.falsa and ve_ir) or a.n == int(s.roteiro.band.get("n", 0)):      # quem entrou para roubar vem de _roubo
 			continue
 		if a.ao_vivo and not a.def.vivo and not mini and s.t - a.nasceu < PISCO:
 			var u: float = (s.t - a.nasceu) / PISCO
@@ -66,14 +70,14 @@ func estado(s: NightSim, c: String, mini := false) -> Dictionary:
 				e["falha"] = 0.45
 			continue
 		if a.id == "lav_quarto":
-			e.atores.append(parado(s.db, c))
+			_vem(s, c, a, parado(s.db, c), e)
 			continue
 		if a.id == "cor_frio":                                        # só a térmica vê: um dos nossos, gelado, parado no meio do corredor
 			if ve_term:
-				e.atores.append(FRIO)
+				_vem(s, c, a, FRIO, e)
 				e["fig_quente"] = -0.95
 			continue
-		var x := {"id": a.id, "t": s.t - a.nasceu, "sem": a.sem, "passo": a.passo, "n": a.n, "forca": forca, "vivo": a.ao_vivo and a.def.vivo}
+		var x := {"id": a.id, "t": float(a.get("em", s.t)) - a.nasceu, "sem": a.sem, "passo": a.passo, "n": a.n, "forca": forca, "vivo": a.ao_vivo and a.def.vivo, "olhada": a.olhada}
 		if a.id.begins_with("int_"):
 			e["t_camera"] = x.t
 			if a.id == "int_repete":
@@ -81,22 +85,21 @@ func estado(s: NightSim, c: String, mini := false) -> Dictionary:
 			if a.id == "int_rosto_lente":
 				e["rosto_lente"] = lente * tela                       # apaga e volta junto com a imagem
 				e["bafo"] = BAFO * lente / LENTE * tela
-		if a.id in ["frente_bandidos", "sala_bandidos"]:
-			x["passo"] = 0
-			x["quantos"] = a.quantos
+		_percebeu(s, a, x)
 		e.anoms.append(x)
 	for p in Portas.nesta(s, c, ve_ir):                             # a porta que outra câmera também mostra está igual nas duas
 		if not e.anoms.any(func(a): return a.id == p.id):
 			e.anoms.append(p)
+	_roubo(s, c, e)
 	if s.ela.visivel_em(s) == c:
 		if c == "vo":
-			e.anoms.append({"id": Ela.POSES[s.ela.pose], "t": s.t})
+			e.anoms.append(_percebeu(s, s.encara.dela(), {"id": Ela.POSES[s.ela.pose], "t": s.t}))
 		else:
 			var u: float = (s.t - s.ela.desde) / PISCO                 # chegou com a câmera aberta: a falha da fita cobre
 			if not mini and u < 1.0:
 				e["falha"] = maxf(e.get("falha", 0.0), 1.0 - absf(u * 2.0 - 1.0))
 			if mini or u >= 0.5:
-				e.anoms.append({"id": "ela_anda", "t": s.t, "pos": s.ela.ponto % 2})
+				e.anoms.append(_percebeu(s, s.encara.dela(), {"id": "ela_anda", "t": s.t, "pos": s.ela.ponto % 2}))
 	if c == "guarita":
 		_guarita(s, e)
 	if c == "frente":
@@ -105,11 +108,61 @@ func estado(s: NightSim, c: String, mini := false) -> Dictionary:
 	if s.roteiro.band.get("fase", "") == "casa":
 		_casa_pega(s, c, e)
 	if not mini:
+		olhada(s.encara.olhando, e)
 		_cobre(s, c, e)
 	return e
 
 
-## Nada surge nem some num quadro só. O que entrar ou sair com a câmera aberta (quem está no portão, na van ou na sua cadeira, o ladrão que a polícia
+## Quanto quem percebeu você já se mexeu: [fase, de 0 a 1 até a próxima]; "eu": é esta que está percebendo você agora.
+static func _percebeu(s: NightSim, q: Dictionary, x: Dictionary) -> Dictionary:
+	if float(q.get("olho", 0.0)) > 0.0:
+		x["encara"] = [int(q.fase), s.encara.quanto(q)]
+		x["eu"] = not s.encara.olhando.is_empty() and s.encara.olhando.n == int(q.get("n", 0))
+	return x
+
+
+## Quem entrou para roubar: os homens, com a lanterna acesa, e o que já reviraram. As portas que abriram vêm de Portas.nesta.
+static func _roubo(s: NightSim, c: String, e: Dictionary) -> void:
+	for x in Ladroes.bagunca(s, c):
+		e.anoms.append({"id": x.id, "t": x.t, "n": x.n, "aos_poucos": true})
+	for f in Ladroes.figuras(s, c):
+		f["pose"] = Ladrao.pose(f)
+		e.atores.append(f)
+		if f.has("mirando") and s.encara.olhando.get("n", 0) == s.roteiro.band.n and int(s.encara.olhando.fase) == Encara.LENTE:      # a mão no vidro: a imagem falha antes de morrer
+			e["falha"] = maxf(e.get("falha", 0.0), 0.75 * smoothstep(0.45, 1.0, float(s.encara.olhando.u)))
+
+
+## Quem é de carne (ou de capuz) e percebeu você vem andando de verdade até perto da câmera, aos trancos.
+static func _vem(s: NightSim, c: String, a: Dictionary, quem: Dictionary, e: Dictionary) -> void:
+	var q := quem.duplicate()
+	var p := Placas.abre(c)
+	if float(a.get("olho", 0.0)) > 0.0 and p != null:
+		var m := Chega.momento(int(a.fase), s.encara.quanto(a))
+		if m[2] < 0.5:                                              # já está do lado de cá da lente
+			return
+		var ida := Vector2(p.cab.cam.pos[0] - q.x, p.cab.cam.pos[1] - q.y)
+		var l := ida.length()
+		var anda := maxf(0.0, l - 1.15) * smoothstep(0.0, 0.78, m[1])
+		q.x += ida.x / maxf(l, 0.01) * anda
+		q.y += ida.y / maxf(l, 0.01) * anda
+		q["fase"] = anda * PASSADA
+		q["passo"] = smoothstep(0.0, 0.2, anda)
+	e.atores.append(q)
+
+
+## Há alguém na imagem, e você está olhando: o foco vai fechando nele e o resto embaça. É só nessa hora que a imagem perde a nitidez. Na última fase,
+## o rosto encosta na lente. o = Encara.olhando.
+static func olhada(o: Dictionary, e: Dictionary) -> void:
+	if o.is_empty() or o.quebra:
+		return
+	e["desfoco"] = [0.08, 0.30, 0.55, 0.70][int(o.fase)] * (0.4 + 0.6 * float(o.u) if int(o.fase) == 0 else 1.0)
+	if int(o.fase) == Encara.LENTE:
+		e["rosto_lente"] = maxf(e.get("rosto_lente", 0.0), 0.96 * smoothstep(0.045, 0.085, float(o.u)))
+		e["falha"] = maxf(e.get("falha", 0.0), 0.8 * (1.0 - absf(clampf((float(o.u) - 0.065) / 0.035, -1.0, 1.0))))      # a fita engasga na chegada
+		e["bafo"] = maxf(e.get("bafo", 0.0), 0.55 * smoothstep(0.2, 0.7, float(o.u)))
+
+
+## Nada surge nem some num quadro só. O que entrar ou sair com a câmera aberta (quem está na porta, na van ou na sua cadeira, o ladrão que a polícia
 ## levou, Ela de volta ao quarto) passa por baixo da mesma falha curta da fita: na primeira metade ainda se vê o que havia antes.
 func _cobre(s: NightSim, c: String, e: Dictionary) -> void:
 	if not s.vendo(c):                                             # sem sinal, no escuro ou de costas, a troca já está coberta
@@ -117,26 +170,30 @@ func _cobre(s: NightSim, c: String, e: Dictionary) -> void:
 		_troca = -1.0
 		return
 	var fixos: Array = e.anoms.filter(_fixo)
-	var q: Array = fixos.map(func(a): return "%s %s %s" % ["frente_quinto" if a.id == "frente_so_quinto" else a.id, a.get("n", ""), a.get("qual", "")])
-	q.sort()
+	var tem: Array = e.anoms.map(_nome)
 	var onde := "%s %s %s %s" % [c, ir, term, fant]
 	if _antes.get("onde", "") != onde:
 		_troca = -1.0
-	elif _antes.q != q and e.get("falha", 0.0) < 0.5:               # acima disso, quem mudou já trouxe a própria falha
+	elif e.get("falha", 0.0) < 0.5 and (fixos.any(func(a): return not _antes.tem.has(_nome(a))) or _antes.vistos.any(func(a): return not tem.has(_nome(a)))):      # acima disso, quem mudou já trouxe a própria falha
 		_troca = s.t
-		_velho = _antes.fixos
+		_velho = _antes.vistos
 		engasgou = true
-	_antes = {"onde": onde, "q": q, "fixos": fixos}
+	_antes = {"onde": onde, "tem": tem, "vistos": e.anoms.filter(func(a): return _fixo(a) or float(a.get("abre", 0.0)) > 0.12)}      # a porta que fecha devagar some já no fim do caminho
 	if _troca >= 0.0 and s.t - _troca < PISCO:
 		var u: float = (s.t - _troca) / PISCO
 		e["falha"] = maxf(e.get("falha", 0.0), 1.0 - absf(u * 2.0 - 1.0))
 		if u < 0.5:
-			e.anoms = _velho + e.anoms.filter(func(a): return not _fixo(a))
+			var v := _velho.map(_nome)
+			e.anoms = _velho + e.anoms.filter(func(a): return not _fixo(a) and not v.has(_nome(a)))
 
 
-## Porta que a equipe abre à sua vista e coisa que já nasce se mexendo não contam como troca.
+static func _nome(a: Dictionary) -> String:
+	return "%s %s %s" % ["frente_quinto" if a.id == "frente_so_quinto" else a.id, a.get("n", ""), a.get("qual", "")]
+
+
+## Porta no meio do caminho, bagunça aparecendo e coisa que já nasce se mexendo não contam como troca: ninguém as vê surgir nem sumir de um quadro para o outro.
 static func _fixo(a: Dictionary) -> bool:
-	return not (a.has("abre") and not a.has("n") or a.get("vivo", false) or SOLTOS.has(a.id))
+	return not (float(a.get("abre", 1.0)) < 1.0 or (a.has("aos_poucos") and float(a.t) < 1.0) or a.get("vivo", false) or SOLTOS.has(a.id))
 
 
 ## Ninguém chamou a polícia: a luz do cômodo falha e quem estava ali some. Quando são dois, a do Corredor também apaga, e fica apagada até o corpo aparecer.
@@ -152,8 +209,12 @@ func _casa_pega(s: NightSim, c: String, e: Dictionary) -> void:
 
 ## Quem está mexendo, ou só estando ali: as figuras de data/fantasmas.json, que surgem devagar, já olhando para a câmera.
 func _quem(s: NightSim, a: Dictionary, e: Dictionary) -> void:
-	if quem_esta(e, s.db, a.id, s.noite, s.t - a.nasceu, int(a.passo), forca, smoothstep(0.1, 1.5, _fant_t)):
+	var ja: int = e.get("fantasmas", []).size()
+	if quem_esta(e, s.db, a.id, s.noite, float(a.get("em", s.t)) - a.nasceu, int(a.passo), forca, smoothstep(0.1, 1.5, _fant_t)):
 		viu_fant = a.id
+		for f in e.fantasmas.slice(ja):
+			f["sem"] = a.sem
+			_percebeu(s, a, f)
 
 
 ## O mesmo, sem noite nenhuma correndo (é assim que o Arquivo mostra a ocorrência): t = há quanto tempo aconteceu.
@@ -195,10 +256,13 @@ static func _poe_quem(e: Dictionary, f: Dictionary, qs: Array, quais: Array, for
 		if q[1] > 0.01 and int(q[0]) < qs.size():
 			var r: Array = qs[int(q[0])]
 			e.fantasmas.append({"id": "%s_%s" % [f.fig, q[2]], "fig": "casa/%s_%d" % [f.fig, int(q[0])], "ret": r, "dist": r[4], "livre": f.get("livre", false),
-				"forca": float(q[1]) * forte, "luz": 1.18, "corpo": 0.72, "desfaz": 0.03, "ondula": 0.10, "halo": 0.05})
+				"pesc": r[5] if r.size() > 5 else [0.5, 0.17, 0.16], "forca": float(q[1]) * forte, "luz": 1.18, "corpo": 0.72, "desfaz": 0.03, "ondula": 0.10, "halo": 0.05})
 
 
 func _guarita(s: NightSim, e: Dictionary) -> void:
+	var quem: String = s.db.visitantes.get(s.guarita.visita.get("id", ""), {}).get("cam0", "")      # quem tocou o interfone espera na porta: aqui dá para ver se é gente
+	if quem != "":
+		e.anoms.append({"id": quem, "t": s.t})
 	var dela := na_rua(s.cerco.passo, s.cerco.tempo / maxf(s.cerco.limite, 0.1)) if s.t_escolha == INF else 0
 	if dela > 0:
 		e.anoms.append({"id": "gua_ela_%d" % dela, "t": NA_RUA})
@@ -227,8 +291,6 @@ func _van(s: NightSim, e: Dictionary) -> void:
 	var ja: bool = e.anoms.any(func(a): return a.id == "frente_van_vazia")
 	if s.noite == 3 and s.t >= s.guarita.chapeu_em and s.guarita.nelson == "fora":
 		e.anoms.append({"id": "frente_chapeu", "t": s.t})          # o chapéu do Nelson, na lança da grade
-	if not s.guarita.visita.is_empty() and s.db.visitantes[s.guarita.visita.id].gente:
-		e.anoms.append({"id": "frente_visita", "t": s.t, "qual": maxi(0, ["nelson", "padeiro", "onze"].find(String(s.db.visitantes[s.guarita.visita.id].rosto).get_slice("_", 0)))})      # quem é gente aparece ao lado do interfone
 	if quinto:
 		e.anoms.append({"id": "frente_so_quinto" if fora or ja else "frente_quinto", "t": s.t})
 	elif fora and not ja:

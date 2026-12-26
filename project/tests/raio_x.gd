@@ -16,6 +16,8 @@ func _ready() -> void:
 	var nas := {}
 	var extra := 0.0
 	var fora := 0.0
+	var escura := 0.0                                              # com alguma câmera fora do ar
+	var olhou := {}                                                # quem matou por ser encarado
 	for i in int(a.q):
 		var s := NightSim.new().inicia(D, n, i)
 		var b := Robo.novo(a.robo, i)
@@ -24,6 +26,7 @@ func _ready() -> void:
 			passos[s.cerco.passo] += NightSim.DT
 			extra += NightSim.DT if not s.cerco.extras.is_empty() else 0.0
 			fora += NightSim.DT if s.ela.fora_do_quarto() else 0.0
+			escura += NightSim.DT if s.cameras.any(func(c): return s.fora_do_ar(c)) else 0.0
 			for x in s.ativas:
 				if x.conta:
 					vida[x.id] = vida.get(x.id, 0.0) + NightSim.DT
@@ -32,9 +35,12 @@ func _ready() -> void:
 				if e.e == "nasceu" and not e.falsa:
 					nas[e.id] = nas.get(e.id, 0) + 1
 			b.passo(s, ev)
+		if s.causa == "encarou":
+			olhou[s.quem_matou] = olhou.get(s.quem_matou, 0) + 1
 	var q := float(a.q)
 	print("por noite, segundos com ela em cada lugar: ", passos.map(func(v): return snappedf(v / q, 1.0)))
-	print("por noite: %.0f s com regra quebrada, %.0f s com ela andando pela casa" % [extra / q, fora / q])
+	print("por noite: %.0f s com regra quebrada, %.0f s com ela andando pela casa, %.0f s com uma câmera fora do ar" % [extra / q, fora / q, escura / q])
+	print("mortes por encarar, em %d noites: %s" % [int(q), olhou])
 	var l := []
 	for k in vida:
 		l.append([vida[k] / maxf(1, nas.get(k, 1)), k, nas.get(k, 0) / q, D.por_id[k].grav if D.por_id.has(k) else "?"])

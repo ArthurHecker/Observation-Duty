@@ -776,10 +776,12 @@ def mostra(*objs):
 
 
 def historia(G):
-    """As cenas da história de um cômodo ficam em lore_<comodo>.py (ANOM, NOITES, QUADROS, PODE, SO_LUZ). O cômodo chama historia(globals()) na última linha, e elas entram junto com as dele."""
+    """Cenas em arquivo próprio: lore_<comodo>.py (a história da casa) e novas_<comodo>.py (rodada 7), cada um com ANOM, NOITES, QUADROS, PODE, SO_LUZ.
+    O cômodo chama historia(globals()) na última linha, e elas entram junto com as dele."""
     import importlib
-    nome = "lore_" + G["__name__"].replace("comodo_", "")
-    if not os.path.isfile(os.path.join(os.path.dirname(os.path.abspath(__file__)), nome + ".py")): return
-    m = importlib.import_module(nome)
-    for d in ("ANOM", "NOITES", "QUADROS", "SO_LUZ"): G.setdefault(d, {}).update(getattr(m, d, {}))
-    G["PODE"] = [*G.get("PODE", []), *getattr(m, "PODE", [])]
+    com = G["__name__"].replace("comodo_", "")
+    for nome in ("lore_" + com, "novas_" + com):
+        if not os.path.isfile(os.path.join(os.path.dirname(os.path.abspath(__file__)), nome + ".py")): continue
+        m = importlib.import_module(nome)
+        for d in ("ANOM", "NOITES", "QUADROS", "SO_LUZ"): G.setdefault(d, {}).update(getattr(m, d, {}))
+        G["PODE"] = [*G.get("PODE", []), *getattr(m, "PODE", [])]

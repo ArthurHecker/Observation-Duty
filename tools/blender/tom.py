@@ -90,7 +90,7 @@ def aplica_ganho(d, mapa, rect=None, cheio=(720, 1280)):
 
 
 # tom de cada câmera (0–255: média, 5% mais escuros, 5% mais claros), medido no miolo da imagem
-ALVO = {"sala": (88, 50, 136), "cozinha": (100, 51, 186), "corredor": (103, 51, 166), "davi": (82, 48, 120), "vo": (76, 38, 120), "porao": (66, 28, 112), "frente": (70, 28, 140), "guarita": (66, 28, 140), "fim": (66, 26, 140), "fim_perto": (62, 20, 140), "casa13": (74, 36, 130)}
+ALVO = {"sala": (88, 50, 136), "cozinha": (100, 51, 186), "corredor": (103, 51, 166), "davi": (82, 48, 120), "vo": (76, 38, 120), "porao": (66, 28, 112), "frente": (70, 28, 140), "guarita": (66, 28, 140), "fim": (66, 26, 140), "fim_perto": (62, 20, 140), "casa13": (74, 36, 130), "banheiro": (98, 48, 176), "jardim": (70, 28, 140), "sotao": (68, 28, 124)}
 
 
 def mede(f): h, w = f.shape; c = f[h // 8:-h // 8, w // 8:-w // 8] * 255; return float(c.mean()), float(np.percentile(c, 5)), float(np.percentile(c, 95))

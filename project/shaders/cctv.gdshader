@@ -7,7 +7,7 @@ uniform sampler2D rosto : filter_linear, repeat_disable;
 uniform float lente : hint_range(0.0, 1.0) = 0.0;   // o rosto colado na lente
 uniform float bafo : hint_range(0.0, 1.0) = 0.0;    // a respiração dele embaçando o vidro
 
-uniform float desfoco : hint_range(0.0, 1.0) = 0.0;   // a lente ainda sem foco, na instalação
+uniform float desfoco : hint_range(0.0, 1.0) = 0.0;   // a lente sem foco: na instalação, e quando alguém na imagem percebe você (ele fica nítido, o resto não)
 uniform sampler2D letras : filter_linear, repeat_disable;   // o letreiro do gravador: já vem multiplicado pela própria transparência
 uniform float tem_letras = 0.0;
 
@@ -22,9 +22,10 @@ void fragment() {
 	vec2 uv = curva(UV, raio);
 	float q = quadro_n();
 	uv.x += escorrega(uv, q);
-	float s = texture(quadro, uv).r;
-	if (desfoco > 0.0) {
-		vec2 b = vec2(0.0095, 0.0165) * desfoco;
+	vec4 im = texture(quadro, uv);
+	float s = im.r;
+	if (desfoco > 0.0 && im.a < 0.98) {
+		vec2 b = vec2(0.0095, 0.0165) * desfoco * (1.0 - im.a);
 		s = 0.11 * s + 0.0742 * (texture(quadro, uv + b * vec2(1.0, 0.0)).r + texture(quadro, uv - b * vec2(1.0, 0.0)).r + texture(quadro, uv + b * vec2(0.0, 1.0)).r + texture(quadro, uv - b * vec2(0.0, 1.0)).r
 			+ texture(quadro, uv + b * 0.70).r + texture(quadro, uv - b * 0.70).r + texture(quadro, uv + b * vec2(0.70, -0.70)).r + texture(quadro, uv + b * vec2(-0.70, 0.70)).r
 			+ texture(quadro, uv + b * vec2(0.45, 0.2)).r + texture(quadro, uv + b * vec2(-0.2, 0.45)).r + texture(quadro, uv + b * vec2(-0.45, -0.2)).r + texture(quadro, uv + b * vec2(0.2, -0.45)).r);

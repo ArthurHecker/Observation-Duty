@@ -45,10 +45,12 @@ var _primeira := false
 var _cena := -1
 var _reflexo: Array[TextureRect] = []
 var _abrir: Array[Callable] = []                       # as imagens das câmeras de perto, abertas uma por quadro enquanto as telinhas morrem
+var _olhou := false                                    # você encarou alguém por tempo demais: o rosto dele ainda está na lente
 
 
 func recebe(d: Dictionary) -> void:
 	_d = d
+	_olhou = d.get("causa", "") == "encarou"
 
 
 func _ready() -> void:
@@ -110,8 +112,8 @@ func _monta_posto(m: Dictionary) -> void:
 	var q := func(v: Array) -> Rect2: return Rect2(Vector2(v[0], v[1]) * POSTO, Vector2(v[2] - v[0], v[3] - v[1]) * POSTO)
 	var noite := int(_d.get("noite", 1))
 	var usa: Array = DB.dados.noites[str(noite)].cameras
-	for i in 8:
-		if not m.has("minis") or not usa.has(Posto.ORDEM[i]) or not Placas.existe(Posto.ORDEM[i]):
+	for i in mini(Posto.ORDEM.size(), m.get("minis", []).size()):
+		if not usa.has(Posto.ORDEM[i]) or not Placas.existe(Posto.ORDEM[i]):
 			continue
 		var f := MonitorCam.new()
 		f.mini = true
@@ -235,6 +237,15 @@ func _no_posto(t: float) -> void:
 		if t >= CENAS[i][0] and Placas.existe(CENAS[i][1]):
 			qual = i
 	if qual < 0:
+		if _olhou and t < CAM0 - 0.8:
+			var o := {"anoms": [], "t_camera": 99.0}
+			var quem: String = _d.get("quem", "")
+			if DB.dados.por_id.has(quem):
+				o.anoms.append({"id": quem, "t": 99.0, "encara": [Encara.LENTE, 1.0], "eu": true})
+			CenaCam.olhada({"fase": Encara.LENTE, "u": 1.0, "quebra": false}, o)
+			o["falha"] = maxf(0.9 * smoothstep(CAM0 - 1.3, CAM0 - 0.8, t), 0.35 * falha * smoothstep(0.3, 1.0, t))
+			_cam.atualiza(o)
+			return
 		_cam.atualiza({"sinal": true, "queda": t >= APAGA})
 		return
 	if qual != _cena:                                            # a fita falha, e ela está noutro lugar
@@ -300,12 +311,14 @@ func _input(e: InputEvent) -> void:
 
 
 func _botoes() -> void:
-	var tx := Tema.rotulo(tr("FIM_CONT_TIT"), 62, Tema.CLARO, "cam")
+	var tx := Tema.rotulo(tr("FIM_OLHOU_TIT" if _olhou else "FIM_CONT_TIT"), 62, Tema.CLARO, "cam")
 	var falta := int(_d.get("faltam", 0))
 	var h := Tema.rotulo(tr("FIM_CONT_HORA") % Letreiro.so_hora(String(_d.get("hora", ""))) + ("  " + (tr("FIM_CONT_FALTA_N") % falta if falta > 1 else tr("FIM_CONT_FALTA_1")) if falta > 0 else ""), 34, Tema.CLARO, "maq")
 	var dois := Tema.texto(tr("FIM_CONT_DOIS"), 1300, 34, Tema.CLARO, "maq")          # quem são os dois a mais na foto
-	for l in [tx, dois, h]:
-		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var olhou := Tema.texto(tr("FIM_OLHOU") % int(DB.dados.comodos.get(_d.get("camera", "sala"), {"cam": 0}).cam), 1300, 34, Tema.CLARO, "maq") if _olhou else null      # por que acabou assim
+	for l in [tx, olhou, dois, h]:
+		if l != null:
+			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var g := Gradient.new()                                       # o pé da imagem escurece para o texto se ler
 	g.set_color(0, Color(0, 0, 0, 0))
 	g.set_color(1, Color(0, 0, 0, 0.92))
@@ -329,7 +342,7 @@ func _botoes() -> void:
 		q.custom_minimum_size = Vector2(430, 126)
 	var li := Tema.linha(24, [a, b])
 	li.alignment = BoxContainer.ALIGNMENT_CENTER
-	var c := Tema.coluna(20, [tx, dois, h, li])
+	var c := Tema.coluna(20, [tx, olhou, dois, h, li].filter(func(l): return l != null))
 	add_child(c)
 	c.modulate.a = 0.0
 	create_tween().tween_property(c, "modulate:a", 1.0, 1.2)

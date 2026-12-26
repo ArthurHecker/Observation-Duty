@@ -5,15 +5,17 @@ import json, os, re, sys
 from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from guarita import R, P, SONS, fonte, quebra
+from junta import junta
 
 A = sys.argv[1] if len(sys.argv) > 1 else os.path.join(R, "Aparicoes"); J = lambda n: json.load(open(os.path.join(R, "project", "data", n + ".json"), encoding="utf-8"))
 AN = {a["id"]: a for a in J("anomalies")}; TX = {}
 for arq in ("textos", "laudos"):
     for l in open(os.path.join(R, "tools", "dados", arq + ".txt"), encoding="utf-8"):
         if " | " in l and not l.startswith("#"): k, pt = l.split(" | ")[:2]; TX[k.strip()] = pt.strip()
-NOME = {l.split(" | ")[0]: l.split(" | ")[1].strip() for l in open(os.path.join(R, "tools", "aparicoes", "nomes.txt"), encoding="utf-8") if " | " in l and l[0] != "#"}; NOME.update({p[0]: p[1] for p in P})
-tipo = lambda t: TX["TIPO_" + t]; COL, W, H = 5, 380, 214
-h_ = os.path.join(R, "tools", "aparicoes", "historia.txt"); HIST = {q[0].strip(): (q[1].strip(), q[2].strip()) for q in (l.rstrip("\n").split(" | ") for l in open(h_, encoding="utf-8") if " | " in l and l[0] != "#")} if os.path.isfile(h_) else {}
+NOME = {l.split(" | ")[0]: l.split(" | ")[1].strip() for l in open(os.path.join(junta(), "nomes.txt"), encoding="utf-8") if " | " in l and l[0] != "#"}; NOME.update({p[0]: p[1] for p in P})
+COL, W, H = 5, 380, 214
+fer = lambda a: TX["F_" + a["ferramenta"].upper()].lower() if a.get("ferramenta") else ""; OLHA = {1: "percebe quem olha", 2: "gente: quebra a câmera"}      # data/anomalies.json, "encara"
+h_ = os.path.join(R, "build", "aparicoes", "historia.txt"); HIST = {q[0].strip(): (q[1].strip(), q[2].strip()) for q in (l.rstrip("\n").split(" | ") for l in open(h_, encoding="utf-8") if " | " in l and l[0] != "#")} if os.path.isfile(h_) else {}
 
 
 def folha(pasta, fs):
@@ -21,26 +23,27 @@ def folha(pasta, fs):
     for i, f in enumerate(fs):
         x, y = 14 + i % COL * (W + 14), 14 + i // COL * alt; o.paste(c[i], (x, y)); i_ = re.sub(r"^\d+_|\.jpg$", "", f); ls = quebra(d, f"{int(f[:2])}. {NOME.get(i_, i_)}", fonte(19), W)[:2]
         for n, l in enumerate(ls): d.text((x, y + H + 7 + n * 23), l, font=fonte(19), fill="#efede8")
-        if i_ in AN: d.text((x, y + H + 7 + len(ls) * 23), tipo(AN[i_]["tipo"]), font=fonte(17, 500), fill="#d8656a")
+        if i_ in AN: d.text((x, y + H + 7 + len(ls) * 23), ", ".join(q for q in ("só na " + fer(AN[i_]) if fer(AN[i_]).startswith("câmera") else "só no " + fer(AN[i_]) if fer(AN[i_]) else "", OLHA.get(AN[i_].get("encara"), "")) if q), font=fonte(17, 500), fill="#d8656a")
     o.save(os.path.join(pasta, "00_todas.jpg"), quality=84)
 
 
 def main():
-    ps = sorted(p for p in os.listdir(A) if os.path.isdir(os.path.join(A, p))); L = []; tot = 0; HI = []
+    ps = sorted((p for p in os.listdir(A) if re.match(r"\d+_", p) and os.path.isdir(os.path.join(A, p))), key=lambda p: int(p.split("_")[0])); L = []; tot = 0; HI = []
     for p in ps:
         fs = sorted(f for f in os.listdir(os.path.join(A, p)) if re.match(r"\d\d_", f) and f != "00_todas.jpg")
         if not fs: continue
         folha(os.path.join(A, p), fs); cam, com = p.split("_", 1); gua = com == "guarita"; tot += 0 if gua else len(fs)
-        L += ["", f"## CAM {cam}: {TX['COMODO_' + com]} ({len(fs)})" if not gua else f"## Na guarita ({len(fs)})", ""]
-        if gua: L += ["Isto não se reporta. Cada página diz o que fazer.", ""]
-        L += [f"![{com}]({p}/00_todas.jpg)", "", "| Nº | O que acontece | Reporte como | Também vale | Noites |" if not gua else "| Nº | O que acontece | O que fazer | Noites |", "|---|---|---|---|---|" if not gua else "|---|---|---|---|"]
+        L += ["", f"## CAM {cam}: {'a sua guarita, vista por fora' if com == 'camera_zero' else TX['COMODO_' + com]} ({len(fs)})" if not gua else f"## Na guarita ({len(fs)})", ""]
+        if gua: L += ["Quase nada daqui se reporta. Cada página diz o que fazer.", ""]
+        L += [f"![{com}]({p}/00_todas.jpg)", "", "| Nº | O que acontece | Onde se vê | Fique olhando e… | Noites |" if not gua else "| Nº | O que acontece | O que fazer | Noites |", "|---|---|---|---|---|" if not gua else "|---|---|---|---|"]
         for f in fs:
             i = re.sub(r"^\d+_|\.jpg$", "", f); lk = f"[{NOME.get(i, i)}]({p}/{f})"
             if gua: q = [x for x in P if x[0] == i][0]; L.append(f"| {int(f[:2])} | {lk} | {q[4][0]} | {q[3]} |"); continue
             if i in HIST: HI.append(f"| {lk} | CAM {cam} | {', '.join(str(int(n)) for n in AN[i]['noites'])} | {HIST[i][0]} | {HIST[i][1]} |")
-            a = AN[i]; fer = f" (com {TX['F_' + a['ferramenta'].upper()].lower()})" if a.get("ferramenta") else ""
-            L.append(f"| {int(f[:2])} | {lk}{' ⭐' if a.get('evidencia') else ''} | **{tipo(a['tipo'])}**{fer} | {', '.join(tipo(t) for t in a['aceita']) or '–'} | {', '.join(str(int(n)) for n in a['noites'])} |")
-    topo = ["# Aparições do Vigia 13", "", f"São **{tot} aparições que valem reporte**, uma imagem para cada uma. Na imagem: a foto da câmera com a mudança marcada em vermelho, o cômodo como era antes e, do lado direito, como reportar. ⭐ marca as evidências: registre antes de reportar.", "",
+            a = AN[i]; olha = {1: "**ela percebe, e pode matar**", 2: "a pessoa quebra a câmera"}.get(a.get("encara"), "–")
+            L.append(f"| {int(f[:2])} | {lk}{' ⭐' if a.get('evidencia') else ''} | {fer(a) or 'câmera comum'} | {olha} | {', '.join(str(int(n)) for n in a['noites'])} |")
+    topo = ["# Aparições do Vigia 13", "", f"São **{tot} aparições que valem reporte**, uma imagem para cada uma. Na imagem: a foto da câmera com a mudança marcada em vermelho e o alfinete no melhor lugar para tocar, o cômodo como era antes e, do lado direito, como reportar. ⭐ marca as evidências: registre antes de apontar.", "",
+            "**Reportar é tocar no que mudou e esperar o anel se fechar.** O anel branco mostra até onde o alfinete alcança. Se for um ladrão, a polícia é chamada sozinha.", "",
             "O retângulo vermelho e a foto do cômodo normal só existem aqui. No jogo, nada mostra como era antes.", "", "Cada partida sorteia quais aparecem e a que horas."]
     falta = [TX["COMODO_" + c] for c in J("rooms")["ordem"] if not any(p.endswith("_" + c) and p[0] != "0" or c == "guarita" for p in ps)]
     if falta: topo += ["", "**Ainda faltam:** " + ", ".join(falta) + ". O desenho novo desses cômodos está sendo feito."]

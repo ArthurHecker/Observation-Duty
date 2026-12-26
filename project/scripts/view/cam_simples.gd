@@ -8,6 +8,8 @@ var mini := false                            # telinha do posto
 var _base: ColorRect
 var _recs: Array[ColorRect] = []
 var _gente: TextureRect
+var _perto: ColorRect                        # quem percebeu você e saiu do lugar
+var _rosto: TextureRect                      # e quem já encostou na lente
 
 
 func _init() -> void:
@@ -23,30 +25,55 @@ func _init() -> void:
 	_gente.material.shader = preload("res://shaders/simples_gente.gdshader")
 	_gente.visible = false
 	add_child(_gente)
+	_perto = _novo("res://shaders/simples_perto.gdshader")
+	_rosto = TextureRect.new()
+	_rosto.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_rosto.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_rosto.material = ShaderMaterial.new()
+	_rosto.material.shader = preload("res://shaders/simples_rosto.gdshader")
+	_rosto.visible = false
+	add_child(_rosto)
+	_rosto.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 
-func _novo() -> ColorRect:
+func _novo(qual := "res://shaders/simples.gdshader") -> ColorRect:
 	var c := ColorRect.new()
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	c.material = ShaderMaterial.new()
-	c.material.shader = preload("res://shaders/simples.gdshader")
+	c.material.shader = load(qual)
 	c.visible = false
 	add_child(c)
 	return c
 
 
-## e: {base, ganho (textura), recs: [[recorte, quanto]], pesos, tom: (exposição, cinza médio, contraste, ganho), centro, zoom, gente (textura ou nulo), calor, term, fant}
+## e: {base, ganho (textura), recs: [[recorte, quanto, 1 se quem estava nele saiu do lugar]], vai (Chega.pose), rosto (0 a 1), pesos, tom: (exposição, cinza médio, contraste, ganho), centro, zoom, gente (textura ou nulo), calor, term, fant}
 func pinta(e: Dictionary) -> void:
 	var luz: Vector4 = e.pesos * e.tom.x * e.tom.w
 	var tom := Vector4(0.07 + 0.86 * e.tom.y * (1.0 - e.tom.z), 0.86 * e.tom.z, 0.82 if mini else 1.0, 1.0 if e.term else 0.0)
 	var cor := Color(0.80, 0.965, 1.0, 0.96) if e.fant else Color(1.0, 1.0, 1.0, 0.55 if mini else 0.96)
 	var par := {"chao": e.base.tex, "lim2": e.base.lim, "luz2": e.base.esc * luz, "tom": tom, "cor": cor}
 	_poe(_base, e.base, Vector4(0, 0, 1, 1), 1.0, 0.0, luz, par, e)
+	while _recs.size() < e.recs.size():
+		_recs.append(_novo())
+		move_child(_recs[-1], _recs.size())
+	_perto.visible = false
 	for i in _recs.size():
 		var tem: bool = i < e.recs.size() and not e.recs[i][0].is_empty() and e.recs[i][1] > 0.0
 		_recs[i].visible = tem
 		if tem:
+			var saiu: float = e.recs[i][2] if e.recs[i].size() > 2 else 0.0
 			_poe(_recs[i], e.recs[i][0], e.recs[i][0].ret, float(e.recs[i][1]), 1.0, luz, par, e)
+			_recs[i].material.set_shader_parameter("fura", saiu)
+			if saiu > 0.0:
+				_poe(_perto, e.recs[i][0], Vector4(0, 0, 1, 1), 1.0, 0.0, luz, {"tom": tom, "cor": cor}, e)
+				_perto.material.set_shader_parameter("ret", e.recs[i][0].ret)
+				for k in e.vai:
+					_perto.material.set_shader_parameter(k, e.vai[k])
+	var ro: float = e.get("rosto", 0.0)
+	_rosto.visible = ro > 0.0 and ResourceLoader.exists("res://assets/ela/lente.webp")
+	if _rosto.visible:
+		_rosto.texture = load("res://assets/ela/lente.webp")
+		_rosto.material.set_shader_parameter("lente", ro)
 	_gente.visible = e.gente != null
 	if e.gente != null:
 		var r := _na_tela(Vector4(0, 0, 1, 1), e)
@@ -83,9 +110,10 @@ func _poe(c: ColorRect, d: Dictionary, ret: Vector4, quanto: float, so_muda: flo
 ## A cada quadro: o tempo do grão, o chiado e se a tela está ligada.
 func passo(t: float, chiado: float, liga: bool, redondo: bool) -> void:
 	visible = liga
-	for c in [_base] + _recs:
+	for c in [_base] + _recs + [_perto]:
 		if c.visible:
 			var j: Vector2 = c.get_meta("jeito", Vector2(1, 0))
 			c.material.set_shader_parameter("t", t)
 			c.material.set_shader_parameter("jeito", Vector4(j.x, j.y, chiado, 1.0 if redondo else 0.0))
 	_gente.modulate.a = 1.0 - chiado
+	_rosto.modulate.a = 1.0 - chiado

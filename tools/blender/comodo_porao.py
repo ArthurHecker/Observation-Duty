@@ -69,7 +69,7 @@ def monta():
         x = (u - 0.5) * 1.30; s = (v - 0.62) * 0.92; y0 = -0.30
         if s > -0.0: return (x, y0 + s, 0.742)
         return (x + 0.012 * math.sin(s * 14 + x * 9), y0 - 0.012 - 0.030 * abs(math.sin(x * 11 + 1.0)) * min(1, -s * 5), 0.742 + s * (0.93 + 0.12 * math.sin(x * 5.1)))
-    grade("pano_altar", 70, 46, f_pano, pa, g, 0.004)
+    grade("pano_altar", 70, 46, f_pano, pa, g, 0.004); N["f_pano"] = f_pano
     lou = liso("agata", (0.60, 0.58, 0.53), 0.35, brilho=0.5); N["tig"] = []
     for k in range(4): N["tig"].append(torno([(0.055, 0), (0.062, 0.012), (0.105, 0.045), (0.138, 0.085), (0.143, 0.088), (0.134, 0.084), (0.098, 0.044), (0.03, 0.022), (0.002, 0.020)], -0.48 + k * 0.32, -0.10 + 0.03 * (k % 2), 0.744, lou, 26, g))
     N["velas_p"] = [(1.72 + x, P - 0.58 + y, h) for x, y, h in ((-0.62, 0.17, 0.11), (-0.40, 0.20, 0.17), (-0.20, 0.16, 0.08), (0.0, 0.21, 0.20), (0.20, 0.17, 0.10), (0.42, 0.20, 0.15), (0.63, 0.15, 0.07))]
@@ -105,6 +105,7 @@ def monta():
     # a luz: um lampião da equipe, pendurado no caibro perto da câmera
     lx, ly, lz = 3.08, 2.66, 1.40; lp = modelo("Lantern_01", lx, ly, lz, 25, alt=0.32, tom=0.7); N["lamp_obj"] = lp; tubo([(lx, ly, lz + 0.30), (lx, ly, 2.03)], 0.004, M("ferro")); b = bola(0.026, lx, ly, lz + 0.13, luz_mat("lampiao", 60, (1.0, 0.76, 0.45)), sz=1.9, seg=12); b.lightgroup = "lamp"; b.visible_shadow = False; N["luz"] = ponto(lx, ly, lz + 0.14, 34, "lamp", 0.03, (1.0, 0.74, 0.46))
     for o in filhos(lp): o.visible_shadow = False
+    import novas_porao; novas_porao.pecas_novas(N)                                      # rodada 7: três lampiões apagados, a foice na pedra e os sacos de sal
     mundo(0.036, (0.62, 0.62, 0.62)); camera(**CAM); return N
 
 
@@ -113,38 +114,25 @@ def _velas(N, m, q=0):
 
 
 def _tigelas(N, m, q=0):
-    s = liso("coisa", (0.012, 0.006, 0.005), 0.12, brilho=0.8); g = vazio(0, 0, 0, 0, "coisa", N["altar"]); m.novo(g)
+    """As quatro tigelas cheias até a borda; o que passou da borda o pano do altar bebeu e escorreu pela frente."""
+    s = liso("coisa", (0.012, 0.006, 0.005), 0.12, brilho=0.8); g = vazio(0, 0, 0, 0, "coisa", N["altar"]); m.novo(g); rnd = random.Random(7)
     for k in range(4):
         x, y = -0.48 + k * 0.32, -0.10 + 0.03 * (k % 2); torno([(0.139, 0.0), (0.137, 0.004), (0.001, 0.006)], x, y, 0.744 + 0.083, s, 26, g)
-        for a in (-100 + 25 * k, -70, -50 - 9 * k): ca, sa = math.cos(rad(a)), math.sin(rad(a)); tubo([(x + ca * 0.135, y + sa * 0.135, 0.833), (x + ca * 0.146, y + sa * 0.146, 0.815), (x + ca * 0.10, y + sa * 0.105, 0.775), (x + ca * 0.085, y + sa * 0.09, 0.749)], 0.010, s, g, res=4)
-        torno([(0.12, 0), (0.10, 0.003)], x + 0.01, y - 0.06, 0.7455, s, 22, g).scale = (1.0, 1.35, 1)
-        tubo([(x + 0.02, -0.27, 0.747), (x + 0.02, -0.318, 0.742), (x + 0.025, -0.335, 0.62), (x + 0.018, -0.335, 0.50 - 0.05 * (k % 3))], 0.012, s, g, res=4)
+        for a, e in ((-104 + 25 * k, 0.0048), (-74, 0.0070), (-52 - 9 * k, 0.0040), (-88 + 6 * k, 0.0030)): ca, sa = math.cos(rad(a)), math.sin(rad(a)); fim = rnd.choice((0.749, 0.749, 0.772)); tubo([(x + ca * 0.135, y + sa * 0.135, 0.832), (x + ca * 0.1455, y + sa * 0.1455, 0.822), (x + ca * 0.106, y + sa * 0.106, 0.782)] + ([(x + ca * 0.068, y + sa * 0.068, 0.750)] if fim < 0.75 else []), e, s, g, res=4)
+
+    def f(u, v):                                                                       # a imagem dobra junto com o pano: tampo e frente
+        t = -0.36 + 0.66 * v; px, py, pz = N["f_pano"](u, 0.62 + t / 0.92); k = max(0.0, min(1.0, -t / 0.02)); return px, py - 0.0048 * k, pz + 0.0048 * (1 - k)
+    o = grade("sangue_pano", 110, 66, f, foto_mat("tx_sangue_altar", os.path.join(TEX, "sangue_altar.png"), None, "UV", "FLAT", 1.0, 0.5, alfa="canal"), g); o.visible_shadow = False
 
 
 def _escada(N, m, q=0):
     m.esconder(N["escada"]); a = vazio(3.42, 1.98, 0.0, 104, "esc"); e = escada(); e.parent = a; e.rotation_euler = (rad(-24), 0, 0); m.novo(a)
 
 
-def _risco(pts, n, larg, mat, pai=None):
-    """Sulco de unha: fita fina que nasce e morre em ponta. pts = pontos, n(p) = normal da superfície em cada um."""
-    k = len(pts); v = []
-    for i, p in enumerate(pts):
-        d = (Vector(pts[min(k - 1, i + 1)]) - Vector(pts[max(0, i - 1)])).normalized(); l = d.cross(n(Vector(p))).normalized(); t = i / (k - 1); w = larg * min(1.0, 5 * t + 0.25, 3.2 * (1 - t) + 0.12) / 2; v += [tuple(Vector(p) - l * w), tuple(Vector(p) + l * w)]
-    return malha("risco", v, [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(k - 1)], mat, True, pai)
-
-
 def _unhas(N, m, q=0):
     """Treze riscos: duas mãos descendo pela pedra do poço (4 + 4) e uma arrastada para fora, na terra, na direção da câmera (5)."""
-    cam = Vector((CAM["pos"][0], CAM["pos"][1], 0)) - Vector((PX, PY, 0)); a0 = math.degrees(math.atan2(cam.y, cam.x)); g = vazio(0, 0, 0, 0, "unhas"); m.novo(g); rnd = random.Random(13); cl, es = liso("sulco_claro", (0.80, 0.76, 0.68), 0.9), liso("sulco_terra", (0.012, 0.009, 0.007), 0.95)
-    fora = lambda p: Vector((p.x - PX, p.y - PY, 0)).normalized(); cima = lambda p: Vector((0, 0, 1))
-    for lado, z0, c in ((-23, 0.575, 0.43), (17, 0.585, 0.50)):
-        for k in range(4):
-            a1 = a0 + lado + k * 5.2; cc = c * (0.80, 1.0, 0.94, 0.72)[k]; abre = rnd.uniform(2, 5) * (1 if lado > 0 else -1); r = R0 + 0.020
-            _risco([(PX + math.cos(rad(a1 + abre * t * t)) * r, PY + math.sin(rad(a1 + abre * t * t)) * r, z0 - cc * t) for t in [i / 14 for i in range(15)]], fora, 0.020, cl, g)
-    d = cam.normalized(); s = Vector((-d.y, d.x, 0))
-    for k in range(5):
-        c = (0.62, 0.88, 1.0, 0.94, 0.66)[k] * 1.02; o = Vector((PX, PY, 0)) + d * (R0 + 0.10) + s * ((k - 2) * 0.075 + 0.05); pts = [tuple(o + d * (c * t) + s * (0.05 * math.sin(3.0 * t + 0.4) + (k - 2) * 0.035 * t + 0.007 * math.sin(17 * t + 2.1 * k) + rnd.uniform(-0.004, 0.004)) + Vector((0, 0, 0.034))) for t in [i / 16 for i in range(17)]]
-        _risco(pts, cima, 0.023, es, g); b = (-1, 1, -1, 1, 1)[k]; _risco([tuple(Vector(p) + s * 0.015 * b + Vector((0, 0, 0.002))) for p in pts[1:-2]], cima, 0.008, cl, g)
+    d = (Vector((CAM["pos"][0], CAM["pos"][1], 0)) - Vector((PX, PY, 0))).normalized(); s = Vector((-d.y, d.x, 0)); [_na_pedra(m, "unhas_pedra_%d.png" % k, g, z, 0.38, 0.55) for k, (g, z) in enumerate(((-15, 0.590), (25, 0.600)))]                     # 38 × 55 cm de pedra cada mão
+    x, y, _z = Vector((PX, PY, 0)) + d * (R0 + 0.08 + 1.133 / 2) + s * 0.05; marca(m, "unhas_terra.png", x, y, 0.0365, 0.667, 1.133, 0, math.degrees(math.atan2(d.x, -d.y)), 0.95)
 
 
 def _foto5(): g = foto_vigia(4, FOTOS_X[4] - 0.03, VIGA_Z + 0.05, 1.5); g.scale = (1.66, 1.0, 1.66); return g           # a sua é maior que as outras
@@ -175,7 +163,14 @@ def _cadeira(N, m, q=0):
     x, y = 2.72, 0.62; c = _da_vo().cadeira_balanco(x, y, 0, True); c["base"].rotation_euler[2] = math.atan2(PX - x, y - PY); c["base"].location.z = 0.022; m.novo(c["base"])
 
 
-def _sangue(N, m, q=0): marca(m, "sangue_poca.png", 1.52, 0.98, 0.036, 1.50, 1.20, 0, 25, 0.55)
+def _na_pedra(m, img, graus, topo_, larg, alt, rugos=0.75):
+    """Imagem na curva de fora do poço. graus = para que lado do rumo da câmera (cresce para a direita)."""
+    r = R0 + 0.022; c = math.atan2(CAM["pos"][1] - PY, CAM["pos"][0] - PX) + rad(graus); o = grade("mancha_nova", max(12, round(larg / 0.01)), 4, lambda u, v: (PX + math.cos(c + (u - 0.5) * larg / r) * r, PY + math.sin(c + (u - 0.5) * larg / r) * r, topo_ - alt * (1 - v)), foto_mat("tx_" + img, os.path.join(TEX, img), None, "UV", "FLAT", 1.0, rugos, alfa="canal")); o.visible_shadow = False; m.novo(o); return o
+
+
+def _sangue(N, m, q=0):
+    """O poço transborda: o sangue passa da borda, desce pela pedra e abre uma poça até o balde."""
+    _na_pedra(m, "sangue_poco.png", -4, ALT + 0.006, 1.25, 0.60, 0.22); p = marca(m, "sangue_poca.png", 1.60, 1.10, 0.036, 1.50, 1.20, 0, 25, 0.20); next(n for n in p.data.materials[0].node_tree.nodes if n.type == "BSDF_PRINCIPLED").inputs["Specular IOR Level"].default_value = 0.10
 
 
 def _balde(N, m, q=0): m.esconder(N["corda"]); voa(m, N["balde"], q, -0.36, 0.74, 0.74, 24, -16, 20, 0.5)
@@ -243,7 +238,7 @@ def _no_canto(N, m, q=0):
 
 def _ponte(N, m, q=0):
     """Uma mulher dobrada para trás, de mãos e pés no chão, com a cabeça pendurada de cabeça para baixo, olhando para a câmera."""
-    x, y = 1.38, 2.26; g = figura("ponte", x, y, 0.024, olha_camera(CAM, x, y)); m.novo(g); clareia(m, g, CAM, 0.12, 1.0, alvo=(x, y, 0.5))
+    x, y = 1.38, 2.26; m.mover(N["cesto"], (2.18, 0.76, 0.02), (0, 0, 48), abs_=True); g = figura("ponte", x, y, 0.024, olha_camera(CAM, x, y)); m.novo(g); clareia(m, g, CAM, 0.12, 1.0, alvo=(x, y, 0.5))      # o cesto estava onde ela apoia a mão: foi empurrado
 
 
 def _grita(N, m, q=0):

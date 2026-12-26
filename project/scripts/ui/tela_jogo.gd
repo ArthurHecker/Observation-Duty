@@ -21,7 +21,7 @@ var _bt := {}
 var _ferr := {}
 var _status: PanelContainer
 var _status_l: Label
-var _rep: PainelReportar
+var pin: Alfinete
 var _mapa: PanelContainer
 var _planta: Planta
 var _seg: Segure
@@ -76,7 +76,7 @@ func _ready() -> void:
 	var noite := int(_op.get("noite", Profile.d.noite))
 	var sem: int = _op.get("semente", randi())
 	DB.dados.sem_ver = Video.FORA if Video.simples() else []
-	sim = NightSim.new().inicia(DB.dados, noite, sem, {"tutorial": noite == 1 and not Profile.d.tutorial and not _op.get("pesadelo", false), "doze": Profile.evidencias_todas(), "pesadelo": _op.get("pesadelo", false), "recentes": _recentes(noite), "ja": Profile.d.dias, "perdeu": Profile.d.perdeu.get(str(noite), 0)})
+	sim = NightSim.new().inicia(DB.dados, noite, sem, {"tutorial": noite == 1 and not Profile.d.tutorial and not _op.get("pesadelo", false), "doze": Profile.evidencias_todas(), "pesadelo": _op.get("pesadelo", false), "pesos": Profile.pesos(), "evid": Profile.d.evidencias, "perdeu": Profile.d.perdeu.get(str(noite), 0)})
 	Profile.d.jogadas = int(Profile.d.jogadas) + 1
 	Profile.salva()
 	ev = EventosJogo.new(self)
@@ -94,6 +94,11 @@ func _ready() -> void:
 	_let.em(mon)
 	_let.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_let)
+	pin = Alfinete.new()
+	pin.sim = sim
+	pin.mon = mon
+	pin.enviou.connect(_envia)
+	add_child(pin)
 	_dedo = Control.new()
 	Tema.cheio(_dedo)
 	_dedo.gui_input.connect(_gesto)
@@ -138,7 +143,7 @@ func _primeira_imagem() -> void:
 		_desenha(0.0)
 
 
-## As tiras de aviso: debaixo do letreiro da câmera; com o interfone, o quadro de luz ou o painel de reportar abertos, na faixa livre de cima.
+## As tiras de aviso: debaixo do letreiro da câmera; com o interfone ou o quadro de luz abertos, na faixa livre de cima.
 func _arruma_avisos() -> void:
 	var y := _cr.position.y + maxf(_cr.size.y * 0.125, 84.0)
 	if Legenda.fundo > 0.0:                                        # na guarita a frase fica no alto: o laudo desce para baixo dela
@@ -148,7 +153,7 @@ func _arruma_avisos() -> void:
 
 
 func _tem_painel() -> bool:
-	return _rep.visible or gua.visible and gua.tem_painel()
+	return gua.visible and gua.tem_painel()
 
 
 func pronta() -> bool:
@@ -187,12 +192,10 @@ func _monta_hud() -> void:
 	_bt["pausa"] = BotaoIc.novo("pausa", "", t, func(): _pausar(true))
 	_bt["guarita"] = BotaoIc.novo("guarita", tr("J_GUARITA"), t, _atende)
 	_bt["perto"] = BotaoIc.novo("zoom", tr("J_PERTO"), t, func(): chega(posto.quer < 0.5))
-	_bt["rep"] = BotaoIc.novo("reportar", tr("J_REPORTAR"), Vector2(170, 236), func(): _abre_rep())
 	for k in _bt:
 		_hud.add_child(_bt[k])
 		if not k in ["esq", "dir"]:
-			_bt[k].tecla(Tema.VERM.darkened(0.12) if k == "rep" else Color("1a1a1c"))
-	_bt.rep.rot.add_theme_font_size_override("font_size", 28)
+			_bt[k].tecla()
 	_status = PanelContainer.new()
 	_status.add_theme_stylebox_override("panel", Tema.caixa(Color(0.03, 0.03, 0.035, 0.80), Color(1, 1, 1, 0.16), 22, 2, 0))
 	_status.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -232,9 +235,6 @@ func _monta_hud() -> void:
 	_mapa.add_child(_planta)
 	_mapa.visible = false
 	_hud.add_child(_mapa)
-	_rep = PainelReportar.new()
-	_rep.enviou.connect(_envia)
-	add_child(_rep)
 	monta_ferramentas()
 
 
@@ -268,7 +268,7 @@ func chega(p: bool) -> void:
 func _arruma() -> void:
 	posto.arruma()
 	_cr = posto.ret(posto.tela)
-	for n in [mon, _let]:
+	for n in [mon, _let, pin]:
 		n.position = _cr.position
 		n.size = _cr.size
 	var f := smoothstep(0.0, 1.0, posto.perto)
@@ -279,17 +279,17 @@ func _arruma() -> void:
 	var xd := size.x - xe - 150
 	var topo := maxf(s.y, 24.0)
 	var y := size.y - maxf(s.w, 24.0)
-	var ali := {"mapa": Rect2(xe, topo, 150, 132), "pausa": Rect2(xd, topo, 150, 132), "rep": Rect2(xd - 10, y - 236, 170, 236), "guarita": Rect2(xd, y - 236 - 22 - 132, 150, 132), "perto": Rect2(xd, y - 236 - 22 - 132 - 14 - 132, 150, 132)}
+	var ali := {"mapa": Rect2(xe, topo, 150, 132), "pausa": Rect2(xd, topo, 150, 132), "guarita": Rect2(xd, y - 132, 150, 132), "perto": Rect2(xd, y - 132 - 14 - 132, 150, 132)}
 	var n2 := 0
 	for q in ["mic", "term", "ir", "fant"]:
 		if _ferr.has(q):
 			n2 += 1
 			ali[q] = Rect2(xe, y - 132 * n2 - 14 * (n2 - 1), 150, 132)
 	var p := posto.ret(posto.painel)
-	var u := (p.size.x - 16.0 - 8 * 10.0) / 9.35
+	var u := (p.size.x - 16.0 - 7 * 10.0) / 7.75
 	var x := p.position.x + 8.0
-	for k in FERR + ["rep", "perto", "mapa", "guarita", "pausa"]:
-		var w: float = u * {"rep": 1.6, "pausa": 0.75}.get(k, 1.0)
+	for k in FERR + ["perto", "mapa", "guarita", "pausa"]:
+		var w: float = u * {"pausa": 0.75}.get(k, 1.0)
 		var b: BotaoIc = _ferr.get(k, _bt.get(k))
 		if b != null:
 			var aqui := Rect2(x, p.position.y + 6.0, w, p.size.y - 15.0)
@@ -309,8 +309,8 @@ func _arruma() -> void:
 	_bt.perto.texto(tr("J_PERTO") if posto.quer < 0.5 else tr("J_LONGE"))
 	_seg.position = Vector2((size.x - 620) / 2, _cr.end.y - 140)
 	_zoom_x.position = Vector2((size.x + 620) / 2 + 16, _cr.end.y - 140)
-	_mapa.size = Vector2(minf(size.x - 120, 1440), minf(size.y - 60, 980))
-	_mapa.position = (size - _mapa.size) / 2
+	_mapa.size = Vector2(minf(size.x - 120, 1440), size.y - 24 - maxf(s.w, 24.0) - 132)          # embaixo sobra a faixa das falas
+	_mapa.position = Vector2((size.x - _mapa.size.x) / 2, 24)
 	avisos.size = Vector2(1200, 10)
 	_arruma_avisos()
 
@@ -334,11 +334,13 @@ func _monta_pausa() -> void:
 	_pausa.add_child(c)
 	var tec := Tema.rotulo(tr("J_TECLAS"), 28, Tema.APAGADO)
 	tec.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	tec.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART                # em tela estreita os atalhos quebram em duas linhas
 	tec.visible = not toque_na_tela()                                  # atalhos: só para quem joga com teclado
 	_pausa.add_child(tec)
 	var arr := func():
+		tec.custom_minimum_size.x = minf(size.x - 120.0, 1500.0)
 		c.position = (size - c.size) / 2
-		tec.position = Vector2((size.x - tec.size.x) / 2, size.y - 74)
+		tec.position = Vector2((size.x - tec.size.x) / 2, size.y - tec.size.y - 38)
 	c.resized.connect(arr)
 	tec.resized.connect(arr)
 	resized.connect(arr)
@@ -346,21 +348,9 @@ func _monta_pausa() -> void:
 	add_child(_pausa)
 
 
-## O que esta noite já mostrou nas duas últimas vezes: sai menos no sorteio da próxima.
-func _recentes(n: int) -> Array:
-	var out := []
-	for l in Profile.d.recentes.get(str(n), []):
-		out.append_array(l)
-	return out
-
-
-func _guarda_recentes() -> void:
-	var l: Array = [sim.director.usadas.keys() + sim.roteiro.feitos]
-	l.append_array(Profile.d.recentes.get(str(sim.noite), []))
-	Profile.d.recentes[str(sim.noite)] = l.slice(0, 2)
-	for x in DB.dados.eventos:                                    # o que já ensinou, as conversas já ouvidas e as cenas da história já vistas
-		if (x.get("ensina", false) or x.grupo in ["conversa", "historia"] or x.acao == "visita") and sim.roteiro.feitos.has(x.id):
-			Profile.junta("dias", x.id)
+## O que esta noite mostrou sai bem menos no sorteio das próximas.
+func _guarda_vistas() -> void:
+	Profile.viu(sim.director.usadas.keys() + sim.roteiro.feitos)
 
 
 func _opcoes() -> void:
@@ -374,7 +364,7 @@ func _opcoes() -> void:
 func _sai(para: String, d: Dictionary) -> void:
 	_acabou = true
 	Sfx.abafado = 0.0                                              # o microfone ficou ligado: não vale para a tela seguinte
-	_guarda_recentes()
+	_guarda_vistas()
 	Profile.salva()
 	_silencio()
 	Router.vai(para, d)
@@ -409,6 +399,7 @@ func vai(c: String) -> void:
 	sim.olhar(c)
 	if c != _ult_cam:
 		_ult_cam = c
+		pin.cancela()
 		mon.mostra(c)
 		if cena.term and not c in ["corredor", "vo"]:
 			_liga("term", false)
@@ -432,10 +423,10 @@ func vira(l: String) -> void:
 			Sfx.toca("tensao_baixa", 0.7)
 
 
-## Do interfone direto para a CAM 1, onde está a pista de "é gente?". O botão Guarita volta para a conversa.
+## Do interfone direto para a CAM 0, que mostra a porta da guarita: é lá que se vê se quem tocou é gente. O botão Guarita volta para a conversa.
 func _espiar() -> void:
 	sim.guarita.espia(sim)
-	vai("frente")
+	vai("guarita")
 
 
 ## O botão Guarita. Com o interfone tocando ele já abre a conversa; o telefone fica para a pessoa decidir (regra 5).
@@ -454,7 +445,7 @@ func vai_monitor() -> void:
 
 
 func fecha_tudo() -> void:
-	_rep.visible = false
+	pin.cancela()
 	_mapa.visible = false
 	_zoom(1.0, Vector2(0.5, 0.5))
 
@@ -464,21 +455,28 @@ func _abre_mapa(on: bool) -> void:
 	_arruma()
 
 
-func _abre_rep() -> void:
+## Tocou na imagem: o alfinete cai ali e, se ninguém desistir, vira um chamado.
+func aponta(p: Vector2) -> void:
+	var c := sim.camera
+	var m := ""
 	if sim.guarita.queda:
-		avisos.poe(tr("R_QUEDA"))
+		m = "R_QUEDA"
+	elif sim.lavadores.limpando(c):
+		m = "R_EQUIPE"
+	elif not sim.sinal(c) and not sim.fora_do_ar(c):
+		m = "R_SEM_SINAL"
+	if m == "":
+		pin.toca(p)
+	else:
+		Sfx.toca("erro", 0.4)
+		avisos.poe(tr(m), "central", 2.2)
+
+
+func _envia(c: String, p: Vector2) -> void:
+	if sim.reportar(c, p) != "":
 		return
-	_mapa.visible = false
-	_rep.abre(sim)
 	_dica_some("T_ACHOU")
 	if sim.tutorial == 2:
-		dica("T_TIPO")
-
-
-func _envia(t: String, c: String) -> void:
-	_rep.visible = false
-	var foi: bool = sim.reportar(t, c) == ""
-	if foi and sim.tutorial == 2:
 		Sfx.fala("TUT_4")
 		dica("T_VER")
 
@@ -590,12 +588,6 @@ func _clarao() -> void:
 
 
 ## Tudo se cala por um tempo.
-## A casa passou a fazer coisas que o painel não tinha: se ele está aberto, os botões novos entram na hora.
-func tipos_novos() -> void:
-	if _rep.visible:
-		_rep.renova()
-
-
 func silencio(seg: float) -> void:
 	_mudo_ate = _rt + seg
 
@@ -622,6 +614,7 @@ func trocou_sozinha() -> void:
 	if gua.visible:
 		return
 	_ult_cam = sim.camera
+	pin.cancela()
 	_zoom(1.0, Vector2(0.5, 0.5))
 	mon.mostra(sim.camera)
 	if cena.term and not sim.camera in ["corredor", "vo"]:
@@ -641,8 +634,8 @@ func toque_na_tela() -> bool:
 	return DisplayServer.is_touchscreen_available()
 
 
-func dica(k: String) -> void:
-	_dica.text = tr(k)
+func dica(k: String, com: Variant = null) -> void:
+	_dica.text = tr(k) if com == null else tr(k) % com
 	_dica_espera = 0.0
 	var w: float = _dica.get_theme_font("font").get_string_size(_dica.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 34).x
 	var cabe := size.x * 0.8 if gua.visible else minf(size.x * 0.8, _cr.size.x * 0.86)      # em cima da câmera, não passa da tela dela
@@ -703,8 +696,10 @@ func _gesto(e: InputEvent) -> void:
 			var z := mon.zoom * (1.18 if e.button_index == MOUSE_BUTTON_WHEEL_UP else 1 / 1.18)
 			z = 1.0 if z < 1.04 else z
 			_zoom(z, alvo + (mon.centro - alvo) * mon.zoom / maxf(z, 1.0))
-	elif e is InputEventMouseMotion and e.device != InputEvent.DEVICE_ID_EMULATION and e.button_mask & MOUSE_BUTTON_MASK_LEFT:
-		_move(e.position, e.relative)
+	elif e is InputEventMouseMotion and e.device != InputEvent.DEVICE_ID_EMULATION:
+		if e.button_mask & MOUSE_BUTTON_MASK_LEFT:
+			_move(e.position, e.relative)
+		pin.passa = _na_imagem(e.position) if _cr.has_point(e.position) else Vector2(-1, -1)      # o anel acompanha o cursor: dá para ver o que ele cobre antes de clicar
 
 
 var _toque_ant := -1.0
@@ -716,7 +711,8 @@ func _comeca(p: Vector2) -> void:
 	_arrasta = false
 	if _mapa.visible:
 		_abre_mapa(false)
-	if _rt - _toque_ant < 0.32 and _cr.has_point(p):
+	if _rt - _toque_ant < 0.32 and _cr.has_point(p):                 # dois toques: chega perto, e não reporta
+		pin.cancela()
 		if posto.quer < 0.5:
 			chega(true)
 		else:
@@ -745,8 +741,8 @@ func _solta(p: Vector2) -> void:
 		var q := posto.em(p)
 		if q != "":
 			vai(q)
-		elif Rect2(_cr.position, Vector2(_cr.size.x * 0.42, 90)).has_point(p):
-			_abre_mapa(true)
+		elif _cr.has_point(p):
+			aponta(_na_imagem(p))
 
 
 func _unhandled_input(e: InputEvent) -> void:
@@ -762,10 +758,9 @@ func _unhandled_input(e: InputEvent) -> void:
 			if gua.visible:
 				vai_monitor()
 		KEY_SPACE, KEY_R:
-			if _rep.visible:
-				_rep.fecha()
-			elif not gua.visible:
-				_abre_rep()
+			var m := get_global_mouse_position()
+			if not gua.visible and not _mapa.visible and _cr.has_point(m):
+				aponta(_na_imagem(m))
 		KEY_M:
 			if not gua.visible:
 				_abre_mapa(not _mapa.visible)
@@ -795,8 +790,8 @@ func vai_ou(d: int) -> void:
 func volta() -> void:
 	if _pausa.visible:
 		_pausar(false)
-	elif _rep.visible:
-		_rep.fecha()
+	elif not pin.quer.is_empty():
+		pin.cancela()
 	elif _mapa.visible:
 		_abre_mapa(false)
 	elif gua.visible and gua.tem_painel():
@@ -864,7 +859,7 @@ func _desenha(dt: float) -> void:
 	posto.passo(dt, cena, not _acabou and (gua.visible and gua.lado == "mesa" or not gua.visible and posto.perto < 0.97))
 	if ia:
 		_arruma()
-	Legenda.margem = 36.0 if _rep.visible else (74.0 if posto.perto > 0.5 else maxf(74.0, size.y - _cr.end.y + 16.0))      # sentado, a frase fica dentro da tela grande: embaixo dela estão os botões
+	Legenda.margem = maxf(Tema.seguro(self).w, 24.0) if _mapa.visible else 74.0 if posto.perto > 0.5 else maxf(74.0, size.y - _cr.end.y + 16.0)      # sentado, a frase fica dentro da tela grande: embaixo dela estão os botões; com a planta aberta, na faixa que sobra embaixo
 	cena.zoom = mon.zoom
 	var e := cena.estado(sim, c)
 	if cena.engasgou:
@@ -876,26 +871,27 @@ func _desenha(dt: float) -> void:
 		mon.atualiza(e)
 	mon.visible = not gua.visible and mon.placa != null
 	_let.visible = not gua.visible
+	pin.visible = mon.visible and not (e.sinal or e.queda)
 	_let.titulo = "CAM %d  %s" % [int(sim.db.comodos[c].cam), tr("CAM_" + c)]
 	_let.data = sim.cfg.data if not e.anoms.any(func(a): return a.id == "vo_1979") else "24-12-1979"
 	_let.hora = sim.relogio()
 	_let.play = e.get("congela", false)
-	_let.extra = "IR" if cena.ir else (tr("F_TERM").to_upper() if cena.term else ("%s  %d%%" % [tr("F_FANT").to_upper(), int(ceilf(sim.bateria * 100.0))] if cena.fant else ""))
+	_let.extra = tr("J_FORA") if e.get("fora", false) else "IR" if cena.ir else (tr("F_TERM").to_upper() if cena.term else ("%s  %d%%" % [tr("F_FANT").to_upper(), int(ceilf(sim.bateria * 100.0))] if cena.fant else ""))
 	_let.rec = not sim.guarita.queda
 	_let.desvia(Legenda.topo, Legenda.larg)
 	_hud_estado(e)
-	if _rt > 3.0 and mon.visible and not Video.relatorio.has("na_tela") and not (e.sinal or e.queda or cena.ir or cena.term or cena.fant or _rep.visible or _mapa.visible or _pausa.visible or e.has("rosto_lente")) and _frente.get_child_count() == 0 and mon.chiado_extra <= 0.0 and not c in ["guarita", "porao"] and not mon.trocando():      # o vidro do monitor apagado se parece com essas duas
+	if _rt > 3.0 and mon.visible and not Video.relatorio.has("na_tela") and not (e.sinal or e.queda or cena.ir or cena.term or cena.fant or e.get("fora", false) or _mapa.visible or _pausa.visible or e.has("rosto_lente")) and _frente.get_child_count() == 0 and mon.chiado_extra <= 0.0 and not c in ["guarita", "porao"] and not mon.trocando():      # o vidro do monitor apagado se parece com essas duas
 		Video.confere_na_tela(mon, _cr)
 	mon.position = _cr.position
 	_arruma_avisos()
 	if _dica.visible:
-		if Legenda.topo < INF and not gua.visible and (_rep.visible or _dica_espera < 7.0):      # enquanto alguém fala, a dica espera: as duas juntas tampam a câmera
+		if Legenda.topo < INF and not gua.visible and _dica_espera < 7.0:      # enquanto alguém fala, a dica espera: as duas juntas tampam a câmera
 			_dica_espera += dt
 			_dica.modulate.a = 0.0
 			return
 		_dica_t -= dt
 		_dica.size = _dica.get_combined_minimum_size()          # a altura só fica certa depois que a frase quebra em linhas
-		var yd := size.y - 238.0 if _rep.visible else _cr.end.y - (_dica.size.y + 40 if posto.perto < 0.5 else 250.0)         # com o painel de reportar aberto, entre ele e a legenda
+		var yd := _cr.end.y - (_dica.size.y + 40 if posto.perto < 0.5 else 250.0)
 		yd = minf(yd, Legenda.topo - _dica.size.y - 16)
 		_dica.position = Vector2((size.x - _dica.size.x) / 2, yd)
 		_dica.modulate.a = clampf(_dica_t, 0.0, 1.0) if _hud.visible and not _mapa.visible else 0.0
@@ -922,7 +918,7 @@ func _hud_estado(e: Dictionary) -> void:
 	_status_l.text = tx
 	_status.reset_size()
 	_status.position = Vector2((size.x - _status.size.x) / 2, maxf(_cr.position.y - 64, 16.0))
-	_sinal.visible = (e.sinal or e.queda) and not _rep.visible and not _mapa.visible
+	_sinal.visible = (e.sinal or e.queda) and not _mapa.visible
 	if _sinal.visible:
 		_sinal_s.text = tr("J_EQUIPE") if e.sinal else tr("J_SEM_LUZ") if sim.guarita.queda else tr("J_HORA_MORTA")
 		_sinal.reset_size()
@@ -938,8 +934,8 @@ func _hud_estado(e: Dictionary) -> void:
 	if _ferr.has("fant"):
 		_ferr.fant.carga(sim.bateria, float(sim.cfg.fant_minimo))
 	var z := mon.zoom > 1.05
-	_zoom_x.visible = z and not _rep.visible
-	_seg.visible = z and mon.zoom >= float(sim.cfg.zoom_evidencia) - 0.02 and sim.sinal(c) and not _rep.visible and not _mapa.visible
+	_zoom_x.visible = z
+	_seg.visible = z and mon.zoom >= float(sim.cfg.zoom_evidencia) - 0.02 and sim.sinal(c) and not _mapa.visible
 
 
 const LEG_MIC := {"mic_trem": "S_TREM", "mic_roca": "S_ROCA", "mic_chiado": "S_CHIADO", "mic_choro": "S_CHORO", "mic_reza": "S_REZA", "mic_canta": "S_CANTA", "mic_mastiga": "S_MASTIGA", "mic_passos": "S_PASSOS", "mic_poco": "S_RESPIRA", "mic_caixinha": "S_CAIXINHA", "mic_range": "S_RANGE", "mic_relogio": "S_RELOGIO",
@@ -980,7 +976,7 @@ func _sons(dt: float) -> void:
 	for id in LEG_MIC:
 		Sfx.laco(id, quer.get(id, 0.0), 0.25 if id == "mic_range" else 0.8)
 	_ouvido(dt, mic, c, quer)
-	Sfx.laco("passos_equipe", 0.42 if sim.lado == "monitor" and cena.estado(sim, c).atores.any(func(a): return a.passo > 0.0) else 0.0, 0.5)
+	Sfx.laco("passos_equipe", 0.42 if sim.lado == "monitor" and cena.estado(sim, c).atores.any(func(a): return a.get("passo", 0.0) > 0.0) else 0.0, 0.5)
 
 
 ## O que o microfone ouve, escrito para quem não ouve. E, uma vez, alguém assobiando a música da caixinha.
@@ -1016,13 +1012,13 @@ func acaba(como: String) -> void:
 	Sfx.abafado = 0.0
 	fecha_tudo()
 	Profile.d.tutorial = true
-	_guarda_recentes()
+	_guarda_vistas()
 	Profile.junta("dias", "n%d" % sim.noite)
 	if not sim.pesadelo:
 		Profile.d.perdeu[str(sim.noite)] = int(Profile.d.perdeu.get(str(sim.noite), 0)) + 1 if como == "contaminado" else 0
 	if como == "contaminado":                                     # perdeu: na próxima, o Ademar explica a janela de novo
 		Profile.d.dias.erase("janela")
-	var d := {"noite": sim.noite, "pesadelo": sim.pesadelo, "camera": sim.camera, "nota": sim.nota(_novas), "laudos": sim.laudos, "novas": sim.evidencias, "hora": sim.relogio(), "nelson": sim.guarita.nelson, "faltam": sim.contam()}
+	var d := {"noite": sim.noite, "pesadelo": sim.pesadelo, "camera": sim.camera, "nota": sim.nota(_novas), "laudos": sim.laudos, "novas": sim.evidencias, "hora": sim.relogio(), "nelson": sim.guarita.nelson, "faltam": sim.contam(), "causa": sim.causa, "quem": sim.quem_matou}
 	if como in ["sol", "transferencia"]:
 		var k := ("p%d" if sim.pesadelo else "%d") % sim.noite
 		Profile.nota_noite(k, d.nota.valor, d.nota.letra)

@@ -1,5 +1,5 @@
 """Assa um cômodo: placa inteira por noite + recortes por anomalia (o recorte é achado sozinho).
-    blender -b --factory-startup -P assa.py -- <comodo> [am=32] [so=id,id] [noites=1,2,3] [refaz=1] [previa=1] [sai=pasta] [cheio=1]
+    blender -b --factory-startup -P assa.py -- <comodo> [am=32] [so=id,id] [noites=1,2,3] [refaz=1] [previa=1] [sai=pasta] [cheio=1] [base=1]
     blender -b --factory-startup -P assa.py -- <comodo> troca=x0,y0,x1,y1[;x0,y0,x1,y1…] [am=32]      a casa mudou só dentro destes retângulos: ver troca()
 Saída: build/placas/<comodo>/{n1.npz, n2_0.npz…, <id>_n1_<q>.npz}. Já feito não refaz: dá para interromper e continuar.
 Nas noites 2 e 3 o recorte de uma anomalia aproveita o da noite anterior e só assa de novo os pedaços que o dia de limpeza mudou.
@@ -21,9 +21,12 @@ def grava(arq, d, rect, campos):
     np.savez_compressed(arq + ".tmp.npz", rect=np.array(rect), **{k: d[k].astype(np.float16) for k in campos}); os.replace(arq + ".tmp.npz", arq)
 
 
+ACHA = int(kv.get("acha", getattr(mod, "ACHA", 10)))                                   # amostras da imagem pequena: cômodo com lampião ou luar por uma fresta pede mais
+
+
 def rapida():
-    """Imagem pequena, sem limpeza: mesma semente, então só muda o que mudou."""
-    d = render.renderiza(None, False, 6, w, h); cam = {g: 1.0 - np.exp(-d[g] * EX * (0.7 if g == "ir" else 1)) for g in GRUPOS}; return np.stack([np.clip(cam[g], 0, 1) ** (1 / 2.2) for g in GRUPOS])
+    """Imagem pequena: mesma semente, então só muda o que mudou. Sai limpa do granulado: sem isso, os caminhos de luz que esbarram na coisa nova parecem mudança na imagem inteira."""
+    d = render.renderiza(None, True, ACHA, w, h); cam = {g: 1.0 - np.exp(-d[g] * EX * (0.7 if g == "ir" else 1)) for g in GRUPOS}; return np.stack([np.clip(cam[g], 0, 1) ** (1 / 2.2) for g in GRUPOS])
 
 
 def caixas(a, b, lim=0.024, maxn=6):
@@ -85,9 +88,10 @@ CHAMADA = 24000                                                                 
 
 def onde_muda(a, b, r, lim=0.012, t=8):
     """Os pedaços de r (imagem cheia) onde duas imagens pequenas diferem, com uma régua mais fina que a de `caixas`: ladrilhos de 32 pontos e mais um de folga em volta.
+    Três janelas: mudança pequena e forte conta na de 5 pontos, sombra larga e fraca na de 13, onde o granulado se anula. A régua afrouxa quando há poucas amostras.
     Dois pedaços viram um só quando sai mais barato assar os dois juntos."""
     from tom import _caixa
-    m = np.stack([np.abs(_caixa(x - y, 2)) for x, y in zip(a, b)]).max(0) > lim; g = np.zeros((-(-h // t), -(-w // t)), bool); yy, xx = np.where(m); g[yy // t, xx // t] = True
+    k = lim * max(1.0, (16 / ACHA) ** 0.5); m = np.max([np.stack([np.abs(_caixa(x - y, j)) for x, y in zip(a, b)]).max(0) > k * f for j, f in ((2, 2.5), (4, 1.5), (6, 1.0))], 0); g = np.zeros((-(-h // t), -(-w // t)), bool); yy, xx = np.where(m); g[yy // t, xx // t] = True
     q = np.pad(g, 1); g = np.max([q[1 + i:q.shape[0] - 1 + i, 1 + j:q.shape[1] - 1 + j] for i in (-1, 0, 1) for j in (-1, 0, 1)], 0); f = W // w * t; vis = np.zeros_like(g); cs = []
     for y, x in zip(*np.where(g)):
         if vis[y, x]: continue
@@ -240,7 +244,7 @@ for noite in range(1, max(NOITES) + 1):
                        luzes=[dict(g=o.lightgroup, p=list(o.matrix_world.translation), w=o.data.energy, t=o.data.type) for o in bpy.data.objects if o.type == "LIGHT" and not o.hide_render and not o.name.startswith("vizinho")], expo=EX, pivo=getattr(mod, "PIVO", 0.33), pesos=PES), open(os.path.join(SAI, "cena.json"), "w"))
     elif not so and noite in NOITES and (refaz or not os.path.isfile(arq + ".json")):
         cs = caixas(peq[noite - 1], peq[noite]); [grava(arq + f"_{i}.npz", cheia(c), c, GRUPOS) for i, c in enumerate(cs)]; json.dump(cs, open(arq + ".json", "w")); log("estado", noite, cs)
-    if noite not in NOITES: continue
+    if noite not in NOITES or "base" in kv: continue                                   # base=1: só a casa, sem nenhuma aparição
     for aid, func in mod.ANOM.items():
         nn = getattr(mod, "NOITES", {}).get(aid) or CAT[aid]["noites"]
         if noite not in nn or (so and aid not in so): continue
@@ -283,7 +287,7 @@ for noite in range(1, max(NOITES) + 1):
             else: P = [cq]; func(R, m, q); render.prepara(am_, W, H); d = render.renderiza(cq, True, am_, W, H); m.desfazer()
             grava(os.path.join(SAI, f"{aid}_n{noite}_{i}.npz"), d, cq, GRUPOS); tam.append(round(100 * sum(map(area, P)) / area(c)))
         json.dump(dict(rect=c, quadros=[float(q) for q in qs]), open(info, "w")); log(aid, noite, c, "%.0f%%" % ((c[2] - c[0]) * (c[3] - c[1]) / W / H * 100), len(qs), "quadro(s)", tam)
-for aid, (cena, muda, qs, noite) in ({} if TROCA else getattr(mod, "EXTRA", {})).items():
+for aid, (cena, muda, qs, noite) in ({} if TROCA or "base" in kv else getattr(mod, "EXTRA", {})).items():
     info = os.path.join(SAI, f"{aid}_n{noite}.json")
     if (so and aid not in so) or noite not in NOITES or (os.path.isfile(info) and not refaz): continue
     base.cena_nova(); base._mats.clear(); R = cena()

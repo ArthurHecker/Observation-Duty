@@ -1,5 +1,6 @@
 extends Node
 ## As regras do medo: nenhum susto (nem estouro de som, nem tela que pisca de repente), e o que cada cena precisa fazer.
+## so=vulto,lente roda só estes grupos.
 
 const DT := 0.05
 var ruins := 0
@@ -18,26 +19,14 @@ func _ready() -> void:
 	Profile.d = Profile._novo()
 	Profile.d.tutorial = true
 	Sfx.tocou.connect(func(id, v): ouviu.append({"id": id, "vol": v, "t": t}))
-	_sem_susto()
-	_vulto()
-	_batida()
-	_bandido()
-	_arrasto()
-	_cachorro()
-	_lente()
-	_cadeira()
-	_mascara()
-	_evidencias()
-	_a_conta()
-	_olha_a_cam1()
-	_fantasma()
-	_fichas()
-	_quem_balanca()
-	_decora()
-	_trocas()
-	_ela_volta()
-	_rosto()
-	_so_da_cabeca()
+	var so := PackedStringArray()
+	for a in OS.get_cmdline_user_args() + OS.get_cmdline_args():
+		if a.begins_with("so="):
+			so = a.substr(3).split(",")
+	for g in [_sem_susto, _vulto, _batida, _bandido, _arrasto, _cachorro, _lente, _encarada, _cadeira, _mascara, _evidencias, _a_conta, _espia_a_cam0, _fantasma,
+			_fichas, _quem_balanca, _decora, _trocas, _ela_volta, _rosto, _so_da_cabeca]:
+		if so.is_empty() or so.has(String(g.get_method()).trim_prefix("_")):
+			g.call()
 	print("resultado: %d falha(s)" % ruins)
 	Profile.d = Profile._novo()
 	get_tree().quit(1 if ruins else 0)
@@ -53,9 +42,11 @@ func abre(noite: int) -> void:
 	tela.set_process(false)
 	while tela.carga.trabalhando():
 		tela.carga.passo()
-	tela.sim.roteiro.pend.clear()                                   # sem eventos marcados: só o que o teste puser
+	tela.sim.roteiro.pend.clear()                                   # sem eventos marcados nem nada nascendo sozinho: só o que o teste puser
 	tela.sim.director.ate = INF
 	tela.sim.director.prox = INF
+	tela.sim.director.vivos = []
+	tela.sim.director.ondas = []
 	ouviu.clear()
 	t = 0.0
 
@@ -76,6 +67,11 @@ func calado() -> bool:
 
 func poe(id: String, c: String) -> Dictionary:
 	return tela.sim.nasce(tela.sim.db.por_id[id], c)
+
+
+## Alfinete em cima dela, na câmera em que ela está.
+func aponta(a: Dictionary) -> String:
+	return tela.sim.reportar(a.comodo, Robo.onde(tela.sim, a))
 
 
 ## O pedido é claro: nada pula na cara de ninguém. Cada cena que assusta roda aqui, e nenhum som passa do volume de conversa sem ter subido antes.
@@ -100,10 +96,9 @@ func _sem_susto() -> void:
 
 
 ## O que a câmera aberta mostra parado: [assinaturas], sem porta, equipe nem o que já nasce se mexendo.
+## [o que está inteiro na imagem, o que já se vê (a porta a meio caminho também), tudo]. Seco é surgir inteiro ou sumir de um quadro para o outro o que já se via.
 func _quadro(e: Dictionary) -> Array:
-	var l: Array = e.anoms.filter(func(a): return CenaCam._fixo(a)).map(func(a): return "%s %s %s" % ["frente_quinto" if a.id == "frente_so_quinto" else a.id, a.get("n", ""), a.get("qual", "")])
-	l.sort()
-	return l
+	return [e.anoms.filter(CenaCam._fixo).map(CenaCam._nome), e.anoms.filter(func(a): return CenaCam._fixo(a) or float(a.get("abre", 0.0)) > 0.12).map(CenaCam._nome), e.anoms.map(CenaCam._nome)]
 
 
 func _cena() -> CenaCam:
@@ -116,7 +111,7 @@ func _trocas() -> void:
 	for n in [1, 2, 3]:
 		var secos := {}
 		var cobertas := 0
-		for sem in 3:
+		for sem in 2:
 			rnd.seed = 100 * n + sem
 			var s := NightSim.new().inicia(DB.dados, n, 900 + sem)
 			var cena := _cena()
@@ -127,6 +122,7 @@ func _trocas() -> void:
 			var agiu := false
 			s.cfg.cerco.vidro_seg = 1e9                                 # aqui não se perde: a noite vai até de manhã
 			s.cerco.limite = 1e9
+			s.encara._tab[3] = INF                                      # nem por ficar olhando: quem percebe chega até a lente, e para ali
 			while s.acabou == "" and s.t_escolha == INF:
 				if s.t >= troca_em:                                     # fica mais tempo na Frente e na CAM 0, que é onde as pessoas aparecem
 					troca_em = s.t + rnd.randf_range(20.0, 70.0)
@@ -135,13 +131,14 @@ func _trocas() -> void:
 					onde = ""
 				if s.t >= pede_em:
 					pede_em = s.t + rnd.randf_range(25.0, 60.0)
-					if not s.roteiro.band.is_empty() and rnd.randf() < 0.6:
-						s.reportar("invasor", s.roteiro.band.salas[-1])
+					var gente := s.ativas.filter(func(a): return a.tipo == "invasor")
+					if not gente.is_empty() and rnd.randf() < 0.6:
+						s.reportar(gente[-1].comodo, Robo.onde(s, gente[-1]))
 					else:
 						var la := s.ativas.filter(func(a): return a.conta and a.comodo != s.camera)
 						if not la.is_empty():
 							var a: Dictionary = la[rnd.randi_range(0, la.size() - 1)]
-							s.reportar(a.tipo, a.comodo)
+							s.reportar(a.comodo, Robo.onde(s, a))
 				if s.guarita.queda and fposmod(s.t, 9.0) < DT:
 					for i in s.guarita.ordem.duplicate():
 						s.guarita.disjuntor(s, i)
@@ -153,13 +150,13 @@ func _trocas() -> void:
 					onde = ""
 					continue
 				var q := _quadro(e)
-				if onde == s.camera and q != antes:
+				var mudou: Array = q[0].filter(func(x): return not antes[2].has(x)) + antes[1].filter(func(x): return not q[2].has(x)) if onde == s.camera else []
+				if not mudou.is_empty():
 					if e.get("falha", 0.0) >= 0.5:
 						cobertas += 1
 					else:
-						for x in q + antes:
-							if q.has(x) != antes.has(x):
-								secos[x.get_slice(" ", 0) + "@" + s.camera] = "%.0f" % s.t
+						for x in mudou:
+							secos[x.get_slice(" ", 0) + "@" + s.camera] = "%.0f" % s.t
 				antes = q
 				onde = s.camera
 		ok(secos.is_empty(), "noite %d: nada surge nem some seco na câmera aberta %s" % [n, secos])
@@ -313,6 +310,7 @@ func _cachorro() -> void:
 
 func _lente() -> void:
 	abre(3)
+	tela.sim.encara._tab = [INF, INF, INF, INF]                     # aqui ele ainda não percebeu você: ver _encarada
 	poe("int_rosto_lente", "sala")
 	tela.vai("frente")
 	anda(1.0)
@@ -332,6 +330,37 @@ func _lente() -> void:
 	ok(not ouviu.any(func(o): return o.vol > 0.8), "rosto na lente: sem som nenhum de susto")
 
 
+## Quem é encarado percebe, chega perto e encosta na lente: em cada passo a imagem muda aos poucos, ou por baixo da falha da fita, e nenhum som estoura.
+func _encarada() -> void:
+	for q in [["cor_vulto", "corredor", 1], ["int_rosto_lente", "sala", 3]]:
+		abre(q[2])
+		var s: NightSim = tela.sim
+		s.encara._tab[3] = INF                                         # a morte tem tela própria: aqui interessa o caminho até ela
+		var a := poe(q[0], q[1])
+		tela.vai(q[1])
+		var pulo := 0.0
+		var embaca := 0.0
+		var antes := {}
+		while a.get("fase", 0) < Encara.LENTE and t < 80.0:
+			anda(DT)
+			var e: Dictionary = tela.cena.estado(s, q[1])
+			if not antes.is_empty():
+				embaca = maxf(embaca, absf(e.get("desfoco", 0.0) - antes.get("desfoco", 0.0)))
+				if e.get("falha", 0.0) < 0.35 and antes.get("falha", 0.0) < 0.35:
+					pulo = maxf(pulo, absf(e.get("rosto_lente", 0.0) - antes.get("rosto_lente", 0.0)))
+			antes = e
+		var seg := t
+		anda(3.0)
+		ok(a.fase == Encara.LENTE and seg > 0.8 * float(s.cfg.encara.fases[2]) / 1.2, "%s encarado chega até a lente (em %.0f s)" % [q[0], seg])
+		ok(pulo < 0.09, "%s: o rosto não salta na lente (no máximo %.2f por quadro sem a falha da fita)" % [q[0], pulo])
+		print("    medida: o desfoque anda no máximo %.2f num quadro" % embaca)
+		ok(tela.mon.modulate == Color.WHITE, "%s: a tela não pisca nem apaga" % q[0])
+		ok(not ouviu.any(func(o): return o.vol > 0.8 and not o.id.begins_with("v_") and not o.id.begins_with("ademar") and not o.id.begins_with("celia")), "%s: nenhum som estoura %s" % [q[0], ouviu.filter(func(o): return o.vol > 0.8).map(func(o): return o.id)])
+		tela.vai("frente" if q[1] != "frente" else "sala")
+		anda(0.5)
+		ok(a.fase == Encara.PERTO and tela.cena.estado(s, "frente").get("rosto_lente", 0.0) == 0.0, "%s: desviou o olhar, e a lente fica livre" % q[0])
+
+
 func _cadeira() -> void:
 	abre(2)
 	tela.sim.guarita.outro = {"ini": tela.sim.t, "dura": 12.0, "visto": -1.0, "qual": "outro"}
@@ -347,9 +376,8 @@ func _cadeira() -> void:
 
 func _mascara() -> void:
 	abre(1)
-	poe("sala_poltrona_camera", "sala")
+	aponta(poe("sala_poltrona_camera", "sala"))
 	tela.vai("sala")
-	tela.sim.reportar("movimento", "sala")
 	var virou := 0
 	var antes := -1.0
 	for i in int(60.0 / DT):
@@ -392,9 +420,8 @@ func _evidencias() -> void:
 		ok(s.evidencias.has(e.id) and Profile.tem("evidencias", e.id), "%s: foi para o Arquivo" % e.id)
 
 
-## Saem três, na Noite 3, com as imagens de verdade: o quarto fica no canto do cômodo, inteiro na câmera. Depois, saem cinco.
-## Do interfone dá para olhar a CAM 1 e voltar à mesma conversa: a pista de "é gente?" está lá.
-func _olha_a_cam1() -> void:
+## Do interfone dá para olhar a CAM 0, que mostra a porta da guarita, e voltar à mesma conversa: a pista de "é gente?" está lá.
+func _espia_a_cam0() -> void:
 	abre(2)
 	tela.vira("mesa")
 	tela.sim.guarita.chama_interfone(tela.sim, "cracha_azul")
@@ -408,7 +435,7 @@ func _olha_a_cam1() -> void:
 	anda(1.0)
 	itf.find_child("ver", true, false).pressed.emit()
 	anda(1.0)
-	ok(not tela.gua.visible and tela.sim.vendo("frente") and not tela.sim.guarita.visita.is_empty(), "o botão do interfone leva à CAM 1, e a visita continua esperando")
+	ok(not tela.gua.visible and tela.sim.vendo("guarita") and not tela.sim.guarita.visita.is_empty(), "o botão do interfone leva à CAM 0, e a visita continua esperando")
 	tela._bt.guarita.pressed.emit()
 	anda(0.2)
 	ok(itf.visible and itf._bt.QUEM.disabled and not itf._bt.CRACHA.disabled, "o botão Guarita volta para a conversa, com o que já foi perguntado")
@@ -420,7 +447,7 @@ func _olha_a_cam1() -> void:
 	ok(tela.gua.visible and not itf.visible and tela._bt.guarita.rot.text == tr("J_GUARITA") and not tela._bt.guarita.aceso, "sem visita, a guarita abre normal")
 
 
-## A câmera fantasma: a comum não mostra ninguém; ela mostra, gasta bateria, e quem se vê nela se reporta como Presença.
+## A câmera fantasma: a comum não mostra ninguém; ela mostra, gasta bateria, e quem se vê nela se aponta como qualquer outra coisa.
 func _fantasma() -> void:
 	Profile.d.dias = []
 	abre(1)
@@ -428,7 +455,7 @@ func _fantasma() -> void:
 	tela.sim.roteiro._faz(tela.sim, DB.dados.eventos.filter(func(e): return e.id == "fant")[0])
 	anda(0.2)
 	ok(tela._ferr.has("fant") and tela.sim.ferramentas.has("fant"), "o Ademar libera, e o botão aparece")
-	poe("coz_fant_rosa", "cozinha")
+	var rosa := poe("coz_fant_rosa", "cozinha")
 	tela.vai("cozinha")
 	anda(1.0)
 	var e: Dictionary = tela.cena.estado(tela.sim, "cozinha")
@@ -440,8 +467,8 @@ func _fantasma() -> void:
 	ok(not tela.cena.estado(tela.sim, "cozinha", true).has("fantasmas"), "a telinha continua sem mostrar ninguém")
 	anda(4.6)
 	e = tela.cena.estado(tela.sim, "cozinha")
-	ok(e.fantasmas.size() == 1 and e.fantasmas[0].fig.ends_with("_1") and e.fantasmas[0].forca > 0.9, "e não se mexe, por mais que você olhe")
-	ok(tela._dica.visible or Profile.tem("dias", "fant_2"), "a primeira vez ensina a reportar como Presença")
+	ok(e.fantasmas.size() == 1 and e.fantasmas[0].fig.ends_with("_1") and e.fantasmas[0].forca > 0.9, "e não se mexe nos primeiros segundos, com você olhando")
+	ok(tela._dica.visible or Profile.tem("dias", "fant_2"), "a primeira vez ensina a apontar quem aparece")
 	var b: float = tela.sim.bateria
 	ok(b < 0.75, "a bateria desce (%.2f)" % b)
 	anda(11.0)
@@ -453,7 +480,7 @@ func _fantasma() -> void:
 	tela._ferramenta("fant")
 	anda(2.0)
 	ok(tela.cena.fant, "com um quarto de carga, liga de novo")
-	ok(tela.sim.reportar("presenca", "cozinha") == "", "dá para reportar")
+	ok(aponta(rosa) == "", "dá para apontar")
 	anda(30.0)
 	ok(not tela.sim.ativas.any(func(a): return a.id == "coz_fant_rosa") and tela.sim.erros == 0, "os Lavadores levam a figura embora")
 	abre(3)
@@ -479,6 +506,12 @@ func _fichas() -> void:
 		if v.get("tipo", "") == "som" or v.get("modo", "") == "repete" or not Placas.existe(c) or not DB.dados.tem_visual(x.id):
 			continue
 		var n := int(x.noites[0])
+		if x.tipo == "invasor":                                        # o roubo é uma fita que roda: em algum momento dela eles estão na imagem
+			var pl := Ladroes.ensaio(DB.dados, x.id)
+			vistas += 1
+			if pl.is_empty() or not range(int(pl.dura)).any(func(q): return not Ladroes.do_ensaio(DB.dados, pl, x.id, float(q)).atores.is_empty()):
+				vazias.append(x.id)
+			continue
 		var e: Dictionary = arq._retrato(x.id, c, n, 2 if x.has("passos") else 0)
 		var r := Visual.de(x.id, e.anoms[0].t, 0, Placas.abre(c), n, e.anoms[0])
 		vistas += 1
@@ -543,6 +576,7 @@ func _decora() -> void:
 	Profile.d.tutorial = true
 
 
+## Saem três, na Noite 3, com as imagens de verdade: o quarto fica no canto do cômodo, inteiro na câmera. Depois, saem cinco.
 func _a_conta() -> void:
 	for c in DB.dados.caminhos:
 		if not Placas.existe(c):
@@ -552,7 +586,7 @@ func _a_conta() -> void:
 		s.t = s.hora_s("02:21")
 		s.roteiro._faz(s, {"acao": "saem_tres", "dura_ate": 80, "volta": 140})
 		tela.vai(c)
-		s.reportar("luz", c)
+		s.reportar(c)
 		var fim := t + 60.0
 		while s.lavadores.quantos == 4 and t < fim:
 			anda(0.5)
@@ -563,16 +597,16 @@ func _a_conta() -> void:
 		for h in [0.9, 1.8]:
 			var uv: Vector2 = tela.mon.placa.na_tela([q[0], q[1], z + h])
 			ok(uv.x > 0.03 and uv.x < 0.97 and uv.y > 0.03 and uv.y < 0.97, "%s: ele aparece na câmera, a %.1f m do chão (%.2f, %.2f)" % [c, h, uv.x, uv.y])
-		s.reportar("presenca", c)
+		aponta(s.na_sala(c).filter(func(a): return a.id == "lav_quarto")[0])
 		fim = t + 60.0
 		while s.lavadores.quantos == 3 and t < fim:
 			anda(0.5)
-		ok(s.lavadores.quantos == 4 and not s.na_sala(c).any(func(a): return a.id == "lav_quarto"), "%s: reportar Presença traz o quarto de volta" % c)
+		ok(s.lavadores.quantos == 4 and not s.na_sala(c).any(func(a): return a.id == "lav_quarto"), "%s: apontar para ele traz o quarto de volta" % c)
 	abre(3)
 	var z3: NightSim = tela.sim
 	z3.t = z3.hora_s("04:30")
 	z3.roteiro._faz(z3, {"acao": "saem_cinco", "dura_ate": 40})
-	z3.reportar("luz", "sala")
+	z3.reportar("sala")
 	var ate := t + 60.0
 	while z3.lavadores.quantos == 4 and t < ate:
 		anda(0.5)

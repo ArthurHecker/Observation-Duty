@@ -22,7 +22,6 @@ var outro := {}                            # alguém na sua cadeira: {ini, dura,
 var vazia := {}                            # a cadeira vazia: {ini, dura, visto}
 var chapeu_em := INF                       # quando o chapéu dele aparece na grade
 var nelson := ""                           # "" | dentro | fora
-var encarou := false
 var escuro_passos := 0                     # no escuro ela anda: um passo a cada tanto
 
 
@@ -30,16 +29,11 @@ func voz_ativa() -> bool:
 	return not voz.is_empty() and radio
 
 
-## O que chama ela para mais perto: deixar a voz falando no rádio e encarar quando ela está fora do quarto.
+## Deixar a voz falando no rádio chama ela para mais perto. (Encarar também: core/encara.gd.)
 func _atrai(s: NightSim) -> void:
 	if voz_ativa() and s.t - float(voz.ini) > 6.0 + 9.0 * int(voz.get("passos", 0)):
 		voz["passos"] = int(voz.get("passos", 0)) + 1
 		s.cerco.empurra(s, 1, 40.0)
-	var encara: bool = s.ela.solta and s.vendo(s.ela.comodo) and s.ela.olhada > 6.0 and s.ela.comodo != "vo"
-	if encara and not encarou:
-		s.cerco.empurra(s, 1, 25.0)
-		s.avisa("encarou")
-	encarou = encara
 
 
 func passo(s: NightSim, dt: float) -> void:
@@ -128,7 +122,7 @@ func chama_interfone(s: NightSim, id: String) -> void:
 	s.avisa("interfone", {"visita": id})
 
 
-## Largou o interfone para olhar a CAM 1. Quem está lá fora espera: uma vez por visita, dá tempo de ver e voltar.
+## Largou o interfone para olhar a CAM 0, que mostra a porta da guarita. Quem está lá fora espera: uma vez por visita, dá tempo de ver e voltar.
 func espia(s: NightSim) -> void:
 	if not visita.is_empty() and not visita.espiou:
 		visita.espiou = true

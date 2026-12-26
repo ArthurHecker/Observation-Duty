@@ -152,31 +152,10 @@ def livro_aberto(img, x, y, z, larg=0.36, rz=0, pai=None, rx=0):
 
 
 
-def coelho(x, y, z, rz, pai=None, esc=1.0):
-    """Coelho de pano encardido, sentado, a cabeça caída para um lado e o rosto erguido. Boca costurada de orelha a orelha, um botão grande e
-    outro pequeno pendurado pela linha; os dois devolvem a luz do infravermelho. Frente = −Y, 50 cm com as orelhas."""
-    g = vazio(x, y, z, rz, "coelho", pai); g.scale = (esc,) * 3; b = M("breu"); m = pano("pelucia", (0.55, 0.52, 0.45), 0.9, 60, 0.75); e = pano("pelucia_o", (0.27, 0.20, 0.18), 0.8, 60, 0.4); s_ = pano("pelucia_s", (0.115, 0.080, 0.065), 0.8, 60, 0.3)
-
-    def saco(u, v):                                                                  # o corpo: um saco de pano que já perdeu o enchimento
-        a = 2 * math.pi * u; r = (0.088 + 0.016 * math.sin(math.pi * min(1, v * 1.5)) - 0.052 * v ** 2.2) * (1 - 0.9 * max(0, 0.06 - v) / 0.06); r += (0.0045 * math.sin(a * 6 + v * 8) + 0.0030 * math.sin(a * 11 - v * 15)) * (0.4 + v)
-        return r * math.cos(a), r * math.sin(a) * 0.86 + 0.012 * v, 0.004 + 0.215 * v
-    grade("saco", 48, 22, saco, m, g); bola(0.058, 0.012, -0.052, 0.092, s_, sx=0.95, sy=0.55, sz=1.15, pai=g, seg=16)
-    c = vazio(0, -0.004, 0.196, 0, "cabeca", g); c.rotation_euler = (rad(-20), rad(17), rad(5)); R = 0.080; bola(R, 0, -0.012, 0.050, m, sx=1.0, sy=0.93, sz=0.94, pai=c)
-    na = lambda ang, z, k=1.0: (R * k * math.sin(ang) * math.sqrt(max(0.05, 1 - (z / R / 0.94) ** 2)), -0.012 - R * 0.93 * k * math.cos(ang) * math.sqrt(max(0.05, 1 - (z / R / 0.94) ** 2)), 0.050 + z)        # um ponto na pele do rosto
-    boca = [(t_ * 1.12, -0.034 + 0.036 * t_ * t_) for t_ in [k / 8 - 1 for k in range(17)]]; tubo([na(a, z, 1.015) for a, z in boca], 0.0046, b, c)
-    for k, (a, z) in enumerate(boca[1:-1]): tubo([na(a - 0.03, z + 0.013, 1.01), na(a, z, 1.05), na(a + 0.03, z - 0.013, 1.01)], 0.0027, b, c, res=2)
-    tubo([na(0, -0.004, 1.02), na(0, -0.020, 1.03), na(0, -0.033, 1.02)], 0.0030, b, c, res=2); bola(0.010, *na(0, 0.002, 1.0), b, sx=1.4, sy=0.7, sz=0.9, pai=c, seg=12)
-    for s, r, dz, q_ in ((-1, 0.0225, 0.020, 0.0105), (1, 0.0150, 0.004, 0.0078)):
-        px, py, pz = na(s * 0.47, dz, 0.985); bola(0.031 if s < 0 else 0.024, px, py + 0.010, pz, s_, sy=0.55, pai=c, seg=14)
-        k = torno([(r, 0), (r, 0.004), (r * 0.82, 0.006), (r * 0.72, 0.004), (0.001, 0.004)], px, py - 0.006, pz, b, 18, c, rx=90, rz=s * 24); q = bola(q_, px + s * 0.002, py - 0.013, pz, luz_mat("olho_ir", 9.0, (1, 1, 1)), pai=c, seg=10); q.lightgroup = "ir"; q.visible_shadow = False; q.visible_glossy = False
-    px, py, pz = na(0.47, 0.024, 1.01); tubo([(px, py, pz), (px + 0.002, py - 0.008, pz - 0.010), (px + 0.001, py - 0.004, pz - 0.018)], 0.0016, b, c, res=2)
-    for s, pts in ((-1, [(-0.034, 0, 0.108), (-0.050, 0.004, 0.175), (-0.058, 0.0, 0.245), (-0.040, -0.030, 0.292)]), (1, [(0.036, 0, 0.106), (0.066, 0.0, 0.160), (0.108, -0.012, 0.150), (0.128, -0.022, 0.085), (0.126, -0.026, 0.040)])):
-        tubo(pts, 0.024, m, c); tubo([(q[0], q[1] - 0.016, q[2]) for q in pts[1:]], 0.013, e, c)
-    for s in (-1, 1):
-        tubo([(s * 0.052, -0.03, 0.045), (s * 0.084, -0.12, 0.036), (s * (0.100 if s > 0 else 0.076), -0.20, 0.040)], 0.032, m, g); px = s * (0.103 if s > 0 else 0.078); bola(0.038, px, -0.214, 0.050, m, sz=1.25, sy=0.8, pai=g, seg=14); bola(0.027, px, -0.232, 0.052, s_, sz=1.2, sy=0.55, pai=g, seg=12)
-        tubo([(s * 0.066, -0.004, 0.176), (s * 0.118, -0.030, 0.120), (s * 0.128, -0.066, 0.050), (s * 0.112, -0.098, 0.020)], 0.021, m, g); bola(0.026, s * 0.110, -0.104, 0.024, m, sz=0.8, pai=g, seg=12)
-    [tubo([(-0.004 + 0.005 * (k % 2), -0.090, 0.165 - 0.012 * k), (0.012 - 0.005 * (k % 2), -0.094, 0.158 - 0.012 * k)], 0.0022, b, g, res=2) for k in range(8)]
-    return g
+def coelho(x, y, z, rz, pai=None, esc=1.0, pose="caido"):
+    """O coelho de pelúcia do Davi (pelucia.py), sentado, 49 cm com a orelha em pé. Frente = −Y. pose = caido (a cabeça tombada) ou reto."""
+    from pelucia import coelho as faz
+    return faz(x, y, z, rz, pai, esc, pose)
 
 
 def coelho_em(m, cam, x, y, z, esc=1.25):

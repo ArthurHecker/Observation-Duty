@@ -1,8 +1,8 @@
 class_name Agenda
 extends RefCounted
 ## O que vai acontecer nesta noite, e quando. Tudo sorteado da semente: a lista de data/events.json diz o que pode vir, de que hora a que hora
-## e com que chance; aqui se escolhe e se encaixa, sem amontoar. As evidências vêm sempre: só a hora muda. O que ensina alguma coisa ("ensina")
-## vem sempre até acontecer uma vez; depois disputa vaga como os outros.
+## e com que chance; aqui se escolhe e se encaixa, sem amontoar. Só não entra em sorteio o que a noite não dispensa ("sempre"), e ainda assim a hora
+## muda. O que já veio nas últimas noites jogadas pesa bem menos: duas noites nunca são iguais.
 
 const TENTA := 90
 const ESPALHA := 8                         # de tantas horas livres, fica a mais longe do resto: nem tudo junto, nem hora vazia
@@ -45,7 +45,7 @@ func _na_noite(s: NightSim, e: Dictionary) -> bool:
 
 func _escolhe(s: NightSim) -> Array:
 	var pode := s.db.eventos.filter(func(e): return _na_noite(s, e) and s.db.pronto(e) and (not e.has("ferramenta") or s.ferramentas.has(e.ferramenta) or e.acao == "libera"))
-	var certo := func(e): return e.get("sempre", false) and not (e.get("ensina", false) and s.ja.has(e.id))
+	var certo := func(e): return e.get("sempre", false)
 	var vem := pode.filter(certo)
 	var grupos := {}
 	for e in pode:
@@ -57,10 +57,8 @@ func _escolhe(s: NightSim) -> Array:
 	for g in quer:                                                 # de cada tipo de acontecimento, entre tantos e tantos
 		var l: Array = grupos.get(g, []).duplicate()
 		var n := _r.randi_range(int(quer[g][0]), int(quer[g][1]))
-		if l.size() > int(quer[g][1]):                                 # quem já ensinou deixa a vaga aberta: outro pode vir no lugar
-			n += l.filter(func(x): return x.get("ensina", false)).size()
 		while n > 0 and not l.is_empty():
-			var novas := l.filter(func(x): return not s.ja.has(x.id)) if g in ["conversa", "historia"] else []      # nem o Ademar nem a casa repetem história enquanto tiverem outra
+			var novas := l.filter(func(x): return _nova(s, x)) if g in ["conversa", "historia", "evidencia"] else []      # nem o Ademar nem a casa repetem história enquanto tiverem outra, e a prova que falta vem antes da que você já tem
 			var e: Dictionary = _tira(l if novas.is_empty() else novas, s)
 			l.erase(e)
 			if vem.any(func(x): return e.get("contra", []).has(x.id) or (e.has("anomalia") and x.get("anomalia", "") == e.anomalia)):
@@ -70,8 +68,12 @@ func _escolhe(s: NightSim) -> Array:
 	return vem
 
 
+func _nova(s: NightSim, e: Dictionary) -> bool:
+	return not s.colhidas.has(e.get("evidencia", e.id)) if e.grupo == "evidencia" else s.director.novo(e.id)
+
+
 func _tira(l: Array, s: NightSim) -> Dictionary:
-	var peso := func(e): return float(e.get("peso", 1.0)) * (Director.REPETE if s.director.recentes.has(e.get("id", "")) else 1.0)
+	var peso := func(e): return float(e.get("peso", 1.0)) * s.director.peso(e.id)
 	var x: float = _r.randf() * l.reduce(func(a, e): return a + peso.call(e), 0.0)
 	for e in l:
 		x -= peso.call(e)
