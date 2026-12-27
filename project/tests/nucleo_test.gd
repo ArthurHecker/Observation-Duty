@@ -257,6 +257,21 @@ func _semente() -> void:
 	ok(JSON.stringify(a.nota) == JSON.stringify(b.nota) and a.t == b.t, "a mesma semente dá a mesma noite")
 	var c := Robo.joga(D, 2, "medio", 78)
 	ok(JSON.stringify(a.nota) != JSON.stringify(c.nota) or a.t != c.t, "outra semente, outra noite")
+	_conta_da_nota()
+
+
+## A nota vale igual numa noite curta e numa cheia: conta o que foi resolvido, e cada chamado à toa tira meia aparição.
+func _conta_da_nota() -> void:
+	var s := limpo(2)
+	var da := func(res: int, tot: int, err: int, perto: int, novas := 0) -> Dictionary:
+		s.resolvidas = res
+		s.total = tot
+		s.erros = err
+		s.cerco.maior = perto
+		return s.nota(novas)
+	ok(da.call(20, 20, 4, 1).valor == 90.0 and da.call(60, 60, 12, 1).valor == 90.0, "a mesma noite, três vezes mais cheia, dá a mesma nota")
+	ok(da.call(40, 40, 0, 1).letra == "S" and da.call(40, 40, 8, 2).letra == "A", "tudo resolvido sem erro é S; com um erro a cada cinco, A")
+	ok(da.call(54, 56, 16, 5).letra == "C" and da.call(54, 56, 16, 5, 2).letra == "B", "quem vence no sufoco leva C, e evidência nova sobe a nota")
 
 
 ## Duas vozes ao mesmo tempo ninguém entende: a conversa do Ademar espera a visita ir embora.

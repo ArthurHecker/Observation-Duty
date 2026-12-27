@@ -650,7 +650,7 @@ func _passo_tutorial(_c: String, certo: bool) -> void:
 
 # ── nota ──
 func nota(novas := 0) -> Dictionary:
-	var n := 100.0 * resolvidas / maxf(1.0, total) - 2.5 * erros - 4.0 * maxi(0, cerco.maior - 1) + 3.0 * novas
+	var n := 100.0 * (resolvidas - 0.5 * erros) / maxf(1.0, total) - 4.0 * maxi(0, cerco.maior - 1) + 3.0 * novas      # cada chamado à toa tira meia aparição: vale igual numa noite curta e numa cheia
 	var l := "D"
 	for k in [["S", 95], ["A", 85], ["B", 70], ["C", 50]]:
 		if n >= k[1]:

@@ -37,6 +37,8 @@ func _ready() -> void:
 				res += x.resolvidas
 				err += x.erros
 				letras[x.nota.letra] = letras.get(x.nota.letra, 0) + (1 if x.venceu else 0)
+				if x.venceu and a.has("notas"):                        # notas=1: os números de cada noite vencida, para acertar a conta da nota sem jogar tudo de novo
+					print("NOTA ", JSON.stringify([int(n), r, x.resolvidas, x.total, x.erros, x.perto]))
 				if not x.venceu:
 					mortes.append(x.sim.hora())
 					olhou += int(x.causa == "encarou")

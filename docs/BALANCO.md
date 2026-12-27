@@ -33,17 +33,19 @@ O jogador médio fica a até 10 pontos da meta nas três noites. Quem não joga 
 
 ## Notas de quem vence
 
+Em 100 noites por combinação. A nota é a parte resolvida; cada chamado à toa tira meia aparição, cada passo que ela deu além do primeiro tira 4 pontos, e cada evidência nova dá 3 (que aqui não entra na conta).
+
 | Noite | Jogador | S | A | B | C | D |
 |---|---|---|---|---|---|---|
-| 1 | Novato | 0 | 0 | 0 | 0 | 96 |
-| 1 | Jogador médio | 0 | 0 | 4 | 99 | 77 |
-| 1 | Jogador bom | 0 | 11 | 151 | 37 | 0 |
-| 2 | Novato | 0 | 0 | 0 | 0 | 18 |
-| 2 | Jogador médio | 0 | 0 | 0 | 24 | 92 |
-| 2 | Jogador bom | 0 | 2 | 87 | 101 | 3 |
-| 3 | Novato | 0 | 0 | 0 | 0 | 10 |
-| 3 | Jogador médio | 0 | 0 | 0 | 21 | 71 |
-| 3 | Jogador bom | 0 | 1 | 48 | 123 | 5 |
+| 1 | Novato | 0 | 0 | 0 | 11 | 33 |
+| 1 | Jogador médio | 0 | 0 | 25 | 61 | 0 |
+| 1 | Jogador bom | 0 | 30 | 69 | 0 | 0 |
+| 2 | Novato | 0 | 0 | 0 | 7 | 1 |
+| 2 | Jogador médio | 0 | 0 | 19 | 37 | 0 |
+| 2 | Jogador bom | 0 | 5 | 91 | 1 | 0 |
+| 3 | Novato | 0 | 0 | 0 | 6 | 0 |
+| 3 | Jogador médio | 0 | 0 | 19 | 25 | 0 |
+| 3 | Jogador bom | 0 | 2 | 85 | 1 | 0 |
 
 ## Os números de cada noite
 
