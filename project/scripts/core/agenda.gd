@@ -7,12 +7,13 @@ extends RefCounted
 const TENTA := 90
 const ESPALHA := 8                         # de tantas horas livres, fica a mais longe do resto: nem tudo junto, nem hora vazia
 const CURTA := 100.0                       # janela de menos segundos do que isto: qualquer hora dela serve
+const SO_NAS_SUAS := ["libera", "ela_sai", "escolha", "fala", "recado", "saem_cinco"]      # o que é da história não acontece no plantão curto
 var _r := RandomNumberGenerator.new()
 
 
 ## Devolve [{ev, t, espera}] em ordem de hora.
 func sorteia(s: NightSim) -> Array:
-	_r.seed = hash("agenda/%d/%d" % [s.semente, s.noite])
+	_r.seed = hash("agenda/%d/%d/%d" % [s.semente, s.noite, s.cobertura])
 	var vem := _escolhe(s)
 	# os de janela mais curta escolhem a hora primeiro; quem depende de outro vem depois dele
 	vem.sort_custom(func(a, b): return _largura(s, a) < _largura(s, b) if a.has("apos") == b.has("apos") else not a.has("apos"))
@@ -31,6 +32,8 @@ func _janela(s: NightSim, e: Dictionary) -> Array:
 	for id in Dados.imagens(e):                                    # nada vem antes de o tipo e a força dela valerem
 		if not e.has("etapas"):
 			de = maxf(de, s.desde(s.db.por_id[id]))
+	if s.cobertura > 0:                                            # o turno começa no meio da noite: o que era para antes fica para já
+		de = maxf(de, 25.0)
 	return [de, s.hora_s(j[1])]
 
 
@@ -40,6 +43,8 @@ func _largura(s: NightSim, e: Dictionary) -> float:
 
 
 func _na_noite(s: NightSim, e: Dictionary) -> bool:
+	if s.cobertura > 0 and (e.acao in SO_NAS_SUAS or e.grupo in ["historia", "evidencia"] or (e.has("visita") and not s.db.visitantes[e.visita].get("cobre", true)) or s.hora_s(e.get("noite", {}).get(str(s.noite), e.get("quando"))[1]) < 40.0):
+		return false
 	return e.noites.any(func(n): return int(n) == s.noite)
 
 

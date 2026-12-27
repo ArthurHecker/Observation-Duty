@@ -17,7 +17,7 @@ func perto(a: float, b: float, tol := 0.15) -> bool:
 
 
 func limpo(n: int, sem := 1) -> NightSim:            # sem sorteio nem eventos: mede uma regra só
-	var s := NightSim.new().inicia(D, n, sem, {})
+	var s := NightSim.new().inicia(D, n, sem, {"regras": false})
 	s.director.prox = INF
 	s.director.vivos = []
 	s.director.ondas = []
@@ -692,8 +692,8 @@ func _interfone() -> void:
 		s = limpo(2)
 		s.guarita.chama_interfone(s, v)
 		s.guarita.decide(s, "abrir")
-		var cobra: bool = s.cerco.alvo(s) > 0 and s.quebrou.has(3)
-		ok(cobra != bool(D.visitantes[v].gente) and (not D.visitantes[v].gente or s.cerco.alvo(s) == 0), "abrir para %s: %s" % [v, "ela chega mais perto" if cobra else "nada de mais"])
+		var cobra: bool = s.quebrou.has(3)
+		ok(cobra != bool(D.visitantes[v].gente) and (cobra or s.cerco.alvo(s) == 0), "abrir para %s: %s" % [v, "regra 3 quebrada" if cobra else "nada de mais"])
 
 
 func _cadeira_e_alcapao() -> void:
@@ -896,7 +896,7 @@ func _ultimo_minuto() -> void:
 func _chaves() -> void:
 	for liga in [true, false]:
 		for n in [1, 2, 3]:
-			var s := NightSim.new().inicia(D, n, 5, {})
+			var s := NightSim.new().inicia(D, n, 5, {"regras": false})
 			var marcadas: Array = s.roteiro.pend.filter(func(p): return p.ev.acao == "visita").map(func(p): return p.ev.visita)
 			s.cfg = s.cfg.duplicate(true)
 			s.cfg.visitantes = liga

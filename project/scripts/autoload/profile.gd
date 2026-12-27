@@ -13,7 +13,8 @@ var _bom := false                          # o arquivo em disco foi lido sem err
 
 func _novo() -> Dictionary:
 	return {"versao": VERSAO, "noite": 1, "jogadas": 0, "melhor": {}, "evidencias": [], "fichas": [], "gente": [], "finais": [], "prologo": false,
-		"tutorial": false, "aviso": false, "pesadelo": {}, "dias": [], "opcoes": {}, "manual": 0, "vistas": {}, "lidos": [], "perdeu": {}}
+		"tutorial": false, "aviso": false, "pesadelo": {}, "dias": [], "opcoes": {}, "manual": 0, "vistas": {}, "lidos": [], "perdeu": {},
+		"vales": 0, "ganhou": 0, "melhorias": {}, "cobriu": {}}
 
 
 func _init() -> void:
@@ -88,6 +89,12 @@ func pesos() -> Dictionary:
 	for id in d.vistas:
 		r[id] = [0.02, 0.08, 0.25, 0.5, 0.8][clampi(int(d.jogadas) - int(d.vistas[id]), 0, 4)]
 	return r
+
+
+## Vales do Véu: os que dá para gastar e, em "ganhou", todos os que já vieram.
+func paga(quanto: int) -> void:
+	d.vales = int(d.vales) + quanto
+	d.ganhou = int(d.ganhou) + quanto
 
 
 func evidencias_todas() -> bool:

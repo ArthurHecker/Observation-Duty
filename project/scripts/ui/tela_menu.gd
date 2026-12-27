@@ -1,6 +1,7 @@
 extends Control
 ## Menu: a CAM 0 ao vivo. De vez em quando algo muda nela.
 
+const LARG := 700.0
 var _mon: MonitorCam
 var _t := 0.0
 var _muda := 14.0
@@ -39,12 +40,19 @@ func _ready() -> void:
 	var tx: String = tr("M_COMECAR") if not Profile.d.prologo else "%s · %s" % [tr("M_CONTINUAR"), tr("NOITE") % n]
 	var ini := Tema.botao(tx, func(): Router.vai("jogo" if Profile.d.prologo else "prologo", {"noite": n}, 0.8), true, 42)
 	c.add_child(ini)
-	for q in [["M_NOITES", "noites"], ["M_ARQUIVO", "arquivo"], ["M_OPCOES", "opcoes"]]:
-		var novo: String = "  · " + tr("A_NOVO") if q[1] == "arquivo" and not Historia.novos().is_empty() else ""
-		c.add_child(Tema.botao(tr(q[0]) + novo, func(): Router.vai(q[1])))
-	for b in c.get_children():
-		if b is Button:
-			b.custom_minimum_size = Vector2(600, 122)
+	ini.custom_minimum_size = Vector2(LARG, 122)
+	ini.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN              # o título em inglês é mais largo que a coluna
+	var vales := int(Profile.d.vales)
+	for l in [[["M_NOITES", "noites", ""], ["M_CURTO", "cobertura", ""]], [["M_ALMOX", "almoxarifado", "  · %d" % vales if vales > 0 else ""], ["M_ARQUIVO", "arquivo", "  · " + tr("A_NOVO") if not Historia.novos().is_empty() else ""]], [["M_OPCOES", "opcoes", ""]]]:
+		var li := Tema.linha(20)
+		for q in l:
+			var b := Tema.botao(tr(q[0]) + q[2], func(): Router.vai(q[1]), false, 33)
+			b.custom_minimum_size = Vector2((LARG - 20.0 * (l.size() - 1)) / l.size(), 116)
+			b.clip_text = true                                            # as duas da linha têm a mesma largura: o nome comprido diminui a letra
+			var w: float = b.get_theme_font("font").get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 33).x
+			b.add_theme_font_size_override("font_size", mini(33, int(33.0 * (b.custom_minimum_size.x - 78.0) / w)))
+			li.add_child(b)
+		c.add_child(li)
 	add_child(c)
 	var cr := Tema.botao(tr("M_CREDITOS"), func(): Router.vai("creditos"), false, 28)
 	cr.custom_minimum_size = Vector2(220, 84)
@@ -54,7 +62,7 @@ func _ready() -> void:
 		c.position = Vector2(maxf(90.0, s.x + 50), (size.y - c.size.y) / 2)
 		var w := 1.22 * maxf(size.x, size.y * 16 / 9)                  # a janela acesa, com você de costas, ocupa o lado livre dos botões
 		_mon.size = Vector2(w, w * 9 / 16)
-		_mon.position = Vector2(c.position.x + 620 + (size.x - c.position.x - 620) * 0.53 - w * 0.555, size.y * 0.5 - w * 9 / 16 * 0.49)
+		_mon.position = Vector2(c.position.x + LARG + 20 + (size.x - c.position.x - LARG - 20) * 0.53 - w * 0.555, size.y * 0.5 - w * 9 / 16 * 0.49)
 		gr.size = Vector2(c.position.x + 900, size.y)
 		cr.position = Vector2(size.x - s.z - 250, size.y - 114)
 	c.resized.connect(arr)

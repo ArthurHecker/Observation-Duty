@@ -223,3 +223,236 @@ lugar: cama coelho porta chao_porta
 olhar: 1
 laudo: Cama desfeita: vazia. Da cabeceira até a porta são quatro metros.
 report: Bed stripped: empty. From the headboard to the door it is four metres.
+
+# ── rodada 8 ──
+[davi_teto_quatro]
+titulo: Uma mulher descendo a parede de quatro, de cabeça para baixo, em cima da cama do menino
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: parede
+olhar: 1
+laudo: Parede lavada. Tem marca de mão do teto até a cabeceira, uma para cada noite.
+report: Wall washed. There are handprints from the ceiling down to the headboard, one for every night.
+
+[davi_comprida]
+titulo: Uma mulher alta demais, dobrada debaixo do teto, olhando a cama vazia
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: meio cama
+olhar: 1
+laudo: Quarto vazio quando entramos. A colcha foi arrumada do jeito que o menino gosta.
+report: Room empty when we went in. The quilt had been tucked the way the boy likes it.
+historia: 1998 | O Davi contou para a mãe que a vó vinha cobrir ele de noite, e que ela precisava se dobrar para caber no quarto.
+
+[davi_em_cima]
+titulo: Alguém deitado de bruços em cima do guarda-roupa, com o rosto virado para a câmera
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: guarda_roupa
+olhar: 1
+laudo: Guarda-roupa afastado e limpo por cima. A madeira afundou no formato de dois cotovelos.
+report: Wardrobe moved and cleaned on top. The wood has sunk in the shape of two elbows.
+
+[davi_lad_embaixo]
+titulo: As pernas de um ladrão morto saem de baixo da cama
+tipo: corpo
+grav: O
+forca: 2
+noites: 2 3
+lugar: meio cama
+olhar: 1
+laudo: Homem puxado pelos pés. Ele segurava um carrinho com tanta força que foi com ele.
+report: Man pulled out by the feet. He was holding a toy car so tightly that it went with him.
+
+[davi_espia_porta]
+titulo: Alguém espia pela porta entreaberta, do lado do corredor
+tipo: aparicao
+grav: M
+forca: 3
+noites: 2 3
+lugar: porta
+olhar: 1
+laudo: Porta conferida. Do lado do corredor ela estava fechada o tempo todo.
+report: Door checked. From the corridor side it had been closed the whole time.
+
+[davi_noel]
+titulo: Um Papai Noel sentado na beira da cama do menino
+tipo: aparicao
+grav: O
+forca: 2
+noites: 2 3
+lugar: cama
+olhar: 1
+laudo: Roupa devolvida ao sótão, onde ela estava dobrada. A cama ficou com marca de quem pesa duzentos quilos.
+report: Suit returned to the attic, where it was already folded. The bed kept the mark of someone who weighs two hundred kilos.
+
+[davi_aula]
+titulo: Três pessoas com saco na cabeça, paradas na frente da lousa como alunos
+tipo: presenca
+grav: O
+forca: 3
+noites: 2 3
+lugar: meio lousa banquinho
+olhar: 1
+laudo: Lousa apagada. A conta estava certa, e a resposta era o número de dias que faltam.
+report: Blackboard wiped. The sum was right, and the answer was the number of days left.
+
+[davi_invertida]
+titulo: Alguém de cabeça para baixo do lado de fora da janela
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: janela
+olhar: 1
+laudo: Janela fechada com trinco. O telhado fica longe demais para alguém se segurar.
+report: Window latched. The roof is too far away for anyone to hold on to.
+
+[davi_coelho_grande]
+titulo: O coelho de pelúcia está do tamanho de uma pessoa, sentado no tapete
+tipo: aparicao
+grav: O
+forca: 2
+noites: 2 3
+lugar: meio cubos
+olhar: 1
+laudo: Coelho encontrado na cama, do tamanho de sempre. O tapete ficou com a marca do outro.
+report: Rabbit found on the bed, its usual size. The rug kept the mark of the other one.
+
+[davi_corpo_cama]
+titulo: Um corpo de adulto amarrado num lençol, na cama do menino, com o coelho em cima
+tipo: corpo
+grav: O
+forca: 3
+noites: 2 3
+lugar: cama coelho
+olhar: 1
+laudo: Volume levado. O coelho estava virado para a porta, tomando conta.
+report: Bundle taken away. The rabbit was facing the door, keeping watch.
+
+[davi_bracos_tapete]
+titulo: Dois braços compridos saem do meio do tapete e se abrem
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: meio cubos
+quadros: 8
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 8.0, "espera": 3.0}
+laudo: Tapete sacudido. Os cubos foram achados em cima dele, formando a palavra COLO.
+report: Rug shaken out. The blocks were found on it, spelling the word LAP.
+
+[davi_travesseiro]
+titulo: O travesseiro tem um rosto de velha, e ele abre os olhos
+tipo: aparicao
+grav: M
+forca: 3
+noites: 2 3
+lugar: cama coelho
+quadros: 6
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 7.0, "espera": 4.0}
+laudo: Travesseiro trocado. O de dentro da fronha não era de pena, era de cabelo.
+report: Pillow replaced. The one in the case was not filled with feathers but with hair.
+
+[davi_folia]
+titulo: Três mascarados de Folia de Reis, de joelhos em volta da cama
+tipo: presenca
+grav: O
+forca: 3
+noites: 2 3
+lugar: meio cama banquinho
+olhar: 1
+laudo: Quarto vazio. No chão ficaram três fitas e um bilhete pedindo licença para entrar.
+report: Room empty. Three ribbons were left on the floor, with a note asking for leave to come in.
+
+[davi_braco_janela]
+titulo: Um braço comprido entra pela janela e desce até a cama
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: janela criado
+quadros: 8
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 8.0, "espera": 3.0}
+laudo: Janela travada. O braço mediu dois metros na marca do parapeito, e ainda não tinha chegado ao cotovelo.
+report: Window locked. The mark on the sill shows two metres of arm, and it had not reached the elbow yet.
+
+[davi_olavo_banco]
+titulo: Um homem de terno sentado no banquinho do menino, olhando por baixo das sobrancelhas
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: meio banquinho
+olhar: 1
+laudo: Banquinho guardado. O terno é o mesmo do enterro de 1975, ainda com o alfinete.
+report: Stool put away. The suit is the one from the 1975 burial, still with its pin.
+historia: 1975 | O Olavo foi enterrado com o terno do casamento. A Albertina guardou o alfinete da gravata, e ele sumiu da gaveta.
+
+[davi_pernas]
+titulo: Duas pernas de homem saem do chão, no meio do trilho do trenzinho
+tipo: corpo
+grav: O
+forca: 3
+noites: 2 3
+lugar: trem
+olhar: 1
+laudo: Assoalho aberto e fechado. Embaixo dele havia um sapato, e só.
+report: Floor opened and closed. There was one shoe under it, and nothing else.
+
+[davi_roda]
+titulo: Três crianças de mãos dadas giram em roda, com um lugar vazio
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: meio cubos
+quadros: 8
+olhar: 1
+visual: {"tipo": "passos", "cada": 0.55}
+laudo: Tapete endireitado. O lugar vazio tem um metro e vinte e dois, a altura do menino na régua.
+report: Rug straightened. The empty place is one metre twenty-two, the boy's height on the chart.
+
+[davi_celia]
+titulo: A mãe do menino acena perto da porta, e ela não tem rosto
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: porta meio_porta
+olhar: 1
+laudo: Quarto vazio. Ligamos para a dona Célia: ela dormia, e acordou com o braço cansado.
+report: Room empty. We phoned Célia: she had been asleep, and woke up with a tired arm.
+
+[davi_lavadorzinho]
+titulo: Um Lavador do tamanho de uma criança, parado ao lado da cama
+tipo: presenca
+grav: O
+forca: 2
+noites: 2 3
+lugar: meio cama
+olhar: 1
+laudo: Capa recolhida, tamanho doze anos. A equipe não faz capa desse tamanho.
+report: Cape collected, size age twelve. The team does not make capes that size.
+
+[davi_olhos_cama]
+titulo: Olhos brilham no escuro embaixo da cama, e piscam
+tipo: aparicao
+grav: M
+forca: 2
+noites: 2 3
+lugar: embaixo_cama
+quadros: i4
+olhar: 1
+visual: {"tipo": "passos", "cada": 0.8}
+laudo: Vão da cama lavado com sal. Eram seis pares, e só cinco se mexeram quando a lanterna passou.
+report: Space under the bed washed with salt. There were six pairs, and only five moved when the torch went by.

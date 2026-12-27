@@ -43,6 +43,8 @@ PY
 for f in "$ROOT"/deploy/web/*; do
   case "$f" in *.html) ;; *) cp -r "$f" "$TMP/" ;; esac
 done
+# estúdio de gravação (/estudio/): as falas de hoje, e a pasta de sons desta versão para "Ouvir a de hoje"
+[ -d "$TMP/estudio" ] && (cd "$ROOT" && PYTHONPATH=tools/audio python3 tools/audio/roteiro.py "$TMP/estudio" "../$(basename "$TMP"/som-*)/")
 gzip -9 -k -n "$TMP/index.wasm" "$TMP/index.js"
 echo "$HASH" > "$TMP/version.txt"
 

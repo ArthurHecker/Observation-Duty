@@ -14,6 +14,8 @@ var por_id := {}
 var eventos: Array = []
 var visitantes := {}
 var regras: Array = []
+var regras_noite: Array = []                # as que valem numa noite só (core/regra_noite.gd)
+var melhorias := {}                         # o Almoxarifado: linhas, preços e poderes (core/efeitos.gd, core/poderes.gd)
 var evidencias: Array = []
 var evid := {}
 var visuais := {}
@@ -50,6 +52,8 @@ func abre() -> Dados:
 	eventos = pega.call("events")
 	visitantes = pega.call("visitors")
 	regras = pega.call("rules")
+	regras_noite = pega.call("night_rules")
+	melhorias = pega.call("upgrades")
 	evidencias = pega.call("evidence")
 	visuais = pega.call("visuais")
 	caminhos = pega.call("paths")
@@ -102,6 +106,13 @@ func _confere() -> void:
 	for e in evidencias:
 		if e.has("anomalia") and not por_id.has(e.anomalia):
 			erros.append("%s: anomalia %s não existe" % [e.id, e.anomalia])
+	for e in eventos:
+		if e.has("visita") and not visitantes.has(e.visita):
+			erros.append("evento %s: a visita %s não existe" % [e.id, e.visita])
+	for v in visitantes:
+		var r: Dictionary = visitantes[v].get("abrir", {})
+		if r.has("anomalia") and not por_id.has(r.anomalia):
+			erros.append("visita %s: %s não existe" % [v, r.anomalia])
 
 
 ## A imagem de uma porta e, se ela é das que duas câmeras mostram, a do outro lado também: [[cômodo, imagem], …]
@@ -159,9 +170,17 @@ func _sala_nova(c: String) -> bool:
 	return not NOVA.has(c) or arte.get(c, {}).has(NOVA[c])
 
 
-func da_noite(n: int) -> Dictionary:
+## A noite n; ou, com cobertura, o plantão curto daquela dificuldade, que usa a casa da noite n das três às seis.
+func da_noite(n: int, cobertura := 0) -> Dictionary:
 	var d: Dictionary = noites.comum.duplicate(true)
 	d.merge(noites[str(n)].duplicate(true), true)
+	if cobertura > 0:
+		for q in [noites.cobertura.comum, noites.cobertura[str(cobertura)]]:
+			for k in q:
+				if q[k] is Dictionary and d.get(k) is Dictionary and k != "sorteio":
+					d[k] = d[k].merged(q[k], true)
+				else:
+					d[k] = q[k].duplicate(true) if q[k] is Dictionary or q[k] is Array else q[k]
 	if exige_arte:                                                 # câmera cuja imagem ainda não foi feita não aparece no posto
 		d.cameras = d.cameras.filter(func(c): return c == "guarita" or arte.has(c))
 	return d

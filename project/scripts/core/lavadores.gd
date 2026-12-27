@@ -48,7 +48,10 @@ func _parte(s: NightSim, para: String) -> void:
 	var total := absf(ida.call(onde) - ida.call(para))
 	if onde != "van" and para != "van":
 		total = maxf(3.0, total + 3.0)
-	total *= float(s.cfg.ritmo_lavadores)
+	total *= float(s.cfg.ritmo_lavadores) * s.efe.x("ritmo")
+	if s.poderes.sirene and para != "van":                          # a sirene: este chamado chega em segundos
+		s.poderes.sirene = false
+		total = minf(total, 2.5)
 	# cada cômodo do caminho fica com a parte dele do tempo, pelos metros que a câmera mostra
 	var meio := r.filter(func(c): return c != "van")
 	var metros := []
@@ -116,7 +119,7 @@ func passo(s: NightSim) -> void:
 				onde = destino
 				t0 = s.t
 				_junta(onde)
-				dur = s.rnd.randf_range(s.cfg.trabalho[0], s.cfg.trabalho[1]) + MAIS * (atuais.size() - 1)
+				dur = s.rnd.randf_range(s.cfg.trabalho[0], s.cfg.trabalho[1]) * s.efe.x("trabalho") + MAIS * (atuais.size() - 1)
 				s.avisa("lavadores_chegam", {"comodo": onde, "dur": dur})
 		"limpando":
 			if s.t >= t0 + dur:
@@ -142,6 +145,19 @@ func _aqui(s: NightSim) -> String:
 	return "van" if s.t >= t0 + dur else onde
 
 
+## Mandaram a equipe embora: o que estava na fila se perde, e quem ia a caminho dá meia-volta. Quem já está limpando termina.
+func cancela(s: NightSim) -> Array:
+	var foram := fila.duplicate()
+	fila.clear()
+	if estado == "indo":
+		foram += atuais
+		atuais = []
+		onde = _aqui(s)
+		estado = "voltando"
+		_parte(s, "van")
+	return foram
+
+
 func limpando(c: String) -> bool:
 	return estado == "limpando" and onde == c
 
@@ -161,18 +177,18 @@ func na_van(s: NightSim) -> bool:
 
 
 ## Por onde um deles (de posicoes) passa no cômodo em que está: {rota, portas, f, indo}. "f" vai da entrada (0) ao fundo (1). Onde a câmera não tem caminho para mostrar,
-## vêm só as portas; vazio, quando ele cruza o cômodo por fora do quadro.
+## vêm só as portas; vazio, quando ele cruza o cômodo por fora do quadro. "vel": quanto de "f" ele anda por segundo.
 static func passagem(s: NightSim, p: Dictionary) -> Dictionary:
 	var cam: Dictionary = s.db.caminhos.get(p.comodo, {})
 	if not cam.has("rota"):
-		return {"rota": [], "portas": cam.get("portas", {}).get("*", []), "f": p.f, "indo": true}
+		return {"rota": [], "portas": cam.get("portas", {}).get("*", []), "f": p.f, "indo": true, "vel": 1.0 / p.seg}
 	var de := _lado(s, p.comodo, p.de)
 	var pa := _lado(s, p.comodo, p.para)
 	if de == pa:                                                    # de um cômodo de dentro para outro
 		return {}
 	var ponta: String = p.para if pa == 1.0 else (p.de if de == 1.0 else "*")
 	return {"rota": cam.rota.get(ponta, cam.rota.get("*", cam.rota.values()[0])), "portas": cam.get("portas", {}).get(ponta, cam.get("portas", {}).get("*", [])),
-		"f": lerpf(de, pa, p.f), "indo": pa > de}                     # quem espera a vez fica mais para dentro, na mesma fila
+		"f": lerpf(de, pa, p.f), "indo": pa > de, "vel": absf(pa - de) / p.seg}                     # quem espera a vez fica mais para dentro, na mesma fila
 
 
 ## Em que ponto da rota do cômodo fica quem vem de lá, ou vai para lá: 0 é a entrada; 1, o fundo; PARADA, onde eles trabalham.
@@ -203,6 +219,6 @@ func posicoes(s: NightSim) -> Array:
 				if f >= 1.0:
 					continue
 				if f >= 0.0 or (i == 0 and q.de == ""):
-					out.append({"comodo": q.comodo, "de": q.de, "para": q.para, "f": f, "n": n, "ult": n == v.n - 1})
+					out.append({"comodo": q.comodo, "de": q.de, "para": q.para, "f": f, "n": n, "ult": n == v.n - 1, "seg": maxf(q.fim - q.ini, 0.1)})
 				break
 	return out

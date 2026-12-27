@@ -14,7 +14,7 @@ func ok(c: bool, o_que: String) -> void:
 
 
 func limpo(n: int, sem := 1) -> NightSim:            # sem sorteio nem eventos: mede uma regra só
-	var s := NightSim.new().inicia(D, n, sem, {})
+	var s := NightSim.new().inicia(D, n, sem, {"regras": false})
 	s.director.prox = INF
 	s.director.vivos = []
 	s.director.ondas = []

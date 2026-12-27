@@ -7,6 +7,8 @@ const IMG := Vector2(2400, 1800)                 # a imagem do posto: num celula
 const ARTE := "res://assets/guarita/"
 const ORDEM := ["guarita", "frente", "sala", "cozinha", "corredor", "davi", "vo", "porao", "banheiro", "jardim", "sotao"]
 const FILA := 6                                  # telinhas em cada coluna
+const FAIXA := 88.0                              # debruçado, sobra esta altura acima da imagem: é onde os avisos aparecem
+const RESERVA := 11                              # a telinha que nunca acende: é nela que fica colado o bilhete com as regras de hoje
 var sim: NightSim
 var perto := 0.0
 var quer := 0.0
@@ -15,6 +17,7 @@ var painel := Rect2(479, 1268, 1442, 150)       # a faixa de botões
 var minis := {}                                  # cômodo → MonitorCam pequena
 var sem_lampada := 0.0
 var _lugar := {}                                 # cômodo → Rect2 na imagem
+var _reserva := Rect2()
 var _vivas: Array = []
 var _apagadas := {}                              # cômodo → aviso na telinha de uma câmera que ainda não foi instalada
 var _fundo: TextureRect
@@ -25,6 +28,7 @@ var _t := 0.0
 var _pisca := 1.0
 var _dedo_em := ""
 var _aberta := ""                                # a câmera que está com a moldura
+var _tap := ""                                   # que telinhas estão tapadas (regra de hoje) ou acesas (varredura)
 
 
 func _ready() -> void:
@@ -39,6 +43,7 @@ func _ready() -> void:
 		var x := 0.0590 if i < FILA else 0.8300
 		var y := 0.2010 + 0.1010 * (i % FILA)
 		_lugar[ORDEM[i]] = _pontos(m.minis[i]) if m.get("minis", []).size() > i else _pontos([x, y, x + 0.1110, y + 0.0833])
+	_reserva = _pontos(m.minis[RESERVA]) if m.get("minis", []).size() > RESERVA else _pontos([0.83, 0.706, 0.941, 0.7893])
 	_fundo = TextureRect.new()
 	_fundo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_fundo.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -105,8 +110,19 @@ func _sentado() -> Rect2:
 
 func _debrucado() -> Rect2:
 	var s := Tema.seguro(self)
-	var k := minf(size.x - maxf(s.x, s.z) * 2 - 174.0 * 2, size.y * 16.0 / 9.0) / tela.size.x
-	return Rect2(size / 2 - tela.get_center() * k, IMG * k)
+	var k := minf(size.x - maxf(s.x, s.z) * 2 - 174.0 * 2, (size.y - FAIXA) * 16.0 / 9.0) / tela.size.x
+	return Rect2(_meio(k) - tela.get_center() * k, IMG * k)
+
+
+## O centro da imagem com você debruçado: o da tela, ou um pouco abaixo, para a faixa dos avisos caber em cima.
+func _meio(k: float) -> Vector2:
+	var alto := tela.size.y * k
+	return Vector2(size.x / 2, maxf(size.y / 2, FAIXA + alto / 2))
+
+
+## A telinha apagada, na tela do jogo.
+func reserva() -> Rect2:
+	return ret(_reserva)
 
 
 ## A imagem inteira do posto, na tela do jogo.
@@ -117,7 +133,7 @@ func quadro() -> Rect2:
 	var k := exp(lerpf(log(a.size.x), log(b.size.x), f)) / IMG.x
 	var ka := a.size.x / IMG.x
 	var u := (k - ka) / (b.size.x / IMG.x - ka) if absf(b.size.x / IMG.x - ka) > 0.0001 else f     # o centro anda junto com o tamanho: a tela não escorrega
-	var c := (a.position + tela.get_center() * ka).lerp(size / 2, u)
+	var c := (a.position + tela.get_center() * ka).lerp(_meio(b.size.x / IMG.x), u)
 	return Rect2(c - tela.get_center() * k, IMG * k)
 
 
@@ -169,8 +185,17 @@ func arruma() -> void:
 func _desenha_marca() -> void:
 	if perto >= 0.98 or sim.guarita.queda:
 		return
+	var varre: Array = sim.poderes.varre.get("onde", [])
 	for c in minis:
 		var aberta: bool = c == sim.camera
+		if varre.has(c):                                                # a varredura: uma moldura clara, acendendo e apagando devagar
+			var q := ret(_lugar[c].grow(14.0))
+			_marca.draw_style_box(Tema.caixa(Color(1, 1, 1, 0.16), Color(1, 1, 1, 0.65 + 0.35 * sin(_t * 5.0)), 18, 7), q)
+		if sim.regra.tapada(sim, c):                                   # regra de hoje: esta não se olha agora
+			var q := ret(_lugar[c])
+			_marca.draw_rect(q, Color(0.02, 0.02, 0.024, 0.86))
+			_marca.draw_line(q.position + q.size * 0.3, q.position + q.size * 0.7, Color(0.85, 0.84, 0.80, 0.7), 5.0, true)
+			_marca.draw_line(q.position + q.size * Vector2(0.7, 0.3), q.position + q.size * Vector2(0.3, 0.7), Color(0.85, 0.84, 0.80, 0.7), 5.0, true)
 		if not aberta and c != _dedo_em:
 			continue
 		var r := ret(_lugar[c].grow(9.0))
@@ -190,6 +215,10 @@ func passo(dt: float, cena: CenaCam, ativo: bool) -> void:
 		minis[c].atualiza(cena.estado(sim, c, true))
 	if not visible:
 		return
+	var tap := ("v" if not sim.poderes.varre.is_empty() else "") + ",".join(minis.keys().filter(func(c): return sim.regra.tapada(sim, c)))
+	if tap != _tap or tap.begins_with("v"):
+		_tap = tap
+		_marca.queue_redraw()
 	var no := em(get_global_mouse_position()) if not DisplayServer.is_touchscreen_available() else ""
 	var ab: String = "" if sim.guarita.queda else sim.camera
 	if no != _dedo_em or ab != _aberta:

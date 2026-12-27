@@ -230,3 +230,246 @@ olhar: 1
 visual: {"tipo": "sequencia", "dura": 9, "espera": 3}
 laudo: Poltrona examinada e devolvida. Atrás do encosto tem marcas de unha, contando os dias.
 report: Armchair examined and returned. There are fingernail marks behind the backrest, counting the days.
+
+# ── rodada 8 ──
+[sala_afunda]
+titulo: Uma mulher encharcada afunda no assoalho, sem mexer os braços
+tipo: corpo
+grav: O
+forca: 3
+noites: 2 3
+lugar: frente_cam meio
+quadros: 8
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 11.0, "espera": 3.0}
+laudo: Assoalho seco e pregado. Embaixo das tábuas não há vão onde caiba uma pessoa.
+report: Floor dried and nailed. There is no gap under the boards where a person could fit.
+
+[sala_pescoco]
+titulo: Uma mulher sentada no sofá, e o pescoço dela cresce até o teto
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: sofa
+quadros: 8
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 10.0, "espera": 3.0}
+laudo: Sofá limpo e almofadas no lugar. Tem marca de testa no forro, a três metros do chão.
+report: Sofa cleaned, cushions back in place. There is a forehead mark on the ceiling, three metres up.
+
+[sala_vira]
+titulo: Você, de costas no meio da sala. A cabeça vira toda para trás, sorrindo
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: frente_cam meio
+quadros: 8
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 8.0, "espera": 4.0}
+laudo: Sala vazia quando entramos. O casaco que ficou no chão é igual ao seu, com o mesmo rasgo no bolso.
+report: Room empty when we went in. The coat left on the floor is the same as yours, with the same tear in the pocket.
+
+[sala_teto_tres]
+titulo: Três pessoas em pé no teto, de cabeça para baixo, olhando para a câmera
+tipo: presenca
+grav: O
+forca: 3
+noites: 2 3
+lugar: teto meio
+olhar: 1
+laudo: Teto lavado. As marcas de sapato vão até a lâmpada e não voltam.
+report: Ceiling washed. The shoe prints go as far as the lamp and do not come back.
+
+[sala_lad_relogio]
+titulo: Um ladrão morto, sentado no chão, encostado no relógio de pé
+tipo: corpo
+grav: O
+forca: 2
+noites: 2 3
+lugar: relogio chao_dir
+olhar: 1
+laudo: Homem retirado, sem ferimento. O relógio de pulso dele também parou em 03:33.
+report: Man removed, no wounds. His wristwatch also stopped at 03:33.
+
+[sala_lad_canto]
+titulo: Um ladrão de cara para a quina, batendo a testa devagar na parede
+tipo: presenca
+grav: M
+forca: 3
+noites: 2 3
+lugar: canto parede
+quadros: 4
+olhar: 1
+visual: {"tipo": "vaivem_q", "ciclo": 3.4}
+laudo: Homem conduzido até a van, sem resistir. Ele contava baixinho, e já ia em onze mil.
+report: Man led to the van, no resistance. He was counting under his breath, already past eleven thousand.
+
+[sala_meninas_tv]
+titulo: Duas meninas de costas, de mãos dadas, olhando a televisão fora do ar
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: tv frente_cam meio
+quadros: i3
+olhar: 1
+visual: {"tipo": "passos", "cada": 0.25}
+laudo: Televisão desligada da tomada. Ela já estava desligada da tomada.
+report: Television unplugged. It was already unplugged.
+
+[sala_relogio_dentro]
+titulo: Alguém dentro do relógio de pé, com o rosto e as mãos no vidro
+tipo: aparicao
+grav: M
+forca: 3
+noites: 2 3
+lugar: relogio
+olhar: 1
+laudo: Relógio aberto e limpo. O vidro só tem marca de dedo do lado de dentro.
+report: Clock opened and cleaned. The glass has fingerprints on the inside only.
+
+[sala_cabelo_teto]
+titulo: Cabelo comprido pendurado do teto até o chão, balançando sem vento
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: teto frente_cam
+quadros: v7
+olhar: 1
+visual: {"tipo": "vaivem_q", "ciclo": 6.0}
+laudo: Cabelo cortado e queimado no quintal. No forro não há furo por onde ele pudesse descer.
+report: Hair cut and burned in the yard. There is no hole in the ceiling it could have come through.
+
+[sala_corpo_mesa]
+titulo: Um corpo enrolado num lençol em cima da mesinha de centro
+tipo: corpo
+grav: O
+forca: 3
+noites: 1 2 3
+lugar: mesinha
+olhar: 1
+laudo: Lençol dobrado e devolvido. Era a toalha de mesa do velório, com as iniciais da família.
+report: Sheet folded and returned. It was the tablecloth from the wake, with the family initials.
+
+[sala_de_quatro]
+titulo: Um homem comprido atravessa a sala de quatro e levanta a cara para a câmera
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: frente_cam meio
+quadros: 8
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 6.0, "espera": 2.0}
+laudo: Assoalho encerado de novo. As marcas de mão estão mais fundas do que as de joelho.
+report: Floor waxed again. The hand marks are deeper than the knee marks.
+
+[sala_lav_caido]
+titulo: Um Lavador caído de costas no assoalho, duro, de braços esticados
+tipo: corpo
+grav: O
+forca: 2
+noites: 2 3
+lugar: frente_cam meio
+olhar: 1
+laudo: Uniforme recolhido. A equipe foi contada na van: não falta ninguém.
+report: Uniform collected. The team was counted in the van: no one is missing.
+
+[sala_chuva]
+titulo: Um homem de guarda-chuva aberto no meio da sala, com uma poça embaixo
+tipo: presenca
+grav: O
+forca: 2
+noites: 1 2 3
+lugar: frente_cam meio
+olhar: 1
+laudo: Assoalho enxuto com quatro panos. Lá fora não chove desde sábado.
+report: Floor dried with four cloths. It has not rained outside since Saturday.
+
+[sala_janela_gente]
+titulo: Três pessoas de cara colada no vidro da janela, olhando para dentro
+tipo: presenca
+grav: O
+forca: 3
+noites: 2 3
+lugar: janela
+olhar: 1
+laudo: Vidro limpo dos dois lados. O bafo estava do lado de dentro.
+report: Glass cleaned on both sides. The breath was on the inside.
+
+[sala_pilha]
+titulo: Cinco corpos amarrados em lençol, empilhados como lenha
+tipo: corpo
+grav: O
+forca: 3
+noites: 2 3
+lugar: frente_cam meio
+olhar: 1
+laudo: Volumes levados para a van. Eram cinco na porta de casa e quatro na porta da van.
+report: Bundles taken to the van. There were five at the front door and four at the van door.
+
+[sala_maos_sofa]
+titulo: Cinco mãos saem de baixo do sofá e param no tapete
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: sofa tapete
+quadros: 8
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 7.0, "espera": 3.0}
+laudo: Sofá afastado e varrido. O vão embaixo dele tem um palmo de altura e está vazio.
+report: Sofa moved and swept. The gap under it is a hand high, and empty.
+
+[sala_gira]
+titulo: Uma velha de pé em cima da poltrona, girando devagar como boneca de caixinha
+tipo: aparicao
+grav: O
+forca: 3
+noites: 1 2 3
+lugar: poltrona1
+quadros: 8
+olhar: 1
+visual: {"tipo": "passos", "cada": 0.9}
+laudo: Poltrona virada para a parede. O estofado não tem marca de pé, e a mola está gasta em círculo.
+report: Armchair turned to the wall. No footprints on the seat, and the spring is worn in a circle.
+
+[sala_vulto]
+titulo: Um vulto comprido atravessa a sala sem mexer as pernas
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: frente_cam meio
+quadros: 8
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 8.0, "espera": 2.0}
+laudo: Sala vazia. A poeira do assoalho continua inteira por onde ele passou.
+report: Room empty. The dust on the floor is untouched along the path it took.
+
+[sala_lav_sofa]
+titulo: Três Lavadores sentados no sofá, esperando
+tipo: presenca
+grav: O
+forca: 2
+noites: 2 3
+lugar: sofa
+olhar: 1
+laudo: Sofá liberado. A equipe não saiu da van antes deste chamado.
+report: Sofa cleared. The team had not left the van before this call.
+
+[sala_arrasta]
+titulo: O corpo de um ladrão é arrastado pelo chão, e não tem ninguém puxando
+tipo: corpo
+grav: O
+forca: 3
+noites: 2 3
+lugar: frente_cam meio
+quadros: 8
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 9.0, "espera": 2.0}
+laudo: Rastro lavado até o rodapé. Ele continua do outro lado da parede, onde não há cômodo.
+report: Trail washed down to the skirting board. It goes on behind the wall, where there is no room.

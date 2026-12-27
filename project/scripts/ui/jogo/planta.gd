@@ -58,7 +58,10 @@ func _draw() -> void:
 				draw_rect(r, Color(0.07, 0.07, 0.075))
 				draw_rect(r, Color(1, 1, 1, 0.10), false, 2.0 * k)
 			continue
+		var acesa: bool = sim.poderes.varre.get("onde", []).has(c)
 		draw_rect(r, Color(0.27, 0.27, 0.28) if c == sim.camera else Color(0.17, 0.17, 0.175))
+		if acesa:                                                       # a varredura
+			draw_rect(r, Color(1, 1, 1, 0.24 + 0.10 * sin(Time.get_ticks_msec() * 0.006)))
 		if c in ABERTOS:
 			for q in [[r.position, Vector2(r.end.x, r.position.y)], [Vector2(r.end.x, r.position.y), r.end], [r.end, Vector2(r.position.x, r.end.y)], [Vector2(r.position.x, r.end.y), r.position]]:
 				draw_dashed_line(q[0], q[1], Color(1, 1, 1, 0.4), 2.5 * k, 10.0 * k)
@@ -78,6 +81,11 @@ func _draw() -> void:
 		var cn := "CAM %d" % int(sim.db.comodos[c].cam)
 		var t2 := int(19 * k)
 		draw_string(f, meio + Vector2(-f.get_string_size(cn, HORIZONTAL_ALIGNMENT_LEFT, -1, t2).x / 2, 30 * k), cn, HORIZONTAL_ALIGNMENT_LEFT, -1, t2, Color(0.75, 0.74, 0.72))
+		if sim.regra.tapada(sim, c):                                   # regra de hoje: agora, esta não
+			var x0 := r.grow(-10 * k)
+			draw_rect(r, Color(0, 0, 0, 0.55))
+			draw_line(x0.position, x0.end, Color(0.85, 0.84, 0.80, 0.55), 4.0 * k, true)
+			draw_line(Vector2(x0.end.x, x0.position.y), Vector2(x0.position.x, x0.end.y), Color(0.85, 0.84, 0.80, 0.55), 4.0 * k, true)
 	for c in PORTAS:
 		if sim.cameras.has(c) or not c in ESCONDIDOS:
 			draw_rect(_r(PORTAS[c]), Color(0.10, 0.10, 0.105))

@@ -5,7 +5,8 @@ signal trocou(nome: String)
 const TELAS := {
 	"aviso": "res://scripts/ui/tela_aviso.gd", "menu": "res://scripts/ui/tela_menu.gd", "prologo": "res://scripts/ui/tela_prologo.gd", "jogo": "res://scripts/ui/tela_jogo.gd",
 	"laudo": "res://scripts/ui/tela_laudo.gd", "dia": "res://scripts/ui/tela_dia.gd", "noites": "res://scripts/ui/tela_noites.gd", "arquivo": "res://scripts/ui/tela_arquivo.gd",
-	"opcoes": "res://scripts/ui/tela_opcoes.gd", "final": "res://scripts/ui/tela_final.gd", "gameover": "res://scripts/ui/tela_gameover.gd", "creditos": "res://scripts/ui/tela_creditos.gd"}
+	"opcoes": "res://scripts/ui/tela_opcoes.gd", "final": "res://scripts/ui/tela_final.gd", "gameover": "res://scripts/ui/tela_gameover.gd", "creditos": "res://scripts/ui/tela_creditos.gd",
+	"almoxarifado": "res://scripts/ui/tela_almoxarifado.gd", "cobertura": "res://scripts/ui/tela_cobertura.gd"}
 var raiz: Node
 var atual: Control
 var nome := ""

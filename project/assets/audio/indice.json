@@ -581,14 +581,32 @@
 "guarita": 0,
 "laco": 0
 },
+"v_ad_cobre": {
+"dur": 5.1448,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_ad_regra_1": {
+"dur": 4.7101,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_ad_regra_n": {
+"dur": 5.2335,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
 "v_ademar_dia2": {
-"dur": 6.1459,
+"dur": 6.9799,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_ademar_encara": {
-"dur": 10.9489,
+"dur": 12.1843,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
@@ -600,85 +618,85 @@
 "laco": 0
 },
 "v_ademar_erro": {
-"dur": 3.7505,
+"dur": 4.2271,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_ademar_fant": {
-"dur": 10.5972,
+"dur": 11.145,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_ademar_fim_1": {
-"dur": 5.3172,
+"dur": 5.6204,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_ademar_fim_2": {
-"dur": 2.8516,
+"dur": 3.3362,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_ademar_gente": {
-"dur": 3.9483,
+"dur": 4.0393,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_ademar_ir": {
-"dur": 12.1539,
+"dur": 13.3917,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_ademar_janela": {
-"dur": 12.0277,
+"dur": 13.3469,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_ademar_luz": {
-"dur": 5.6242,
+"dur": 6.4738,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_ademar_n2": {
-"dur": 10.9968,
+"dur": 11.2475,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_ademar_n3": {
-"dur": 7.4028,
+"dur": 7.7412,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_ademar_natal": {
-"dur": 3.3158,
+"dur": 3.8035,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_ademar_normal": {
-"dur": 2.6969,
+"dur": 3.3568,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_ademar_olha": {
-"dur": 9.2251,
+"dur": 9.6791,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_ademar_olho": {
-"dur": 2.8222,
+"dur": 3.09,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
@@ -690,25 +708,61 @@
 "laco": 0
 },
 "v_ademar_porta": {
-"dur": 5.2453,
+"dur": 5.8504,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_ademar_portao": {
-"dur": 1.8612,
+"dur": 1.8708,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_ademar_radio": {
-"dur": 4.2362,
+"dur": 4.7896,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_ademar_sensor": {
-"dur": 2.8229,
+"dur": 3.9758,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_auditor": {
+"dur": 3.5783,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_auditor_abriu": {
+"dur": 4.8935,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_auditor_capuz": {
+"dur": 0.9873,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_auditor_nao": {
+"dur": 3.4591,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_auditor_quem": {
+"dur": 3.9875,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_auditor_quer": {
+"dur": 4.6594,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
@@ -719,14 +773,86 @@
 "guarita": 0,
 "laco": 0
 },
+"v_cantores": {
+"dur": 2.9956,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_cantores_mae": {
+"dur": 2.3618,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_cantores_nao": {
+"dur": 3.2946,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_cantores_quem": {
+"dur": 2.7039,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_cantores_quer": {
+"dur": 3.6173,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_carteiro": {
+"dur": 4.6777,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_carteiro_abriu": {
+"dur": 5.4868,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_carteiro_cartas": {
+"dur": 4.5687,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_carteiro_hora": {
+"dur": 3.9958,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_carteiro_nao": {
+"dur": 3.3733,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_carteiro_quem": {
+"dur": 2.6313,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_carteiro_quer": {
+"dur": 4.6416,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
 "v_celia_1": {
-"dur": 11.7664,
+"dur": 12.3477,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_celia_2": {
-"dur": 8.1275,
+"dur": 8.6939,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
@@ -757,6 +883,84 @@
 },
 "v_celia_porta_quer": {
 "dur": 2.2551,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_censo": {
+"dur": 3.9626,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_censo_abriu": {
+"dur": 2.562,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_censo_nao": {
+"dur": 2.7333,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_censo_quantos": {
+"dur": 2.8777,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_censo_quem": {
+"dur": 3.1008,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_censo_quer": {
+"dur": 2.9379,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_coveiro": {
+"dur": 5.8646,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_coveiro_abriu": {
+"dur": 6.3845,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_coveiro_enterro": {
+"dur": 10.7354,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_coveiro_medo": {
+"dur": 5.3384,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_coveiro_nao": {
+"dur": 5.7872,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_coveiro_quem": {
+"dur": 6.6472,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_coveiro_quer": {
+"dur": 7.0972,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
@@ -815,164 +1019,278 @@
 "guarita": 0,
 "laco": 0
 },
+"v_eletricista": {
+"dur": 6.6423,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_eletricista_abriu": {
+"dur": 6.895,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_eletricista_documento": {
+"dur": 6.6336,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_eletricista_nao": {
+"dur": 6.7366,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_eletricista_quem": {
+"dur": 4.3075,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_eletricista_quer": {
+"dur": 4.8922,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_eletricista_relogio": {
+"dur": 6.2572,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
 "v_hist_47": {
-"dur": 8.0941,
+"dur": 8.6468,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_hist_agentes": {
-"dur": 9.4398,
+"dur": 9.6222,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_hist_benzia": {
-"dur": 8.7558,
+"dur": 9.3871,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_hist_cadeira": {
-"dur": 7.6988,
+"dur": 8.1642,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_hist_desculpa": {
-"dur": 7.3419,
+"dur": 8.4036,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_hist_doze": {
-"dur": 7.7594,
+"dur": 8.1846,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_hist_fundos": {
-"dur": 7.3955,
+"dur": 8.0513,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_hist_menino": {
-"dur": 7.6739,
+"dur": 8.1884,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_hist_meninos": {
-"dur": 8.1121,
+"dur": 8.6475,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_hist_nome": {
-"dur": 5.553,
+"dur": 6.3429,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_hist_olavo": {
-"dur": 7.8521,
+"dur": 8.3024,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_hist_olhos": {
-"dur": 7.0903,
+"dur": 8.2535,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_hist_poco": {
-"dur": 7.0234,
+"dur": 7.3565,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_hist_porao": {
-"dur": 6.9744,
+"dur": 7.4243,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_hist_quatro": {
-"dur": 7.7507,
+"dur": 8.7574,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_hist_rosa": {
-"dur": 9.4556,
+"dur": 10.5229,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_hist_veu": {
-"dur": 7.0884,
+"dur": 7.7963,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_hist_vigias": {
-"dur": 6.1073,
+"dur": 6.5155,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_jair": {
+"dur": 5.2112,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_jair_ademar": {
+"dur": 3.5498,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_jair_nao": {
+"dur": 2.7305,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_jair_quem": {
+"dur": 3.3016,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_jair_quer": {
+"dur": 4.6254,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_manha_1": {
-"dur": 6.1251,
+"dur": 6.665,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_manha_2": {
-"dur": 6.0949,
+"dur": 6.5628,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_manha_3": {
-"dur": 11.6428,
+"dur": 12.9757,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_manha_4": {
-"dur": 6.719,
+"dur": 6.7819,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_manha_5": {
-"dur": 8.5754,
+"dur": 9.5524,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_manha_6": {
-"dur": 7.4383,
+"dur": 7.8222,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_manha_7": {
-"dur": 8.1381,
+"dur": 9.2382,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_manha_8": {
-"dur": 3.9977,
+"dur": 3.9961,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_manha_9": {
-"dur": 7.5744,
+"dur": 7.7105,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_medico": {
+"dur": 4.5329,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_medico_abriu": {
+"dur": 5.8284,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_medico_atestado": {
+"dur": 4.4708,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_medico_nao": {
+"dur": 3.5598,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_medico_olhos": {
+"dur": 5.5074,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_medico_quem": {
+"dur": 5.5609,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_medico_quer": {
+"dur": 5.2128,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
@@ -1007,188 +1325,308 @@
 "guarita": 0,
 "laco": 0
 },
+"v_motorista": {
+"dur": 3.3922,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_motorista_abriu": {
+"dur": 3.6431,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_motorista_medo": {
+"dur": 4.353,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_motorista_nao": {
+"dur": 3.6611,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_motorista_quatro": {
+"dur": 4.1234,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_motorista_quem": {
+"dur": 3.6436,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_motorista_quer": {
+"dur": 4.5156,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
 "v_nelson_1": {
-"dur": 4.2391,
+"dur": 4.252,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_nelson_1_abriu": {
-"dur": 2.2207,
+"dur": 3.6112,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_nelson_1_documento": {
-"dur": 2.9099,
+"dur": 2.9277,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_nelson_1_nao": {
-"dur": 4.2609,
+"dur": 4.2828,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_nelson_1_quem": {
-"dur": 5.1208,
+"dur": 5.0842,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_nelson_1_quer": {
-"dur": 4.7707,
+"dur": 5.145,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_nelson_2": {
-"dur": 4.4417,
+"dur": 4.4729,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_nelson_2_abriu": {
-"dur": 2.7998,
+"dur": 2.8256,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_nelson_2_janela": {
-"dur": 2.8673,
+"dur": 3.2012,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_nelson_2_nao": {
-"dur": 2.1535,
+"dur": 2.4759,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_nelson_2_quem": {
-"dur": 2.349,
+"dur": 2.6932,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_olavo": {
+"dur": 3.1231,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_olavo_alcapao": {
+"dur": 4.4316,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_olavo_nao": {
+"dur": 2.5407,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_olavo_quando": {
+"dur": 5.9475,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_olavo_quem": {
+"dur": 2.8239,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_olavo_quer": {
+"dur": 3.7812,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_onze": {
-"dur": 4.9533,
+"dur": 4.9866,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_onze_abriu": {
-"dur": 3.9055,
+"dur": 3.8957,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_onze_ademar": {
-"dur": 2.1751,
+"dur": 2.5268,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_onze_nao": {
-"dur": 3.5973,
+"dur": 3.5616,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_onze_quem": {
-"dur": 3.8107,
+"dur": 4.1581,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_padeiro": {
-"dur": 5.1802,
+"dur": 5.3987,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_padeiro_abriu": {
-"dur": 4.162,
+"dur": 4.4231,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_padeiro_morreu": {
-"dur": 5.0245,
+"dur": 5.406,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_padeiro_nao": {
-"dur": 4.1275,
+"dur": 5.0068,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_padeiro_quem": {
-"dur": 2.4771,
+"dur": 2.6838,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_padeiro_quer": {
-"dur": 3.7847,
+"dur": 4.0859,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_padre": {
+"dur": 4.9145,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_padre_abriu": {
+"dur": 4.2562,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_padre_antes": {
+"dur": 5.4403,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_padre_casa": {
+"dur": 5.1811,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_padre_nao": {
+"dur": 5.0564,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_padre_quem": {
+"dur": 7.109,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_padre_quer": {
+"dur": 5.8431,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_pro_1": {
-"dur": 5.4565,
+"dur": 5.8158,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_pro_2": {
-"dur": 6.7906,
+"dur": 7.1906,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_pro_3": {
-"dur": 8.6986,
+"dur": 9.2319,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_pro_4": {
-"dur": 6.5382,
+"dur": 6.6646,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_pro_5": {
-"dur": 5.4977,
+"dur": 5.5784,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_pro_6": {
-"dur": 1.6887,
+"dur": 2.0235,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_pro_7": {
-"dur": 2.3931,
+"dur": 2.7535,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_pro_8": {
-"dur": 9.8692,
+"dur": 10.9571,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_pro_9": {
-"dur": 4.8476,
+"dur": 5.1293,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
@@ -1229,44 +1667,170 @@
 "guarita": 0,
 "laco": 0
 },
+"v_sopro_0": {
+"dur": 3.1797,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_sopro_1": {
+"dur": 2.8579,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_sopro_10": {
+"dur": 3.2924,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_sopro_2": {
+"dur": 3.2641,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_sopro_3": {
+"dur": 3.5658,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_sopro_4": {
+"dur": 3.5031,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_sopro_5": {
+"dur": 3.5274,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_sopro_6": {
+"dur": 3.1733,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_sopro_7": {
+"dur": 3.4656,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_sopro_8": {
+"dur": 3.1906,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_sopro_9": {
+"dur": 3.5723,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_trouxa": {
+"dur": 4.0914,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_trouxa_bebe": {
+"dur": 2.0049,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_trouxa_hospital": {
+"dur": 2.7633,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_trouxa_quem": {
+"dur": 2.7076,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_trouxa_quer": {
+"dur": 3.7122,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
 "v_tut_1": {
-"dur": 3.5024,
+"dur": 3.9837,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_tut_2": {
-"dur": 4.798,
+"dur": 5.4092,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_tut_3": {
-"dur": 3.9747,
+"dur": 3.8984,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_tut_4": {
-"dur": 6.1093,
+"dur": 6.8397,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_tut_5": {
-"dur": 6.9222,
+"dur": 7.18,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_tut_6": {
-"dur": 4.192,
+"dur": 4.82,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_tut_7": {
-"dur": 3.2046,
+"dur": 3.9827,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_voce": {
+"dur": 1.3314,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_voce_dentro": {
+"dur": 1.5446,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_voce_nao": {
+"dur": 2.6967,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_voce_quem": {
+"dur": 2.1363,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_voce_quer": {
+"dur": 3.143,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0

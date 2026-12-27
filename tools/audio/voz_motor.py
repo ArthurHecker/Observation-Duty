@@ -28,4 +28,4 @@ else:
     k = Kokoro(str(M / "kokoro-v1.0.int8.onnx"), str(M / "voices-v1.0.bin"))
     for arq, d in ped.items():
         if Path(arq).exists(): continue
-        t0 = time.time(); x, sr = k.create(d["texto"], voice=d["voz"], speed=d.get("veloc", 1.0), lang="pt-br", sentence_pause=d.get("pausa", 0.3)); grava(arq, x, sr); print(f"{Path(arq).name} {time.time() - t0:.1f}s", flush=True)
+        t0 = time.time(); v = d["voz"]; v = sum(w * k.get_voice_style(q) for q, w in v.items()).astype(np.float32) if isinstance(v, dict) else v; x, sr = k.create(d["texto"], voice=v, speed=d.get("veloc", 1.0), lang="pt-br", sentence_pause=d.get("pausa", 0.3)); grava(arq, x, sr); print(f"{Path(arq).name} {time.time() - t0:.1f}s", flush=True)

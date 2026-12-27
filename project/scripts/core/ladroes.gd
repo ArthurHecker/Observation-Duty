@@ -607,7 +607,7 @@ static func toca(s: NightSim, c: String, p: Vector2) -> bool:
 		if q.is_empty():
 			continue
 		var k := Vector2(1.0, Mira.ASP)
-		if Geometry2D.get_closest_point_to_segment(p * k, q[0] * k, q[1] * k).distance_to(p * k) <= Mira.RAIO + float(q[2]):
+		if Geometry2D.get_closest_point_to_segment(p * k, q[0] * k, q[1] * k).distance_to(p * k) <= s.raio() + float(q[2]):
 			return true
 	return false
 

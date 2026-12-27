@@ -177,6 +177,62 @@ def gente():
         if os.path.isfile(arq): im = Image.open(arq).convert("L"); w, h = im.size; q = im.crop((int(w * 0.30), int(h * 0.22), int(w * 0.30) + int(h * 0.62), int(h * 0.84))); q.resize((560, 560), Image.LANCZOS).convert("RGB").save(os.path.join(GENTE, nome + ".webp"), quality=86); print(nome)
 
 
+def pinta(a, pts, f, claro=None, beira=1.6):
+    """Muda o tom de uma roupa dentro de um polígono: multiplica por f, ou troca por claro = (base, quanto do original fica)."""
+    m = Image.new("L", (a.shape[1], a.shape[0]), 0); ImageDraw.Draw(m).polygon([tuple(q) for q in pts], fill=255); m = np.asarray(m.filter(ImageFilter.GaussianBlur(beira)), float) / 255; n = a * f if claro is None else claro[0] + claro[1] * a; return a * (1 - m) + n * m
+
+
+def de_noite(a, cabeca, corpo, fundo=0.14, beira=9):
+    """A IA fotografa de dia. Aqui só a pessoa pega a luz do interfone: a rua atrás dela fica escura. cabeca = uma ou mais elipses (cx, cy, rx, ry), corpo = polígono dos ombros para baixo."""
+    m = Image.new("L", (a.shape[1], a.shape[0]), 0); d = ImageDraw.Draw(m); [d.ellipse((cx - rx, cy - ry, cx + rx, cy + ry), fill=255) for cx, cy, rx, ry in (cabeca if isinstance(cabeca, list) else [cabeca])]; d.polygon([tuple(q) for q in corpo], fill=255); m = np.asarray(m.filter(ImageFilter.GaussianBlur(beira)), float) / 255
+    return a * (fundo + (1 - fundo) * m)
+
+
+def sem_rosto(a, cx, cy, rx, ry, sem=3):
+    """Onde havia um rosto fica pele lisa: sobra só a luz que batia nele."""
+    h, w = a.shape; yy, xx = np.mgrid[0:h, 0:w].astype(float); d = np.hypot((xx - cx) / rx, (yy - cy) / ry); m = np.clip((1.0 - d) / 0.42, 0, 1); m = m * m * (3 - 2 * m); dentro = (d < 0.98).astype(float); b = lambda q, r: np.asarray(Image.fromarray((q * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(r)), float) / 255
+    liso = b(np.clip(a, 0, 1) * dentro, 24) / np.maximum(b(dentro, 24), 0.05); n = ruido(h, w, 3, sem); liso = (liso * 0.80 + 0.14 * np.median(a[d < 0.8])) * (1.04 - 0.16 * np.clip(d, 0, 1) ** 2) * (1 - 0.10 * (yy - cy) / ry) + 0.014 * (n - n.mean()) / max(n.std(), 1e-6); return a * (1 - m) + np.clip(liso, 0, 1) * m
+
+
+def gente8():
+    """Quem passou a vir ao portão na rodada 8. O retrato combina com o que a CAM 0 mostra em quem é gente; em quem não é, alguma coisa não fecha."""
+    g = lambda a, nome, cx=0.5, cy=0.44, r=0.66, f=0.92, branco=0.86, gama=1.15: grava(noite(tom(a, 0.02, branco, gama), cx, cy, r, f), GENTE, nome, (640, 640))
+    p = tem("v8_coveiro_b", "v8_coveiro_a")
+    if p: g(de_noite(cinza(p), [(250, 100, 170, 82), (264, 230, 92, 150)], [(60, 512), (84, 420), (120, 350), (190, 318), (330, 318), (420, 356), (490, 420), (512, 512)], 0.26, 8)[10:502, 10:502], "coveiro")
+    p = tem("v8_medico_a")
+    if p: g(de_noite(cinza(p), (262, 150, 118, 168), [(0, 512), (12, 368), (105, 272), (190, 236), (335, 236), (430, 286), (496, 360), (512, 512)])[0:470, 25:495], "medico")
+    p = tem("v8_eletricista_a")
+    if p: g(de_noite(cinza(p), [(256, 62, 74, 50), (252, 150, 60, 92)], [(34, 512), (36, 428), (82, 308), (132, 264), (205, 226), (300, 226), (366, 264), (402, 332), (430, 428), (434, 512)], 0.14, 5)[6:426, 45:465], "eletricista")
+    p = tem("v8_padre_b")
+    if p: g(de_noite(cinza(p), (262, 206, 86, 108), [(36, 512), (56, 410), (140, 334), (208, 304), (314, 304), (390, 324), (456, 372), (498, 476), (504, 512)], 0.22, 6)[70:490, 52:472], "padre", 0.5, 0.40)
+    p = tem("v8_motorista_a")
+    if p: g(de_noite(cinza(p), [(284, 86, 100, 58), (290, 180, 74, 112)], [(60, 512), (74, 378), (132, 318), (215, 278), (352, 280), (438, 324), (482, 378), (500, 512)], 0.10, 5)[20:460, 62:502], "motorista")
+    p = tem("v8_carteiro_a")
+    if p: g(de_noite(cinza(p), [(256, 60, 72, 42), (254, 148, 56, 92)], [(88, 480), (80, 380), (118, 288), (180, 236), (215, 210), (300, 210), (372, 238), (402, 280), (496, 296), (482, 480)], 0.14, 5)[18:438, 60:480], "carteiro")
+    p = tem("v8_jair_a")                                                               # os olhos abertos demais, e a pele sem poro
+    if p:
+        a = cera(cinza(p), 0.55)
+        for x, y in ((187, 208), (325, 210)): a = lupa(a, x, y, 1.12, 1.62, 22)
+        g(de_noite(a, (252, 248, 118, 212), [(0, 512), (0, 390), (92, 366), (170, 348), (340, 348), (430, 384), (512, 440), (512, 512)], 0.12, 6), "jair", gama=1.25)
+    p = tem("v8_voce_a")                                                               # a farda é a sua. Embaixo do boné não tem ninguém
+    if p: h_ = cinza(p); m = pinta(h_, [(204, 190), (330, 190), (328, 250), (306, 300), (284, 316), (250, 316), (226, 300), (206, 250)], 0.05, beira=7); g(de_noite(m, (264, 150, 100, 160), [(90, 512), (104, 380), (150, 330), (215, 300), (315, 300), (380, 330), (428, 380), (440, 512)], 0.42)[40:480, 44:484], "voce", branco=0.80)
+    p = tem("v8_olavo_b", "v8_olavo_a")
+    if p: g(cera(cinza(p), 0.3)[18:494, 24:500], "olavo", gama=1.3)
+    p = tem("v8_cantores_a")
+    if p: g(cinza(p)[86:486, 56:456], "cantores", 0.5, 0.5, 0.74, 0.85, gama=1.3)
+    p = tem("v8_censo_a")                                                              # chega perto da câmera, e não muda nada
+    if p: g(de_noite(sem_rosto(cinza(p), 267, 194, 68, 108), (267, 180, 80, 124), [(56, 512), (72, 402), (128, 350), (215, 286), (330, 286), (402, 328), (452, 400), (474, 512)], 0.12)[36:436, 67:467], "censo")
+    p = tem("v8_flores_a")
+    if p: g(cinza(p)[36:456, 92:512], "flores", 0.5, 0.48, 0.60, 0.95, gama=1.35)
+    p = tem("v8_trouxa_a")
+    if p:
+        a = cera(cinza(p), 0.35)
+        for x, y in ((222, 165), (300, 163)): a = poco(a, x, y, 15, 0.10, 0.9)
+        g(a[0:440, 40:480], "trouxa", gama=1.2)
+    p = tem("v8_auditor_a")
+    if p: g(cinza(p)[122:472, 82:432], "auditor", 0.5, 0.45, 0.62, 0.95, gama=1.3)
+
+
 def lente():
     """O rosto colado na lente (anomalia int_rosto_lente): só testa, olhos e nariz, enchendo o quadro."""
     p = tem("susto_c", "susto_d", "susto_a")
@@ -217,5 +273,5 @@ def arquivo():
 
 
 if __name__ == "__main__":
-    quais = sys.argv[1:] or ["vigias", "gente", "lente", "final", "arquivo"]
+    quais = sys.argv[1:] or ["vigias", "gente", "gente8", "lente", "final", "arquivo"]
     for q in quais: globals()[q]()

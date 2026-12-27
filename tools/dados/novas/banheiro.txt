@@ -538,3 +538,239 @@ olhar: 1
 visual: {"tipo": "passos", "cada": 0.7}
 laudo: Oito morcegos soltos no quintal. Antes de a gente fechar a janela, voltaram nove.
 report: Eight bats let go in the yard. Before we got the window shut, nine had come back.
+
+# ── rodada 8 ──
+[ban_parede_aranha]
+titulo: Alguém desce pela parede de cabeça para baixo, como uma lagartixa
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: parede espelho
+olhar: 1
+laudo: Parede lavada até o teto. O azulejo ficou riscado, e o risco sobe em vez de descer.
+report: Wall washed to the ceiling. The tiles are scratched, and the scratches go up instead of down.
+
+[ban_lad_banheira]
+titulo: Um ladrão de cabeça para baixo na banheira, só com as pernas para fora
+tipo: corpo
+grav: O
+forca: 3
+noites: 2 3
+lugar: banheira
+olhar: 1
+laudo: Homem retirado da banheira, que estava seca. O cabelo dele não estava.
+report: Man taken out of the bathtub, which was dry. His hair was not.
+
+[ban_lavador_pia]
+titulo: Um Lavador de costas lava as mãos na pia, sem parar
+tipo: presenca
+grav: O
+forca: 2
+noites: 1 2 3
+lugar: pia
+olhar: 1
+laudo: Pia limpa. A equipe usa luva e não tira.
+report: Sink cleaned. The team wears gloves and never takes them off.
+
+[ban_moca]
+titulo: Uma moça de cabelo molhado, com a cabeça deitada no ombro
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: meio chao
+olhar: 1
+laudo: Piso enxuto. Encontramos uma chave de carro, de um modelo que saiu de linha em 1974.
+report: Floor dried. We found a car key, for a model discontinued in 1974.
+historia: 1974 | Uma moça bateu no portão de madrugada, com o carro quebrado na estrada. A Albertina abriu, e o quarto da casa que ela usou foi o banheiro.
+
+[ban_lad_vaso]
+titulo: Um ladrão morto sentado no vaso, com a cabeça caída para trás
+tipo: corpo
+grav: O
+forca: 2
+noites: 2 3
+lugar: vaso
+olhar: 1
+laudo: Homem retirado. A porta estava trancada por fora.
+report: Man removed. The door had been locked from the outside.
+
+[ban_corpo_chao]
+titulo: Um corpo enrolado num pano e amarrado, no chão do banheiro
+tipo: corpo
+grav: O
+forca: 3
+noites: 1 2 3
+lugar: meio chao cortina
+olhar: 1
+laudo: Pano desfeito e pendurado. Era a cortina da banheira, e ela já estava no varão.
+report: Cloth undone and hung up. It was the shower curtain, and it was already on the rail.
+
+[ban_ponte]
+titulo: Uma mulher dobrada para trás, de mãos e pés no chão, mais perto a cada olhada
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: porta meio chao
+quadros: i3
+olhar: 1
+passos: 3
+visual: {"tipo": "passos"}
+laudo: Piso esfregado. As mãos e os pés deixaram a mesma marca.
+report: Floor scrubbed. The hands and the feet left the same mark.
+
+[ban_fila]
+titulo: Quatro velhas iguais em fila, de costas, esperando a banheira
+tipo: presenca
+grav: O
+forca: 3
+noites: 2 3
+lugar: meio chao tapete
+olhar: 1
+laudo: Banheiro vazio. A água estava quente, e a banheira tinha sido usada três vezes.
+report: Bathroom empty. The water was hot, and the bath had been used three times.
+
+[ban_corpo_em_pe]
+titulo: Um corpo amarrado em lençol, em pé dentro da banheira
+tipo: corpo
+grav: O
+forca: 3
+noites: 2 3
+lugar: banheira
+olhar: 1
+laudo: Volume deitado e levado. Ele se levantou de novo na van, e a equipe preferiu não contar.
+report: Bundle laid down and taken away. It stood up again in the van, and the team would rather not say.
+
+[ban_bracos]
+titulo: Dois braços compridos saem de dentro da banheira
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: banheira
+quadros: 8
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 8.0, "espera": 3.0}
+laudo: Banheira virada e lavada. Embaixo dela há um ralo antigo, que dá no poço.
+report: Bathtub tipped and washed. Under it there is an old drain that leads to the well.
+
+[ban_cabelo_caixa]
+titulo: Cabelo comprido escorre da caixa d'água, em cima do vaso
+tipo: marca
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: vaso
+quadros: 8
+visual: {"tipo": "sequencia", "dura": 10.0, "espera": 3.0}
+laudo: Caixa aberta e limpa. O cabelo estava trançado na boia.
+report: Tank opened and cleaned. The hair had been plaited around the float.
+
+[ban_agachada]
+titulo: Ela agachada dentro da banheira, olhando para a câmera
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: banheira
+olhar: 1
+laudo: Banheira esfregada. O fundo afundou no formato de dois pés, com sete dedos ao todo.
+report: Bathtub scrubbed. The bottom has sunk in the shape of two feet, seven toes in all.
+
+[ban_lavadores]
+titulo: Dois Lavadores lavam um corpo na banheira
+tipo: presenca
+grav: O
+forca: 3
+noites: 2 3
+lugar: banheira cortina tapete
+olhar: 1
+laudo: Banheira liberada. A ordem de serviço desse corpo tem a data de amanhã.
+report: Bathtub cleared. The job sheet for that body has tomorrow's date.
+historia: 1961 | A Véu começou lavando defuntos. Foi o padre Olímpio quem indicou a primeira casa.
+
+[ban_janela_rosto]
+titulo: Um rosto do tamanho da janela, encostado no vidro pelo lado de fora
+tipo: aparicao
+grav: M
+forca: 3
+noites: 1 2 3
+lugar: janela
+olhar: 1
+laudo: Vidro limpo por fora, com escada. A marca da testa ia de um batente ao outro.
+report: Glass cleaned from outside, on a ladder. The mark of the forehead went from one jamb to the other.
+
+[ban_molhada]
+titulo: Uma mulher encharcada, mais perto a cada olhada
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: porta meio chao
+quadros: i3
+olhar: 1
+passos: 3
+visual: {"tipo": "passos"}
+laudo: Piso enxuto com pano. A água começava no meio do banheiro, longe de qualquer torneira.
+report: Floor dried with a cloth. The water started in the middle of the room, far from any tap.
+
+[ban_gira]
+titulo: Uma mulher sentada na banheira, e a cabeça dela gira sem parar
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: banheira
+quadros: 8
+olhar: 1
+visual: {"tipo": "passos", "cada": 0.42}
+laudo: Banheira esvaziada. A água dentro dela girava para o mesmo lado.
+report: Bathtub emptied. The water in it was turning the same way.
+
+[ban_lad_teto]
+titulo: Um ladrão boia no ar de bruços, com a cabeça e os braços pendurados
+tipo: corpo
+grav: O
+forca: 3
+noites: 2 3
+lugar: meio chao
+olhar: 1
+laudo: Homem puxado para baixo pelo cinto. Quando a equipe solta, ele volta a subir.
+report: Man pulled down by his belt. When the team lets go, he floats up again.
+
+[ban_mao_ralo]
+titulo: Uma mão sai do ralo do chão e tateia em volta
+tipo: aparicao
+grav: M
+forca: 3
+noites: 1 2 3
+lugar: chao
+quadros: i4
+olhar: 1
+visual: {"tipo": "passos", "cada": 0.7}
+laudo: Ralo limpo e fechado com a grelha. O cano tem cinco centímetros de largura.
+report: Drain cleaned and covered with the grate. The pipe is five centimetres wide.
+
+[ban_noiva]
+titulo: Uma noiva de costas em pé na banheira, com velas em volta
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: banheira tapete
+olhar: 1
+laudo: Velas recolhidas. O vestido está no manequim do sótão, e a barra dele está molhada.
+report: Candles collected. The dress is on the mannequin in the attic, and its hem is wet.
+
+[ban_cracha]
+titulo: Um homem de terno e crachá, de costas, com o rosto virado para trás
+tipo: presenca
+grav: O
+forca: 3
+noites: 2 3
+lugar: porta
+olhar: 1
+laudo: Porta conferida. O crachá ficou no trinco, e a foto dele é a do senhor.
+report: Door checked. The badge was left on the latch, and the photo on it is of you.

@@ -15,11 +15,13 @@ var pressa := 1.0
 var ate := INF
 var pesos := {}                            # o que já apareceu nas noites jogadas sai bem menos: id → peso (Profile.pesos). O que nunca veio pesa 1
 var ritmo := 1.0                           # cada noite tem o seu, um pouco mais depressa ou mais devagar
+var regra: RegraNoite                      # a regra de hoje pode puxar o sorteio para um cômodo ou para um tipo
 var ondas: Array = []                      # [[de, até]]: minutos em que muita coisa muda quase ao mesmo tempo
 
 
 func inicia(s: NightSim, vistas := {}) -> void:
 	pesos = vistas
+	regra = s.regra
 	ritmo = s.rnd.randf_range(s.cfg.ritmo[0], s.cfg.ritmo[1])
 	prox = s.rnd.randf_range(s.cfg.calma[0], s.cfg.calma[1])
 	var o: Dictionary = s.cfg.ondas
@@ -98,7 +100,7 @@ func _na_sua_frente(s: NightSim) -> void:
 
 func _intervalo(s: NightSim) -> float:
 	var v := s.intervalo()
-	var x := s.rnd.randf_range(v[0], v[1]) * pressa * ritmo * (float(s.cfg.ondas.x) if em_onda(s) else 1.0)
+	var x := s.rnd.randf_range(v[0], v[1]) * pressa * ritmo * s.efe.x("intervalo") * (float(s.cfg.ondas.x) if em_onda(s) else 1.0)
 	if s.sem_ajuste:
 		return x
 	var a := float(s.cfg.ajuste)
@@ -123,6 +125,8 @@ func candidatas(s: NightSim, filtro := Callable(), so_em := "", olhando := false
 		if d.has("depois") and s.t < s.hora_s(d.depois):
 			continue
 		if d.has("ferramenta") and not s.ferramentas.has(d.ferramenta):
+			continue
+		if s.cobertura > 0 and d.has("evidencia"):                   # as provas da história são das suas noites
 			continue
 		if filtro.is_valid() and not filtro.call(d):
 			continue
@@ -170,7 +174,7 @@ func _sorteia(s: NightSim) -> Dictionary:
 
 
 func _peso(k: Dictionary) -> float:
-	return peso(k.def.id) * (0.35 if k.def.comodo == "*" else 1.0)      # as da imagem concorrem em todos os cômodos
+	return peso(k.def.id) * regra.puxa(k.def, k.comodo) * (0.35 if k.def.comodo == "*" else 1.0)      # as da imagem concorrem em todos os cômodos
 
 
 ## Uma destas, pela força que vale a esta hora: a luz que volta e o sinal que cai também trazem o que é da hora.
@@ -196,14 +200,14 @@ func _alucina(s: NightSim) -> void:
 	if not s.ferramentas.has("ir"):                                # só o infravermelho separa o que é da sua cabeça: antes dele, seria erro sem defesa
 		return
 	var forte := s.t < s.guarita.delirio_ate
-	if s.cerco.passo < int(s.cfg.alucinacao) and not forte:
+	if s.cerco.passo < int(s.cfg.alucinacao) and not forte and not s.efe.tem("delira"):      # sem dormir, vem mesmo com Ela longe
 		prox_aluc = INF
 		return
 	if prox_aluc == INF:
 		prox_aluc = s.t + (3.0 if forte else s.rnd.randf_range(6.0, 20.0))
 	if s.t < prox_aluc or s.evento_em_curso():
 		return
-	prox_aluc = s.t + (s.rnd.randf_range(8.0, 12.0) if forte else s.rnd.randf_range(45.0, 70.0))
+	prox_aluc = s.t + (s.rnd.randf_range(8.0, 12.0) if forte else s.rnd.randf_range(45.0, 70.0) * s.efe.x("aluc"))
 	var c := candidatas(s, func(d): return not d.has("evidencia") and not d.has("ferramenta") and not d.tipo in ["interferencia", "invasor", "luz", "aparelho"])      # o infravermelho não separa luz de verdade de luz imaginada
 	if not c.is_empty():
 		var k: Dictionary = c[s.rnd.randi_range(0, c.size() - 1)]

@@ -3,6 +3,7 @@ extends RefCounted
 ## Uma porta é uma só, mesmo com uma câmera de cada lado (data/rooms.json, "portas"). Quem mexe nela mexe nos dois cômodos: a casa, quem entrou para roubar
 ## e a equipe que passa. As duas câmeras mostram a mesma coisa, mas ela conta uma vez só, e reportar de qualquer um dos lados resolve.
 
+const ABRE := 0.5                          # a porta que a equipe empurra leva isto para abrir, por mais depressa que eles passem (s)
 const SOZINHA := 45.0                      # o que espera você olhar para acontecer: se ninguém olhar, acontece sozinho (s)
 
 
@@ -51,7 +52,7 @@ static func da_equipe(s: NightSim) -> Dictionary:
 		for w in g.get("portas", []):
 			if g.f < w[1] or g.f > w[2]:
 				continue
-			var folga: float = (w[2] - w[1]) * 0.12                   # abre e fecha aos poucos, menos na ponta do caminho: ali ele continua no cômodo do outro lado
+			var folga: float = clampf(g.vel * ABRE, (w[2] - w[1]) * 0.12, (w[2] - w[1]) * 0.45)      # abre e fecha aos poucos, menos na ponta do caminho: ali ele continua no cômodo do outro lado
 			var q := minf(1.0 if w[1] <= 0.0 else (g.f - w[1]) / folga, 1.0 if w[2] >= 1.0 else (w[2] - g.f) / folga)
 			for x in s.db.dois_lados(p.comodo, w[0]):
 				if not r.has(x[0]):

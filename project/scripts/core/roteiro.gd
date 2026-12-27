@@ -124,6 +124,8 @@ func _pode(s: NightSim, e: Dictionary, espera: float) -> String:
 			if a.evidencia != "" and Portas.briga(a.def, a.comodo, d, d.comodo):
 				return "desiste" if espera > 25.0 else "espera"
 		return "vai"
+	if e.acao == "queda" and s.efe.tem("sem_queda"):               # o eletricista passou por aqui
+		return "desiste"
 	if s.evento_em_curso() or s.t < chuvisco_ate:
 		return "espera" if espera < 50.0 or e.get("sempre", false) else "desiste"
 	if e.acao in ["outro_na_cadeira", "cadeira_vazia"] and s.vendo("guarita") and espera < 30.0:      # já está lá quando você abre a CAM 0

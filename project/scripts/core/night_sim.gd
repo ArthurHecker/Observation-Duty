@@ -32,6 +32,11 @@ var guarita := Guarita.new()
 var roteiro := Roteiro.new()
 var ela := Ela.new()
 var encara := Encara.new()
+var efe := Efeitos.new()                   # o que muda as contas desta noite: melhorias, visitas, regra de hoje
+var poderes := Poderes.new()
+var regra := RegraNoite.new()              # "só por hoje": as regras que valem numa noite só
+var cobertura := 0                         # plantão curto: de 1 a 3, a dificuldade. 0 = a noite é sua, e a história anda
+var comeca := 0.0                          # a hora em que o turno começa
 var sem_ajuste := false
 var pesadelo := false
 var tutorial := 0                          # 0 = não; 1 a 4 = passo
@@ -39,6 +44,9 @@ var colhidas: Array = []                   # as evidências que este jogador já
 var bloqueio := 0.0
 var erros := 0
 var erros_t: Array = []
+var perdoes := 0                           # regras quebradas que ainda passam sem que Ela ande
+var de_graca := 0                          # chamados à toa que não contam
+var _hora_gratis := -1                     # a última hora em que o primeiro chamado à toa saiu de graça
 var chamados := 0
 var resolvidas := 0
 var total := 0
@@ -48,7 +56,7 @@ var evidencias: Array = []                 # registradas nesta noite
 var arquivo: Array = []                    # páginas de gente (Seu Nelson)
 var limpas: Array = []                     # ids já limpos (fichas do Arquivo)
 var quebrou: Array = []                    # regras quebradas
-var laudos: Array = []                     # {hora, comodo, linha}
+var laudos: Array = []                     # {hora, comodo, linha} e, do que foi resolvido: {ficou: segundos até você apontar, visitas: vezes que abriu a câmera antes, lugar, tipo}
 var causa := ""                            # de que você morreu: "" (ela entrou) | encarou
 var quem_matou := ""                       # a aparição que você encarou demais
 var tem_doze := false                      # as 12 evidências
@@ -59,14 +67,19 @@ var _acc := 0.0
 
 func inicia(dados: Dados, n: int, sem: int, op := {}) -> NightSim:
 	db = dados
+	cobertura = int(op.get("cobertura", 0))
+	if cobertura > 0:                                              # o plantão curto sabe de que noite é a casa dele
+		n = int(db.noites.cobertura[str(cobertura)].noite)
 	noite = n
 	semente = sem
-	rnd.seed = hash("%d/%d" % [sem, n])
-	cfg = db.da_noite(n)
+	rnd.seed = hash("%d/%d/%d" % [sem, n, cobertura] if cobertura > 0 else "%d/%d" % [sem, n])
+	cfg = db.da_noite(n, cobertura)
+	comeca = float(cfg.get("comeca", 0))
 	cameras = cfg.cameras.duplicate()
 	ferramentas = cfg.ferramentas.duplicate()
-	dura = 6.0 * float(cfg.segundos_por_hora)
-	tem_doze = op.get("doze", false)
+	dura = (6.0 - comeca) * float(cfg.segundos_por_hora)
+	tem_doze = op.get("doze", false) and cobertura == 0
+	_melhora(op.get("melhorias", {}))
 	pesadelo = op.get("pesadelo", false)
 	if pesadelo:
 		cfg.cerco = cfg.cerco.merged({"vidro_seg": float(cfg.cerco.vidro_seg) * float(db.noites.pesadelo.vidro_x)}, true)
@@ -81,23 +94,48 @@ func inicia(dados: Dados, n: int, sem: int, op := {}) -> NightSim:
 	cerco.inicia(self)
 	encara.inicia(self)
 	director.inicia(self, op.get("pesos", {}))
+	if tutorial == 0 and op.get("regras", true) is bool:          # na primeira vez, só as regras de sempre
+		var q: Array = cfg.regras
+		if op.get("regras", true):
+			regra.inicia(self, rnd.randi_range(int(q[0]), int(q[1])) + (1 if pesadelo else 0))
+	elif op.get("regras") is Array:                                # os testes escolhem
+		regra.inicia(self, op.regras.size(), op.regras)
+	perdoes = int(efe.soma("perdoa_regra"))
 	roteiro.inicia(self)
-	if noite == 3:
+	if ultima():
 		dura = hora_s("05:59") + float(cfg.minuto_final)
 	return self
+
+
+## O material do Almoxarifado: {linha: até que nível}.
+func _melhora(tem: Dictionary) -> void:
+	var quais := []
+	for l in db.melhorias.get("linhas", []):
+		for i in mini(int(tem.get(l.id, 0)), l.niveis.size()):
+			var q: Dictionary = l.niveis[i]
+			if q.has("poder"):
+				quais.append(q.poder)
+			else:
+				efe.poe(q)
+	poderes.inicia(self, quais)
+
+
+## É a última noite da história? (o plantão curto usa a casa da Noite 3, mas termina com o sol, como outro qualquer)
+func ultima() -> bool:
+	return noite == 3 and cobertura == 0
 
 
 # ── relógio ──
 func hora_s(h: String) -> float:
 	var p := h.split(":")
-	return (int(p[0]) + int(p[1]) / 60.0) * float(cfg.segundos_por_hora)
+	return (int(p[0]) + int(p[1]) / 60.0 - comeca) * float(cfg.segundos_por_hora)
 
 
 ## Hora do jogo em horas (0 a 6), já com o relógio lento das 05:59.
 func hora() -> float:
 	if t_escolha < INF:
 		return minf(6.0, 6.0 - 1.0 / 60.0 + (t - t_escolha) / float(cfg.minuto_final) / 60.0)
-	return minf(t / float(cfg.segundos_por_hora), 6.0)
+	return minf(comeca + t / float(cfg.segundos_por_hora), 6.0)
 
 
 ## A hora por dentro ("HH:MM:SS"). Quem joga só vê a hora cheia (Letreiro.so_hora); travado, o relógio mostra 03:33.
@@ -122,7 +160,7 @@ func tick() -> void:
 	t += DT
 	bloqueio = maxf(0.0, bloqueio - DT)
 	if ligadas.get("fant", false) and lado == "monitor":
-		bateria -= DT / float(cfg.fant_dura)
+		bateria -= 0.0 if efe.tem("sem_gasto") else DT / (float(cfg.fant_dura) * efe.x("bateria"))
 		if bateria <= 0.0:
 			bateria = 0.0
 			liga("fant", false)
@@ -130,15 +168,20 @@ func tick() -> void:
 	else:
 		bateria = minf(1.0, bateria + DT / float(cfg.fant_recarga))
 	_tutorial()
+	efe.passo(self)
+	poderes.passo(self)
+	regra.passo(self, DT)
 	roteiro.passo(self, DT)
 	guarita.passo(self, DT)
-	ela.passo(self, DT)
-	director.passo(self)
+	if not poderes.parada(self):                                  # o fôlego: a casa inteira prende a respiração
+		ela.passo(self, DT)
+		director.passo(self)
 	lavadores.passo(self)
 	if t >= policia_em:
 		_policia()
-	cerco.anda(self, DT)
-	encara.passo(self, DT)
+	if not poderes.parada(self):
+		cerco.anda(self, DT)
+		encara.passo(self, DT)
 	if acabou != "":
 		return
 	for a in ativas:
@@ -149,9 +192,10 @@ func tick() -> void:
 			ativas.erase(a)
 			avisa("some", {"id": a.id, "comodo": a.comodo, "falsa": a.falsa})
 	if cerco.entrou():
-		_fim("contaminado")
+		if not poderes.segura(self):
+			_fim("contaminado")
 	elif t >= dura:
-		_fim("transferencia" if noite == 3 else "sol")
+		_fim("transferencia" if ultima() else "sol")
 
 
 func _fim(como: String) -> void:
@@ -280,13 +324,15 @@ func evento_em_curso() -> bool:
 func nasce(d: Dictionary, c: String, op := {}) -> Dictionary:
 	_n += 1
 	var falsa: bool = op.get("falsa", false)
+	var livre: bool = not falsa and regra.livra(d, c)              # hoje isto é normal, ou o cômodo é dela: fica aí, e não conta
 	var a := {"n": _n, "id": d.id, "def": d, "comodo": c, "tipo": d.tipo, "grav": d.grav, "nasceu": t, "fim": op.get("fim", INF), "falsa": falsa,
-		"conta": not falsa, "evidencia": d.get("evidencia", ""), "passo": 0, "visitas": 0, "ao_vivo": op.get("ao_vivo", not falsa and vendo(c)), "quantos": op.get("quantos", 0), "sem": rnd.randi() % 1000, "vista": -1.0, "olhada": 0.0, "quebrou": op.get("quebrou", false)}
+		"conta": not falsa and not livre, "livre": livre, "evidencia": d.get("evidencia", ""), "passo": 0, "visitas": 0, "ao_vivo": op.get("ao_vivo", not falsa and vendo(c)), "quantos": op.get("quantos", 0), "sem": rnd.randi() % 1000, "vista": -1.0, "olhada": 0.0, "quebrou": op.get("quebrou", false)}
 	ativas.append(a)
 	if not falsa:
 		director.usadas[d.id] = true
-		total += 1
+		total += 0 if livre else 1
 		mexeu = t
+		regra.nasceu(c)
 	avisa("nasceu", {"id": d.id, "comodo": c, "falsa": falsa, "n": a.n, "tipo": d.tipo, "ao_vivo": a.ao_vivo})
 	return a
 
@@ -327,11 +373,26 @@ func tira(n: int) -> void:
 			return
 
 
+## Alguém já foi chamado para isto?
+func chamada(n: int) -> bool:
+	return (lavadores.fila + lavadores.atuais).any(func(q): return q.get("n", []).has(n))
+
+
+## Em que câmeras ainda há coisa errada, na ordem delas. Sem dizer o quê.
+func onde_falta() -> Array:
+	return cameras.filter(func(c): return ativas.any(func(a): return a.conta and a.comodo == c) or (ela.fora_do_quarto() and ela.comodo == c))
+
+
 # ── comandos do jogador ──
-func olhar(c: String) -> void:
+func olhar(c: String, sozinha := false) -> void:
 	if not cameras.has(c):
 		return
 	if c != camera or lado != "monitor":
+		if not sozinha and efe.tem("engana") and lado == "monitor" and rnd.randf() < efe.soma("engana"):      # o Doze ainda acha que o posto é dele
+			c = cameras[rnd.randi_range(0, cameras.size() - 1)]
+			avisa("troca_sozinha", {"comodo": c})
+		if not sozinha:
+			regra.olhou(self, c, camera, lado == "monitor")
 		camera = c
 		t_cam = t
 		for a in ativas:
@@ -348,7 +409,7 @@ func olhar(c: String) -> void:
 ## A câmera trocou sozinha (com você na mesa ou na janela, você só descobre quando volta).
 func mostra_sozinha(c: String) -> void:
 	if lado == "monitor":
-		olhar(c)
+		olhar(c, true)
 	else:
 		camera = c
 	avisa("troca_sozinha", {"comodo": c})
@@ -357,6 +418,7 @@ func mostra_sozinha(c: String) -> void:
 func virar(para: String) -> void:
 	if lado == para:
 		return
+	regra.virou(self, para)
 	lado = para
 	t_cam = t
 	if para == "janela" and not guarita.outro.is_empty() and guarita.outro.visto >= 0.0:
@@ -383,8 +445,20 @@ func liga(f: String, on: bool) -> bool:
 		ligadas["term"] = false
 	elif on and f in ["ir", "term"]:
 		ligadas["fant"] = false
+	if on:
+		regra.ligou(self, f)
 	avisa("ferramenta", {"f": f, "on": on})
 	return true
+
+
+## Quantos chamados a Central segura de uma vez.
+func fila_max() -> int:
+	return maxi(1, int(cfg.fila_max) + int(efe.soma("fila")))
+
+
+## O tamanho do alfinete, na largura da imagem.
+func raio() -> float:
+	return Mira.RAIO * efe.x("raio")
 
 
 ## Pode mandar? "" = pode; senão, o motivo. "p" é onde o alfinete caiu na imagem, de 0 a 1.
@@ -395,10 +469,10 @@ func impede(c: String, p := Vector2(0.5, 0.5)) -> String:
 		return "ocupada"
 	if bloqueio > 0.0:
 		return "ocupada"
-	if lavadores.fila.size() >= int(cfg.fila_max):
+	if lavadores.fila.size() >= fila_max():
 		return "fila"
 	for q in lavadores.fila + lavadores.atuais:
-		if q.comodo == c and Vector2(q.p.x - p.x, (q.p.y - p.y) * Mira.ASP).length() < Mira.RAIO:
+		if q.comodo == c and Vector2(q.p.x - p.x, (q.p.y - p.y) * Mira.ASP).length() < raio():
 			return "repetido"
 	if policia_em < INF and Mira.em(self, c, p).gente:
 		return "policia"
@@ -430,6 +504,10 @@ func reportar(c: String, p := Vector2(0.5, 0.5)) -> String:
 	ch["gente"] = Ladroes.aqui(self, c)      # os dois homens mudam de cômodo enquanto a equipe não chega
 	ch["porta"] = toca.porta                                       # era por uma porta: quando chegarem, um chamado do outro lado pode já ter resolvido
 	ch["equipe"] = _porta_da_equipe(c, p)                          # e esta quem abriu foram eles
+	for a in ativas:                                               # o laudo conta até a hora em que você apontou, e não até a equipe chegar
+		if toca.n.has(a.n) and not a.has("apontou"):
+			a["apontou"] = t
+	regra.reportou(self, c, toca)
 	avisa("chamado", {"comodo": c, "p": p})
 	return ""
 
@@ -450,7 +528,7 @@ func _se_ve(c: String) -> bool:
 	if c == "guarita":
 		return cerco.passo >= 3 or (not guarita.visita.is_empty() and db.visitantes[guarita.visita.id].gente)
 	if c == "frente":
-		return quinto or (noite == 3 and guarita.nelson == "fora" and t >= guarita.chapeu_em)
+		return quinto or (ultima() and guarita.nelson == "fora" and t >= guarita.chapeu_em)
 	return roteiro.band.get("fase", "") == "casa" and (c == "corredor" or roteiro.band.salas.has(c))
 
 
@@ -465,7 +543,7 @@ func registra(id: String) -> bool:
 ## A evidência está à vista agora?
 func evidencia_aqui(id: String) -> bool:
 	var e: Dictionary = db.evid.get(id, {})
-	if e.is_empty() or (int(e.noite) != 0 and int(e.noite) != noite and not e.get("sempre", false)):      # "sempre": o bilhete da cadeira continua lá nas outras noites
+	if e.is_empty() or cobertura > 0 or (int(e.noite) != 0 and int(e.noite) != noite and not e.get("sempre", false)):      # "sempre": o bilhete da cadeira continua lá nas outras noites
 		return false
 	if e.get("foto", false):
 		return true
@@ -481,7 +559,7 @@ func evidencia_aqui(id: String) -> bool:
 ## Segurar "registrar" em cima do alçapão fechado (regra 7). Com um ladrão no quarto ele não abre: quem está ali não some para dar lugar.
 func olha_alcapao() -> void:
 	var d: Dictionary = db.por_id["vo_alcapao_aberto"]
-	if noite == 3 and not director.usadas.has(d.id) and db.tem_visual(d.id) and not roteiro._ladrao_ali(self, d):
+	if ultima() and not director.usadas.has(d.id) and db.tem_visual(d.id) and not roteiro._ladrao_ali(self, d):
 		quebrou.append(7)
 		nasce_id(d.id)
 		avisa("alcapao_abre")
@@ -514,13 +592,15 @@ func termina_limpeza(chs: Array) -> void:
 		for a in certas:                                           # a porta é a mesma: fechada aqui, está fechada lá
 			ativas.erase(a)
 			ids.append(a.id)
-			_laudo(c, "LAUDO_" + a.id)
+			_laudo(c, "LAUDO_" + a.id, a)
 			if not limpas.has(a.id):
 				limpas.append(a.id)
 			if a.id == "lav_quarto":
 				roteiro.sai_tres = {}
 				lavadores.quantos = 4
 		resolvidas += certas.size()
+		if not certas.is_empty():
+			regra.limpou(self, c, certas.size())
 		var certo := not certas.is_empty()
 		var linha := ""
 		if ela.solta and ela.comodo == c and (ch.ela or agora.ela):
@@ -566,6 +646,10 @@ func termina_limpeza(chs: Array) -> void:
 
 ## O alfinete não achou nada. Por quê? O laudo diz o que houve; só o chamado à toa conta erro.
 func _porque_nada(c: String, ch: Dictionary) -> String:
+	if ch.get("outro", false):                                       # não foi você quem chamou
+		return "LAUDO_OUTRO"
+	if ativas.any(func(a): return a.livre and ch.n.has(a.n)):       # hoje isso não era para reportar: a regra já cobrou quando você chamou
+		return "LAUDO_HOJE_NAO"
 	if ch.ela or roteiro.relances.any(func(r): return r.comodo == c and ch.t <= r.fim + 10.0 and ch.t >= r.ini):      # você apontou Ela, e quando a equipe chegou já não estava lá
 		return "LAUDO_ela_relance"
 	if ch.get("porta", false) or not ch.n.is_empty():
@@ -584,15 +668,25 @@ func _porque_nada(c: String, ch: Dictionary) -> String:
 	return "LAUDO_NADA_%d" % rnd.randi_range(1, 5)
 
 
-func _laudo(c: String, linha: String) -> void:
-	laudos.append({"hora": relogio(), "comodo": c, "linha": linha})
+## a: a aparição resolvida, para dizer quanto tempo ela ficou ali e quantas vezes você passou por ela sem ver.
+func _laudo(c: String, linha: String, a := {}) -> void:
+	var l := {"hora": relogio(), "comodo": c, "linha": linha}
+	if not a.is_empty():
+		l.merge({"ficou": float(a.get("apontou", t)) - a.nasceu, "visitas": maxi(0, int(a.visitas) - (0 if a.ao_vivo else 1)), "lugar": a.def.lugar[0] if a.comodo == a.def.comodo or a.def.comodo == "*" else "", "tipo": a.tipo})
+	laudos.append(l)
 
 
 func _erra(quando: float) -> void:
-	erros += 1
+	if de_graca > 0:                                               # quem abriu a cova três vezes já sabe esperar
+		de_graca -= 1
+		return
+	if efe.tem("perdoa_hora") and int(hora()) != _hora_gratis:       # a mão firme: um engano por hora
+		_hora_gratis = int(hora())
+		return
+	erros += int(efe.x("erro_x"))
 	erros_t.append(quando)
 	if erros_t.size() >= int(cfg.erros_max) and erros_t[-1] - erros_t[-int(cfg.erros_max)] < float(cfg.erros_janela):
-		bloqueio = float(cfg.bloqueio)
+		bloqueio = float(cfg.bloqueio) * efe.x("bloqueio")
 		erros_t.clear()
 		avisa("bloqueio", {"dura": bloqueio})
 

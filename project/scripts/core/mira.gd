@@ -71,6 +71,7 @@ static func toca(db: Dados, c: String, img: String, noite: int, p: Vector2, pert
 ## visita (quem tocou o interfone e não é gente)}.
 static func em(s: NightSim, c: String, p: Vector2) -> Dictionary:
 	var r := {"n": [], "ela": false, "gente": false, "porta": false, "visita": ""}
+	var raio := s.raio()
 	for a in s.ativas:                                             # câmera sem imagem: o alfinete só pega ela mesma
 		if a.id == NightSim.FORA and a.comodo == c:
 			r.n.append(a.n)
@@ -80,26 +81,26 @@ static func em(s: NightSim, c: String, p: Vector2) -> Dictionary:
 		if a.falsa or a.n == ladrao:                                 # quem anda pela casa não tem lugar fixo na imagem
 			continue
 		if a.comodo == c:
-			if toca(s.db, c, a.id, s.noite, p, Encara.chegou(a)):
+			if toca(s.db, c, a.id, s.noite, p, Encara.chegou(a), raio):
 				if a.tipo == "invasor":
 					r.gente = true
 				else:
 					r.n.append(a.n)
 		else:
 			var v := Portas.lado(a.def, c)
-			if not v.is_empty() and toca(s.db, c, v[2], s.noite, p):
+			if not v.is_empty() and toca(s.db, c, v[2], s.noite, p, false, raio):
 				if a.tipo == "invasor":
 					r.gente = true
 				else:
 					r.n.append(a.n)
 					r.porta = true
 	if ladrao > 0 and not r.gente:                                 # um deles, o que reviraram ou a porta que deixaram aberta
-		r.gente = Ladroes.toca(s, c, p) or (Ladroes.bagunca(s, c) + Portas.nesta(s, c).filter(func(x): return int(x.get("n", 0)) == ladrao)).any(func(x): return toca(s.db, c, x.id, s.noite, p))
+		r.gente = Ladroes.toca(s, c, p) or (Ladroes.bagunca(s, c) + Portas.nesta(s, c).filter(func(x): return int(x.get("n", 0)) == ladrao)).any(func(x): return toca(s.db, c, x.id, s.noite, p, false, raio))
 	var v: String = s.guarita.visita.get("id", "")
 	if c == "guarita" and v != "" and not s.db.visitantes[v].gente:
 		var img: String = s.db.visitantes[v].get("cam0", "")          # quem não aparece na câmera não se aponta
-		if img != "" and not onde(s.db, c, img, s.noite).is_empty() and toca(s.db, c, img, s.noite, p):
+		if img != "" and not onde(s.db, c, img, s.noite).is_empty() and toca(s.db, c, img, s.noite, p, false, raio):
 			r.visita = v
 	if s.ela.visivel_em(s) == c:
-		r.ela = toca(s.db, c, Ela.POSES[s.ela.pose] if c == "vo" else "ela_" + c, s.noite, p, Encara.chegou(s.encara.dela()))
+		r.ela = toca(s.db, c, Ela.POSES[s.ela.pose] if c == "vo" else "ela_" + c, s.noite, p, Encara.chegou(s.encara.dela()), raio)
 	return r

@@ -220,3 +220,247 @@ lugar: parede_porta
 olhar: 1
 laudo: Parede examinada, sem ninguém. Falta um pedaço do papel, do tamanho de um vestido.
 report: Wall inspected, no one there. A piece of the wallpaper is missing, the size of a dress.
+
+# ── rodada 8 ──
+[vo_teto_deitada]
+titulo: Ela deitada na parede, como se a parede fosse o chão, comprida demais
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: parede cortina
+olhar: 1
+laudo: Parede lavada de fora a fora. O papel está gasto no formato de um corpo, na altura do nosso peito.
+report: Wall washed end to end. The paper is worn in the shape of a body, at the height of our chests.
+
+[vo_bracos_alcapao]
+titulo: O alçapão aberto, e dois braços compridos sobem de dentro dele
+tipo: aparicao
+grav: O
+forca: 3
+noites: 3
+lugar: alcapao tapete
+quadros: 8
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 8.0, "espera": 3.0}
+laudo: Tampa fechada e pregada de novo. Os pregos entraram sozinhos nos furos antigos.
+report: Hatch closed and nailed again. The nails went into the old holes by themselves.
+
+[vo_vira_cadeira]
+titulo: Ela sentada quase de costas para a câmera. O corpo não se mexe; a cabeça vira até encontrar a lente
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: cadeira ela tapete
+quadros: 8
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 9.0, "espera": 4.0}
+laudo: Cadeira conferida. O encosto tem duas marcas: uma de nuca e uma de testa.
+report: Chair checked. There are two marks on the back: one from the nape and one from a forehead.
+
+[vo_escala_cama]
+titulo: Alguém vem pelo chão como aranha e, na última olhada, já está em cima da cama
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: tapete tapete_pe cama
+quadros: i3
+olhar: 1
+passos: 3
+visual: {"tipo": "passos"}
+laudo: Cama refeita. O peso ainda estava no colchão quando esticamos a colcha.
+report: Bed made again. The weight was still on the mattress when we pulled the quilt straight.
+
+[vo_defunto_cama]
+titulo: Um homem de terno deitado na cama dela, com duas velas acesas no chão
+tipo: corpo
+grav: O
+forca: 3
+noites: 2 3
+lugar: cama
+olhar: 1
+laudo: Corpo retirado. É o dono da funerária, que está vivo e atendeu o telefone.
+report: Body removed. It is the owner of the funeral home, who is alive and answered the phone.
+historia: 1998 | O velório da Dona Albertina passou da hora, porque o dono da funerária não conseguia fechar os olhos dela.
+
+[vo_vigias_volta]
+titulo: Cinco vigias em pé em volta da cadeira, todos de costas para ela
+tipo: presenca
+grav: O
+forca: 2
+noites: 2 3
+lugar: cadeira ela tapete
+olhar: 1
+laudo: Quarto vazio. No chão ficaram cinco pares de marcas de bota, com os calcanhares para dentro.
+report: Room empty. Five pairs of boot marks were left on the floor, heels pointing in.
+
+[vo_levita]
+titulo: O corpo dela, coberto por um lençol, flutua deitado em cima do tapete
+tipo: corpo
+grav: O
+forca: 3
+noites: 2 3
+lugar: tapete ela
+quadros: i3
+olhar: 1
+visual: {"tipo": "flutua", "passo": 1.9}
+laudo: Corpo baixado e coberto. Ele voltou a subir dois dedos quando viramos as costas.
+report: Body lowered and covered. It rose two fingers again when we turned our backs.
+
+[vo_pes_cortina]
+titulo: Três pares de pés descalços aparecem por baixo da cortina pesada
+tipo: presenca
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: cortina
+olhar: 1
+laudo: Cortina aberta e fechada. Atrás dela só há parede, e o rodapé está molhado de suor.
+report: Curtain opened and closed. There is only wall behind it, and the skirting board is wet with sweat.
+
+[vo_cadeira_teto]
+titulo: A cadeira de balanço está no teto, com ela sentada, balançando
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: cadeira teto
+quadros: v7
+olhar: 1
+visual: {"tipo": "vaivem_q", "ciclo": 3.6}
+laudo: Cadeira tirada do forro. As marcas dos pés dela no teto são mais gastas que as do chão.
+report: Chair taken down from the ceiling. Its marks up there are more worn than the ones on the floor.
+
+[vo_roda_lavadores]
+titulo: Três Lavadores sentados no chão em volta do tapete, de cabeça baixa
+tipo: presenca
+grav: O
+forca: 2
+noites: 2 3
+lugar: tapete tapete_pe ela
+olhar: 1
+laudo: Tapete liberado. A equipe não reconhece esses três, e um deles usava aliança.
+report: Rug cleared. The team does not know those three, and one of them wore a wedding ring.
+
+[vo_ladrao_reza]
+titulo: Um ladrão de joelhos na frente da cadeira vazia, com a lanterna na mão
+tipo: presenca
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: tapete
+olhar: 1
+laudo: Homem levado até a van. Ele pediu a bênção antes de sair, e disse que recebeu.
+report: Man taken to the van. He asked for a blessing before leaving, and says he got one.
+
+[vo_cabelo_cadeira]
+titulo: Uma cabeleira branca e comprida na cadeira, balançando, sem ninguém embaixo
+tipo: aparicao
+grav: M
+forca: 3
+noites: 1 2 3
+lugar: cadeira
+quadros: v7
+olhar: 1
+visual: {"tipo": "vaivem_q", "ciclo": 5.2}
+laudo: Cabelo guardado num envelope. São quarenta e sete anos de fios, um para cada noite.
+report: Hair kept in an envelope. Forty-seven years of strands, one for each night.
+
+[vo_medico]
+titulo: Um homem alto de terno velho parado ao lado da cama, com uma maleta no chão
+tipo: presenca
+grav: O
+forca: 2
+noites: 1 2 3
+lugar: criado tapete_pe
+olhar: 1
+laudo: Quarto vazio. No criado ficou um atestado de óbito assinado, com o nome em branco.
+report: Room empty. A signed death certificate was left on the nightstand, with the name blank.
+historia: 1951 | O doutor Amadeu assinou os atestados da Rosa, do Olavo e da Albertina. Nos três, a hora é a mesma: 03:33.
+
+[vo_cresce]
+titulo: Ela em pé ao lado da cama, crescendo devagar até encostar no teto
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: tapete_pe tapete
+quadros: 8
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 9.0, "espera": 3.0}
+laudo: Tapete escovado. A cabeça deixou um amassado no forro, e os pés não saíram do lugar.
+report: Rug brushed. The head left a dent in the ceiling, and the feet never moved.
+
+[vo_ponte]
+titulo: No lugar da cadeira, uma mulher dobrada para trás, balançando
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: cadeira tapete
+quadros: v7
+olhar: 1
+visual: {"tipo": "vaivem_q", "ciclo": 3.4}
+laudo: Cadeira devolvida ao lugar. A madeira range como joelho.
+report: Chair put back in its place. The wood creaks like a knee.
+
+[vo_voce_cama]
+titulo: Você, deitado na cama dela, de olhos abertos
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: cama
+olhar: 1
+laudo: Cama vazia. O número bordado no uniforme era o 13, e a linha ainda estava na agulha.
+report: Bed empty. The number sewn on the uniform was 13, and the thread was still in the needle.
+
+[vo_corpos]
+titulo: Quatro corpos amarrados em lençol, lado a lado no tapete
+tipo: corpo
+grav: O
+forca: 3
+noites: 1 2 3
+lugar: tapete tapete_pe
+olhar: 1
+laudo: Lençóis levados. São do mesmo jogo da cama, bordados com quatro datas: três já passaram.
+report: Sheets taken away. They match the bed, embroidered with four dates: three have passed.
+
+[vo_varre]
+titulo: Uma velha varre sem parar o mesmo pedaço do chão
+tipo: aparicao
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: tapete_pe
+quadros: i5
+olhar: 1
+visual: {"tipo": "passos", "cada": 0.42}
+laudo: Chão varrido de novo, por nós. O que ela juntava era sal, e o monte estava dentro do quarto.
+report: Floor swept again, by us. She was gathering salt, and the pile was inside the room.
+
+[vo_cheira]
+titulo: Ela dobrada por cima da cama, com o rosto rente ao travesseiro
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: criado cama
+olhar: 1
+laudo: Fronha trocada. O travesseiro tinha o cheiro da guarita.
+report: Pillowcase changed. The pillow smelled of the guard booth.
+
+[vo_sai_colchao]
+titulo: Alguém sai de dentro do colchão, com os braços na frente
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: cama
+quadros: i3
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 7.0, "espera": 3.0}
+laudo: Colchão virado e costurado. O pano estava inteiro antes de a gente abrir.
+report: Mattress turned and stitched. The cloth was whole before we opened it.

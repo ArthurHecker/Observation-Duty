@@ -218,3 +218,249 @@ lugar: mesa cadeiras cadeira
 olhar: 1
 laudo: Três pratos lavados. Havia um quarto prato no armário, servido e coberto.
 report: Three plates washed. There was a fourth one in the cabinet, served and covered.
+
+# ── rodada 8 ──
+[coz_debaixo_mesa]
+titulo: Alguém sai de baixo da mesa se arrastando, com o rosto virado para a câmera
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: mesa meio
+quadros: 8
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 8.0, "espera": 3.0}
+laudo: Toalha trocada e chão esfregado. Embaixo da mesa cabem dois joelhos, e as marcas são de um corpo inteiro.
+report: Tablecloth changed, floor scrubbed. There is room for two knees under the table, and the marks are from a whole body.
+
+[coz_teto_mesa]
+titulo: Uma mulher comprida de quatro no teto, em cima da mesa
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: teto mesa
+olhar: 1
+laudo: Teto lavado. A toalha tinha pingos de saliva, e eles formavam um prato.
+report: Ceiling washed. There were drops of saliva on the tablecloth, in the shape of a plate.
+
+[coz_pescoco]
+titulo: Uma velha parada ao lado da pia. O pescoço dela vai crescendo até a cabeça encostar no teto
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: pia chao_pia
+quadros: 8
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 9.0, "espera": 3.0}
+laudo: Teto lavado. Em cima da pia ele tem uma marca de testa, e o pano voltou com cabelo.
+report: Ceiling washed. Above the sink it has a forehead mark, and the cloth came back with hair on it.
+
+[coz_lad_forno]
+titulo: Um ladrão enfiado no forno, só com as pernas para fora
+tipo: corpo
+grav: O
+forca: 3
+noites: 2 3
+lugar: fogao
+olhar: 1
+laudo: Homem retirado do forno, que estava frio. O sapato dele tinha terra do poço.
+report: Man pulled out of the oven, which was cold. There was dirt from the well on his shoes.
+
+[coz_lad_pia]
+titulo: Um ladrão morto, dobrado sobre a pia, com a cabeça na cuba
+tipo: corpo
+grav: O
+forca: 2
+noites: 2 3
+lugar: pia
+olhar: 1
+laudo: Pia desentupida. A água só saiu quando paramos de olhar para ela.
+report: Sink unblocked. The water only drained when we stopped looking at it.
+
+[coz_bracos]
+titulo: Dois braços compridos descem do teto em volta da lâmpada
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: teto
+quadros: 8
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 8.0, "espera": 3.0}
+laudo: Forro pintado. O sótão fica em cima, e lá ninguém tem braço desse tamanho.
+report: Ceiling painted. The attic is above, and nobody up there has arms that long.
+
+[coz_mascaras]
+titulo: Três crianças de máscara de papel sentadas em cima da mesa
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: mesa
+olhar: 1
+laudo: Mesa limpa. As máscaras são feitas com a folhinha de dezembro, dia 24.
+report: Table cleaned. The masks are made from the December calendar page, the 24th.
+
+[coz_voce]
+titulo: Você, sentado numa cadeira da cozinha, e a boca vai abrindo além do que dá
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: frente_cam meio
+quadros: 8
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 9.0, "espera": 3.0}
+laudo: Cadeira devolvida à mesa. O assento estava quente, e o senhor não saiu da guarita.
+report: Chair back at the table. The seat was warm, and you never left the booth.
+
+[coz_cabelo_pia]
+titulo: Cabelo comprido sai da torneira, escorre pelo balcão e avança pelo chão
+tipo: marca
+grav: M
+forca: 3
+noites: 1 2 3
+lugar: pia frente_cam
+quadros: 8
+visual: {"tipo": "sequencia", "dura": 10.0, "espera": 3.0}
+laudo: Encanamento limpo, três baldes de cabelo. A água dessa torneira vem do poço.
+report: Plumbing cleaned, three buckets of hair. The water in this tap comes from the well.
+
+[coz_aranha]
+titulo: Uma mulher de braços e pernas abertos como aranha, mais perto a cada olhada
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: frente_cam meio
+quadros: i3
+olhar: 1
+passos: 3
+visual: {"tipo": "passos"}
+laudo: Chão da cozinha lavado. As marcas de mão contornam a mesa sete vezes.
+report: Kitchen floor washed. The hand marks go round the table seven times.
+
+[coz_morto]
+titulo: Um homem de terno deitado em cima da mesa. Ele se senta e abre a boca
+tipo: corpo
+grav: O
+forca: 3
+noites: 2 3
+lugar: mesa
+quadros: i6
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 8.0, "espera": 4.0}
+laudo: Mesa desocupada. O terno é de defunto: só tem a parte da frente.
+report: Table cleared. It is a burial suit: there is only the front half.
+
+[coz_cabecas]
+titulo: Quatro cabeças de homem saem do chão da cozinha até o nariz
+tipo: corpo
+grav: O
+forca: 3
+noites: 2 3
+lugar: frente_cam meio
+quadros: 8
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 9.0, "espera": 3.0}
+laudo: Piso recolocado. Eram os vigias Sete, Oito, Nove e Dez, pelos bonés achados embaixo.
+report: Floor put back. They were watchmen Seven, Eight, Nine and Ten, going by the caps found underneath.
+
+[coz_amarrados]
+titulo: Dois ladrões amarrados de costas um para o outro, com cabelo
+tipo: presenca
+grav: O
+forca: 2
+noites: 2 3
+lugar: frente_cam meio
+olhar: 1
+laudo: Homens soltos e levados até a van. Os dois juram que o outro é que amarrou.
+report: Men untied and taken to the van. Each one swears the other did the tying.
+
+[coz_embala]
+titulo: Uma moça embala um embrulho, e dele pende um braço comprido demais
+tipo: aparicao
+grav: M
+forca: 3
+noites: 2 3
+lugar: porta frente_cam
+quadros: 4
+olhar: 1
+visual: {"tipo": "vaivem_q", "ciclo": 4.4}
+laudo: Embrulho aberto na van. Eram fronhas da família, dobradas em forma de gente.
+report: Bundle opened in the van. It was the family's pillowcases, folded into the shape of a person.
+historia: 1921 | A Rosa embalava a filha na cozinha, de costas para a porta do porão, para não ouvir o poço.
+
+[coz_fila_fora]
+titulo: Quatro pessoas com saco na cabeça, paradas no quintal, viradas para a janela
+tipo: presenca
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: janela
+olhar: 1
+laudo: Quintal vistoriado. A grama está amassada em quatro lugares, desde muito antes de hoje.
+report: Yard inspected. The grass is flattened in four spots, and has been since long before today.
+
+[coz_velha_pia]
+titulo: Uma velha encharcada sai de dentro da pia da cozinha
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: pia
+quadros: 8
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 8.0, "espera": 3.0}
+laudo: Pia enxuta. O ralo tem quatro dedos de largura e fios de cabelo branco em volta.
+report: Sink dried. The drain is four fingers wide, with white hairs around it.
+
+[coz_em_cima]
+titulo: Um homem de terno preto, descalço, agachado em cima da geladeira
+tipo: aparicao
+grav: O
+forca: 3
+noites: 1 2 3
+lugar: geladeira
+olhar: 1
+laudo: Geladeira limpa por cima. Na poeira ficaram duas marcas de pé, com os dedos virados para trás.
+report: Top of the fridge cleaned. Two footprints were left in the dust, with the toes pointing backwards.
+
+[coz_lencol]
+titulo: Um corpo amarrado num lençol se senta no chão da cozinha
+tipo: corpo
+grav: O
+forca: 3
+noites: 1 2 3
+lugar: frente_cam meio
+quadros: 8
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 7.0, "espera": 4.0}
+laudo: Lençol desamarrado do lado de fora. Os nós foram dados por dentro.
+report: Sheet untied outside. The knots had been made from the inside.
+
+[coz_lad_virado]
+titulo: Um ladrão parado de costas, com o rosto virado para trás
+tipo: presenca
+grav: O
+forca: 3
+noites: 2 3
+lugar: tapete_pia frente_cam
+olhar: 1
+laudo: Homem levado para a van, andando de costas o caminho todo. Não tropeçou uma vez.
+report: Man taken to the van, walking backwards all the way. He did not trip once.
+
+[coz_aponta]
+titulo: Uma menina levanta o braço devagar e aponta para fora da imagem
+tipo: aparicao
+grav: M
+forca: 3
+noites: 1 2 3
+lugar: porta frente_cam
+quadros: 6
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 6.0, "espera": 2.0}
+laudo: Cozinha vazia quando entramos. O dedo marcado na parede aponta para a guarita.
+report: Kitchen empty when we went in. The finger mark on the wall points to the booth.

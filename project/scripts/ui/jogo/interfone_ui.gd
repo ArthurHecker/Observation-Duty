@@ -77,15 +77,23 @@ func abre(s: NightSim) -> void:
 		var ch := "V_P_%s_%s" % [_vis, k]                              # com o menino e com o homem do crachá, é "você"
 		var b := Tema.botao(tr(ch) if tr(ch) != ch else tr("V_P_" + k), _pergunta.bind(k))
 		b.custom_minimum_size = Vector2(860, 100)
-		b.disabled = s.guarita.visita.feitas.has(k)                    # voltou da CAM 0: o que já perguntou continua perguntado
 		_perg.add_child(b)
 		_bt[k] = b
+	_conta()
 	visible = true
+
+
+## Voltou da CAM 0: o que já perguntou continua perguntado. Sem pergunta sobrando, nenhuma se aperta mais.
+func _conta() -> void:
+	var v: Dictionary = sim.guarita.visita
+	var sobra: int = sim.guarita.perguntas(sim) - v.feitas.size()
+	for q in _bt:
+		_bt[q].disabled = v.feitas.has(q) or sobra <= 0
 
 
 func _pergunta(k: String) -> void:
 	if sim.guarita.pergunta(sim, k):
-		_bt[k].disabled = true
+		_conta()
 		_fala.text = tr("V_%s_%s" % [_vis, k])
 		Sfx.toca("interfone_clique", 0.6)
 		_mostra(k)

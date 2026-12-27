@@ -215,3 +215,250 @@ noites: 2 3
 lugar: passadeira mesinha fundo teto plantas
 laudo: Móveis descidos do teto. O telefone tocou enquanto ainda estava lá em cima.
 report: Furniture brought down from the ceiling. The phone rang while it was still up there.
+
+# ── rodada 8 ──
+[cor_corre]
+titulo: Um homem comprido vem do escuro do fundo, correndo de quatro
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: passadeira meio_cor
+quadros: 8
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 4.0, "espera": 3.0}
+laudo: Passadeira lavada. As marcas de mão têm um metro e meio entre uma e outra.
+report: Runner washed. The hand marks are a metre and a half apart.
+
+[cor_aranha]
+titulo: Alguém anda pela parede como aranha, mais perto a cada olhada
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: parede_esq parede
+quadros: i3
+olhar: 1
+passos: 3
+visual: {"tipo": "passos"}
+laudo: Parede lixada. As unhas entraram no tijolo, e não no papel.
+report: Wall sanded. The nails went into the brick, not the paper.
+
+[cor_lavadores]
+titulo: Quatro Lavadores em pé, encostados nas paredes, abrindo passagem
+tipo: presenca
+grav: O
+forca: 2
+noites: 2 3
+lugar: mesinha passadeira meio_cor
+olhar: 1
+laudo: Corredor liberado. A equipe pede que o senhor não reporte a equipe.
+report: Corridor cleared. The team asks that you do not report the team.
+
+[cor_atras_dele]
+titulo: Um ladrão parado no corredor, e alguém alto demais bem atrás dele
+tipo: presenca
+grav: O
+forca: 3
+noites: 2 3
+lugar: passadeira meio_cor
+olhar: 1
+laudo: Homem encontrado sozinho. Ele pergunta até agora quem está segurando o ombro dele.
+report: Man found alone. He keeps asking who is holding his shoulder.
+
+[cor_corpos]
+titulo: Três corpos amarrados em lençol, em fila na passadeira
+tipo: corpo
+grav: O
+forca: 3
+noites: 1 2 3
+lugar: passadeira meio_cor
+olhar: 1
+laudo: Lençóis desfeitos. Estavam cheios de cinza e com uma etiqueta de O.S. em cada pé.
+report: Sheets undone. They were full of ash, with a job number tag on each foot.
+
+[cor_vendados]
+titulo: Três vigias de uniforme, sentados no chão, de olhos vendados
+tipo: corpo
+grav: O
+forca: 3
+noites: 2 3
+lugar: passadeira meio_cor
+olhar: 1
+laudo: Uniformes recolhidos: números Seis, Nove e Doze. As vendas estavam costuradas.
+report: Uniforms collected: numbers Six, Nine and Twelve. The blindfolds were stitched on.
+
+[cor_olhos_fundo]
+titulo: O escuro do fundo do corredor cheio de olhos
+tipo: aparicao
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: fundo
+quadros: i4
+olhar: 1
+visual: {"tipo": "passos", "cada": 0.9}
+laudo: Fundo do corredor lavado com sal. Contamos trinta e quatro olhos, e um deles piscou depois.
+report: Far end washed with salt. We counted thirty-four eyes, and one of them blinked afterwards.
+
+[cor_olavo]
+titulo: Um homem de suspensório com um martelo, mais perto a cada olhada
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: passadeira meio_cor
+quadros: i3
+olhar: 1
+passos: 3
+visual: {"tipo": "passos"}
+laudo: Martelo guardado de novo no porão. O cabo ainda estava quente da mão.
+report: Hammer put back in the basement. The handle was still warm from the hand.
+historia: 1975 | O Olavo passou por aqui com o martelo e três pregos na boca. Foi a última vez que alguém o viu em pé.
+
+[cor_deitada]
+titulo: Uma mulher comprida demais deitada na passadeira, de olhos abertos
+tipo: corpo
+grav: O
+forca: 3
+noites: 2 3
+lugar: passadeira meio_cor
+olhar: 1
+laudo: Passadeira enrolada e trocada. A mancha tem dois metros e sessenta.
+report: Runner rolled up and replaced. The stain is two metres sixty long.
+
+[cor_maos_paredes]
+titulo: Dezenas de mãos saem das paredes e fecham o corredor
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: parede parede_esq meio_cor
+quadros: 8
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 8.0, "espera": 3.0}
+laudo: Paredes batidas com o martelo, de ponta a ponta. São ocas da altura do joelho para cima.
+report: Walls tapped with a hammer, end to end. They are hollow from the knee up.
+
+[cor_vela_anda]
+titulo: Uma mulher de preto anda para o fundo com uma vela, e entra no escuro
+tipo: aparicao
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: passadeira meio_cor
+quadros: 8
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 9.0, "espera": 2.0}
+laudo: Pingos de cera raspados. Eles seguem até a parede do fundo, e acabam na metade de um.
+report: Wax drops scraped off. They lead to the end wall and stop halfway through one.
+historia: 1927 | Toda noite, à mesma hora, a Rosa ia até a cadeira com uma vela na mão. Foi assim por vinte e quatro anos.
+
+[cor_romeiros]
+titulo: Uma fila de gente doente no corredor, esperando a vez
+tipo: presenca
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: passadeira meio_cor banco
+olhar: 1
+laudo: Corredor vazio. Alguém deixou uma muleta e o agradecimento por escrito.
+report: Corridor empty. Someone left a crutch and a written thank you.
+historia: 1938 | Vinha gente de três cidades para a Rosa benzer. A fila começava na porta do quarto e acabava na rua.
+
+[cor_levita]
+titulo: Um homem de terno deitado no ar, a um metro do chão
+tipo: corpo
+grav: O
+forca: 3
+noites: 2 3
+lugar: passadeira meio_cor
+quadros: i3
+olhar: 1
+visual: {"tipo": "flutua", "passo": 1.7}
+laudo: Homem baixado até o chão com cuidado. Ele não pesava nada.
+report: Man lowered to the floor with care. He weighed nothing.
+
+[cor_atravessa]
+titulo: Um vulto atravessa o corredor de parede a parede, de um lado para o outro
+tipo: aparicao
+grav: M
+forca: 3
+noites: 2 3
+lugar: meio_cor
+quadros: 6
+olhar: 1
+visual: {"tipo": "vaivem_q", "ciclo": 7.0}
+laudo: Paredes conferidas dos dois lados. Do lado de lá é o quintal, e ele também foi visto lá.
+report: Walls checked on both sides. The other side is the yard, and it was seen there too.
+
+[cor_lencol]
+titulo: Alguém embaixo de um lençol, mais perto a cada olhada
+tipo: aparicao
+grav: O
+forca: 2
+noites: 1 2 3
+lugar: passadeira meio_cor
+quadros: i3
+olhar: 1
+passos: 3
+visual: {"tipo": "passos"}
+laudo: Lençol recolhido do chão, ainda em pé quando chegamos. Não havia nada embaixo.
+report: Sheet picked up off the floor, still standing when we arrived. There was nothing under it.
+
+[cor_lad_parede]
+titulo: Um ladrão enfiado na parede, com metade do corpo para fora
+tipo: presenca
+grav: O
+forca: 3
+noites: 2 3
+lugar: parede_esq parede
+olhar: 1
+laudo: Homem cortado do reboco com serrote, vivo. Do outro lado da parede não aparecia nada.
+report: Man sawed out of the plaster, alive. Nothing showed on the other side of the wall.
+
+[cor_espia_arco]
+titulo: Uma cabeça de cabeça para baixo desce devagar por cima do arco e espia
+tipo: aparicao
+grav: M
+forca: 3
+noites: 1 2 3
+lugar: fundo teto
+quadros: 8
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 8.0, "espera": 4.0}
+laudo: Arco limpo. Atrás dele o teto é baixo, e quem estivesse ali estaria deitado.
+report: Arch cleaned. The ceiling behind it is low, and anyone there would have been lying down.
+
+[cor_ajoelhada]
+titulo: Uma velha de joelhos, e mesmo de joelhos a cabeça chega ao teto
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: passadeira meio_cor banco
+olhar: 1
+laudo: Assoalho nivelado no lugar dos joelhos. As duas marcas têm um palmo de fundura.
+report: Floor levelled where the knees were. Both dents are a hand deep.
+
+[cor_menina_parede]
+titulo: Uma menina em pé na parede, como se a parede fosse o chão
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: parede_esq parede
+olhar: 1
+laudo: Papel de parede limpo. As pegadas começam no rodapé e viram para cima.
+report: Wallpaper cleaned. The footprints start at the skirting board and turn upwards.
+
+[cor_lad_dois]
+titulo: Dois ladrões mortos, sentados frente a frente no corredor
+tipo: corpo
+grav: O
+forca: 2
+noites: 2 3
+lugar: passadeira meio_cor banco
+olhar: 1
+laudo: Homens retirados. Cada um segurava a máscara do outro.
+report: Men removed. Each one was holding the other's mask.

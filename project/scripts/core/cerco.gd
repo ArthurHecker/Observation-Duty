@@ -11,14 +11,23 @@ var maior := 0                             # o mais perto que ela chegou nesta n
 var extras: Array = []                     # regra quebrada: passos a mais por um tempo, [{p, ate}]
 var limite := 30.0
 var _prox := 0.0
+var _medido := -1.0
 
 
 func inicia(s: NightSim) -> void:
-	limite = float(s.cfg.cerco.vidro_seg)
+	_mede(s)
+
+
+## O tempo que ela leva para entrar: o da noite, mais o que você comprou ou ganhou.
+func _mede(s: NightSim) -> void:
+	if limite != _medido and _medido > 0.0:                         # um teste fixou outro número
+		return
+	limite = maxf(8.0, float(s.cfg.cerco.vidro_seg) * s.efe.x("vidro_x") + s.efe.soma("vidro"))
+	_medido = limite
 
 
 func alvo(s: NightSim) -> int:
-	var n: int = s.contam() + (1 if s.ela.fora_do_quarto() else 0)
+	var n: int = s.contam() + s.regra.a_mais(s) + (1 if s.ela.fora_do_quarto() else 0)
 	var base := 0
 	for q in s._pela_hora(s.cfg.cerco.passos, s.t):                # com quantas coisas erradas ela chega a cada passo, a esta hora
 		base += 1 if n >= int(q) else 0
@@ -39,6 +48,7 @@ func valor() -> float:
 
 func anda(s: NightSim, dt: float) -> void:
 	extras = extras.filter(func(q): return s.t < q.ate)
+	_mede(s)
 	var a := alvo(s)
 	if a != passo and s.t >= _prox:
 		_vai(s, passo + signi(a - passo))
@@ -53,7 +63,7 @@ func _vai(s: NightSim, para: int) -> void:
 	var de := passo
 	passo = para
 	maior = maxi(maior, passo)
-	_prox = s.t + float(s.cfg.cerco.vem if para > de else s.cfg.cerco.volta)
+	_prox = s.t + (float(s.cfg.cerco.vem) * s.efe.x("vem") if para > de else float(s.cfg.cerco.volta) * s.efe.x("volta"))
 	s.avisa("ela_perto", {"de": de, "para": para})
 
 

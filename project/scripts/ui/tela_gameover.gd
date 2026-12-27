@@ -42,6 +42,7 @@ var _preto: ColorRect
 var _foto := PackedVector2Array([Vector2(393, 326), Vector2(1465, 346), Vector2(1519, 1106), Vector2(379, 1143)])
 var _pronto := false
 var _primeira := false
+var _curto := false                                    # plantão curto: acaba na queda. O que se vê na mesa é da história
 var _cena := -1
 var _reflexo: Array[TextureRect] = []
 var _abrir: Array[Callable] = []                       # as imagens das câmeras de perto, abertas uma por quadro enquanto as telinhas morrem
@@ -55,7 +56,8 @@ func recebe(d: Dictionary) -> void:
 
 func _ready() -> void:
 	add_child(Tema.fundo(Color.BLACK))
-	_primeira = Profile.junta("finais", "contaminado")
+	_curto = int(_d.get("cobertura", 0)) > 0
+	_primeira = not _curto and Profile.junta("finais", "contaminado")
 	Sfx.para_lacos(0.2)
 	var g: Variant = Dados.le("res://data/guarita.json")
 	_monta_posto(g.get("monitor", {}))
@@ -176,6 +178,8 @@ func _process(dt: float) -> void:
 	for s in SONS:
 		if _t >= s[0] and not _feitos.has(s):
 			_feitos[s] = true
+			if _curto and s[0] > BATE + 0.6:
+				continue
 			if _t - float(s[0]) > 0.5:                              # adiantado pelo toque: o que já passou não toca
 				continue
 			if String(s[1]).begins_with("fala:"):
@@ -185,10 +189,10 @@ func _process(dt: float) -> void:
 	if _t >= BATE and not _feitos.has("bate"):
 		_feitos["bate"] = true
 		Settings.vibra(320)
-	if _t >= ABRE and not _feitos.has("tema"):
+	if (_t >= ABRE or _pronto) and not _feitos.has("tema"):
 		_feitos["tema"] = true
 		Sfx.laco("tema_menu", 0.42, 5.0, 0.5)                       # a caixinha, uma oitava abaixo
-	if _t >= FIM and not _pronto:
+	if (_t >= FIM or (_curto and _t >= BATE + 1.6)) and not _pronto:
 		_pronto = true
 		_botoes()
 	_quadro()
@@ -198,12 +202,14 @@ func _process(dt: float) -> void:
 func _quadro() -> void:
 	var t := _t
 	_posto.visible = t < BATE
-	_mesa.visible = t >= BATE
+	_mesa.visible = t >= BATE and not _curto
 	_preto.color.a = 0.0
 	if t < BATE:
 		_no_posto(t)
-	else:
+	elif not _curto:
 		_na_mesa(t)
+	else:
+		_preto.color.a = 1.0
 
 
 func _no_posto(t: float) -> void:
@@ -314,14 +320,20 @@ func _botoes() -> void:
 	var tx := Tema.rotulo(tr("FIM_OLHOU_TIT" if _olhou else "FIM_CONT_TIT"), 62, Tema.CLARO, "cam")
 	var falta := int(_d.get("faltam", 0))
 	var h := Tema.rotulo(tr("FIM_CONT_HORA") % Letreiro.so_hora(String(_d.get("hora", ""))) + ("  " + (tr("FIM_CONT_FALTA_N") % falta if falta > 1 else tr("FIM_CONT_FALTA_1")) if falta > 0 else ""), 34, Tema.CLARO, "maq")
+	var onde := _onde()                                          # em que câmeras ainda havia coisa errada. O quê, não: isso é olhar de novo
+	var pagou: Dictionary = _d.get("vales", {})
+	var vl := Tema.rotulo(tr("L_CONSOLO") % int(pagou.total), 30, Tema.CLARO) if int(pagou.get("total", 0)) > 0 else null
 	var dois := Tema.texto(tr("FIM_CONT_DOIS"), 1300, 34, Tema.CLARO, "maq")          # quem são os dois a mais na foto
 	var olhou := Tema.texto(tr("FIM_OLHOU") % int(DB.dados.comodos.get(_d.get("camera", "sala"), {"cam": 0}).cam), 1300, 34, Tema.CLARO, "maq") if _olhou else null      # por que acabou assim
-	for l in [tx, olhou, dois, h]:
+	if _curto:                                                      # a foto e quem está nela são da história: o plantão curto não passa por ali
+		dois = null
+	for l in [tx, olhou, dois, h, onde, vl]:
 		if l != null:
 			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var g := Gradient.new()                                       # o pé da imagem escurece para o texto se ler
 	g.set_color(0, Color(0, 0, 0, 0))
-	g.set_color(1, Color(0, 0, 0, 0.92))
+	g.set_color(1, Color(0, 0, 0, 0.95))
+	g.add_point(0.42, Color(0, 0, 0, 0.74))
 	var gt := GradientTexture2D.new()
 	gt.gradient = g
 	gt.fill_to = Vector2(0, 1)
@@ -333,16 +345,19 @@ func _botoes() -> void:
 	pe.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(pe)
 	pe.set_anchors_preset(Control.PRESET_FULL_RECT)
-	pe.anchor_top = 0.52
+	pe.anchor_top = 0.36
 	pe.modulate.a = 0.0
 	create_tween().tween_property(pe, "modulate:a", 1.0, 1.2)
-	var a := Tema.botao(tr("B_TENTAR"), func(): Router.vai("jogo", {"noite": _d.get("noite", 1), "pesadelo": _d.get("pesadelo", false)}, 0.8), true, 40)
+	var a := Tema.botao(tr("B_TENTAR"), func(): Router.vai("jogo", {"noite": _d.get("noite", 1), "pesadelo": _d.get("pesadelo", false), "cobertura": _d.get("cobertura", 0)}, 0.8), true, 40)
 	var b := Tema.botao(tr("B_MENU"), func(): Router.vai("menu"))
-	for q in [a, b]:
+	var bs := [a, b]
+	if int(pagou.get("total", 0)) > 0:
+		bs.insert(1, Tema.botao(tr("M_ALMOX") + "  · %d" % int(Profile.d.vales), func(): Router.vai("almoxarifado")))
+	for q in bs:
 		q.custom_minimum_size = Vector2(430, 126)
-	var li := Tema.linha(24, [a, b])
+	var li := Tema.linha(24, bs)
 	li.alignment = BoxContainer.ALIGNMENT_CENTER
-	var c := Tema.coluna(20, [tx, olhou, dois, h, li].filter(func(l): return l != null))
+	var c := Tema.coluna(16, [tx, olhou, dois, h, onde, vl, li].filter(func(l): return l != null))
 	add_child(c)
 	c.modulate.a = 0.0
 	create_tween().tween_property(c, "modulate:a", 1.0, 1.2)
@@ -351,6 +366,14 @@ func _botoes() -> void:
 	resized.connect(arr)
 	arr.call()
 	arr.call_deferred()
+
+
+## "Ainda tinha coisa errada em: CAM 2 Sala · CAM 5 Quarto do Davi"
+func _onde() -> Label:
+	var l: Array = _d.get("onde", []).map(func(c): return tr("FIM_CAM") % [int(DB.dados.comodos[c].cam), tr("COMODO_" + c)]).map(func(x): return x.replace(" ", "\u00a0"))
+	if l.is_empty():
+		return null
+	return Tema.texto(tr("FIM_ONDE") % "  ·  ".join(l), 1500, 32, Tema.CLARO, "maqb")
 
 
 func _exit_tree() -> void:

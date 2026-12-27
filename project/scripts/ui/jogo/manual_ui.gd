@@ -5,7 +5,7 @@ extends Control
 signal fechou
 
 
-static func novo(noite: int, db: Dados) -> ManualUI:
+static func novo(noite: int, db: Dados, s: NightSim = null) -> ManualUI:
 	var m := ManualUI.new()
 	Tema.cheio(m)
 	var v := ColorRect.new()
@@ -48,7 +48,12 @@ static func novo(noite: int, db: Dados) -> ManualUI:
 	var esp := Control.new()
 	esp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var abas := []
-	for q in [["MANUAL_REGRAS", regras], ["MANUAL_TIPOS", folha]]:
+	var folhas := [["MANUAL_REGRAS", regras], ["MANUAL_TIPOS", folha]]
+	var hoje: Control = _so_hoje(s) if s != null else null
+	if hoje != null:                                               # a folha solta, a lápis, vem por cima
+		folhas.push_front(["RN_TIT", hoje])
+		regras.visible = false
+	for q in folhas:
 		var b := _aba(tr_s(q[0]))
 		b.pressed.connect(func():
 			Sfx.toca("papel", 0.5)
@@ -56,9 +61,9 @@ static func novo(noite: int, db: Dados) -> ManualUI:
 				z[1].visible = z[0] == b
 				_marca_aba(z[0], z[0] == b))
 		abas.append([b, q[1]])
-	_marca_aba(abas[0][0], true)
-	_marca_aba(abas[1][0], false)
-	p.add_child(Tema.coluna(24, [Tema.linha(18, [tit, esp, abas[0][0], abas[1][0]]), regras, folha]))
+	for i in abas.size():
+		_marca_aba(abas[i][0], i == 0)
+	p.add_child(Tema.coluna(24, [Tema.linha(18, [tit, esp] + abas.map(func(a): return a[0]))] + folhas.map(func(q): return q[1])))
 	m.add_child(p)
 	var x := BotaoIc.novo("x", "", Vector2(120, 110), func(): m.fechou.emit())
 	m.add_child(x)
@@ -70,6 +75,23 @@ static func novo(noite: int, db: Dados) -> ManualUI:
 	m.tree_entered.connect(func(): Legenda.rodape = true)        # quem estiver falando vai para baixo do papel
 	m.tree_exiting.connect(func(): Legenda.rodape = false)
 	return m
+
+
+## A folha de hoje: o que vale só nesta noite, a lápis. A quebrada fica riscada.
+static func _so_hoje(s: NightSim) -> Control:
+	if s.regra.hoje.is_empty():
+		return null
+	var c := Tema.coluna(26)
+	c.custom_minimum_size.x = 1440
+	for r in s.regra.hoje:
+		var t := Tema.texto(Bilhete.frase(r, s.db), 1420, 60, Color(0.10, 0.09, 0.10), "lapis")
+		t.add_theme_constant_override("line_spacing", -8)
+		c.add_child(t)
+		if Bilhete.jeito(r, s) == "quebrada":
+			t.modulate.a = 0.6
+			t.draw.connect(func(): _risca(t))
+	c.add_child(Tema.texto(tr_s("RN_PE"), 1420, 28, Color(0.42, 0.37, 0.30), "maq"))
+	return c
 
 
 ## A folha de reportar: um desenho e uma explicação curta para cada coisa que se pode apontar. O que ainda não vale nesta noite não aparece.

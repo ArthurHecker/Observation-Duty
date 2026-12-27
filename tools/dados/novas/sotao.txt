@@ -446,3 +446,250 @@ olhar: 1
 visual: {"tipo": "passos", "cada": 0.4}
 laudo: Morcegos espantados para fora. Estavam todos virados para a câmera.
 report: Bats driven outside. They were all facing the camera.
+
+# ── rodada 8 ──
+[sot_lad_sobe]
+titulo: Um ladrão sobe pela tampa do alçapão, de lanterna acesa
+tipo: corpo
+grav: M
+forca: 2
+noites: 3
+lugar: alcapao chao_meio
+quadros: 8
+olhar: 1
+visual: {"tipo": "vaivem_q", "ciclo": 7.0}
+laudo: Alçapão trancado por cima e por baixo. A escada estava recolhida quando ele subiu.
+report: Trapdoor locked from above and below. The ladder was folded away when he came up.
+
+[sot_lad_bau]
+titulo: Dois ladrões carregam o baú do Olavo pelo sótão
+tipo: corpo
+grav: M
+forca: 2
+noites: 3
+lugar: bau chao_meio
+quadros: 8
+olhar: 1
+visual: {"tipo": "vaivem_q", "ciclo": 9.0}
+laudo: Baú de volta no lugar. Eles estavam andando em roda, e as pegadas dão mais de cem voltas.
+report: Trunk put back. They had been walking in a circle, and the footprints go round more than a hundred times.
+
+[sot_lad_poltrona]
+titulo: Um ladrão morto sentado na poltrona, sem o lençol por cima
+tipo: corpo
+grav: O
+forca: 3
+noites: 3
+lugar: poltrona
+olhar: 1
+laudo: Homem retirado e poltrona coberta. O lençol estava dobrado no colo dele, bem passado.
+report: Man removed and armchair covered. The sheet was folded on his lap, neatly ironed.
+
+[sot_lad_piscas]
+titulo: Um ladrão enrolado nas luzes de Natal, que piscam
+tipo: corpo
+grav: O
+forca: 3
+noites: 3
+lugar: chao_meio chao_frente
+quadros: i2
+olhar: 1
+visual: {"tipo": "passos", "cada": 0.7}
+laudo: Fio desenrolado: vinte e seis metros. Não estava ligado em tomada nenhuma.
+report: String unwound: twenty-six metres. It was not plugged into anything.
+
+[sot_onze_mala]
+titulo: Falta a mala 11 na pilha, e tem alguém de capa com ela na mão
+tipo: aparicao
+grav: M
+forca: 2
+noites: 3
+lugar: malas chao_meio
+olhar: 1
+laudo: Mala devolvida à pilha. Dentro só tinha um bilhete: eu consegui, tenta você também.
+report: Case returned to the pile. There was only a note inside: I made it, you try too.
+
+[sot_corpos_malas]
+titulo: No lugar das malas, corpos em lençol com as etiquetas dos vigias
+tipo: corpo
+grav: O
+forca: 3
+noites: 3
+lugar: malas chao_meio
+olhar: 1
+laudo: Volumes levados e malas de volta. As etiquetas não foram trocadas: o número sempre foi do corpo.
+report: Bundles taken and cases returned. The labels were not swapped: the number always belonged to the body.
+historia: 1961 | Cada vigia do Véu entrega a mala na chegada. Ninguém nunca explicou por que a etiqueta é de despacho.
+
+[sot_morta_velas]
+titulo: Uma morta no assoalho, com moedas nos olhos e velas em volta
+tipo: corpo
+grav: O
+forca: 3
+noites: 3
+lugar: chao_meio
+olhar: 1
+laudo: Corpo retirado, velas apagadas. As moedas eram de 1927, novas em folha.
+report: Body removed, candles out. The coins were from 1927, brand new.
+
+[sot_na_mala]
+titulo: Um homem inteiro dobrado dentro de uma mala aberta
+tipo: corpo
+grav: O
+forca: 3
+noites: 3
+lugar: malas chao_meio
+quadros: 5
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 8.0, "espera": 4.0}
+laudo: Mala fechada com dois homens em cima. Ele pediu desculpa por não caber direito.
+report: Case shut with two men sitting on it. He apologised for not fitting properly.
+
+[sot_noiva_anda]
+titulo: O manequim sumiu e no lugar dele tem uma noiva que chega mais perto a cada olhada
+tipo: aparicao
+grav: O
+forca: 3
+noites: 3
+lugar: manequim chao_meio
+quadros: i3
+olhar: 1
+passos: 3
+visual: {"tipo": "passos"}
+laudo: Vestido devolvido ao tripé. Por dentro o pano estava morno.
+report: Dress put back on its stand. The cloth was warm on the inside.
+historia: 1941 | A Albertina casou com o Olavo nesse vestido. Ela tirou uma foto só, e na foto tem mais uma pessoa no altar.
+
+[sot_velha_berco]
+titulo: Uma velha enfiada dentro do berço, de braços para fora
+tipo: aparicao
+grav: O
+forca: 3
+noites: 3
+lugar: berco
+olhar: 1
+laudo: Berço esvaziado e encostado na parede. Continua balançando no ritmo de quem embala.
+report: Cradle emptied and pushed to the wall. It still rocks at the pace of someone being lulled.
+
+[sot_cadeira_alta]
+titulo: A cadeira alta está no meio do sótão, com alguém sentado e as mãos na bandeja
+tipo: aparicao
+grav: O
+forca: 3
+noites: 3
+lugar: chao_fundo chao_meio
+olhar: 1
+laudo: Cadeira devolvida ao canto. A bandeja tem marcas de dente, de gente grande.
+report: High chair returned to its corner. The tray has bite marks, from a grown person.
+
+[sot_rosto_janela]
+titulo: Um rosto enorme tapa a janela redonda pelo lado de fora
+tipo: aparicao
+grav: O
+forca: 3
+noites: 3
+lugar: janela
+quadros: i6
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 8.0, "espera": 4.0}
+laudo: Vidro limpo por dentro. Por fora ninguém alcança: são seis metros de altura.
+report: Glass cleaned on the inside. Nobody can reach the outside: it is six metres up.
+
+[sot_joelhos]
+titulo: Uma mulher balança pendurada pelos joelhos na viga
+tipo: aparicao
+grav: O
+forca: 3
+noites: 3
+lugar: chao_meio vigas
+quadros: v7
+olhar: 1
+visual: {"tipo": "vaivem_q", "ciclo": 4.0}
+laudo: Viga lixada. A madeira está gasta em dois pontos, na distância de dois joelhos.
+report: Beam sanded down. The wood is worn in two spots, two knees apart.
+
+[sot_dobrada]
+titulo: Uma mulher alta demais para o sótão, dobrada por baixo do telhado
+tipo: aparicao
+grav: O
+forca: 3
+noites: 3
+lugar: vigas chao_meio
+olhar: 1
+laudo: Telhas conferidas. Do lado de fora tem um calombo que não estava na planta.
+report: Roof tiles checked. There is a bump on the outside that was not on the plans.
+
+[sot_canto]
+titulo: Alguém de cara para a parede, debaixo da janela, vira só a cabeça
+tipo: aparicao
+grav: O
+forca: 3
+noites: 3
+lugar: janela chao_fundo
+quadros: 8
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 9.0, "espera": 3.0}
+laudo: Canto lavado com sal. O corpo nunca virou: os pés ficaram marcados de costas.
+report: Corner washed with salt. The body never turned: the feet left their marks facing the wall.
+
+[sot_olavo_tampa]
+titulo: Um homem de suspensório sentado em cima do alçapão, de martelo na mão
+tipo: aparicao
+grav: O
+forca: 3
+noites: 3
+lugar: alcapao
+olhar: 1
+laudo: Tampa liberada. Ele disse que tábua segura gente, e que ela não é gente.
+report: Trapdoor cleared. He said boards can hold people, and that she is not people.
+
+[sot_desce]
+titulo: Uma mulher desce do telhado pelas mãos, mais perto a cada olhada
+tipo: aparicao
+grav: O
+forca: 3
+noites: 3
+lugar: vigas chao_meio
+quadros: i3
+olhar: 1
+passos: 3
+visual: {"tipo": "passos"}
+laudo: Telhado conferido telha por telha. As marcas de mão vêm da casa vizinha, pelo alto.
+report: Roof checked tile by tile. The handprints come from the house next door, over the top.
+
+[sot_maos_telha]
+titulo: Mãos descem por entre as telhas, dos dois lados do telhado
+tipo: aparicao
+grav: O
+forca: 3
+noites: 3
+lugar: vigas
+quadros: 8
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 9.0, "espera": 3.0}
+laudo: Telhas repostas. São catorze mãos, e a casa teve treze vigias contando você.
+report: Tiles replaced. There are fourteen hands, and the house has had thirteen watchers counting you.
+
+[sot_costura]
+titulo: Alguém de capuz costura os olhos de um vigia sentado no baú
+tipo: presenca
+grav: O
+forca: 3
+noites: 3
+lugar: chao_meio bau
+olhar: 1
+laudo: Linha recolhida. Quem não enxerga não segura ninguém, e era isso que eles queriam.
+report: Thread collected. Those who cannot see hold nobody back, and that was what they wanted.
+
+[sot_bolas_rosto]
+titulo: As bolas de Natal da caixa têm rosto, e algumas piscam
+tipo: aparicao
+grav: M
+forca: 2
+noites: 3
+lugar: bolas chao_frente
+quadros: i2
+olhar: 1
+visual: {"tipo": "passos", "cada": 2.4}
+laudo: Caixa lacrada com fita. O pessoal contou doze rostos e reconheceu quatro.
+report: Box sealed with tape. The team counted twelve faces and recognised four.

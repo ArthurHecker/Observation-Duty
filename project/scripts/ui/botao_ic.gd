@@ -6,6 +6,7 @@ var ic: Icone
 var rot: Label
 var deitado := false                       # ícone ao lado do nome, para botão largo e baixo
 var cresce := false                        # o ícone acompanha a altura do botão
+var baixo := false                         # botão baixo: letra menor, e a barra da carga embaixo dela
 var _carga := -1.0
 var _minimo := 0.0
 var borracha := Color.TRANSPARENT          # tecla do painel do monitor: a cor dela
@@ -54,8 +55,8 @@ func _arruma() -> void:
 		return
 	ic.size = ic.custom_minimum_size
 	ic.position = Vector2((size.x - ic.size.x) / 2, size.y * 0.14 if tem else (size.y - ic.size.y) / 2)
-	rot.add_theme_font_size_override("font_size", clampi(int(25.0 * (size.x - 16.0) / maxf(_largura(25), 1.0)), 18, 25))
-	rot.position = Vector2(6, size.y * 0.66)
+	rot.add_theme_font_size_override("font_size", clampi(int(25.0 * (size.x - 16.0) / maxf(_largura(25), 1.0)), 16, 19 if baixo else 25))
+	rot.position = Vector2(6, size.y * (0.58 if baixo else 0.66))
 	rot.size = Vector2(size.x - 12, size.y * 0.3)
 
 

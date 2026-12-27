@@ -5,7 +5,10 @@
 Jogo de terror para celular, da Acker Interactive. Você é o vigia noturno de uma empresa de limpeza espiritual: por três noites, olha as câmeras de um casarão velho, percebe o que
 mudou e manda uma equipe encapuzada limpar. Cada coisa que passa despercebida traz alguém um passo mais perto da janela da sua guarita.
 
-São três noites de 30 minutos, 11 câmeras e 579 aparições, sorteadas a cada partida. Para avisar a equipe, você toca no lugar que mudou.
+São três noites de 30 minutos, 11 câmeras e 799 aparições, sorteadas a cada partida. Para avisar a equipe, você toca no lugar que mudou.
+
+A cada noite o Manual ganha regras que só valem naquele plantão, sorteadas entre 48, e até 22 pessoas diferentes podem tocar o interfone. Algumas não são pessoas: a CAM 0 mostra quem está no portão. Para uma partida mais rápida
+há o plantão curto, de 15 minutos. Os vales que cada turno paga viram material no Almoxarifado.
 
 (Observation Duty é só o codinome do repositório.)
 
@@ -40,5 +43,6 @@ prontos já estão em `project/assets/`.
 - [resumo.jpg](docs/prints/resumo.jpg): o jogo em doze telas. As outras estão em [prints/](docs/prints/).
 - [HISTORIA.md](docs/HISTORIA.md): a história inteira, do passado da casa aos finais (conta tudo).
 - [Aparicoes/](Aparicoes/): uma página com foto para cada coisa que pode acontecer, por cômodo, e como reportar.
+- `/estudio/` na versão web: a página para gravar as falas com voz de gente. `tools/audio/poe_vozes.sh` põe as gravações no jogo.
 - [BALANCO.md](docs/BALANCO.md): quantas vezes cada tipo de jogador vence cada noite.
 - [PUBLICACAO.md](docs/PUBLICACAO.md) e [CREDITOS.md](docs/CREDITOS.md): loja e licenças.

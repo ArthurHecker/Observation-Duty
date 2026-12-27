@@ -15,7 +15,7 @@ for l in L[1:]:
     if len(l) != 3: ruim("linha com", len(l), "colunas:", l[:1]); continue
     if l[0] in T: ruim("chave repetida:", l[0])
     T[l[0]] = l[1:]
-marca = lambda s: sorted(re.findall(r"%[-+ 0-9.]*[a-z]", s.replace("%%", "")))
+marca = lambda s: sorted(re.findall(r"%[-+0-9.]*[a-z]", s.replace("%%", "")))      # "15% mais" é porcentagem, não marca
 for k, (pt, en) in T.items():
     if not pt.strip(): ruim("sem português:", k)
     if not en.strip(): ruim("sem inglês:", k)

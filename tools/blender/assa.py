@@ -17,8 +17,13 @@ W, H = 1280, 720; w, h = 320, 180; T0 = time.time(); log = lambda *a: print("ASS
 base.cena_nova(); mod = importlib.import_module("comodo_" + nome); render.BORDA = getattr(mod, "BORDA", True); PES = getattr(mod, "PESOS", render.PESOS); EX = getattr(mod, "EXPO", 1.0); MIN = getattr(mod, "NOITE_MIN", 1)
 
 
+def curto(v):
+    """float16 com 7 bits de fração (erro de 0,4%, invisível): o arquivo fica um quarto menor."""
+    u = v.astype(np.float16).view(np.uint16); w = np.minimum((u & 0x7FFF).astype(np.uint32) + 4, 0x7BFF) & ~np.uint32(7); return ((u & 0x8000) | w.astype(np.uint16)).view(np.float16)
+
+
 def grava(arq, d, rect, campos):
-    np.savez_compressed(arq + ".tmp.npz", rect=np.array(rect), **{k: d[k].astype(np.float16) for k in campos}); os.replace(arq + ".tmp.npz", arq)
+    np.savez_compressed(arq + ".tmp.npz", rect=np.array(rect), **{k: curto(d[k]) if k in GRUPOS else d[k].astype(np.float16) for k in campos}); os.replace(arq + ".tmp.npz", arq)
 
 
 ACHA = int(kv.get("acha", getattr(mod, "ACHA", 10)))                                   # amostras da imagem pequena: cômodo com lampião ou luar por uma fresta pede mais

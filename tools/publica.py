@@ -11,7 +11,7 @@ from fecha import ESPERA, GODOT, R, godot_aberto
 
 # dois de cada vez, os demorados em partes que não dependem uma da outra (nucleo: os grupos do teste; telas: os três formatos)
 TESTES = [("nucleo_test", "so=cerco,lavadores,relatorio,semente,agenda"), ("nucleo_test", "so=vozes_e_visitas,ja_vividos,aula,depois_da_aula,noites,robos,finais,paradas"), ("regras_test",), ("sustos_test",), ("telas_test", "so=0"), ("telas_test", "so=1"), ("telas_test", "so=2"),
-          ("mira_test",), ("portas_test",), ("perfil_test",), ("shader_check",), ("parse_check",), ("textos",)]
+          ("rodada8_test",), ("mira_test",), ("portas_test",), ("perfil_test",), ("shader_check",), ("parse_check",), ("textos",)]
 B = os.path.join(R, "build"); DIARIO = os.path.join(B, "publica.txt")
 
 

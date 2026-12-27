@@ -258,7 +258,7 @@ V_nelson_1,"Boa noite, moço. Não precisa abrir, não. Eu moro ali em frente.",
 V_nelson_1_QUEM,Nelson. Fui vizinho da dona Albertina quarenta anos. Ela benzeu minha filha.,Nelson. I was Dona Albertina's neighbor for forty years. She blessed my daughter.
 V_nelson_1_QUER,Avisar. A luz do quarto dela acendeu ontem. E tinha alguém sentado.,To warn you. The light in her room came on last night. And someone was sitting there.
 V_nelson_1_DOCUMENTO,Documento eu não trouxe. Trouxe insônia.,I didn't bring ID. I brought insomnia.
-V_nelson_1_ABRIU,Eu falei que não precisava.,I told you there was no need.
+V_nelson_1_ABRIU,Já que abriu... trouxe um café. Bebe antes que esfrie.,Since you opened... I brought some coffee. Drink it before it gets cold.
 V_nelson_1_NAO,"Obrigado, moço. Se ela chamar o senhor pelo nome, não responde.","Thank you, son. If she calls you by name, don't answer."
 V_cracha_azul,"Boa noite, Treze. Supervisão. Abre aí, que tá chovendo.","Good evening, Thirteen. Supervisor. Open up, it's raining."
 V_cracha_azul_QUEM,Supervisor do caso. Tá no teu Manual.,Case supervisor. It's in your Manual.
@@ -324,8 +324,8 @@ COMO_EXP_NADA,"três alfinetes onde nada mudou, e a linha da Central trava por m
 REGRA_1,Reporte tudo que não estava lá quando o seu turno começou.,Report everything that wasn't there when your shift began.
 REGRA_2,Os Lavadores entram em quatro e saem em quatro. Sempre.,The Washers go in as four and come out as four. Always.
 REGRA_2_MAO,ELES NUNCA FORAM QUATRO.,THEY WERE NEVER FOUR.
-REGRA_3,Ninguém entra depois da meia-noite.,No one comes in after midnight.
-REGRA_3_EXTRA,"Exceto o supervisor, com crachá azul.","Except the supervisor, with a blue badge."
+REGRA_3,"Depois da meia-noite, só entra quem é gente. Na dúvida, a CAM 0 mostra.","After midnight, only real people come in. If in doubt, CAM 0 shows it."
+REGRA_3_EXTRA,Supervisor com crachá azul entra sem conferir.,A supervisor with a blue badge comes in unchecked.
 REGRA_4,"O rádio de música só toca música. Se ouvir voz nele, desligue.","The music radio only plays music. If you hear a voice on it, turn it off."
 REGRA_5,"Se o telefone tocar três vezes e parar, não atenda a próxima ligação.","If the phone rings three times and stops, don't answer the next call."
 REGRA_6,"Se a CAM 0 mostrar alguém sentado na sua cadeira, não se vire.","If CAM 0 shows someone sitting in your chair, don't turn around."
@@ -635,6 +635,557 @@ S_MATO,[passos no mato],[footsteps in the grass]
 S_CRIANCA,[uma criança chora na porta],[a child cries at the door]
 S_RESP_PERTO,"[respiração, perto do seu ouvido]","[breathing, close to your ear]"
 S_PASSARINHO,[passarinhos],[birdsong]
+V_P_ENTERRO,E o enterro dela?,What about her funeral?
+V_P_MEDO,O senhor tem medo?,Are you afraid?
+V_P_ATESTADO,De que eles morreram?,What did they die of?
+V_P_OLHOS,Por que os olhos dela não fecharam?,Why wouldn't her eyes close?
+V_P_RELOGIO,Para trás como?,Backwards how?
+V_P_CASA,Que casa era?,Which house was it?
+V_P_ANTES,Por que não benzeu antes?,Why didn't you bless it before?
+V_P_QUATRO,São quatro mesmo?,Are there really four of them?
+V_P_CARTAS,Devolvidas por quê?,Returned why?
+V_P_HORA,Por que de madrugada?,Why at this hour?
+V_P_DENTRO,"Quem está aqui dentro, então?",Then who's in here?
+V_P_ALCAPAO,Que alçapão?,What trapdoor?
+V_P_QUANDO,Desde quando o senhor mora aí?,How long have you lived there?
+V_P_CANTA,Cantem daí mesmo.,Sing from out there.
+V_P_QUANTOS,"Moram quantos, na sua ficha?",How many does your form say?
+V_P_ROSTO,Chega mais perto da câmera.,Step closer to the camera.
+V_P_MANDOU,Quem mandou?,Who sent these?
+V_P_BEBE,Quantos meses tem?,How many months old?
+V_P_HOSPITAL,Por que não vai para um hospital?,Why don't you go to a hospital?
+V_P_CAPUZ,Tira o capuz.,Take off the hood.
+V_P_motorista_QUEM,Quem é você?,Who are you?
+V_P_motorista_QUER,O que você quer?,What do you want?
+V_P_motorista_MEDO,Você olha para eles?,Do you look at them?
+V_P_carteiro_QUEM,Quem é você?,Who are you?
+V_P_carteiro_QUER,O que você quer?,What do you want?
+V_P_eletricista_QUEM,Quem é você?,Who are you?
+V_P_eletricista_QUER,O que você quer?,What do you want?
+V_P_jair_QUEM,Quem é você?,Who are you?
+V_P_jair_QUER,O que você quer?,What do you want?
+V_P_voce_QUEM,Quem é você?,Who are you?
+V_P_voce_QUER,O que você quer?,What do you want?
+V_P_cantores_QUEM,Quem são vocês?,Who are you kids?
+V_P_cantores_QUER,O que vocês querem?,What do you want?
+V_P_cantores_MAE,Cadê a mãe de vocês?,Where's your mother?
+V_P_flores_QUEM,Quem está aí?,Who's there?
+V_P_flores_QUER,É para quem?,Who are they for?
+V_P_trouxa_QUEM,Quem é a senhora?,"Who are you, ma'am?"
+V_P_trouxa_QUER,O que a senhora quer?,"What do you want, ma'am?"
+V_coveiro,Boa noite. Eu sou o coveiro. Vim devolver uma pá.,Good evening. I'm the gravedigger. I came to return a shovel.
+V_coveiro_QUEM,Anselmo. Enterrei a dona Albertina. Três vezes.,Anselmo. I buried Dona Albertina. Three times.
+V_coveiro_QUER,Devolver a pá do seu Olavo. Ela aparece encostada na minha porta toda segunda.,To return Seu Olavo's shovel. It turns up leaning on my door every Monday.
+V_coveiro_ENTERRO,"Enterrei na quinta. Na sexta a terra estava aberta, por dentro. Fechei. No sábado, de novo.","I buried her on Thursday. On Friday the earth was open, from the inside. I closed it. Saturday, again."
+V_coveiro_MEDO,"De morto, não. De cova vazia, sim.","Of the dead, no. Of an empty grave, yes."
+V_coveiro_ABRIU,Fica com ela. Quem cavou três vezes aprende a errar sem pressa.,Keep it. Dig the same grave three times and you learn to be wrong without rushing.
+V_coveiro_NAO,Deixo a pá no portão. De manhã ela já vai estar lá em casa.,I'll leave the shovel at the gate. By morning it'll be back at my place.
+V_medico,Boa noite. Doutor Amadeu. Fui médico desta família.,Good evening. Doctor Amadeu. I was this family's physician.
+V_medico_QUEM,Amadeu. Assinei três óbitos nesta casa. Os três às três e trinta e três.,Amadeu. I signed three death certificates in this house. All three at 3:33.
+V_medico_QUER,Conferir a hora no seu relógio. O meu para quando eu passo do portão.,To check the time on your clock. Mine stops when I walk past the gate.
+V_medico_ATESTADO,Escrevi coração. Não existe linha no papel para o que eu vi.,I wrote heart. The form has no line for what I saw.
+V_medico_OLHOS,Eu tentei. A funerária tentou. Ela estava esperando alguém chegar.,I tried. The funeral home tried. She was waiting for someone to arrive.
+V_medico_ABRIU,Vou deixar uns atestados assinados com o senhor. Morto com papel não levanta.,I'll leave you some signed certificates. The dead don't get up once there's paperwork.
+V_medico_NAO,Faz bem. Eu também não abriria para mim.,Wise. I wouldn't open for me either.
+V_eletricista,Boa noite. Companhia de luz. Reclamaram do relógio desta rua.,Good evening. Power company. We had a complaint about a meter on this street.
+V_eletricista_QUEM,Valdir. Faço esta rua desde setenta e cinco.,Valdir. I've worked this street since '75.
+V_eletricista_QUER,Olhar o seu quadro. O relógio desta casa anda para trás.,To check your panel. This house's meter runs backwards.
+V_eletricista_RELOGIO,"Ela devolve luz. Desde que o velho morreu, a companhia é que deve para esta casa.","It gives power back. Since the old man died, the company owes this house."
+V_eletricista_DOCUMENTO,"Tá aqui. Olha a foto, olha o meu pé, olha o que quiser. Eu entendo.","Here. Look at the photo, look at my feet, look at whatever you want. I get it."
+V_eletricista_ABRIU,"Pronto. Reforcei o seu quadro. Hoje, escuro só lá dentro.",Done. I reinforced your panel. Tonight the dark stays in there.
+V_eletricista_NAO,"Tranquilo. Se cair, são cinco disjuntores, e nunca na mesma ordem.","No problem. If it goes out, there are five breakers, and never in the same order."
+V_padre,"Boa noite, meu filho. Padre Olímpio. Vi a sua luz acesa.","Good evening, my son. Father Olímpio. I saw your light on."
+V_padre_QUEM,"Olímpio. Fui pároco daqui. Fui eu que mostrei a primeira casa ao Véu, em sessenta e um.","Olímpio. I was the priest here. It was I who showed the Véu their first house, in '61."
+V_padre_QUER,Benzer a sua soleira. Era para eu ter feito isso no enterro da Rosa.,To bless your doorstep. I should have done it at Rosa's funeral.
+V_padre_CASA,Não era esta. Esta já tinha quem benzesse. O problema era esse.,Not this one. This one already had someone to do the blessing. That was the problem.
+V_padre_ANTES,"Ela me recebeu no portão e disse: pode entrar, padre. Eu não entrei.","She met me at the gate and said: come in, Father. I did not go in."
+V_padre_ABRIU,"Pronto. Se chamarem pelo rádio hoje, é só barulho.","There. If they call on the radio tonight, it's only noise."
+V_padre_NAO,"Então rezo daqui. Daqui também pega, só demora mais.","Then I'll pray from here. It works from here too, only slower."
+V_motorista,Opa. Sou o motorista da van. Dá para tomar uma água aí?,Hey. I'm the van driver. Can I get some water in there?
+V_motorista_QUEM,Lourival. Dirijo para os Lavadores faz nove anos.,Lourival. Nine years driving for the Washers.
+V_motorista_QUER,"Água, e dois minutos de conversa com gente. Na van ninguém fala.","Water, and two minutes talking to a person. No one talks in the van."
+V_motorista_QUATRO,Levo quatro e trago quatro. Ontem a van pesou por cinco.,I take four and bring back four. Last night the van weighed like five.
+V_motorista_MEDO,"Só pelo retrovisor. No retrovisor, os bancos estão vazios.","Only in the rearview mirror. In the mirror, the seats are empty."
+V_motorista_ABRIU,Valeu. Vou encostar mais perto e deixar o motor ligado.,Thanks. I'll park closer and keep the engine running.
+V_motorista_NAO,Tá certo. Eu também não abro para ninguém a esta hora.,Fair enough. I don't open for anyone at this hour either.
+V_carteiro,"Correio! Eu sei que horas são. É carta devolvida, só dá para devolver de noite.",Mail! I know what time it is. These are returned letters. You can only return them at night.
+V_carteiro_QUEM,Geraldo. Faço este bairro há vinte anos.,Geraldo. I've had this neighborhood for twenty years.
+V_carteiro_QUER,Devolver estas. Vinte e duas cartas da Célia para a mãe. Voltaram todas.,To return these. Twenty-two letters from Célia to her mother. They all came back.
+V_carteiro_CARTAS,Carimbo de destinatário ausente. Só que esse carimbo não é do correio.,Stamped addressee absent. Except that stamp isn't ours.
+V_carteiro_HORA,Porque de dia a caixa desta casa está sempre cheia de terra.,Because in the daytime this house's mailbox is always full of dirt.
+V_carteiro_ABRIU,"De tanto passar, aprendi a ler esta casa por fora. Eu aviso onde tem coisa parada.",After all these years I can read this house from outside. I'll tell you where something's been sitting.
+V_carteiro_NAO,Então ponho na caixa. Amanhã elas voltam para mim.,Then they go in the mailbox. Tomorrow they'll come back to me.
+V_jair,"Ô, colega. Abre. Esqueci o meu crachá aí na mesa.","Hey, pal. Open up. I left my badge on that desk."
+V_jair_QUEM,Jair. O Doze. Essa cadeira é minha.,Jair. Number Twelve. That's my chair.
+V_jair_CRACHA,"(ele vira o crachá. A foto é da sua cadeira, vazia)","(he turns the badge around. The photo shows your chair, empty)"
+V_jair_ADEMAR,Ele falou que eu fui transferido. Eu fui.,He said I was transferred. I was.
+V_jair_QUER,Terminar o meu turno. Faltam dez minutos desde o dia dezessete.,To finish my shift. There have been ten minutes left since the seventeenth.
+V_jair_ABRIU,(o portão abre. A sua cadeira range com o peso de mais alguém),(the gate opens. Your chair creaks under someone else's weight)
+V_jair_NAO,Eu espero. Eu sou bom de esperar.,I'll wait. I'm good at waiting.
+V_voce,Abre. Sou eu.,Open up. It's me.
+V_voce_QUEM,Eu. Escuta a voz. Sou eu.,Me. Listen to the voice. It's me.
+V_voce_CRACHA,(crachá 13. O seu está preso na sua camisa),(badge 13. Yours is pinned to your shirt)
+V_voce_QUER,Entrar. Eu saí para olhar o portão e você trancou.,To come in. I stepped out to check the gate and you locked it.
+V_voce_DENTRO,É isso que eu queria saber.,That's what I'd like to know.
+V_voce_ABRIU,"(o portão abre. No monitor, agora, são dois de costas)","(the gate opens. On the monitor, there are now two of you with your backs turned)"
+V_voce_NAO,"Tá. Mas quando clarear, só um de nós vai embora.","Fine. But when it gets light, only one of us goes home."
+V_olavo,Boa noite. Vim consertar o alçapão.,Good evening. I came to fix the trapdoor.
+V_olavo_QUEM,Olavo. Marceneiro. Eu moro aí.,Olavo. Carpenter. I live there.
+V_olavo_QUER,Pregar. Ela pediu onze tábuas. Falta uma.,To nail it down. She asked for eleven boards. One is missing.
+V_olavo_ALCAPAO,Aquele que o senhor já olhou pela câmera. Ele olhou de volta.,The one you've been looking at on camera. It looked back.
+V_olavo_QUANDO,"De quarenta e um a setenta e cinco. Depois, de setenta e cinco em diante.","From forty-one to seventy-five. After that, from seventy-five on."
+V_olavo_ABRIU,(marteladas dentro da casa. Ele começa pelas câmeras),(hammering inside the house. He starts with the cameras)
+V_olavo_NAO,Então eu prego daqui de fora.,Then I'll nail it from out here.
+V_cantores,"(vozes de criança) Boa noite, meu senhor. A gente veio cantar.","(children's voices) Good evening, sir. We came to sing."
+V_cantores_QUEM,A gente é desta rua. A rua era outra.,We're from this street. It was a different street.
+V_cantores_QUER,"Cantar três músicas. Na terceira, o senhor canta junto.","To sing three songs. On the third one, you sing along."
+V_cantores_MAE,Tá na janela. Dá tchau para ela.,She's at the window. Wave to her.
+V_cantores_CANTA,(cantam baixinho. É a música da caixinha),(they sing softly. It's the music box song)
+V_cantores_ABRIU,"(eles entram de costas, sem parar de cantar)","(they walk in backwards, still singing)"
+V_cantores_NAO,Então a gente canta aqui fora. Até o senhor abrir.,Then we'll sing out here. Until you open.
+V_censo,Boa noite. Recenseamento. Quantas pessoas moram na casa?,Good evening. Census. How many people live in the house?
+V_censo_QUEM,Recenseamento. Eu só preciso de um número.,Census. I only need a number.
+V_censo_QUER,Contar. Da última vez faltou uma pessoa.,To count. Last time we were one short.
+V_censo_QUANTOS,"Pela ficha, nenhuma. Pelas janelas, nove.","By the form, none. By the windows, nine."
+V_censo_ROSTO,(ele chega. Não muda nada),(he steps closer. Nothing changes)
+V_censo_ABRIU,Obrigado. Vou de cômodo em cômodo.,Thank you. I'll go room by room.
+V_censo_NAO,"Anotado: na guarita, uma. Por enquanto.","Noted: in the booth, one. For now."
+V_flores,"(ninguém. Só uma coroa de flores, na altura do peito de alguém)","(no one. Just a funeral wreath, at the height of someone's chest)"
+V_flores_QUEM,(a fita da coroa se vira sozinha. Está escrito o seu número),(the ribbon turns by itself. Your number is written on it)
+V_flores_MANDOU,"(um cartão encosta na lente: com saudade, a casa)","(a card is pressed to the lens: missing you, the house)"
+V_flores_QUER,(as flores se viram na sua direção),(the flowers turn toward you)
+V_flores_ABRIU,(a coroa entra sozinha. A sua lâmpada começa a falhar),(the wreath comes in by itself. Your lamp starts to flicker)
+V_flores_NAO,"(a coroa fica encostada na grade. De manhã, só tem o arame)","(the wreath stays against the fence. By morning, only the wire is left)"
+V_trouxa,"Moço, segura a criança um minuto? Ela está ficando pesada.","Sir, hold the baby for a minute? She's getting heavy."
+V_trouxa_QUEM,Ninguém. Eu só trouxe.,No one. I only brought her.
+V_trouxa_QUER,Que o senhor segure. Só enquanto eu desço no poço.,For you to hold her. Just while I go down the well.
+V_trouxa_BEBE,Setenta e sete anos.,Seventy-seven years.
+V_trouxa_HOSPITAL,Ela já foi. Deram alta em novembro.,She's been. They discharged her in November.
+V_trouxa_ABRIU,(ela lhe entrega a trouxa. O braço que sai do pano é comprido demais),(she hands you the bundle. The arm that comes out of the cloth is far too long)
+V_trouxa_NAO,(ela cobre a criança e vai embora. O braço vai arrastando no chão),(she covers the baby and walks away. The arm drags along the ground)
+V_auditor,Boa noite. Auditoria do Véu. É rotina.,Good evening. Véu audit. Just routine.
+V_auditor_QUEM,Auditoria. Viemos ver se o posto está limpo.,Audit. We are here to see if the post is clean.
+V_auditor_CRACHA,(o crachá está em branco. A mão que o segura usa luva de borracha),(the badge is blank. The hand holding it wears a rubber glove)
+V_auditor_QUER,Contar a equipe. Disseram que anda faltando um. Ou sobrando.,To count the crew. They say one is missing. Or one too many.
+V_auditor_CAPUZ,Não é capuz.,It is not a hood.
+V_auditor_ABRIU,"Obrigado. De agora em diante, nós acompanhamos cada chamado.","Thank you. From now on, we will attend every call."
+V_auditor_NAO,Está anotado. O posto não está limpo.,It is noted. The post is not clean.
+EFE_nelson_1,"Café do Seu Nelson: por uns minutos, eles demoram mais a perceber que você está olhando.","Seu Nelson's coffee: for a few minutes, they take longer to notice you're watching."
+EFE_nelson_2,Seu Nelson está segurando a porta com você: Ela demora bem mais para entrar.,Seu Nelson is holding the door with you: She takes much longer to get in.
+EFE_padeiro,Pão na porta: Ela foi buscar. A casa fica quieta por um tempo.,Bread at the door: She went to get it. The house stays quiet for a while.
+EFE_onze,"A Onze ensinou a segurar a porta: até de manhã, Ela demora mais para entrar.","Eleven showed you how to hold the door: until morning, She takes longer to get in."
+EFE_coveiro,A pá do coveiro: os próximos três chamados à toa não contam.,The gravedigger's shovel: your next three wasted calls don't count.
+EFE_medico,"Atestados assinados: por uns minutos, quem já morreu quase não se mexe.","Signed certificates: for a few minutes, the dead barely move."
+EFE_eletricista,"Quadro reforçado: a luz não cai mais hoje, e a câmera fantasma dura mais.","Reinforced panel: no more blackouts tonight, and the ghost camera lasts longer."
+EFE_padre,"Soleira benzida: voz no rádio não chama mais ninguém, e Ela anda mais devagar até de manhã.","Blessed doorstep: voices on the radio call no one, and She walks slower until morning."
+EFE_motorista,"Van com o motor ligado: por uns minutos, a equipe chega bem mais depressa.","Van with the engine running: for a few minutes, the crew arrives much faster."
+EFE_carteiro,O carteiro vai avisar três vezes em que câmera tem coisa parada.,The mailman will tell you three times which camera has something sitting there.
+EFE_cracha_azul,Ele mandou a equipe embora. Os chamados que estavam na fila se perderam.,He sent the crew away. The calls in the queue are lost.
+EFE_davi_voz,O menino quer brincar: o monitor vai trocar de câmera sozinho.,The boy wants to play: the monitor will switch cameras by itself.
+EFE_moca,"Ela está usando o telefone. Enquanto isso, a Central não ouve você.","She's using the phone. Meanwhile, Central can't hear you."
+EFE_celia_porta,Ela tem a chave. Tem mais porta se abrindo na casa.,She has the key. More doors are opening in the house.
+EFE_jair,"O Doze voltou para a cadeira: às vezes, quem escolhe a câmera é ele.","Twelve is back in the chair: sometimes, he's the one picking the camera."
+EFE_voce,"Tem mais alguém chamando a equipe, com a sua voz.","Someone else is calling the crew, in your voice."
+EFE_olavo,"Olavo começou a pregar: de tempos em tempos, uma câmera sai do ar.","Olavo started nailing: every so often, a camera goes off the air."
+EFE_cantores,"Enquanto eles cantam, Ela fica um passo mais perto.","While they sing, She stays one step closer."
+EFE_censo,"Ele está indo de cômodo em cômodo: por uns minutos, a casa muda muito mais depressa.","He's going room by room: for a few minutes, the house changes much faster."
+EFE_flores,As flores entraram. A luz não vai aguentar.,The flowers are inside. The power won't hold.
+EFE_trouxa,"Você segurou a trouxa: por uns minutos, eles percebem você muito antes.","You held the bundle: for a few minutes, they notice you much sooner."
+EFE_auditor,"Auditoria: por uns minutos, a equipe anda e limpa mais devagar.","Audit: for a few minutes, the crew walks and cleans slower."
+CURTO_nelson_1,Café do Seu Nelson,Seu Nelson's coffee
+CURTO_medico,Atestados do Dr. Amadeu,Dr. Amadeu's certificates
+CURTO_motorista,Van de motor ligado,Van's engine running
+CURTO_cracha_azul,Fila cortada,Queue cut
+CURTO_jair,O Doze na cadeira,Twelve in the chair
+CURTO_censo,Contando os cômodos,Counting the rooms
+CURTO_trouxa,A trouxa no colo,Bundle in your arms
+CURTO_auditor,Auditoria,Audit
+J_SOPRO_carteiro,O carteiro avisa: tem coisa parada na CAM %d.,The mailman says: something's been sitting on CAM %d.
+J_SOPRO_doze,O Doze sussurra: CAM %d.,Twelve whispers: CAM %d.
+J_SOPRO_NADA,"O carteiro avisa: por enquanto, nada parado.",The mailman says: nothing sitting for now.
+J_FILA_PERDIDA,Os chamados da fila foram cancelados.,The queued calls were canceled.
+J_OUVIU,Alguma coisa mudou na casa.,Something changed in the house.
+J_HOJE,Hoje,Tonight
+V_FALTAM_P,Perguntas: %d,Questions: %d
+RN_TIT,Só por hoje,Tonight only
+RN_PE,A lápis. Some quando clarear.,In pencil. Gone by sunrise.
+RN_NENHUMA,"Hoje, só as de sempre.","Tonight, just the usual ones."
+RN_AVISO_1,"Regra nova no Manual, a lápis. Vale só hoje.","A new rule in the Manual, in pencil. Tonight only."
+RN_AVISO_N,"%d regras novas no Manual, a lápis. Valem só hoje.","%d new rules in the Manual, in pencil. Tonight only."
+RN_QUEBROU,Você quebrou uma regra de hoje. Ela andou um passo.,You broke one of tonight's rules. She took a step closer.
+RN_PERDOADA,"Você quebrou uma regra de hoje, e o santinho segurou. A próxima ele não segura.","You broke one of tonight's rules, and the saint card covered it. It won't cover the next."
+RN_CUMPRIU,Regra de hoje cumprida. Ela recuou um passo.,Tonight's rule fulfilled. She stepped back.
+RN_HORA,Uma hora inteira sem quebrar regra. Ela recuou um passo.,A full hour without breaking a rule. She stepped back.
+RN_proibida,"Das {de} às {ate}, ninguém olha a CAM {cam}. {porque}","From {de} to {ate}, no one looks at CAM {cam}. {porque}"
+RN_proibida_C,CAM {cam} proibida: {de} às {ate},CAM {cam} forbidden: {de} to {ate}
+RN_PQ_frente,É quando o enterro dela passa.,That's when her funeral goes by.
+RN_PQ_sala,"É quando ela costura, e ela não gosta que reparem.","That's when she sews, and she doesn't like being noticed."
+RN_PQ_cozinha,É a hora em que ela põe a mesa para os que já foram.,That's when she sets the table for those who are gone.
+RN_PQ_corredor,É a hora em que ela conta as portas.,That's when she counts the doors.
+RN_PQ_davi,É a hora em que ele dorme de olho aberto.,That's when he sleeps with his eyes open.
+RN_PQ_vo,É a hora em que ela procura os chinelos.,That's when she looks for her slippers.
+RN_PQ_porao,É a hora em que o poço bebe.,That's when the well drinks.
+RN_PQ_banheiro,É a hora em que a água volta pelo ralo.,That's when the water comes back up the drain.
+RN_PQ_jardim,"É quando ela colhe arruda, e volta com mais do que levou.","That's when she picks rue, and comes back with more than she took."
+RN_PQ_sotao,É quando o Olavo sobe.,That's when Olavo goes up.
+RN_de_hora,"Olhe a CAM {cam} pelo menos uma vez a cada hora. Se ninguém olha, ela acha que pode.","Look at CAM {cam} at least once every hour. If no one looks, she thinks she's allowed."
+RN_de_hora_C,CAM {cam}: olhar toda hora,CAM {cam}: check every hour
+RN_piscar,Não fique mais de {seg} segundos na mesma câmera. Quem é olhado aprende a olhar.,Never stay more than {seg} seconds on one camera. What gets watched learns to watch.
+RN_piscar_C,Máximo {seg} s por câmera,{seg} s max per camera
+RN_pular,"Nunca passe de uma câmera para a vizinha: da 3, nem a 2 nem a 4. O que está numa anda junto para a outra.","Never go from one camera to the next number: from 3, neither 2 nor 4. What's on one walks along to the other."
+RN_pular_C,Nunca câmeras vizinhas,Never neighboring cameras
+RN_voltar,Não volte direto para a câmera de onde você acabou de sair. É nessa hora que ela troca de lugar.,Don't go straight back to the camera you just left. That's when she switches places.
+RN_voltar_C,Não voltar direto,Don't go straight back
+RN_primeira,"Toda vez que a hora virar, a primeira câmera que você abrir tem de ser a {cam}.","Every time the hour turns, the first camera you open must be {cam}."
+RN_primeira_C,Virou a hora: CAM {cam} primeiro,Hour turns: CAM {cam} first
+RN_espelho,"Quando a hora virar, olhe a CAM 0 e confira se é você mesmo na cadeira.","When the hour turns, look at CAM 0 and make sure it's really you in the chair."
+RN_espelho_C,Virou a hora: CAM 0,Hour turns: CAM 0
+RN_badalada,"Quando a hora virar, vá até a janela. Ela gosta de ver se ainda tem alguém.","When the hour turns, go to the window. She likes to see if anyone is still here."
+RN_badalada_C,Virou a hora: janela,Hour turns: window
+RN_pares,"Das {de} às {ate}, só câmeras de número par. As outras estão com visita.","From {de} to {ate}, even-numbered cameras only. The others have company."
+RN_pares_C,{de} às {ate}: só pares,{de} to {ate}: even only
+RN_impares,"Das {de} às {ate}, só câmeras de número ímpar. Ela conta de dois em dois.","From {de} to {ate}, odd-numbered cameras only. She counts by twos."
+RN_impares_C,{de} às {ate}: só ímpares,{de} to {ate}: odd only
+RN_olho_nu,"Das {de} às {ate}, nada de câmera especial nem microfone. A olho nu.","From {de} to {ate}, no special cameras and no microphone. Bare eyes only."
+RN_olho_nu_C,{de} às {ate}: a olho nu,{de} to {ate}: bare eyes
+RN_silencio,Hoje não ligue o microfone. Ela está ensaiando a sua voz.,Don't turn on the microphone tonight. She's rehearsing your voice.
+RN_silencio_C,Sem microfone,No microphone
+RN_rua,Olhe pela janela pelo menos uma vez a cada hora. Rua sem ninguém olhando é caminho.,Look out the window at least once every hour. A street no one watches is a way in.
+RN_rua_C,Janela: uma vez por hora,Window: once an hour
+RN_cortina,"Das {de} às {ate}, não olhe pela janela, nem se baterem.","From {de} to {ate}, don't look out the window, not even if they knock."
+RN_cortina_C,{de} às {ate}: sem janela,{de} to {ate}: no window
+RN_so_uma,"Olhe pela janela no máximo uma vez por hora. Na segunda, ela acena.","Look out the window once an hour at most. The second time, she waves."
+RN_so_uma_C,Janela: só uma vez por hora,Window: once an hour at most
+RN_reza,"Das {de} às {ate}, rádio de música desligado. É a hora da reza dela, e ela não gosta de concorrência.","From {de} to {ate}, music radio off. It's her prayer time, and she doesn't like competition."
+RN_reza_C,{de} às {ate}: sem rádio,{de} to {ate}: no radio
+RN_ouvir,"Hoje, se entrar voz no rádio, deixe falar até o fim. Ela só quer ser ouvida. Esqueça a regra 4.","Tonight, if a voice comes on the radio, let it finish. She only wants to be heard. Forget rule 4."
+RN_ouvir_C,Voz no rádio: deixar falar,Radio voice: let it finish
+RN_telefone,"Hoje o telefone é para atender, sempre, antes de parar de tocar. Esqueça a regra 5.","Tonight you answer the phone, always, before it stops ringing. Forget rule 5."
+RN_telefone_C,Telefone: sempre atender,Phone: always answer
+RN_portao,"Hoje não abra o portão para ninguém, nem para gente. O Véu está contando quem entra.","Don't open the gate for anyone tonight, not even real people. The Véu is counting who comes in."
+RN_portao_C,Não abrir para ninguém,Open for no one
+RN_primeiro,O primeiro que tocar o interfone tem de entrar. Seja quem for.,The first to ring the intercom must be let in. Whoever it is.
+RN_primeiro_C,O primeiro entra,First one gets in
+RN_nome,Não pergunte o nome de ninguém hoje. Nome dito nesta casa fica.,Don't ask anyone's name tonight. A name said in this house stays.
+RN_nome_C,Não perguntar nome,Don't ask names
+RN_conferir,Só responda no interfone depois de olhar a CAM 0. Toda vez.,Only answer the intercom after looking at CAM 0. Every time.
+RN_conferir_C,CAM 0 antes de responder,CAM 0 before answering
+RN_dela,O que acontecer na CAM {cam} ({comodo}) hoje é dela. Não reporte nada ali.,Whatever happens on CAM {cam} ({comodo}) tonight is hers. Don't report anything there.
+RN_dela_C,CAM {cam} é dela: não reportar,CAM {cam} is hers: don't report
+RN_dobro,Hoje a CAM {cam} ({comodo}) pesa em dobro: o que ficar errado ali chama Ela duas vezes. Comece por lá.,Tonight CAM {cam} ({comodo}) counts double: anything left wrong there calls Her twice. Start there.
+RN_dobro_C,CAM {cam} vale por dois,CAM {cam} counts double
+RN_corpo,"Corpo não espera: apareceu um, você tem {seg} segundos para apontar. Depois disso, ele lembra que pode levantar.","A body won't wait: when one appears, you have {seg} seconds to point it out. After that, it remembers it can get up."
+RN_corpo_C,Corpo: {seg} s para apontar,Body: {seg} s to point
+RN_um_por_vez,Um chamado de cada vez: só peça outro quando a equipe estiver saindo. Eles se perdem lá dentro.,One call at a time: only ask for another when the crew is leaving. They get lost in there.
+RN_um_por_vez_C,Um chamado por vez,One call at a time
+RN_movimento,Pelo menos {n} chamados por hora. Equipe parada na van começa a contar os bancos.,At least {n} calls an hour. A crew sitting in the van starts counting the seats.
+RN_movimento_C,Mínimo {n} chamados por hora,At least {n} calls an hour
+RN_economia,No máximo {n} chamados por hora. O sal está acabando.,No more than {n} calls an hour. The salt is running out.
+RN_economia_C,Máximo {n} chamados por hora,{n} calls an hour at most
+RN_revezar,Não chame a equipe duas vezes seguidas para o mesmo cômodo. Eles começam a achar que moram ali.,Never call the crew to the same room twice in a row. They start to think they live there.
+RN_revezar_C,Nunca o mesmo cômodo seguido,Never the same room in a row
+RN_faxina,"Até as {ate}, resolva {n} coisas na CAM {cam} ({comodo}). Quando ela acordar, esse cômodo tem de estar limpo.","By {ate}, fix {n} things on CAM {cam} ({comodo}). When she wakes up, that room must be clean."
+RN_faxina_C,Até {ate}: {n} na CAM {cam},By {ate}: {n} on CAM {cam}
+RN_portas,"Hoje porta, gaveta e janela aberta é normal: a Célia veio arejar a casa. Não reporte.","Tonight open doors, drawers and windows are normal: Célia came to air out the house. Don't report them."
+RN_portas_C,Porta aberta é normal,Open doors are normal
+RN_luzes,Hoje luz acesa ou apagada é normal: a companhia está mexendo na rua. Não reporte.,Tonight lights on or off are normal: the power company is working on the street. Don't report them.
+RN_luzes_C,Luz estranha é normal,Odd lights are normal
+RN_aparelhos,"Hoje aparelho ligado sozinho é normal: TV, rádio, gramofone. Estão com saudade. Não reporte.","Tonight appliances turning on by themselves are normal: TV, radio, gramophone. They're homesick. Don't report them."
+RN_aparelhos_C,Aparelho ligado é normal,Running appliances are normal
+RN_retratos,Hoje quadro e retrato mudado é normal. Eles também cansam da mesma pose. Não reporte.,Tonight changed pictures and portraits are normal. They get tired of the same pose too. Don't report them.
+RN_retratos_C,Retrato mudado é normal,Changed portraits are normal
+RN_contar,"Toda vez que a equipe voltar para a van, confira na CAM 1 quantos voltaram.","Every time the crew returns to the van, check on CAM 1 how many came back."
+RN_contar_C,Equipe voltou: CAM 1,Crew back: CAM 1
+RN_licenca,"Antes de cada chamado, passe pelo quarto dela (CAM {cam}) e peça licença.","Before each call, stop by her room (CAM {cam}) and ask permission."
+RN_licenca_C,Antes de chamar: CAM {cam},Before calling: CAM {cam}
+RN_oferenda,Deixe sempre alguma coisa errada na casa. Casa limpa demais chama atenção.,Always leave something wrong in the house. A house too clean draws attention.
+RN_oferenda_C,Nunca limpar tudo,Never clean everything
+RN_brava,A equipe de hoje é de outra casa: anda rápido e não perdoa. Chamado à toa vale por dois.,Tonight's crew is from another house: they're fast and unforgiving. A wasted call counts as two.
+RN_brava_C,"Equipe rápida, erro dobrado","Fast crew, mistakes count double"
+RN_ladroes,Abriram a cadeia velha ontem. Hoje tem mais gente viva rondando do que morta.,They opened the old jail yesterday. Tonight there are more living prowlers than dead ones.
+RN_ladroes_C,Noite de ladrão,Burglar night
+RN_quieta,"A casa está quieta demais. Quando ela fica assim, Ela anda mais depressa.","The house is too quiet. When it gets like this, She walks faster."
+RN_quieta_C,"Casa quieta, Ela depressa","Quiet house, She's faster"
+RN_finados,Hoje eles vieram visitar. A câmera fantasma não gasta bateria: use.,They came to visit tonight. The ghost camera uses no battery: use it.
+RN_finados_C,Noite de fantasma,Ghost night
+RN_fila,Espalharam que tem gente acordada aqui. Vai ter fila no portão.,Word got out that someone's awake here. There will be a line at the gate.
+RN_fila_C,Fila no portão,Line at the gate
+RN_enxergam,Hoje eles enxergam melhor que você. Não fique olhando: percebem na metade do tempo.,Tonight they see better than you do. Don't stare: they notice in half the time.
+RN_enxergam_C,Eles percebem rápido,They notice fast
+RN_cegos,Hoje eles estão cegos: pode olhar à vontade. Mas escutam: rádio de música desligado a noite inteira.,Tonight they're blind: look all you want. But they can hear: music radio off all night.
+RN_cegos_C,Sem rádio. Pode encarar,No radio. Staring is fine
+RN_apagao,A companhia avisou: a luz vai cair duas vezes. Ela também foi avisada.,The power company warned us: the lights will go out twice. She was warned too.
+RN_apagao_C,A luz cai duas vezes,Two blackouts
+RN_fita_velha,"As fitas novas acabaram: as câmeras vão cair mais. Reporte, que elas voltam.",We're out of new tapes: cameras will drop more often. Report them and they come back.
+RN_fita_velha_C,Câmeras caem mais,Cameras drop more
+RN_sal,Chegou sal novo: a equipe limpa na metade do tempo. Mas só cabe um chamado na fila.,New salt arrived: the crew cleans in half the time. But the queue only holds one call.
+RN_sal_C,"Limpeza rápida, fila de um","Fast cleaning, queue of one"
+RN_sono,Você não dormiu. Vai ver coisa que não existe: confira na câmera fantasma ou no infravermelho.,You haven't slept. You'll see things that aren't there: check with the ghost camera or infrared.
+RN_sono_C,Você vai ver coisas,You'll see things
+L_FICOU,Ficou %s %s.,It spent %s %s.
+L_VEZES_1,Você passou por ali uma vez sem ver.,You looked right past it once.
+L_VEZES_N,Você passou por ali %d vezes sem ver.,You looked right past it %d times.
+L_MAIS,Demorou mais a ver,Longest to be seen
+L_SEG,%d segundos,%d seconds
+L_MIN_1,1 minuto,1 minute
+L_MIN_N,%d minutos,%d minutes
+L_MIN_E_MEIO_1,um minuto e meio,a minute and a half
+L_MIN_CURTO,%d min,%d min
+L_SEG_CURTO,%d s,%d s
+L_REGRAS,Regras de hoje,Tonight's rules
+L_REGRAS_V,%d de %d sem quebrar,%d of %d unbroken
+L_GANHOU,+%d vales,+%d vouchers
+L_GANHOU_V,Turno %d · Nota %d · Regras %d,Shift %d · Grade %d · Rules %d
+L_GANHOU_P,"Turno %d · Nota %d · Regras %d · Pesadelo x1,5",Shift %d · Grade %d · Rules %d · Nightmare x1.5
+L_CONSOLO,O Véu paga as horas que você aguentou: +%d vales.,The Véu pays for the hours you held out: +%d vouchers.
+FIM_ONDE,Ainda tinha coisa errada em: %s,Something was still wrong in: %s
+FIM_CAM,CAM %d %s,CAM %d %s
+LAUDO_OUTRO,"Aqui não tinha nada, mas havia outra coisa errada neste cômodo.","Nothing here, but something else was wrong in this room."
+LAUDO_HOJE_NAO,Isso estava na lista do Manual de hoje. Era para deixar como estava.,That was on tonight's Manual list. You were meant to leave it alone.
+ONDE_meio,no meio do cômodo,in the middle of the room
+ONDE_frente_cam,bem na frente da câmera,right in front of the camera
+ONDE_chao,no chão,on the floor
+ONDE_passadeira,na passadeira,on the runner rug
+ONDE_tapete,em cima do tapete,on the rug
+ONDE_parede,na parede,on the wall
+ONDE_cadeira,na cadeira,in the chair
+ONDE_cama,na cama,on the bed
+ONDE_porta,na porta,at the door
+ONDE_mesa,na mesa,at the table
+ONDE_fundo,lá no fundo,at the far end
+ONDE_chao_meio,no meio do chão,in the middle of the floor
+ONDE_ela,à vista de quem olhasse,in plain sight
+ONDE_poco,no poço,at the well
+ONDE_gramado,no gramado,on the lawn
+ONDE_janela,na janela,at the window
+ONDE_balde,no balde,at the bucket
+ONDE_banheira,na banheira,in the bathtub
+ONDE_caminho,no caminho do portão,on the path to the gate
+ONDE_teto,no teto,on the ceiling
+ONDE_janela_gua,do lado de fora do seu vidro,outside your window
+ONDE_porta_gua,na sua porta,at your door
+ONDE_meio_cor,no meio do corredor,in the middle of the hallway
+ONDE_tapete_pe,ao pé da cama,at the foot of the bed
+ONDE_chao_frente,"no chão, bem na frente","on the floor, up close"
+ONDE_coelho,onde fica o coelho,where the rabbit sits
+ONDE_lampada,na lâmpada,at the light bulb
+ONDE_sofa,no sofá,on the sofa
+ONDE_mesinha,na mesinha,at the side table
+ONDE_pia,na pia,at the sink
+ONDE_cortina,na cortina,at the curtain
+ONDE_cortina_V,atrás da cortina,behind the curtain
+ONDE_chinelos,onde ficam os chinelos,where the slippers go
+ONDE_dentro_gua,"dentro da guarita, com você","inside the booth, with you"
+ONDE_portao,no portão,at the gate
+ONDE_poltrona,na poltrona,in the armchair
+ONDE_poltrona1,na poltrona,in the armchair
+ONDE_cadeiras,nas cadeiras,at the chairs
+ONDE_bau,no baú,at the trunk
+ONDE_trilha,na trilha,on the path
+ONDE_espelho,no espelho,in the mirror
+ONDE_cubos,nos cubos de letras,at the letter blocks
+ONDE_banquinho,no banquinho,at the stool
+ONDE_espantalho,onde fica o espantalho,where the scarecrow stands
+ONDE_muro,no muro,at the wall
+ONDE_porta_frente,na porta da frente,at the front door
+ONDE_geladeira,na geladeira,at the fridge
+ONDE_horta,na horta,in the vegetable patch
+ONDE_mata,na beira da mata,at the edge of the woods
+ONDE_rua,na rua,on the street
+ONDE_varal,no varal,at the clothesline
+ONDE_chao_fundo,"no chão, lá no fundo","on the floor, at the far end"
+ONDE_poste,no poste,at the lamp post
+ONDE_balanco,no balanço,at the swing
+ONDE_arvore,na árvore,at the tree
+ONDE_chao_pia,"no chão, perto da pia",on the floor by the sink
+ONDE_porta_vo,na porta do quarto dela,at her bedroom door
+ONDE_guarda_roupa,no guarda-roupa,at the wardrobe
+ONDE_trem,no trenzinho,at the toy train
+ONDE_vaso,no vaso,at the vase
+ONDE_criado,no criado-mudo,at the nightstand
+ONDE_alpendre,no alpendre,on the porch
+ONDE_malas,nas malas,at the suitcases
+ONDE_vigas,nas vigas,in the rafters
+ONDE_relogio,no relógio,at the clock
+ONDE_retratos,nos retratos,at the portraits
+ONDE_retrato,no retrato,at the portrait
+ONDE_fogao,no fogão,at the stove
+ONDE_quadro,no quadro,at the picture
+ONDE_quadros,nos quadros,at the pictures
+ONDE_lousa,na lousa,on the chalkboard
+ONDE_cesto,no cesto,at the basket
+ONDE_banco,no banco,on the bench
+ONDE_banco_alp,no banco do alpendre,on the porch bench
+ONDE_tanque,no tanque,at the wash tub
+ONDE_van,na van,at the van
+ONDE_van_gua,"na van, atrás de você","at the van, behind you"
+ONDE_cavalinho,no cavalinho,at the rocking horse
+ONDE_pipa,na pipa,at the kite
+ONDE_velas,nas velas,at the candles
+ONDE_pedra,na pedra,at the stone
+ONDE_fotos,nas fotos,at the photos
+ONDE_prateleira,na prateleira,on the shelf
+ONDE_pa,onde fica a pá,where the shovel goes
+ONDE_tv,na TV,on the TV
+ONDE_roca,na roca,at the spinning wheel
+ONDE_cabideiro,no cabideiro,at the coat rack
+ONDE_parede_esq,na parede da esquerda,on the left wall
+ONDE_casa_frente,na fachada,on the front of the house
+ONDE_casinha,na casinha,at the outhouse
+ONDE_alcapao,no alçapão,at the trapdoor
+ONDE_manequim,no manequim,at the mannequin
+ONDE_cristaleira,na cristaleira,at the china cabinet
+ONDE_vassoura,na vassoura,at the broom
+ONDE_ar,no ar,in midair
+ONDE_crucifixo,no crucifixo,at the crucifix
+ONDE_caixinha,na caixinha de música,at the music box
+ONDE_debaixo,debaixo da cama,under the bed
+ONDE_bola,na bola,at the ball
+ONDE_abajur,no abajur,at the lamp
+ONDE_cruz,na cruz,at the cross
+ONDE_tigelas,nas tigelas,at the bowls
+ONDE_escada,na escada,on the stairs
+ONDE_barril,no barril,at the barrel
+ONDE_canto,no canto,in the corner
+ONDE_plantas,nas plantas,at the plants
+ONDE_chao_porta,"no chão, perto da porta",on the floor by the door
+ONDE_vaso_alp,no vaso do alpendre,at the porch planter
+ONDE_toco,no toco,on the tree stump
+ONDE_galinheiro,no galinheiro,at the chicken coop
+ONDE_berco,no berço,in the crib
+ONDE_bolas,nas bolas de Natal,at the Christmas balls
+ONDE_radio,no rádio,at the radio
+ONDE_pinguim,no pinguim da geladeira,at the fridge penguin
+ONDE_rodape,rente ao chão,along the baseboard
+ONDE_toalhas,nas toalhas,at the towels
+ONDE_ceu,no céu,in the sky
+ONDE_parede_gua,na parede atrás de você,on the wall behind you
+ONDE_rua_gua,"na rua, do lado da sua cabine","on the street, next to your booth"
+ONDE_telhado_gua,em cima do seu telhado,on top of your roof
+ONDE_carrinho,no carrinho,at the wheelbarrow
+ONDE_vasos,nos vasos,at the flower pots
+ONDE_cao,na casinha do cachorro,at the doghouse
+ONDE_cerca,na cerca,at the fence
+ONDE_lampioes,nos lampiões,at the lanterns
+ONDE_foice,na foice,at the sickle
+ONDE_altar,no altar,at the altar
+ONDE_gaiola,na gaiola,at the birdcage
+ONDE_gramofone,no gramofone,at the gramophone
+ONDE_C_guarita,na sua guarita,in your booth
+ONDE_C_frente,na frente da casa,in front of the house
+ONDE_C_sala,na sala,in the living room
+ONDE_C_cozinha,na cozinha,in the kitchen
+ONDE_C_corredor,no corredor,in the hallway
+ONDE_C_davi,no quarto do Davi,in Davi's room
+ONDE_C_vo,no quarto dela,in her bedroom
+ONDE_C_porao,no porão,in the basement
+ONDE_C_banheiro,no banheiro,in the bathroom
+ONDE_C_jardim,no jardim dos fundos,in the back garden
+ONDE_C_sotao,no sótão,in the attic
+M_CURTO,Plantão curto,Short shift
+M_ALMOX,Almoxarifado,Supply room
+K_TIT,PLANTÃO CURTO,SHORT SHIFT
+K_TXT,"Entre o Vigia 12 e você, este posto passou quatro noites sem dono. O Véu chamava quem estivesse livre, só das três às seis. Cubra um desses turnos: são 15 minutos. Quem cobre não assina. A história não anda e nada entra no Arquivo, mas o Véu paga.","Between Watchman 12 and you, this post went four nights without an owner. The Véu called in whoever was free, from three to six only. Cover one of those shifts: 15 minutes. Those who cover don't sign. The story doesn't move and nothing goes into the Archive, but the Véu pays."
+K_DATA_1,18 de dezembro,December 18
+K_DATA_2,19 de dezembro,December 19
+K_DATA_3,20 de dezembro,December 20
+K_DATA_4,21 de dezembro,December 21
+K_CENA_1,A casa ainda estranha a cadeira vazia.,The house still isn't used to the empty chair.
+K_CENA_2,O substituto de ontem não quis voltar.,Last night's substitute refused to come back.
+K_CENA_3,O de ontem voltou. Mas não era ele.,Last night's man came back. It wasn't him.
+K_CENA_4,Este turno não tem assinatura no fim.,This shift has no signature at the bottom.
+K_CAMERAS,%d câmeras,%d cameras
+K_PAGA,A partir de %d vales,From %d vouchers
+K_VEZES_1,Coberto uma vez,Covered once
+K_VEZES_N,Coberto %d vezes,Covered %d times
+K_TRAVA_1,Termine o treino da primeira noite,Finish the first night's training
+K_TRAVA_2,Vença a Noite 1,Beat Night 1
+K_TRAVA_3,Vença a Noite 2,Beat Night 2
+K_TRAVA_4,Chegue ao fim da história,Reach the end of the story
+K_ABRE,"Cobertura de %s, das 03h às 06h.","Covering %s, 3 AM to 6 AM."
+K_LAUDO,COBERTURA DE %s,COVERING %s
+K_FIM,Ninguém assina este laudo. O Véu paga igual.,No one signs this report. The Véu pays all the same.
+K_OUTRO,Cobrir outro turno,Cover another shift
+W_TIT,ALMOXARIFADO,SUPPLY ROOM
+W_SUB,"O Véu paga em vale, e vale se troca aqui. Cada linha termina num poder que só ela tem.","The Véu pays in vouchers, and vouchers are spent here. Each line ends in a power only it has."
+W_VALES,%d vales,%d vouchers
+W_VALES_1,1 vale,1 voucher
+W_TROCAR,Trocar por %d vales,Get it for %d vouchers
+W_JA,Já está com você,Already yours
+W_ANTES,Pegue antes: %s,Get this first: %s
+W_FALTAM,Faltam %d vales,%d vouchers short
+W_PODER,Poder,Power
+W_COMO,Vença uma noite ou cubra um plantão curto para ganhar vales.,Beat a night or cover a short shift to earn vouchers.
+W_VALE_SEMPRE,Vale em todas as noites e nos plantões.,Works on every night and short shift.
+W_L_olho,Olho,Eye
+W_L_equipe,Equipe,Crew
+W_L_porta,Porta,Door
+W_L_nervo,Nervo,Nerve
+W_L_escuta,Escuta,Ear
+W_olho_1,Colírio,Eye drops
+W_olho_1_D,Eles demoram 8% mais a perceber que você está olhando.,They take 8% longer to notice you're watching.
+W_olho_2,Bateria nova,New battery
+W_olho_2_D,A câmera fantasma dura 25% mais.,The ghost camera lasts 25% longer.
+W_olho_3,Óculos do Véu,Véu glasses
+W_olho_3_D,Mais 10% de tempo antes de eles perceberem o seu olhar.,Another 10% before they notice your eyes on them.
+W_olho_4,Lápis grosso,Thick pencil
+W_olho_4_D,O alfinete pega uma área 12% maior.,The pin covers an area 12% wider.
+W_olho_5,Varredura,Sweep
+W_olho_5_D,"Um botão que acende, por 7 segundos, toda câmera em que há coisa errada. Recarrega em 4 minutos.","A button that lights up, for 7 seconds, every camera with something wrong. Recharges in 4 minutes."
+W_equipe_1,Galocha seca,Dry boots
+W_equipe_1_D,A equipe anda 6% mais depressa.,The crew walks 6% faster.
+W_equipe_2,Água sanitária,Bleach
+W_equipe_2_D,A limpeza leva 10% menos tempo.,Cleaning takes 10% less time.
+W_equipe_3,Bloco de pedidos,Order pad
+W_equipe_3_D,Cabe mais um chamado na fila.,The queue holds one more call.
+W_equipe_4,Pneu novo,New tires
+W_equipe_4_D,A equipe anda mais 8% depressa.,The crew walks another 8% faster.
+W_equipe_5,Sirene,Siren
+W_equipe_5_D,Um botão que faz a equipe chegar em segundos no próximo chamado. Recarrega em 5 minutos.,A button that makes the crew reach the next call in seconds. Recharges in 5 minutes.
+W_porta_1,Trinco novo,New latch
+W_porta_1_D,Você aguenta mais 2 segundos quando Ela está no vidro.,You last 2 more seconds when She's at the glass.
+W_porta_2,Arruda na grade,Rue on the fence
+W_porta_2_D,"Quando a casa está em ordem, Ela vai embora mais depressa.","When the house is in order, She leaves faster."
+W_porta_3,Vidro grosso,Thick glass
+W_porta_3_D,Mais 3 segundos com Ela no vidro.,3 more seconds with Her at the glass.
+W_porta_4,Santinho na gaveta,Saint card in the drawer
+W_porta_4_D,A primeira regra de hoje que você quebrar não chama ninguém.,The first of tonight's rules you break calls no one.
+W_porta_5,Tranca de sal,Salt lock
+W_porta_5_D,"Uma vez por noite, quando Ela for entrar, o sal segura a porta e a manda de volta para a rua. Funciona sozinha.","Once a night, when She's about to get in, the salt holds the door and sends her back to the street. Works by itself."
+W_nervo_1,Chá de cidreira,Lemon balm tea
+W_nervo_1_D,O primeiro chamado à toa de cada hora não conta.,The first wasted call of each hour doesn't count.
+W_nervo_2,Lanterna,Flashlight
+W_nervo_2_D,"Quando a luz cai, um disjuntor já está no lugar.","When the power goes out, one breaker is already set."
+W_nervo_3,Comprimido,Pills
+W_nervo_3_D,Você vê menos coisa que não existe.,You see fewer things that aren't there.
+W_nervo_4,Amigo na Central,Friend at Central
+W_nervo_4_D,"Depois de muitos erros, a Central fica muda só metade do tempo.","After too many mistakes, Central stays silent only half as long."
+W_nervo_5,Fôlego,Held breath
+W_nervo_5_D,"Um botão que faz a casa inteira parar por 20 segundos: nada muda, nada anda. Recarrega em 7 minutos.","A button that makes the whole house stop for 20 seconds: nothing changes, nothing moves. Recharges in 7 minutes."
+W_escuta_1,Interfone limpo,Clean intercom
+W_escuta_1_D,Mais uma pergunta e mais 10 segundos com quem toca.,One more question and 10 more seconds with whoever rings.
+W_escuta_2,Boa prosa,Small talk
+W_escuta_2_D,A ajuda de quem é gente dura 25% mais.,Help from real visitors lasts 25% longer.
+W_escuta_3,Arruda no portão,Rue on the gate
+W_escuta_3_D,O mal de quem não é gente dura metade.,Harm from visitors who aren't people lasts half as long.
+W_escuta_4,Ouvido de vigia,Watchman's ear
+W_escuta_4_D,"Com o rádio de música desligado, você ouve quando alguma coisa muda na casa.","With the music radio off, you hear when something changes in the house."
+W_escuta_5,O Doze avisa,Twelve's warning
+W_escuta_5_D,"Com o rádio de música ligado, de tempos em tempos o Doze diz a câmera onde tem coisa errada há mais tempo.","With the music radio on, every so often Twelve names the camera where something has been wrong the longest."
+PD_varredura,Varredura,Sweep
+PD_sirene,Sirene,Siren
+PD_folego,Fôlego,Breath
+PD_USOU_varredura,Varredura: as câmeras acesas têm coisa errada.,Sweep: the lit cameras have something wrong.
+PD_LIMPA,Varredura: nada errado agora.,Sweep: nothing wrong right now.
+PD_USOU_sirene,Sirene ligada: o próximo chamado chega em segundos.,Siren on: the next call arrives in seconds.
+PD_USOU_folego,A casa prendeu o fôlego. Você tem 20 segundos.,The house is holding its breath. You have 20 seconds.
+PD_USOU_tranca,A tranca de sal segurou. Ela voltou para a rua. Não segura duas vezes.,The salt lock held. She's back on the street. It won't hold twice.
+FALA_AD_REGRA_1,"Tem uma regra nova hoje. Tá a lápis, no teu Manual.","There's a new rule tonight. It's in pencil, in your Manual."
+FALA_AD_REGRA_N,"Tem regra nova hoje, mais de uma. Tá a lápis, no teu Manual.","There are new rules tonight, more than one. They're in pencil, in your Manual."
+FALA_AD_COBRE,"Só das três às seis. Você não assina, eu não pergunto.","Just three to six. You don't sign, I don't ask."
+J_PASSOU,Acabou: %s,Over: %s
+J_OUTRO_CHAMOU,Alguém chamou a equipe para: %s. Com a sua voz.,Someone called the crew to: %s. In your voice.
+T_BILHETE,"As regras de hoje estão no bilhete, ao lado das câmeras. Toque nele para ler inteiras.",Tonight's rules are on the note next to the cameras. Tap it to read them in full.
 LAUDO_frente_portao,Portão fechado. O cadeado estava trancado.,Gate closed. The padlock was locked.
 LAUDO_frente_poste,Lâmpada trocada. A antiga estava boa.,Bulb replaced. The old one was fine.
 LAUDO_frente_vulto_rua,"Ninguém na rua. Marca de pés descalços, virada para a guarita.","No one in the street. Bare footprints, facing the booth."
@@ -982,6 +1533,26 @@ LAUDO_ban_penteia,"Banheira vazia. No pente havia cabelo preto, cabelo branco e 
 LAUDO_ban_vultos,"Cortina aberta, ninguém atrás. Na poeira da banheira, dez pés marcados.","Curtain opened, no one behind it. In the dust of the tub, ten footprints."
 LAUDO_ban_bruxa,Mariposa posta para fora pela janela. A janela tem metade da largura dela.,Moth let out through the window. The window is half as wide as the moth.
 LAUDO_ban_morcegos,"Oito morcegos soltos no quintal. Antes de a gente fechar a janela, voltaram nove.","Eight bats let go in the yard. Before we got the window shut, nine had come back."
+LAUDO_ban_parede_aranha,"Parede lavada até o teto. O azulejo ficou riscado, e o risco sobe em vez de descer.","Wall washed to the ceiling. The tiles are scratched, and the scratches go up instead of down."
+LAUDO_ban_lad_banheira,"Homem retirado da banheira, que estava seca. O cabelo dele não estava.","Man taken out of the bathtub, which was dry. His hair was not."
+LAUDO_ban_lavador_pia,Pia limpa. A equipe usa luva e não tira.,Sink cleaned. The team wears gloves and never takes them off.
+LAUDO_ban_moca,"Piso enxuto. Encontramos uma chave de carro, de um modelo que saiu de linha em 1974.","Floor dried. We found a car key, for a model discontinued in 1974."
+LAUDO_ban_lad_vaso,Homem retirado. A porta estava trancada por fora.,Man removed. The door had been locked from the outside.
+LAUDO_ban_corpo_chao,"Pano desfeito e pendurado. Era a cortina da banheira, e ela já estava no varão.","Cloth undone and hung up. It was the shower curtain, and it was already on the rail."
+LAUDO_ban_ponte,Piso esfregado. As mãos e os pés deixaram a mesma marca.,Floor scrubbed. The hands and the feet left the same mark.
+LAUDO_ban_fila,"Banheiro vazio. A água estava quente, e a banheira tinha sido usada três vezes.","Bathroom empty. The water was hot, and the bath had been used three times."
+LAUDO_ban_corpo_em_pe,"Volume deitado e levado. Ele se levantou de novo na van, e a equipe preferiu não contar.","Bundle laid down and taken away. It stood up again in the van, and the team would rather not say."
+LAUDO_ban_bracos,"Banheira virada e lavada. Embaixo dela há um ralo antigo, que dá no poço.",Bathtub tipped and washed. Under it there is an old drain that leads to the well.
+LAUDO_ban_cabelo_caixa,Caixa aberta e limpa. O cabelo estava trançado na boia.,Tank opened and cleaned. The hair had been plaited around the float.
+LAUDO_ban_agachada,"Banheira esfregada. O fundo afundou no formato de dois pés, com sete dedos ao todo.","Bathtub scrubbed. The bottom has sunk in the shape of two feet, seven toes in all."
+LAUDO_ban_lavadores,Banheira liberada. A ordem de serviço desse corpo tem a data de amanhã.,Bathtub cleared. The job sheet for that body has tomorrow's date.
+LAUDO_ban_janela_rosto,"Vidro limpo por fora, com escada. A marca da testa ia de um batente ao outro.","Glass cleaned from outside, on a ladder. The mark of the forehead went from one jamb to the other."
+LAUDO_ban_molhada,"Piso enxuto com pano. A água começava no meio do banheiro, longe de qualquer torneira.","Floor dried with a cloth. The water started in the middle of the room, far from any tap."
+LAUDO_ban_gira,Banheira esvaziada. A água dentro dela girava para o mesmo lado.,Bathtub emptied. The water in it was turning the same way.
+LAUDO_ban_lad_teto,"Homem puxado para baixo pelo cinto. Quando a equipe solta, ele volta a subir.","Man pulled down by his belt. When the team lets go, he floats up again."
+LAUDO_ban_mao_ralo,Ralo limpo e fechado com a grelha. O cano tem cinco centímetros de largura.,Drain cleaned and covered with the grate. The pipe is five centimetres wide.
+LAUDO_ban_noiva,"Velas recolhidas. O vestido está no manequim do sótão, e a barra dele está molhada.","Candles collected. The dress is on the mannequin in the attic, and its hem is wet."
+LAUDO_ban_cracha,"Porta conferida. O crachá ficou no trinco, e a foto dele é a do senhor.","Door checked. The badge was left on the latch, and the photo on it is of you."
 LAUDO_cor_chave,Chave do porão devolvida ao gancho. Tinha terra fresca nos dentes.,Basement key back on its hook. There was fresh dirt on its teeth.
 LAUDO_cor_chapeu,Chapéu de luto recolhido. O véu ainda guardava o formato de um rosto.,Mourning hat taken away. The veil still held the shape of a face.
 LAUDO_cor_guarda_chuva,Guarda-chuva fechado e pendurado. O pano estava molhado por dentro.,Umbrella closed and hung back up. The cloth was wet on the inside.
@@ -1002,6 +1573,26 @@ LAUDO_cor_mao_fundo,Passagem do fundo fechada. As digitais no assoalho são do t
 LAUDO_cor_cacos,"Cacos recolhidos num pano. São doze pedaços, e nenhum olho se repete.","Shards gathered in a cloth. There are twelve pieces, and no two eyes are alike."
 LAUDO_cor_noiva,"Véu recolhido, seis metros de pano. A barra estava molhada de água de poço.","Veil gathered up, twenty feet of cloth. The hem was wet with well water."
 LAUDO_cor_teto_casa,Móveis descidos do teto. O telefone tocou enquanto ainda estava lá em cima.,Furniture brought down from the ceiling. The phone rang while it was still up there.
+LAUDO_cor_corre,Passadeira lavada. As marcas de mão têm um metro e meio entre uma e outra.,Runner washed. The hand marks are a metre and a half apart.
+LAUDO_cor_aranha,"Parede lixada. As unhas entraram no tijolo, e não no papel.","Wall sanded. The nails went into the brick, not the paper."
+LAUDO_cor_lavadores,Corredor liberado. A equipe pede que o senhor não reporte a equipe.,Corridor cleared. The team asks that you do not report the team.
+LAUDO_cor_atras_dele,Homem encontrado sozinho. Ele pergunta até agora quem está segurando o ombro dele.,Man found alone. He keeps asking who is holding his shoulder.
+LAUDO_cor_corpos,Lençóis desfeitos. Estavam cheios de cinza e com uma etiqueta de O.S. em cada pé.,"Sheets undone. They were full of ash, with a job number tag on each foot."
+LAUDO_cor_vendados,"Uniformes recolhidos: números Seis, Nove e Doze. As vendas estavam costuradas.","Uniforms collected: numbers Six, Nine and Twelve. The blindfolds were stitched on."
+LAUDO_cor_olhos_fundo,"Fundo do corredor lavado com sal. Contamos trinta e quatro olhos, e um deles piscou depois.","Far end washed with salt. We counted thirty-four eyes, and one of them blinked afterwards."
+LAUDO_cor_olavo,Martelo guardado de novo no porão. O cabo ainda estava quente da mão.,Hammer put back in the basement. The handle was still warm from the hand.
+LAUDO_cor_deitada,Passadeira enrolada e trocada. A mancha tem dois metros e sessenta.,Runner rolled up and replaced. The stain is two metres sixty long.
+LAUDO_cor_maos_paredes,"Paredes batidas com o martelo, de ponta a ponta. São ocas da altura do joelho para cima.","Walls tapped with a hammer, end to end. They are hollow from the knee up."
+LAUDO_cor_vela_anda,"Pingos de cera raspados. Eles seguem até a parede do fundo, e acabam na metade de um.",Wax drops scraped off. They lead to the end wall and stop halfway through one.
+LAUDO_cor_romeiros,Corredor vazio. Alguém deixou uma muleta e o agradecimento por escrito.,Corridor empty. Someone left a crutch and a written thank you.
+LAUDO_cor_levita,Homem baixado até o chão com cuidado. Ele não pesava nada.,Man lowered to the floor with care. He weighed nothing.
+LAUDO_cor_atravessa,"Paredes conferidas dos dois lados. Do lado de lá é o quintal, e ele também foi visto lá.","Walls checked on both sides. The other side is the yard, and it was seen there too."
+LAUDO_cor_lencol,"Lençol recolhido do chão, ainda em pé quando chegamos. Não havia nada embaixo.","Sheet picked up off the floor, still standing when we arrived. There was nothing under it."
+LAUDO_cor_lad_parede,"Homem cortado do reboco com serrote, vivo. Do outro lado da parede não aparecia nada.","Man sawed out of the plaster, alive. Nothing showed on the other side of the wall."
+LAUDO_cor_espia_arco,"Arco limpo. Atrás dele o teto é baixo, e quem estivesse ali estaria deitado.","Arch cleaned. The ceiling behind it is low, and anyone there would have been lying down."
+LAUDO_cor_ajoelhada,Assoalho nivelado no lugar dos joelhos. As duas marcas têm um palmo de fundura.,Floor levelled where the knees were. Both dents are a hand deep.
+LAUDO_cor_menina_parede,Papel de parede limpo. As pegadas começam no rodapé e viram para cima.,Wallpaper cleaned. The footprints start at the skirting board and turn upwards.
+LAUDO_cor_lad_dois,Homens retirados. Cada um segurava a máscara do outro.,Men removed. Each one was holding the other's mask.
 LAUDO_coz_canecas,Canecas repostas nos ganchos. Estavam lavadas e ainda quentes.,Mugs back on their hooks. They had been washed and were still warm.
 LAUDO_coz_ovos,"Quarenta ovos recolhidos, nenhum rachado. O do centro estava morno.","Forty eggs collected, none cracked. The one in the center was warm."
 LAUDO_coz_alho,Réstia refeita e pendurada. A meia-lua estava virada para prender quem fica do lado de dentro.,"Braid remade and hung up. The half circle was facing the wrong way, to hold whoever stays inside."
@@ -1022,6 +1613,26 @@ LAUDO_coz_forno,"Forno fechado com massa. De manhã, faltava uma maçã na frute
 LAUDO_coz_mesa_levanta,"Mesa de volta ao chão. Por baixo, a madeira está gasta no formato de dois ombros.","Table back on the floor. Underneath, the wood is worn in the shape of two shoulders."
 LAUDO_coz_pia_porta,Armário aberto e limpo. O trinco dele fica do lado de dentro.,Cabinet opened and cleaned. Its latch is on the inside.
 LAUDO_coz_gemeas,"Três pratos lavados. Havia um quarto prato no armário, servido e coberto.","Three plates washed. There was a fourth one in the cabinet, served and covered."
+LAUDO_coz_debaixo_mesa,"Toalha trocada e chão esfregado. Embaixo da mesa cabem dois joelhos, e as marcas são de um corpo inteiro.","Tablecloth changed, floor scrubbed. There is room for two knees under the table, and the marks are from a whole body."
+LAUDO_coz_teto_mesa,"Teto lavado. A toalha tinha pingos de saliva, e eles formavam um prato.","Ceiling washed. There were drops of saliva on the tablecloth, in the shape of a plate."
+LAUDO_coz_pescoco,"Teto lavado. Em cima da pia ele tem uma marca de testa, e o pano voltou com cabelo.","Ceiling washed. Above the sink it has a forehead mark, and the cloth came back with hair on it."
+LAUDO_coz_lad_forno,"Homem retirado do forno, que estava frio. O sapato dele tinha terra do poço.","Man pulled out of the oven, which was cold. There was dirt from the well on his shoes."
+LAUDO_coz_lad_pia,Pia desentupida. A água só saiu quando paramos de olhar para ela.,Sink unblocked. The water only drained when we stopped looking at it.
+LAUDO_coz_bracos,"Forro pintado. O sótão fica em cima, e lá ninguém tem braço desse tamanho.","Ceiling painted. The attic is above, and nobody up there has arms that long."
+LAUDO_coz_mascaras,"Mesa limpa. As máscaras são feitas com a folhinha de dezembro, dia 24.","Table cleaned. The masks are made from the December calendar page, the 24th."
+LAUDO_coz_voce,"Cadeira devolvida à mesa. O assento estava quente, e o senhor não saiu da guarita.","Chair back at the table. The seat was warm, and you never left the booth."
+LAUDO_coz_cabelo_pia,"Encanamento limpo, três baldes de cabelo. A água dessa torneira vem do poço.","Plumbing cleaned, three buckets of hair. The water in this tap comes from the well."
+LAUDO_coz_aranha,Chão da cozinha lavado. As marcas de mão contornam a mesa sete vezes.,Kitchen floor washed. The hand marks go round the table seven times.
+LAUDO_coz_morto,Mesa desocupada. O terno é de defunto: só tem a parte da frente.,Table cleared. It is a burial suit: there is only the front half.
+LAUDO_coz_cabecas,"Piso recolocado. Eram os vigias Sete, Oito, Nove e Dez, pelos bonés achados embaixo.","Floor put back. They were watchmen Seven, Eight, Nine and Ten, going by the caps found underneath."
+LAUDO_coz_amarrados,Homens soltos e levados até a van. Os dois juram que o outro é que amarrou.,Men untied and taken to the van. Each one swears the other did the tying.
+LAUDO_coz_embala,"Embrulho aberto na van. Eram fronhas da família, dobradas em forma de gente.","Bundle opened in the van. It was the family's pillowcases, folded into the shape of a person."
+LAUDO_coz_fila_fora,"Quintal vistoriado. A grama está amassada em quatro lugares, desde muito antes de hoje.","Yard inspected. The grass is flattened in four spots, and has been since long before today."
+LAUDO_coz_velha_pia,Pia enxuta. O ralo tem quatro dedos de largura e fios de cabelo branco em volta.,"Sink dried. The drain is four fingers wide, with white hairs around it."
+LAUDO_coz_em_cima,"Geladeira limpa por cima. Na poeira ficaram duas marcas de pé, com os dedos virados para trás.","Top of the fridge cleaned. Two footprints were left in the dust, with the toes pointing backwards."
+LAUDO_coz_lencol,Lençol desamarrado do lado de fora. Os nós foram dados por dentro.,Sheet untied outside. The knots had been made from the inside.
+LAUDO_coz_lad_virado,"Homem levado para a van, andando de costas o caminho todo. Não tropeçou uma vez.","Man taken to the van, walking backwards all the way. He did not trip once."
+LAUDO_coz_aponta,Cozinha vazia quando entramos. O dedo marcado na parede aponta para a guarita.,Kitchen empty when we went in. The finger mark on the wall points to the booth.
 LAUDO_davi_bola,Bola guardada no armário. Continuou quicando lá dentro até amanhecer.,Ball put away in the wardrobe. It kept bouncing in there until dawn.
 LAUDO_davi_carrinhos,Três carrinhos achados embaixo da cama. As rodas ainda giravam.,Three toy cars found under the bed. Their wheels were still spinning.
 LAUDO_davi_duas_camas,Segunda cama retirada. As duas estavam mornas.,Second bed taken out. Both of them were warm.
@@ -1042,6 +1653,26 @@ LAUDO_davi_roupas_pes,"Roupas retiradas, guarda-roupa vazio. Lá dentro ficaram 
 LAUDO_davi_mascaras,"Três máscaras de papel recolhidas. Por dentro, estavam úmidas de respiração.","Three paper masks collected. Inside, they were damp with breath."
 LAUDO_davi_montado,Cavalinho vazio quando a equipe entrou. O selim estava afundado e quente.,Rocking horse empty when the team went in. The saddle was sunken and warm.
 LAUDO_davi_boca_cama,Cama desfeita: vazia. Da cabeceira até a porta são quatro metros.,Bed stripped: empty. From the headboard to the door it is four metres.
+LAUDO_davi_teto_quatro,"Parede lavada. Tem marca de mão do teto até a cabeceira, uma para cada noite.","Wall washed. There are handprints from the ceiling down to the headboard, one for every night."
+LAUDO_davi_comprida,Quarto vazio quando entramos. A colcha foi arrumada do jeito que o menino gosta.,Room empty when we went in. The quilt had been tucked the way the boy likes it.
+LAUDO_davi_em_cima,Guarda-roupa afastado e limpo por cima. A madeira afundou no formato de dois cotovelos.,Wardrobe moved and cleaned on top. The wood has sunk in the shape of two elbows.
+LAUDO_davi_lad_embaixo,Homem puxado pelos pés. Ele segurava um carrinho com tanta força que foi com ele.,Man pulled out by the feet. He was holding a toy car so tightly that it went with him.
+LAUDO_davi_espia_porta,Porta conferida. Do lado do corredor ela estava fechada o tempo todo.,Door checked. From the corridor side it had been closed the whole time.
+LAUDO_davi_noel,"Roupa devolvida ao sótão, onde ela estava dobrada. A cama ficou com marca de quem pesa duzentos quilos.","Suit returned to the attic, where it was already folded. The bed kept the mark of someone who weighs two hundred kilos."
+LAUDO_davi_aula,"Lousa apagada. A conta estava certa, e a resposta era o número de dias que faltam.","Blackboard wiped. The sum was right, and the answer was the number of days left."
+LAUDO_davi_invertida,Janela fechada com trinco. O telhado fica longe demais para alguém se segurar.,Window latched. The roof is too far away for anyone to hold on to.
+LAUDO_davi_coelho_grande,"Coelho encontrado na cama, do tamanho de sempre. O tapete ficou com a marca do outro.","Rabbit found on the bed, its usual size. The rug kept the mark of the other one."
+LAUDO_davi_corpo_cama,"Volume levado. O coelho estava virado para a porta, tomando conta.","Bundle taken away. The rabbit was facing the door, keeping watch."
+LAUDO_davi_bracos_tapete,"Tapete sacudido. Os cubos foram achados em cima dele, formando a palavra COLO.","Rug shaken out. The blocks were found on it, spelling the word LAP."
+LAUDO_davi_travesseiro,"Travesseiro trocado. O de dentro da fronha não era de pena, era de cabelo.",Pillow replaced. The one in the case was not filled with feathers but with hair.
+LAUDO_davi_folia,Quarto vazio. No chão ficaram três fitas e um bilhete pedindo licença para entrar.,"Room empty. Three ribbons were left on the floor, with a note asking for leave to come in."
+LAUDO_davi_braco_janela,"Janela travada. O braço mediu dois metros na marca do parapeito, e ainda não tinha chegado ao cotovelo.","Window locked. The mark on the sill shows two metres of arm, and it had not reached the elbow yet."
+LAUDO_davi_olavo_banco,"Banquinho guardado. O terno é o mesmo do enterro de 1975, ainda com o alfinete.","Stool put away. The suit is the one from the 1975 burial, still with its pin."
+LAUDO_davi_pernas,"Assoalho aberto e fechado. Embaixo dele havia um sapato, e só.","Floor opened and closed. There was one shoe under it, and nothing else."
+LAUDO_davi_roda,"Tapete endireitado. O lugar vazio tem um metro e vinte e dois, a altura do menino na régua.","Rug straightened. The empty place is one metre twenty-two, the boy's height on the chart."
+LAUDO_davi_celia,"Quarto vazio. Ligamos para a dona Célia: ela dormia, e acordou com o braço cansado.","Room empty. We phoned Célia: she had been asleep, and woke up with a tired arm."
+LAUDO_davi_lavadorzinho,"Capa recolhida, tamanho doze anos. A equipe não faz capa desse tamanho.","Cape collected, size age twelve. The team does not make capes that size."
+LAUDO_davi_olhos_cama,"Vão da cama lavado com sal. Eram seis pares, e só cinco se mexeram quando a lanterna passou.","Space under the bed washed with salt. There were six pairs, and only five moved when the torch went by."
 LAUDO_frente_regador,"Regador esvaziado e devolvido ao pé da mureta. O registro da rua está fechado, e a água saiu morna.","Watering can emptied and put back by the low wall. The street valve is shut, and the water came out warm."
 LAUDO_frente_vaso,Cacos varridos e a planta em vaso novo. No meio da terra havia uma chave que não abre nada na casa.,Shards swept up and the plant repotted. In the soil there was a key that opens nothing in the house.
 LAUDO_frente_caminho,"Lajes postas de volta, do portão até a porta. A terra embaixo delas não estava remexida.",Slabs laid back from the gate to the door. The soil under them had not been disturbed.
@@ -1062,6 +1693,26 @@ LAUDO_frente_quatro,"Jardim revistado com lanterna, sem ninguém. As marcas de m
 LAUDO_frente_no_poste,"Escada encostada no poste, e lá em cima não havia ninguém. A tinta está gasta por dentro do abraço.","Ladder set against the lamp post, and there was no one up there. The paint is worn where the arms were."
 LAUDO_frente_moca_pneu,Balanço parado com a mão e ninguém nele. O pneu continuou pesado por uma hora.,"Swing stopped by hand, with no one on it. The tyre stayed heavy for an hour."
 LAUDO_frente_roda,"Gramado vazio e portão trancado. A grama amassada faz um círculo perfeito, sem marca de entrada.","Lawn empty and gate locked. The flattened grass makes a perfect circle, with no trail leading in."
+LAUDO_fre_lad_fechadura,Fechadura trocada. A gazua tinha quebrado do lado de dentro da porta.,Lock changed. The pick had snapped on the inside of the door.
+LAUDO_fre_lad_foge,"Portão fechado. Ele chegava na rua, olhava para os lados e corria de volta para dentro.","Gate closed. He kept reaching the street, looking around and running back inside."
+LAUDO_fre_lad_mureta,Homem retirado da mureta. Ele estava com os bolsos cheios de terra do porão.,Man taken off the wall. His pockets were full of earth from the basement.
+LAUDO_fre_carregam,Ninguém da equipe carregou nada esta noite. A van saiu de casa com quatro e está com cinco.,Nobody on the team carried anything tonight. The van left with four and now has five.
+LAUDO_fre_vizinhos,"Calçada vazia. Metade daquela gente já morreu. A outra metade estava em casa, dormindo.","Pavement empty. Half of those people are dead. The other half were at home, asleep."
+LAUDO_fre_caixao,"Caixão fechado e levado. Na placa da tampa está o seu número, e a data ainda vai chegar.","Coffin closed and taken. The plate on the lid has your number, and the date has not come yet."
+LAUDO_fre_poleiro,Teto da van lavado. Tem marca de pé descalço só na subida.,Van roof washed. There are bare footprints only on the way up.
+LAUDO_fre_lencois,Três lençóis recolhidos e pendurados de novo. Embaixo deles o capim estava amassado de pé.,Three sheets collected and hung up again. The grass under them was flattened by feet.
+LAUDO_fre_muro_costas,Grade conferida. As pontas estão limpas e ninguém se machucou: não pesava nada.,Railing checked. The spikes are clean and nobody was hurt: it weighed nothing.
+LAUDO_fre_iguais,"Gramado liberado. Eram cinco, e as cinco respondiam pelo mesmo nome.","Lawn cleared. There were five, and all five answered to the same name."
+LAUDO_fre_vidro,"Vidro limpo dos dois lados. Quem batia queria sair, e não entrar.","Glass cleaned on both sides. Whoever was knocking wanted out, not in."
+LAUDO_fre_chega,Porta fechada e trancada. Ela veio andando para trás por dentro da casa inteira.,Door closed and locked. She had walked backwards through the whole house.
+LAUDO_fre_tabua,Nenhuma tábua a mais na casa. Ele faz esse caminho desde 1975 e nunca chega.,No extra boards in the house. He has been walking this path since 1975 and never arrives.
+LAUDO_fre_poste_rosto,Lâmpada trocada. A antiga estava quente e pediu para não apagar.,"Bulb replaced. The old one was warm, and asked not to be switched off."
+LAUDO_fre_forro,"Forro raspado. As pegadas começam no meio do teto, como se ele tivesse caído para cima.","Ceiling scraped. The footprints start in the middle, as if he had fallen upwards."
+LAUDO_fre_pescador,Linha recolhida: catorze metros. Na ponta tinha um anzol e um dente.,Line pulled in: fourteen metres. On the end there was a hook and a tooth.
+LAUDO_fre_ceia,"Mesa recolhida. Os pratos estavam limpos e tinha um quinto, com o seu crachá em cima.","Table cleared. The plates were clean, and there was a fifth one with your badge on it."
+LAUDO_fre_colo,Gramado regado com água e sal. Ela não pedia colo: estava segurando alguma coisa que não aparece.,Lawn watered with salt water. She was not asking to be held: she was holding something that does not show.
+LAUDO_fre_vigia_olhos,"Uniforme antigo recolhido, vazio. Quem tapa os olhos deixa ela andar.","Old uniform collected, empty. Whoever covers their eyes lets her walk."
+LAUDO_fre_na_arvore,Galho podado. Eles ficaram olhando para a janela dele até a serra ligar.,Branch cut. They kept looking at his window until the saw started.
 LAUDO_gua_sino,Sino parado com a mão. Não ventava na rua.,Bell stopped by hand. There was no wind in the street.
 LAUDO_gua_telefone,Telefone de volta na mesa. O fio não chega até a janela.,Phone back on the desk. The cord doesn't reach the window.
 LAUDO_gua_leite,Garrafa em pé e cheia de novo. O lacre nunca foi aberto.,Bottle upright and full again. The seal was never broken.
@@ -1087,6 +1738,26 @@ LAUDO_gua_duplo,"Lâmpada apertada no bocal. Na gravação, você aparece nos do
 LAUDO_gua_silencio,Calçada vazia. Na fita ele entra no quadro e não sai.,Sidewalk clear. On the tape he walks into the frame and never leaves it.
 LAUDO_gua_velha,"Cadeira de plástico recolhida. O vizinho diz que ela vinha toda noite, até morrer em 1979.","Plastic chair taken away. The neighbor says she came every night, until she died in 1979."
 LAUDO_gua_fita,Fita retirada. O boletim preso nela tem a data de amanhã.,Tape removed. The police report pinned to it is dated tomorrow.
+LAUDO_gua_atras,Guarita lavada com você dentro. Você jurou que não tinha sentido nada.,Booth washed with you inside. You swore you had not felt a thing.
+LAUDO_gua_teto,Teto conferido. As marcas de pé vão da lâmpada até a sua cadeira.,Ceiling checked. The footprints go from the lamp to your chair.
+LAUDO_gua_embaixo,Vão da mesa fechado com tábua. O seu cadarço estava amarrado no pé da cadeira.,Space under the desk boarded up. Your shoelace had been tied to the chair leg.
+LAUDO_gua_lad_porta,"Porta reforçada. Ele parou quando você olhou para trás, e você não olhou para trás.","Door reinforced. He stopped when you looked back, and you did not look back."
+LAUDO_gua_lad_vidro,Vidro limpo. A marca do rosto tinha dois narizes.,Glass cleaned. The face print had two noses.
+LAUDO_gua_lad_van,Homem retirado do teto da van. Os quatro que estavam dentro não ouviram ele subir.,Man taken off the van roof. The four inside never heard him climb.
+LAUDO_gua_guardas,Calçada liberada. Eles não estavam ali para impedir de entrar.,Pavement cleared. They were not there to stop anyone getting in.
+LAUDO_gua_corpo_pe,Volume retirado. Estava amarrado com o mesmo nó do seu tênis.,Bundle removed. It was tied with the same knot as your shoes.
+LAUDO_gua_maos_vidro,Vidro lavado. São oito mãos e só você estava lá dentro.,"Glass washed. There are eight hands, and you were the only one inside."
+LAUDO_gua_procissao,Rua varrida. A cera no calçamento é velha: tem poeira de sessenta anos por cima.,Street swept. The wax on the stones is old: there are sixty years of dust on it.
+LAUDO_gua_menino,Guarita vazia. O Davi estava dormindo no quarto dele. Os dois tinham a mesma camiseta.,Booth empty. Davi was asleep in his room. They both wore the same T-shirt.
+LAUDO_gua_pescoco,Você foi medido e está com a altura de sempre. A gola da farda é que alargou.,You were measured and are your usual height. It is the collar of the uniform that stretched.
+LAUDO_gua_vazio,"Farda conferida: tem alguém dentro, e é você. Olhe para as suas mãos de vez em quando.","Uniform checked: there is someone inside, and it is you. Look at your hands now and then."
+LAUDO_gua_dois,Ficou um só. A equipe não quis dizer qual dos dois saiu na van.,Only one is left. The team would not say which of the two went away in the van.
+LAUDO_gua_testa,Porta lixada na altura da testa. Ela batia no ritmo do seu relógio.,Door sanded at forehead height. She was keeping time with your clock.
+LAUDO_gua_pernas,"Telhado conferido. Tem um lugar limpo na poeira, do tamanho de quem senta e espera.","Roof checked. There is a clean patch in the dust, the size of someone sitting and waiting."
+LAUDO_gua_atravessa,Porta trancada o tempo todo. A sombra que ficou na parede não é a sua.,Door locked the whole time. The shadow left on the wall is not yours.
+LAUDO_gua_caixao,"Caixão devolvido. O recibo já estava assinado, com a sua letra.","Coffin returned. The receipt was already signed, in your handwriting."
+LAUDO_gua_tabuas,Tábuas arrancadas. Os pregos estavam com a ponta para o lado de dentro.,Boards torn off. The nails had their points on the inside.
+LAUDO_gua_van_rosto,"Van revistada: bancos secos, vidro inteiro. Embaçado só do lado de dentro.","Van searched: seats dry, glass intact. Fogged only on the inside."
 LAUDO_jar_torneira,Registro fechado e quintal enxugado. O cano está seco desde que taparam o poço.,Tap closed and yard dried. That pipe has been dry since the well was covered.
 LAUDO_jar_casinha_porta,Porta encostada e taramela virada. A taramela só vira pelo lado de fora.,Door shut and latch turned. The latch only turns from the outside.
 LAUDO_jar_levanta,"Não havia corpo no quintal quando a equipe chegou. A grama estava amassada, do tamanho de um homem.","There was no body in the yard when the team arrived. The grass was flattened, the size of a man."
@@ -1132,6 +1803,26 @@ LAUDO_jar_roupa_chao,"Roupa recolhida e dobrada. Os botões estavam fechados, e 
 LAUDO_jar_poste,Poste endireitado e calçado com pedra. O buraco dele não tem fundo.,Post straightened and wedged with stone. Its hole has no bottom.
 LAUDO_jar_luz,Fiação refeita da casa até o poste. As lâmpadas piscavam no compasso de alguém respirando.,Wiring redone from the house to the post. The lamps were flickering at the pace of someone breathing.
 LAUDO_jar_som_corrente,"Corrente examinada, sem defeito. Ela está presa, e o som vinha andando.","Chain checked, no fault found. It is bolted down, and the sound was walking."
+LAUDO_jar_fila_cerca,"Cerca vistoriada por fora. O mato está amassado, e as marcas não vêm de lugar nenhum.","Fence inspected from outside. The grass is flattened, and the tracks do not come from anywhere."
+LAUDO_jar_roda_preto,Quintal vazio. O espantalho estava molhado de lágrima só de um lado do rosto.,Yard empty. The scarecrow was wet with tears on one side of its face only.
+LAUDO_jar_lad_tanque,"Homem retirado do tanque. Os bolsos dele estavam cheios de pedrinhas brancas, contadas: treze.","Man taken out of the tank. His pockets were full of small white stones, counted out: thirteen."
+LAUDO_jar_corpos,Canteiros liberados. As couves cresceram um palmo embaixo de cada um.,Beds cleared. The cabbages had grown a hand taller under each one.
+LAUDO_jar_embaixo,"Calçada lavada. A câmera fica a três metros, e a lente estava embaçada de bafo.","Paving washed. The camera is three metres up, and the lens was fogged with breath."
+LAUDO_jar_lad_galinheiro,"Homem levado pelo braço. Ele olhava para dentro do galinheiro, e as galinhas não fizeram barulho nenhum.","Man led away by the arm. He was staring into the coop, and the hens never made a sound."
+LAUDO_jar_familia,"Banco vazio. O assento está mais gasto em três lugares, e o do meio ainda balançava.","Bench empty. The seat is worn in three places, and the middle one was still rocking."
+LAUDO_jar_ela_casinha,"Telhado conferido. As telhas aguentam um gato, e nenhuma quebrou.","Roof checked. The tiles can hold a cat, and none of them broke."
+LAUDO_jar_troca,"Espantalho recolocado no pau. O saco na cabeça dele é novo, e a palha estava quente.","Scarecrow put back on its pole. The sack on its head is new, and the straw was warm."
+LAUDO_jar_no_ar,Quintal vazio. As folhas embaixo dela estavam todas viradas para cima.,Yard empty. The leaves beneath her were all turned upwards.
+LAUDO_jar_lavadores,"Quintal liberado. A equipe reconheceu a van deles na foto, mas não reconheceu os quatro.","Yard cleared. The team recognised their van in the photo, but not the four men."
+LAUDO_jar_olhos_mata,"Mata iluminada com o farol da van. Os olhos ficam a dois metros do chão, e não há bicho dessa altura aqui.","Woods lit with the van's headlights. The eyes are two metres off the ground, and no animal here stands that tall."
+LAUDO_jar_cabelo_arvore,Galhos podados. O cabelo nascia da casca.,Branches pruned. The hair was growing out of the bark.
+LAUDO_jar_doze,"Quintal vazio. No livro de ponto há doze assinaturas novas, todas de saída.","Yard empty. There are twelve new signatures in the log book, all of them signing out."
+LAUDO_jar_voce,"Cadeira devolvida à guarita. Faltava uma lá, e ninguém tinha notado.","Chair returned to the booth. One was missing there, and nobody had noticed."
+LAUDO_jar_bananeira,"Bananal vistoriado. As folhas estão cortadas na altura do rosto, a três metros do chão.","Banana trees inspected. The leaves are cut at face height, three metres off the ground."
+LAUDO_jar_plantado,Homem retirado com a pá. A terra em volta dele estava regada.,Man dug out with the spade. The soil around him had been watered.
+LAUDO_jar_passa_cerca,Cerca conferida. A trilha do lado de fora tem um palmo de fundura e muitos anos.,Fence checked. The trail outside is a hand deep and many years old.
+LAUDO_jar_cresce,Fundo do quintal vazio. As copas das árvores estão quebradas na altura em que o senhor a viu.,Back of the yard empty. The treetops are broken at the height where you saw her.
+LAUDO_jar_santas,"Imagens retiradas com o guincho. São do cemitério, e lá os pedestais continuam ocupados.","Statues removed with the winch. They belong to the cemetery, where the pedestals are still occupied."
 LAUDO_por_sem_tabuas,"Poço tampado com tábuas novas. As velhas boiavam lá embaixo, sem nenhum prego.","Well covered with new boards. The old ones were floating down there, without a single nail."
 LAUDO_por_monte,Terra retirada e pá guardada. Não há nenhum buraco de onde ela tenha saído.,Soil removed and shovel put away. There is no hole it could have come from.
 LAUDO_por_desenhos,"Desenhos recolhidos para a pasta do menino. Em todos, alguém olha de dentro do poço.","Drawings collected for the boy's file. In every one of them, someone is looking out from inside the well."
@@ -1152,6 +1843,26 @@ LAUDO_por_emparedado,Parede aberta e fechada de novo. Do outro lado só havia te
 LAUDO_por_guardados,Equipe contada três vezes. Os cinco que estavam na parede não eram nossos.,Team counted three times. The five against the wall were not ours.
 LAUDO_por_pesca,Vara de pescar recolhida. A linha tinha quarenta metros e ainda puxava.,Fishing rod collected. The line was forty metres long and still pulling.
 LAUDO_por_empurra,Tábuas pregadas de novo. As batidas só pararam quando apagamos a luz.,Boards nailed down again. The knocking only stopped when we turned off the light.
+LAUDO_por_aranha,Terra alisada com o rodo. As marcas de mão saem do poço e nenhuma volta.,"Earth smoothed over. The hand marks come out of the well, and none go back."
+LAUDO_por_corpo_altar,"Altar desocupado. A cera das velas tinha escorrido por cima do lençol, e não por baixo.","Altar cleared. The candle wax had run over the sheet, not under it."
+LAUDO_por_raios,"Volumes levados um por um. Cada um tinha um número bordado: 4, 7, 9 e 13. O 13 estava vazio.","Bundles taken one by one. Each had a number sewn on: 4, 7, 9 and 13. Number 13 was empty."
+LAUDO_por_velha_beira,"Beira lavada. As unhas ficaram no cimento, dez, todas da mesma mão.","Rim washed. The nails were left in the cement, ten of them, all from the same hand."
+LAUDO_por_olhos_potes,Prateleira esvaziada e lavada. Quem piscava eram os potes.,Shelf emptied and washed. It was the jars that were blinking.
+LAUDO_por_bracos_teto,Frestas calafetadas. O teto do porão é o chão do quarto dela.,Cracks sealed. The basement ceiling is the floor of her room.
+LAUDO_por_lad_sal,"Homem retirado. Por baixo do sal ele estava seco, como se fizesse vinte anos.","Man removed. Under the salt he was dry, as if it had been twenty years."
+LAUDO_por_olavo_prega,"Tábuas conferidas. Os pregos estão tortos do lado de baixo, empurrados para cima.","Boards checked. The nails are bent on the underside, pushed upwards."
+LAUDO_por_terno_poco,Poço medido com a corda: catorze metros. Não há onde ficar em pé.,Well measured with the rope: fourteen metres. There is nowhere to stand.
+LAUDO_por_rostos_pedra,Parede rebocada. A massa não pega em seis das pedras.,Wall plastered. The mix will not stick to six of the stones.
+LAUDO_por_velha_barril,"Barril esvaziado no quintal. Saíram quarenta litros de água, e no rótulo estava escrito sal.","Barrel emptied in the yard. Forty litres of water came out, and the label said salt."
+LAUDO_por_maos_terra,"Terra revirada até um metro e nivelada. Não há nada enterrado, só o formato das mãos.","Earth dug to one metre and levelled. Nothing is buried there, only the shape of the hands."
+LAUDO_por_cava,Buraco tapado. A terra que ele tirava caía de volta antes de encostar no monte.,Hole filled in. The earth he dug out fell back before it touched the pile.
+LAUDO_por_olho_poco,"Poço coberto com a lona. Ela subiu e desceu duas vezes, como quem pisca.","Well covered with the tarpaulin. It rose and fell twice, like someone blinking."
+LAUDO_por_corpo_sobe,Volume retirado do poço. A corda que o puxava não estava presa em nada.,Bundle pulled from the well. The rope lifting it was not tied to anything.
+LAUDO_por_costas_perto,Porão vazio. A lente ficou com cabelo do lado de fora.,Basement empty. There was hair left on the outside of the lens.
+LAUDO_por_lavador_grande,"Capa recolhida, três metros de pano. As luvas são do tamanho das nossas.","Cape collected, three metres of cloth. The gloves are the same size as ours."
+LAUDO_por_santa_mexe,Imagem levada para o quintal por seis homens. Ela já estava lá quando eles chegaram.,Statue taken to the yard by six men. It was already there when they arrived.
+LAUDO_por_reza_altar,Velas apagadas com os dedos. Nenhuma estava quente.,Candles put out by hand. None of them was hot.
+LAUDO_por_ela_tabuas,"Tábuas trocadas. As antigas estavam gastas no mesmo lugar, como degrau de igreja.","Boards replaced. The old ones were worn in the same spot, like a church step."
 LAUDO_sala_novelos,"Cinco novelos enrolados e postos de volta no cesto. Pararam em fila, com a mesma distância entre um e outro.","Five balls of yarn rewound and put back in the basket. They had stopped in a row, evenly spaced."
 LAUDO_sala_quinto_retrato,Retrato a mais retirado da parede. Atrás da moldura está escrito o nome de quem vigia hoje.,Extra portrait taken off the wall. On the back of the frame is the name of tonight's guard.
 LAUDO_sala_relogio_porta,"Porta do relógio fechada e pêndulo no lugar. Sem o pêndulo, ele continuou batendo as horas.","Clock door closed, pendulum back in place. Without it, the clock had kept striking the hours."
@@ -1172,6 +1883,26 @@ LAUDO_sala_danca,"Sala vazia quando a equipe entrou. O chão estava encerado, e 
 LAUDO_sala_boi,Boi desmontado e queimado no quintal. Debaixo do pano só havia dois pares de calças.,Ox taken apart and burned in the yard. Under the cloth there were only two pairs of trousers.
 LAUDO_sala_armario_gente,Armário de volta à parede e louça no lugar. As marcas das mãos estão entre os dois lados do vidro.,"Cabinet back against the wall, china in place. The handprints are between the two sides of the glass."
 LAUDO_sala_atras_sofa,"Poltrona examinada e devolvida. Atrás do encosto tem marcas de unha, contando os dias.","Armchair examined and returned. There are fingernail marks behind the backrest, counting the days."
+LAUDO_sala_afunda,Assoalho seco e pregado. Embaixo das tábuas não há vão onde caiba uma pessoa.,Floor dried and nailed. There is no gap under the boards where a person could fit.
+LAUDO_sala_pescoco,"Sofá limpo e almofadas no lugar. Tem marca de testa no forro, a três metros do chão.","Sofa cleaned, cushions back in place. There is a forehead mark on the ceiling, three metres up."
+LAUDO_sala_vira,"Sala vazia quando entramos. O casaco que ficou no chão é igual ao seu, com o mesmo rasgo no bolso.","Room empty when we went in. The coat left on the floor is the same as yours, with the same tear in the pocket."
+LAUDO_sala_teto_tres,Teto lavado. As marcas de sapato vão até a lâmpada e não voltam.,Ceiling washed. The shoe prints go as far as the lamp and do not come back.
+LAUDO_sala_lad_relogio,"Homem retirado, sem ferimento. O relógio de pulso dele também parou em 03:33.","Man removed, no wounds. His wristwatch also stopped at 03:33."
+LAUDO_sala_lad_canto,"Homem conduzido até a van, sem resistir. Ele contava baixinho, e já ia em onze mil.","Man led to the van, no resistance. He was counting under his breath, already past eleven thousand."
+LAUDO_sala_meninas_tv,Televisão desligada da tomada. Ela já estava desligada da tomada.,Television unplugged. It was already unplugged.
+LAUDO_sala_relogio_dentro,Relógio aberto e limpo. O vidro só tem marca de dedo do lado de dentro.,Clock opened and cleaned. The glass has fingerprints on the inside only.
+LAUDO_sala_cabelo_teto,Cabelo cortado e queimado no quintal. No forro não há furo por onde ele pudesse descer.,Hair cut and burned in the yard. There is no hole in the ceiling it could have come through.
+LAUDO_sala_corpo_mesa,"Lençol dobrado e devolvido. Era a toalha de mesa do velório, com as iniciais da família.","Sheet folded and returned. It was the tablecloth from the wake, with the family initials."
+LAUDO_sala_de_quatro,Assoalho encerado de novo. As marcas de mão estão mais fundas do que as de joelho.,Floor waxed again. The hand marks are deeper than the knee marks.
+LAUDO_sala_lav_caido,Uniforme recolhido. A equipe foi contada na van: não falta ninguém.,Uniform collected. The team was counted in the van: no one is missing.
+LAUDO_sala_chuva,Assoalho enxuto com quatro panos. Lá fora não chove desde sábado.,Floor dried with four cloths. It has not rained outside since Saturday.
+LAUDO_sala_janela_gente,Vidro limpo dos dois lados. O bafo estava do lado de dentro.,Glass cleaned on both sides. The breath was on the inside.
+LAUDO_sala_pilha,Volumes levados para a van. Eram cinco na porta de casa e quatro na porta da van.,Bundles taken to the van. There were five at the front door and four at the van door.
+LAUDO_sala_maos_sofa,Sofá afastado e varrido. O vão embaixo dele tem um palmo de altura e está vazio.,"Sofa moved and swept. The gap under it is a hand high, and empty."
+LAUDO_sala_gira,"Poltrona virada para a parede. O estofado não tem marca de pé, e a mola está gasta em círculo.","Armchair turned to the wall. No footprints on the seat, and the spring is worn in a circle."
+LAUDO_sala_vulto,Sala vazia. A poeira do assoalho continua inteira por onde ele passou.,Room empty. The dust on the floor is untouched along the path it took.
+LAUDO_sala_lav_sofa,Sofá liberado. A equipe não saiu da van antes deste chamado.,Sofa cleared. The team had not left the van before this call.
+LAUDO_sala_arrasta,"Rastro lavado até o rodapé. Ele continua do outro lado da parede, onde não há cômodo.","Trail washed down to the skirting board. It goes on behind the wall, where there is no room."
 LAUDO_sot_alcapao,Alçapão fechado e pregado. A escada desce mais do que o corredor tem de altura.,Hatch closed and nailed down. The ladder goes down farther than the hallway is tall.
 LAUDO_sot_janela,Janela fechada com arame. A marca de mão no vidro é do lado de fora.,Window wired shut. The handprint on the glass is on the outside.
 LAUDO_sot_manequim,Manequim devolvido ao canto. A cera do pescoço estava morna.,Dress form returned to its corner. The wax at the neck was warm.
@@ -1211,6 +1942,26 @@ LAUDO_sot_sombra_lua,Vidro da janela limpo. A sombra ficou no chão por mais um 
 LAUDO_sot_bolas_ar,Doze bolas devolvidas à caixa. Cada uma refletia um cômodo diferente.,Twelve baubles returned to the box. Each one reflected a different room.
 LAUDO_sot_terra,"Terra retirada, quatro baldes. A janela fica a seis metros do chão.","Soil removed, four buckets of it. The window is six meters above the ground."
 LAUDO_sot_morcegos,Morcegos espantados para fora. Estavam todos virados para a câmera.,Bats driven outside. They were all facing the camera.
+LAUDO_sot_lad_sobe,Alçapão trancado por cima e por baixo. A escada estava recolhida quando ele subiu.,Trapdoor locked from above and below. The ladder was folded away when he came up.
+LAUDO_sot_lad_bau,"Baú de volta no lugar. Eles estavam andando em roda, e as pegadas dão mais de cem voltas.","Trunk put back. They had been walking in a circle, and the footprints go round more than a hundred times."
+LAUDO_sot_lad_poltrona,"Homem retirado e poltrona coberta. O lençol estava dobrado no colo dele, bem passado.","Man removed and armchair covered. The sheet was folded on his lap, neatly ironed."
+LAUDO_sot_lad_piscas,Fio desenrolado: vinte e seis metros. Não estava ligado em tomada nenhuma.,String unwound: twenty-six metres. It was not plugged into anything.
+LAUDO_sot_onze_mala,"Mala devolvida à pilha. Dentro só tinha um bilhete: eu consegui, tenta você também.","Case returned to the pile. There was only a note inside: I made it, you try too."
+LAUDO_sot_corpos_malas,Volumes levados e malas de volta. As etiquetas não foram trocadas: o número sempre foi do corpo.,Bundles taken and cases returned. The labels were not swapped: the number always belonged to the body.
+LAUDO_sot_morta_velas,"Corpo retirado, velas apagadas. As moedas eram de 1927, novas em folha.","Body removed, candles out. The coins were from 1927, brand new."
+LAUDO_sot_na_mala,Mala fechada com dois homens em cima. Ele pediu desculpa por não caber direito.,Case shut with two men sitting on it. He apologised for not fitting properly.
+LAUDO_sot_noiva_anda,Vestido devolvido ao tripé. Por dentro o pano estava morno.,Dress put back on its stand. The cloth was warm on the inside.
+LAUDO_sot_velha_berco,Berço esvaziado e encostado na parede. Continua balançando no ritmo de quem embala.,Cradle emptied and pushed to the wall. It still rocks at the pace of someone being lulled.
+LAUDO_sot_cadeira_alta,"Cadeira devolvida ao canto. A bandeja tem marcas de dente, de gente grande.","High chair returned to its corner. The tray has bite marks, from a grown person."
+LAUDO_sot_rosto_janela,Vidro limpo por dentro. Por fora ninguém alcança: são seis metros de altura.,Glass cleaned on the inside. Nobody can reach the outside: it is six metres up.
+LAUDO_sot_joelhos,"Viga lixada. A madeira está gasta em dois pontos, na distância de dois joelhos.","Beam sanded down. The wood is worn in two spots, two knees apart."
+LAUDO_sot_dobrada,Telhas conferidas. Do lado de fora tem um calombo que não estava na planta.,Roof tiles checked. There is a bump on the outside that was not on the plans.
+LAUDO_sot_canto,Canto lavado com sal. O corpo nunca virou: os pés ficaram marcados de costas.,Corner washed with salt. The body never turned: the feet left their marks facing the wall.
+LAUDO_sot_olavo_tampa,"Tampa liberada. Ele disse que tábua segura gente, e que ela não é gente.","Trapdoor cleared. He said boards can hold people, and that she is not people."
+LAUDO_sot_desce,"Telhado conferido telha por telha. As marcas de mão vêm da casa vizinha, pelo alto.","Roof checked tile by tile. The handprints come from the house next door, over the top."
+LAUDO_sot_maos_telha,"Telhas repostas. São catorze mãos, e a casa teve treze vigias contando você.","Tiles replaced. There are fourteen hands, and the house has had thirteen watchers counting you."
+LAUDO_sot_costura,"Linha recolhida. Quem não enxerga não segura ninguém, e era isso que eles queriam.","Thread collected. Those who cannot see hold nobody back, and that was what they wanted."
+LAUDO_sot_bolas_rosto,Caixa lacrada com fita. O pessoal contou doze rostos e reconheceu quatro.,Box sealed with tape. The team counted twelve faces and recognised four.
 LAUDO_vo_biblia,"Bíblia fechada e guardada na gaveta. Ela abre sempre na mesma página, e essa página está em branco.","Bible closed and put away in the drawer. It always opens at the same page, and that page is blank."
 LAUDO_vo_trincos,"Trincos e corrente retirados. Os furos dos parafusos já estavam na porta, cobertos de tinta velha.","Bolts and chain removed. The screw holes were already in the door, covered in old paint."
 LAUDO_vo_sapatos,"Seis pares recolhidos, todos o mesmo. Número 41, com terra do porão na sola, ainda úmida.","Six pairs removed, all of them the same one. Size 41, with basement dirt on the soles, still damp."
@@ -1231,3 +1982,23 @@ LAUDO_vo_cama_cheia,"Cama vazia e refeita. Ficaram cinco bonés da firma, e nenh
 LAUDO_vo_tapete_sobe,"Tapete assentado e alçapão pregado de novo. De manhã os pregos estavam do lado de fora, em fila.","Rug flattened and trapdoor nailed shut again. By morning the nails were outside, lined up in a row."
 LAUDO_vo_comprida,"Chão liberado. A equipe passou por cima dela para entrar, e só percebeu na saída.","Floor cleared. The team stepped over her on the way in, and only noticed on the way out."
 LAUDO_vo_costas_papel,"Parede examinada, sem ninguém. Falta um pedaço do papel, do tamanho de um vestido.","Wall inspected, no one there. A piece of the wallpaper is missing, the size of a dress."
+LAUDO_vo_teto_deitada,"Parede lavada de fora a fora. O papel está gasto no formato de um corpo, na altura do nosso peito.","Wall washed end to end. The paper is worn in the shape of a body, at the height of our chests."
+LAUDO_vo_bracos_alcapao,Tampa fechada e pregada de novo. Os pregos entraram sozinhos nos furos antigos.,Hatch closed and nailed again. The nails went into the old holes by themselves.
+LAUDO_vo_vira_cadeira,Cadeira conferida. O encosto tem duas marcas: uma de nuca e uma de testa.,Chair checked. There are two marks on the back: one from the nape and one from a forehead.
+LAUDO_vo_escala_cama,Cama refeita. O peso ainda estava no colchão quando esticamos a colcha.,Bed made again. The weight was still on the mattress when we pulled the quilt straight.
+LAUDO_vo_defunto_cama,"Corpo retirado. É o dono da funerária, que está vivo e atendeu o telefone.","Body removed. It is the owner of the funeral home, who is alive and answered the phone."
+LAUDO_vo_vigias_volta,"Quarto vazio. No chão ficaram cinco pares de marcas de bota, com os calcanhares para dentro.","Room empty. Five pairs of boot marks were left on the floor, heels pointing in."
+LAUDO_vo_levita,Corpo baixado e coberto. Ele voltou a subir dois dedos quando viramos as costas.,Body lowered and covered. It rose two fingers again when we turned our backs.
+LAUDO_vo_pes_cortina,"Cortina aberta e fechada. Atrás dela só há parede, e o rodapé está molhado de suor.","Curtain opened and closed. There is only wall behind it, and the skirting board is wet with sweat."
+LAUDO_vo_cadeira_teto,Cadeira tirada do forro. As marcas dos pés dela no teto são mais gastas que as do chão.,Chair taken down from the ceiling. Its marks up there are more worn than the ones on the floor.
+LAUDO_vo_roda_lavadores,"Tapete liberado. A equipe não reconhece esses três, e um deles usava aliança.","Rug cleared. The team does not know those three, and one of them wore a wedding ring."
+LAUDO_vo_ladrao_reza,"Homem levado até a van. Ele pediu a bênção antes de sair, e disse que recebeu.","Man taken to the van. He asked for a blessing before leaving, and says he got one."
+LAUDO_vo_cabelo_cadeira,"Cabelo guardado num envelope. São quarenta e sete anos de fios, um para cada noite.","Hair kept in an envelope. Forty-seven years of strands, one for each night."
+LAUDO_vo_medico,"Quarto vazio. No criado ficou um atestado de óbito assinado, com o nome em branco.","Room empty. A signed death certificate was left on the nightstand, with the name blank."
+LAUDO_vo_cresce,"Tapete escovado. A cabeça deixou um amassado no forro, e os pés não saíram do lugar.","Rug brushed. The head left a dent in the ceiling, and the feet never moved."
+LAUDO_vo_ponte,Cadeira devolvida ao lugar. A madeira range como joelho.,Chair put back in its place. The wood creaks like a knee.
+LAUDO_vo_voce_cama,"Cama vazia. O número bordado no uniforme era o 13, e a linha ainda estava na agulha.","Bed empty. The number sewn on the uniform was 13, and the thread was still in the needle."
+LAUDO_vo_corpos,"Lençóis levados. São do mesmo jogo da cama, bordados com quatro datas: três já passaram.","Sheets taken away. They match the bed, embroidered with four dates: three have passed."
+LAUDO_vo_varre,"Chão varrido de novo, por nós. O que ela juntava era sal, e o monte estava dentro do quarto.","Floor swept again, by us. She was gathering salt, and the pile was inside the room."
+LAUDO_vo_cheira,Fronha trocada. O travesseiro tinha o cheiro da guarita.,Pillowcase changed. The pillow smelled of the guard booth.
+LAUDO_vo_sai_colchao,Colchão virado e costurado. O pano estava inteiro antes de a gente abrir.,Mattress turned and stitched. The cloth was whole before we opened it.

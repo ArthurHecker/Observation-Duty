@@ -111,8 +111,55 @@ func passo(s: NightSim, ev: Array) -> void:
 	troca -= NightSim.DT
 	if troca <= 0.0:
 		_troca(s)
-	if s.bloqueio <= 0.0 and s.lavadores.fila.size() < int(s.cfg.fila_max):
+	_usa_poderes(s)
+	if s.bloqueio <= 0.0 and s.lavadores.fila.size() < s.fila_max():
 		_manda(s)
+
+
+## Obedece às regras de hoje? Cada um, com a sua memória.
+func _segue(s: NightSim, acao: String, x: Variant = null) -> bool:
+	return s.regra.quebraria(s, acao, x) and r.randf() < 0.35 + 0.65 * float(j.regra)
+
+
+## O que a regra de hoje manda fazer agora. Devolve se fez alguma coisa.
+func _cumpre(s: NightSim) -> bool:
+	if r.randf() > 0.35 + 0.65 * float(j.regra):
+		return false
+	for q in s.regra.deve(s):
+		match q[0]:
+			"olhar":
+				if s.camera != q[1] or s.lado != "monitor":
+					if q[1] == "guarita" and not s.guarita.visita.is_empty():
+						s.guarita.espia(s)
+					s.olhar(q[1])
+					troca = r.randf_range(2.3, 3.2)
+					return true
+			"virar":
+				if s.guarita.outro.is_empty():
+					s.virar("janela")
+					troca = r.randf_range(1.6, 2.6)
+					return true
+			"radio":
+				s.guarita.liga_radio(s, false)
+				em(s, 60.0, func():
+					if not s.regra.quebraria(s, "radio", true):
+						s.guarita.liga_radio(s, true))
+			"atender":
+				s.guarita.atende(s)
+	return false
+
+
+func _usa_poderes(s: NightSim) -> void:
+	for k in s.poderes.tem:
+		if not Poderes.BOTOES.has(k) or s.poderes.falta(s, k) > 0.0 or r.randf() > NightSim.DT * 0.25:
+			continue
+		if k == "varredura" and s.cerco.passo >= 2 and s.poderes.usa(s, k):
+			for c in s.poderes.varre.onde:                              # vai direto a elas, já sabendo que há o que achar
+				for a in s.ativas:
+					if a.comodo == c and a.conta and not pedido.has(a.n) and not visto.has(a.n) and r.randf() < minf(0.97, float(j.ve[["S", "M", "O"].find(a.grav)]) * 1.7) and onde(s, a).x >= 0.0:
+						visto[a.n] = {"c": c, "p": onde(s, a)}
+		elif k == "sirene" and s.cerco.passo >= 3 or k == "folego" and s.cerco.passo >= 4:
+			s.poderes.usa(s, k)
 
 
 func _cams(s: NightSim) -> Array:
@@ -125,7 +172,9 @@ func _vai(s: NightSim, c: String) -> void:
 
 
 func _troca(s: NightSim) -> void:
-	if s.t >= prox_janela and s.guarita.outro.is_empty():
+	if _cumpre(s):
+		return
+	if s.t >= prox_janela and s.guarita.outro.is_empty() and not _segue(s, "virar", "janela"):
 		prox_janela = s.t + float(j.janela) * r.randf_range(0.8, 1.25)
 		s.virar("janela")
 		troca = r.randf_range(2.0, 3.4)
@@ -137,7 +186,7 @@ func _troca(s: NightSim) -> void:
 	else:
 		for k in cams.size():
 			i_cam = (i_cam + 1) % cams.size()
-			if s.t >= evita.get(cams[i_cam], 0.0):
+			if s.t >= evita.get(cams[i_cam], 0.0) and not _segue(s, "olhar", cams[i_cam]):
 				break
 		s.olhar(cams[i_cam])
 	troca = r.randf_range(j.olhar[0], j.olhar[1])
@@ -155,6 +204,9 @@ func _troca(s: NightSim) -> void:
 			v = minf(0.99, v * atento)
 			if a.falsa and r.randf() < j.regra * 0.8:
 				continue                                        # conferiu no infravermelho
+			if a.livre and r.randf() < 0.35 + 0.65 * float(j.regra):      # hoje isso é normal: está no bilhete
+				pedido[a.n] = INF
+				continue
 			if r.randf() < v and onde(s, a).x >= 0.0:
 				visto[a.n] = {"c": a.comodo, "p": onde(s, a)}
 				if foto and a.evidencia != "":
@@ -185,6 +237,10 @@ func _manda(s: NightSim) -> void:
 			v = {"c": a.comodo, "p": onde(s, a)}
 		if v.p.x < 0.0:
 			continue
+		if v.c != "guarita" and _segue(s, "reportar", v.c):               # um por vez, pedir licença, o cômodo que é dela: espera
+			visto[n] = v
+			ocupado += 1.5
+			return
 		if s.lado != "monitor" or s.camera != v.c:                    # só se aponta o que está na tela
 			_vai(s, v.c)
 			troca = maxf(troca, 1.0)
@@ -243,7 +299,9 @@ func _reage(s: NightSim, e: Dictionary) -> void:
 				atento = 1.4
 				prox_janela = maxf(prox_janela, s.t + 12.0)
 		"voz":
-			if certo:
+			if s.regra.quebraria(s, "radio", false) and certo:         # hoje é para deixar falar
+				pass
+			elif certo:
 				var d := 3.6 if (e.voz == "DOZE" and foto) else r.randf_range(2.0, 6.0)
 				if e.voz == "DOZE" and foto:
 					s.guarita.gravando = 0.01
@@ -253,12 +311,21 @@ func _reage(s: NightSim, e: Dictionary) -> void:
 				em(s, r.randf_range(9.0, 16.0), func(): s.guarita.liga_radio(s, false))
 				em(s, 22.0, func(): s.guarita.liga_radio(s, true))
 		"telefone":
-			if not certo and e.falso:
+			if (not certo and e.falso) or (certo and s.efe.tem("telefone_bom")):
 				em(s, 5.0, func(): s.guarita.atende(s))
 		"interfone":
 			em(s, r.randf_range(3.0, 6.0), func(): s.guarita.abre_interfone(s))
 			var v: String = e.visita
-			var ab: bool = (v == "nelson_2") == certo
+			var ab: bool = s.db.visitantes[v].gente == certo          # a CAM 0 mostra quem é gente; quem não olha erra
+			if certo and s.regra.quebraria(s, "abrir") and not s.regra.da("ninguem").is_empty():
+				ab = false
+			elif certo and not s.regra.da("primeiro").is_empty() and not s.regra.da("primeiro").feito:
+				ab = true
+			if certo:                                                 # olha a CAM 0 antes de responder
+				em(s, 6.8, func():
+					if s.guarita.visita.get("id", "") == v:
+						s.guarita.espia(s)
+						s.olhar("guarita"))
 			ocupado += 9.0
 			if certo and not s.db.visitantes[v].gente and r.randf() < 0.5:
 				em(s, 8.0, func(): _visita(s, v))

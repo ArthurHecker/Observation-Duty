@@ -21,6 +21,8 @@ var rosto := false
 var outro := {}                            # alguém na sua cadeira: {ini, dura, visto}
 var vazia := {}                            # a cadeira vazia: {ini, dura, visto}
 var chapeu_em := INF                       # quando o chapéu dele aparece na grade
+var recebidas: Array = []                  # quem você deixou entrar nesta noite
+var marcados: Array = []                   # o que uma visita ainda vai fazer: [{em, faz, id}]
 var nelson := ""                           # "" | dentro | fora
 var escuro_passos := 0                     # no escuro ela anda: um passo a cada tanto
 
@@ -31,6 +33,8 @@ func voz_ativa() -> bool:
 
 ## Deixar a voz falando no rádio chama ela para mais perto. (Encarar também: core/encara.gd.)
 func _atrai(s: NightSim) -> void:
+	if s.efe.tem("radio_manso"):
+		return
 	if voz_ativa() and s.t - float(voz.ini) > 6.0 + 9.0 * int(voz.get("passos", 0)):
 		voz["passos"] = int(voz.get("passos", 0)) + 1
 		s.cerco.empurra(s, 1, 40.0)
@@ -38,6 +42,10 @@ func _atrai(s: NightSim) -> void:
 
 func passo(s: NightSim, dt: float) -> void:
 	_atrai(s)
+	for q in marcados.duplicate():
+		if s.t >= q.em and Visitas.pode(s, q):
+			marcados.erase(q)
+			Visitas.faz(s, q)
 	if not voz.is_empty():
 		if s.t >= float(voz.fim):
 			s.avisa("voz_acaba", {"voz": voz.id})
@@ -53,9 +61,12 @@ func passo(s: NightSim, dt: float) -> void:
 		s.avisa("telefone", {"vezes": 8, "falso": true})
 	if not toque.is_empty() and s.t > float(toque.ini) + 3.0 * float(toque.vezes):
 		s.avisa("telefone_para")
+		s.regra.parou_de_tocar(s)
 		if toque.get("depois", false):
 			liga_em = s.t + 25.0
 		toque = {}
+	if not visita.is_empty() and s.vendo("guarita"):
+		visita["viu0"] = true
 	if not visita.is_empty() and s.t >= float(visita.fim):
 		decide(s, "ignorar")
 	if queda:
@@ -86,6 +97,7 @@ func passo(s: NightSim, dt: float) -> void:
 func liga_radio(s: NightSim, on: bool) -> void:
 	if radio == on:
 		return
+	s.regra.radio(s, on)
 	radio = on
 	gravando = 0.0
 	s.avisa("radio", {"on": on})
@@ -110,7 +122,9 @@ func atende(s: NightSim) -> void:
 	var falso: bool = toque.get("falso", false)
 	toque = {}
 	ligacao = true
-	if falso:
+	if falso and s.efe.tem("telefone_bom"):                         # hoje o telefone é para atender: quem está do outro lado só quer companhia
+		falso = false
+	elif falso:
 		s.cerco.empurra(s, 1, 45.0)
 		delirio_ate = s.t + 30.0
 		s.quebrou.append(5)
@@ -118,7 +132,7 @@ func atende(s: NightSim) -> void:
 
 
 func chama_interfone(s: NightSim, id: String) -> void:
-	visita = {"id": id, "ini": s.t, "fim": s.t + float(s.db.visitantes.comum.tempo), "aberto": false, "espiou": false, "feitas": []}
+	visita = {"id": id, "ini": s.t, "fim": s.t + float(s.db.visitantes.comum.tempo) + s.efe.soma("interfone"), "aberto": false, "espiou": false, "feitas": []}
 	s.avisa("interfone", {"visita": id})
 
 
@@ -132,14 +146,20 @@ func espia(s: NightSim) -> void:
 func abre_interfone(s: NightSim) -> void:
 	if not visita.is_empty() and not visita.aberto:
 		visita.aberto = true
-		visita.fim = s.t + float(s.db.visitantes.comum.tempo)
+		visita.fim = s.t + float(s.db.visitantes.comum.tempo) + s.efe.soma("interfone")
 		s.avisa("interfone_aberto", {"visita": visita.id})
 
 
+## Quantas perguntas quem está lá fora aguenta.
+func perguntas(s: NightSim) -> int:
+	return int(s.db.visitantes.comum.perguntas_max) + int(s.efe.soma("perguntas"))
+
+
 func pergunta(s: NightSim, k: String) -> bool:
-	if visita.is_empty() or visita.feitas.has(k) or visita.feitas.size() >= int(s.db.visitantes.comum.perguntas_max):
+	if visita.is_empty() or visita.feitas.has(k) or visita.feitas.size() >= perguntas(s):
 		return false
 	visita.feitas.append(k)
+	s.regra.perguntou(s, k)
 	visita.fim = maxf(visita.fim, s.t + 9.0)
 	s.avisa("resposta", {"visita": visita.id, "pergunta": k})
 	return true
@@ -151,10 +171,11 @@ func decide(s: NightSim, oque: String) -> void:
 	var id: String = visita.id
 	var v: Dictionary = s.db.visitantes[id]
 	var abriu := oque == "abrir"
+	s.regra.decidiu(s, oque)
 	visita = {}
 	var r: Dictionary = v.abrir if abriu else v.nao_abrir
 	if r.has("passos"):
-		s.cerco.empurra(s, int(r.passos), 60.0)
+		s.cerco.empurra(s, int(r.passos), float(r.get("seg", 60)))
 	if r.has("anomalia"):
 		s.nasce_id(r.anomalia)
 	if r.has("marcas"):
@@ -166,6 +187,9 @@ func decide(s: NightSim, oque: String) -> void:
 		chapeu_em = s.t + float(v.nao_abrir.get("chapeu", 35))
 	if abriu and not v.gente:
 		s.quebrou.append(3)
+	if abriu:
+		recebidas.append(id)
+		Visitas.entrou(s, id)
 	s.avisa("visita_fim", {"visita": id, "decisao": oque, "abriu": abriu, "gente": v.gente, "batidas": int(r.get("batidas", 0)), "fala": r.get("fala", "")})
 
 
@@ -175,13 +199,13 @@ func apaga(s: NightSim) -> void:
 	batidas = 0
 	escuro_passos = 0
 	rosto = false
-	ligados = []
 	ordem = [1, 2, 3, 4, 5]
 	for i in range(4, 0, -1):
 		var j := s.rnd.randi_range(0, i)
 		var x: int = ordem[i]
 		ordem[i] = ordem[j]
 		ordem[j] = x
+	ligados = ordem.slice(0, clampi(int(s.efe.soma("disjuntor")), 0, 3))      # a lanterna: os primeiros você já achou
 	prox_batida = s.t + 3.5
 	s.avisa("queda")
 
@@ -190,7 +214,7 @@ func disjuntor(s: NightSim, i: int) -> String:
 	if not queda or ligados.has(i):
 		return "nada"
 	if ordem[ligados.size()] != i:
-		ligados = []
+		ligados = ordem.slice(0, clampi(int(s.efe.soma("disjuntor")), 0, 3))
 		s.avisa("disjuntor", {"i": i, "ok": false})
 		return "errou"
 	ligados.append(i)

@@ -1,6 +1,6 @@
 extends Node
 ## Robôs jogando muitas noites: godot --headless --path project res://tests/balanco.tscn -- q=60 robos=medio,novato noites=1,2,3 ini=0
-## robo={"janela":999} muda o robô só nesta medida.
+## robo={"janela":999} muda o robô só nesta medida. regras=0 tira a regra da noite; melhorias={"olho":5} dá material; cobertura=2 joga o plantão curto 2.
 ## Imprime uma linha por combinação (tools/balance.sh junta tudo em docs/BALANCO.md).
 
 func _ready() -> void:
@@ -30,7 +30,7 @@ func _ready() -> void:
 			var olhou := 0                                         # destas, quantas foi por encarar alguém tempo demais
 			var letras := {}
 			for i in q:
-				var x := Robo.joga(D, int(n), r, int(a.ini) + i, {"robo": JSON.parse_string(a.get("robo", "{}"))})
+				var x := Robo.joga(D, int(n), r, int(a.ini) + i, {"robo": JSON.parse_string(a.get("robo", "{}")), "regras": a.get("regras", "1") == "1", "melhorias": JSON.parse_string(a.get("melhorias", "{}")), "cobertura": int(a.get("cobertura", "0"))})
 				v += 1 if x.venceu else 0
 				perto[x.perto] += 1
 				tot += x.total

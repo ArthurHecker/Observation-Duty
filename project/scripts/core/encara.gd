@@ -11,6 +11,7 @@ var olhando := {}                          # quem está percebendo você agora, 
 var _tab: Array = []                       # segundos de olhar para cada fase, e para morrer
 var _dela := {"olho": 0.0, "fase": 0, "topo": 0, "pressa": 1.0}      # Ela, quando anda pela casa na última noite
 var _onde := ""
+var _calma := 1.0                          # quantas vezes mais tempo elas aguentam hoje (café, atestado, melhoria)
 
 
 func inicia(s: NightSim) -> void:
@@ -34,7 +35,7 @@ func _a_vista(s: NightSim, a: Dictionary) -> bool:
 ## gente: um ladrão, que volta ao que fazia quando ninguém está olhando; os outros, uma vez perto, ficam perto.
 func _anda(s: NightSim, q: Dictionary, vista: bool, dt: float, gente := false) -> int:
 	if vista:
-		q.olho += dt * q.pressa
+		q.olho += dt * q.pressa / _calma
 	else:
 		q.olho = maxf(q.olho - dt * q.pressa * float(s.cfg.encara.esquece), _tab[1] * 0.75 if q.topo >= PERTO and not gente else 0.0)
 	var f := 0
@@ -59,6 +60,7 @@ func passo(s: NightSim, dt: float) -> void:
 	olhando = {}
 	if s.t >= s.t_escolha:
 		return
+	_calma = s.efe.x("encara")
 	for a in s.ativas:
 		if percebe(a.def) == 0:
 			continue

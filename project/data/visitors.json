@@ -2,19 +2,199 @@
 	"nelson_1": {
 		"gente": true,
 		"rosto": "nelson",
-		"cam0": "gua_visita_nelson",
 		"perguntas": [
 			"QUEM",
 			"QUER",
 			"DOCUMENTO"
 		],
-		"abrir": {},
-		"nao_abrir": {}
+		"abrir": {
+			"efeito": {
+				"dura": 240,
+				"de": {
+					"encara": 1.35
+				}
+			}
+		},
+		"nao_abrir": {},
+		"cobre": false,
+		"cam0": "gua_visita_nelson"
+	},
+	"nelson_2": {
+		"gente": true,
+		"rosto": "nelson_medo",
+		"perguntas": [
+			"QUEM",
+			"JANELA"
+		],
+		"abrir": {
+			"arquivo": "NELSON_VIVO",
+			"avisa": true
+		},
+		"nao_abrir": {
+			"arquivo": "NELSON_CHAPEU",
+			"chapeu": 35
+		},
+		"cobre": false,
+		"cam0": "gua_visita_nelson"
+	},
+	"padeiro": {
+		"gente": true,
+		"rosto": "padeiro",
+		"perguntas": [
+			"QUEM",
+			"QUER",
+			"MORREU"
+		],
+		"abrir": {
+			"passos": -1,
+			"calma": 50
+		},
+		"nao_abrir": {},
+		"cam0": "gua_visita_padeiro"
+	},
+	"onze": {
+		"gente": true,
+		"rosto": "onze",
+		"perguntas": [
+			"QUEM",
+			"CRACHA",
+			"ADEMAR"
+		],
+		"abrir": {
+			"passos": -1,
+			"efeito": {
+				"dura": 0,
+				"de": {
+					"vidro": 8
+				}
+			}
+		},
+		"nao_abrir": {},
+		"cobre": false,
+		"cam0": "gua_visita_onze"
+	},
+	"coveiro": {
+		"gente": true,
+		"rosto": "coveiro",
+		"perguntas": [
+			"QUEM",
+			"QUER",
+			"ENTERRO",
+			"MEDO"
+		],
+		"abrir": {
+			"gratis": 3
+		},
+		"nao_abrir": {},
+		"cam0": "gua_visita_coveiro"
+	},
+	"medico": {
+		"gente": true,
+		"rosto": "medico",
+		"perguntas": [
+			"QUEM",
+			"QUER",
+			"ATESTADO",
+			"OLHOS"
+		],
+		"abrir": {
+			"efeito": {
+				"dura": 180,
+				"de": {
+					"encara": 3
+				}
+			}
+		},
+		"nao_abrir": {},
+		"cam0": "gua_visita_medico"
+	},
+	"eletricista": {
+		"gente": true,
+		"rosto": "eletricista",
+		"perguntas": [
+			"QUEM",
+			"QUER",
+			"RELOGIO",
+			"DOCUMENTO"
+		],
+		"abrir": {
+			"efeito": {
+				"dura": 0,
+				"de": {
+					"sem_queda": 1,
+					"bateria": 1.5
+				}
+			}
+		},
+		"nao_abrir": {},
+		"cam0": "gua_visita_eletricista"
+	},
+	"padre": {
+		"gente": true,
+		"rosto": "padre",
+		"perguntas": [
+			"QUEM",
+			"QUER",
+			"CASA",
+			"ANTES"
+		],
+		"abrir": {
+			"efeito": {
+				"dura": 0,
+				"de": {
+					"radio_manso": 1,
+					"vem": 1.6
+				}
+			}
+		},
+		"nao_abrir": {},
+		"cam0": "gua_visita_padre"
+	},
+	"motorista": {
+		"gente": true,
+		"rosto": "motorista",
+		"perguntas": [
+			"QUEM",
+			"QUER",
+			"QUATRO",
+			"MEDO"
+		],
+		"abrir": {
+			"efeito": {
+				"dura": 300,
+				"de": {
+					"ritmo": 0.72
+				}
+			}
+		},
+		"nao_abrir": {},
+		"cam0": "gua_visita_motorista"
+	},
+	"carteiro": {
+		"gente": true,
+		"rosto": "carteiro",
+		"perguntas": [
+			"QUEM",
+			"QUER",
+			"CARTAS",
+			"HORA"
+		],
+		"abrir": {
+			"repete": [
+				[
+					"dica",
+					70,
+					3,
+					5
+				]
+			]
+		},
+		"nao_abrir": {},
+		"cam0": "gua_visita_carteiro"
 	},
 	"cracha_azul": {
 		"gente": false,
 		"rosto": "cracha",
-		"cam0": "gua_visita_cracha",
 		"perguntas": [
 			"QUEM",
 			"CRACHA",
@@ -23,10 +203,19 @@
 		"abrir": {
 			"passos": 1,
 			"anomalia": "sala_cracha_azul",
-			"fala": "ADEMAR_PORTAO"
+			"fala": "ADEMAR_PORTAO",
+			"cancela": true,
+			"efeito": {
+				"dura": 120,
+				"de": {
+					"fila": -2
+				}
+			}
 		},
 		"nao_abrir": {},
-		"mente": true
+		"mente": true,
+		"cobre": false,
+		"cam0": "gua_visita_cracha"
 	},
 	"davi_voz": {
 		"gente": false,
@@ -38,46 +227,23 @@
 		],
 		"abrir": {
 			"passos": 2,
-			"marcas": "maos_pequenas"
+			"marcas": "maos_pequenas",
+			"repete": [
+				[
+					"troca",
+					45,
+					4,
+					20
+				]
+			]
 		},
 		"nao_abrir": {
 			"batidas": 3
 		}
 	},
-	"nelson_2": {
-		"gente": true,
-		"rosto": "nelson_medo",
-		"cam0": "gua_visita_nelson",
-		"perguntas": [
-			"QUEM",
-			"JANELA"
-		],
-		"abrir": {
-			"arquivo": "NELSON_VIVO"
-		},
-		"nao_abrir": {
-			"arquivo": "NELSON_CHAPEU",
-			"chapeu": 35
-		}
-	},
-	"padeiro": {
-		"gente": true,
-		"rosto": "padeiro",
-		"cam0": "gua_visita_padeiro",
-		"perguntas": [
-			"QUEM",
-			"QUER",
-			"MORREU"
-		],
-		"abrir": {
-			"passos": -1
-		},
-		"nao_abrir": {}
-	},
 	"moca": {
 		"gente": false,
 		"rosto": "moca",
-		"cam0": "gua_visita_moca",
 		"perguntas": [
 			"QUEM",
 			"CARRO",
@@ -85,14 +251,15 @@
 		],
 		"abrir": {
 			"passos": 1,
-			"batidas": 3
+			"batidas": 3,
+			"ocupa": 25
 		},
-		"nao_abrir": {}
+		"nao_abrir": {},
+		"cam0": "gua_visita_moca"
 	},
 	"celia_porta": {
 		"gente": false,
 		"rosto": "celia_porta",
-		"cam0": "gua_visita_celia",
 		"perguntas": [
 			"QUEM",
 			"DAVI",
@@ -101,23 +268,193 @@
 		"abrir": {
 			"passos": 1,
 			"anomalia": "sala_porta_frente",
-			"fala": "ADEMAR_PORTAO"
+			"fala": "ADEMAR_PORTAO",
+			"repete": [
+				[
+					"porta",
+					9,
+					2,
+					12
+				]
+			]
 		},
-		"nao_abrir": {}
+		"nao_abrir": {},
+		"cobre": false,
+		"cam0": "gua_visita_celia"
 	},
-	"onze": {
-		"gente": true,
-		"rosto": "onze",
-		"cam0": "gua_visita_onze",
+	"jair": {
+		"gente": false,
+		"rosto": "jair",
 		"perguntas": [
 			"QUEM",
 			"CRACHA",
-			"ADEMAR"
+			"ADEMAR",
+			"QUER"
 		],
 		"abrir": {
-			"passos": -1
+			"passos": 1,
+			"efeito": {
+				"dura": 240,
+				"de": {
+					"engana": 0.17
+				}
+			}
 		},
-		"nao_abrir": {}
+		"nao_abrir": {},
+		"cam0": "gua_visita_jair"
+	},
+	"voce": {
+		"gente": false,
+		"rosto": "voce",
+		"perguntas": [
+			"QUEM",
+			"CRACHA",
+			"QUER",
+			"DENTRO"
+		],
+		"abrir": {
+			"passos": 1,
+			"repete": [
+				[
+					"chama",
+					55,
+					3,
+					15
+				]
+			]
+		},
+		"nao_abrir": {},
+		"cobre": false,
+		"cam0": "gua_visita_voce"
+	},
+	"olavo": {
+		"gente": false,
+		"rosto": "olavo",
+		"perguntas": [
+			"QUEM",
+			"QUER",
+			"ALCAPAO",
+			"QUANDO"
+		],
+		"abrir": {
+			"repete": [
+				[
+					"fora",
+					90,
+					3,
+					12
+				]
+			]
+		},
+		"nao_abrir": {},
+		"cam0": "gua_visita_olavo"
+	},
+	"cantores": {
+		"gente": false,
+		"rosto": "cantores",
+		"perguntas": [
+			"QUEM",
+			"QUER",
+			"MAE",
+			"CANTA"
+		],
+		"abrir": {
+			"passos": 1,
+			"seg": 180,
+			"avisa": true
+		},
+		"nao_abrir": {},
+		"cam0": "gua_visita_cantores"
+	},
+	"censo": {
+		"gente": false,
+		"rosto": "censo",
+		"perguntas": [
+			"QUEM",
+			"QUER",
+			"QUANTOS",
+			"ROSTO"
+		],
+		"abrir": {
+			"efeito": {
+				"dura": 180,
+				"de": {
+					"intervalo": 0.62
+				}
+			}
+		},
+		"nao_abrir": {},
+		"cam0": "gua_visita_censo"
+	},
+	"flores": {
+		"gente": false,
+		"rosto": "flores",
+		"perguntas": [
+			"QUEM",
+			"MANDOU",
+			"QUER"
+		],
+		"abrir": {
+			"repete": [
+				[
+					"queda",
+					1,
+					1,
+					9
+				]
+			]
+		},
+		"nao_abrir": {},
+		"cam0": "gua_visita_flores"
+	},
+	"trouxa": {
+		"gente": false,
+		"rosto": "trouxa",
+		"perguntas": [
+			"QUEM",
+			"QUER",
+			"BEBE",
+			"HOSPITAL"
+		],
+		"abrir": {
+			"efeito": {
+				"dura": 180,
+				"de": {
+					"encara": 0.6
+				}
+			},
+			"repete": [
+				[
+					"corpo",
+					1,
+					1,
+					14
+				]
+			]
+		},
+		"nao_abrir": {},
+		"cam0": "gua_visita_trouxa"
+	},
+	"auditor": {
+		"gente": false,
+		"rosto": "auditor",
+		"perguntas": [
+			"QUEM",
+			"CRACHA",
+			"QUER",
+			"CAPUZ"
+		],
+		"abrir": {
+			"efeito": {
+				"dura": 240,
+				"de": {
+					"ritmo": 1.35,
+					"trabalho": 1.25
+				}
+			}
+		},
+		"nao_abrir": {},
+		"cam0": "gua_visita_auditor"
 	},
 	"comum": {
 		"tempo": 25,

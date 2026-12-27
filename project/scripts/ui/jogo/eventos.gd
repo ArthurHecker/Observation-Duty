@@ -33,6 +33,9 @@ func trata(e: Dictionary) -> void:
 		"nasceu":
 			if not e.falsa:
 				_cao_cala()
+				if s.efe.tem("ouve") and not s.guarita.radio and s.ativas.any(func(a): return a.id == e.id and a.conta) and not j.vendo(e.comodo):      # ouvido de vigia: com o rádio desligado, dá para ouvir
+					Sfx.toca("madeira_range", 0.22, 0.9 + randf() * 0.2, [-0.6, 0.6].pick_random())
+					Sfx.legenda.emit(tr_("J_OUVIU"), 2.6, "som")
 			if e.id == NightSim.FORA:
 				if j.vendo(e.comodo) or (s.lado == "monitor" and s.camera == e.comodo):
 					Sfx.toca("chiado", 0.5)
@@ -150,12 +153,16 @@ func trata(e: Dictionary) -> void:
 			Sfx.toca("radio_bip", 0.6)
 		"policia":
 			for i in e.get("ids", []):
-				Profile.junta("fichas", i)
+				_ficha(i)
 			j.pin.policia(e.certo)
 			Sfx.toca("sirene", 0.8 if e.certo else 0.4)
 			Sfx.legenda_som("S_SIRENE")
 			_tira_laudo()
 		"chamado":
+			if e.get("outro", false):                                 # não foi você quem chamou
+				Sfx.toca("radio_bip", 0.7)
+				j.avisos.poe(tr_("J_OUTRO_CHAMOU") % tr_("COMODO_" + e.comodo), "vermelho", 4.5)
+				return
 			j.pin.saiu(e.comodo, e.p)
 			Sfx.toca("radio_bip", 0.7)
 			Settings.vibra(40)
@@ -166,6 +173,29 @@ func trata(e: Dictionary) -> void:
 			Sfx.toca("erro", 0.8)
 			j.avisos.poe(tr_("R_OCUPADA"), "vermelho", 3.5)
 			Sfx.fala("ADEMAR_ERRO")
+		"efeito":                                                     # quem você deixou entrar mudou alguma coisa: primeiro ele termina de falar
+			j.depois(3.4, func():
+				Sfx.toca("radio_bip" if e.bom else "tensao_baixa", 0.5)
+				j.avisos.poe(tr_("EFE_" + String(e.id)), "novo" if e.bom else "vermelho", 7.0))
+		"efeito_fim":
+			if tr_("CURTO_" + String(e.id)) != "CURTO_" + String(e.id):
+				j.avisos.poe(tr_("J_PASSOU") % tr_("CURTO_" + String(e.id)), "central", 3.0)
+		"fila_cancelada":
+			if int(e.foram) > 0:
+				j.depois(5.0, func(): j.avisos.poe(tr_("J_FILA_PERDIDA"), "vermelho", 3.5))
+		"poder":
+			_poder(e)
+		"sopro":
+			var cam := int(s.db.comodos[e.comodo].cam) if e.comodo != "" else 0
+			if e.de == "doze":                                        # pelo rádio, baixinho
+				Sfx.toca("chiado", 0.18)
+				Sfx.toca("v_sopro_%d" % cam, 0.9)
+				Sfx.legenda.emit(tr_("J_SOPRO_doze") % cam, 4.0, "voz")
+			else:
+				Sfx.toca("radio_bip", 0.5)
+				j.avisos.poe(tr_("J_SOPRO_carteiro") % cam if cam > 0 else tr_("J_SOPRO_NADA"), "novo", 5.0)
+		"regra":
+			_regra(e)
 		"evidencia":
 			Profile.junta("evidencias", e.id)
 			j.registrou(e.id)
@@ -220,6 +250,51 @@ static func tr_(k: String) -> String:
 	return TranslationServer.translate(k)
 
 
+## O que entra no Arquivo. O plantão curto não assina nada: dele não fica ficha.
+func _ficha(i: String) -> void:
+	if j.sim.cobertura == 0:
+		Profile.junta("fichas", i)
+
+
+func _poder(e: Dictionary) -> void:
+	match e.id:
+		"varredura":
+			Sfx.toca("ferramenta", 0.7, 1.2)
+			j.avisos.poe(tr_("PD_LIMPA" if e.onde.is_empty() else "PD_USOU_varredura"), "novo", 5.0)
+		"sirene":
+			Sfx.toca("sirene", 0.4)
+			Sfx.legenda_som("S_SIRENE")
+			j.avisos.poe(tr_("PD_USOU_sirene"), "novo", 4.0)
+		"folego":                                                     # a casa para, e o som para com ela
+			Sfx.toca("hora_morta", 0.4)
+			j.silencio(18.0)
+			j.avisos.poe(tr_("PD_USOU_folego"), "novo", 4.0)
+		"tranca":
+			Sfx.toca("casa_acorda", 0.6)
+			Settings.vibra(220)
+			j.avisos.poe(tr_("PD_USOU_tranca"), "novo", 7.0)
+
+
+## Uma regra de hoje foi quebrada, ou cumprida.
+func _regra(e: Dictionary) -> void:
+	match e.como:
+		"quebrou":
+			Sfx.toca("tensao_baixa", 0.6)
+			Settings.vibra(140)
+			j.regra_quebrou()
+			j.avisos.poe("%s %s" % [Bilhete.frase({"id": e.id, "v": e.v}, j.sim.db, true) + ".", tr_("RN_QUEBROU")], "vermelho", 5.5)
+		"perdoada":
+			Sfx.toca("papel", 0.7)
+			j.regra_quebrou()
+			j.avisos.poe(tr_("RN_PERDOADA"), "novo", 5.5)
+		"cumpriu":
+			Sfx.toca("radio_bip", 0.6)
+			j.avisos.poe(tr_("RN_CUMPRIU"), "novo", 4.5)
+		"hora":
+			Sfx.toca("radio_bip", 0.4)
+			j.avisos.poe(tr_("RN_HORA"), "novo", 4.0)
+
+
 ## Quem você está olhando percebeu. A primeira vez de cada coisa vem com um aviso; o resto é som, cada vez mais perto.
 func _encara(e: Dictionary) -> void:
 	if e.gente:                                                    # um ladrão que viu a câmera
@@ -247,7 +322,7 @@ func _encara(e: Dictionary) -> void:
 func _laudo(e: Dictionary) -> void:
 	j.pin.voltou(e.comodo, e.pontos)
 	for i in e.ids:
-		Profile.junta("fichas", i)
+		_ficha(i)
 	if e.certo:
 		Sfx.toca("impressora", 0.6)
 		if _tut and j.sim.tutorial == 0:

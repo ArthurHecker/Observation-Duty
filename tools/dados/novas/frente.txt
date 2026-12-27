@@ -233,3 +233,253 @@ visual: {"tipo": "passos", "cada": 0.28}
 laudo: Gramado vazio e portão trancado. A grama amassada faz um círculo perfeito, sem marca de entrada.
 report: Lawn empty and gate locked. The flattened grass makes a perfect circle, with no trail leading in.
 historia: 1935 | Enquanto a fila dos doentes esperava pela Rosa, as crianças brincavam de roda no jardim. A roda só parava quando a porta abria.
+
+# ── rodada 8 ──
+[fre_lad_fechadura]
+titulo: Um ladrão agachado mexe na fechadura da frente e olha por cima do ombro
+tipo: corpo
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: porta_frente alpendre
+quadros: i2
+olhar: 1
+visual: {"tipo": "passos", "cada": 1.6}
+laudo: Fechadura trocada. A gazua tinha quebrado do lado de dentro da porta.
+report: Lock changed. The pick had snapped on the inside of the door.
+
+[fre_lad_foge]
+titulo: Um ladrão corre da casa para o portão e volta
+tipo: corpo
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: caminho porta_frente
+quadros: 8
+olhar: 1
+visual: {"tipo": "vaivem_q", "ciclo": 6.0}
+laudo: Portão fechado. Ele chegava na rua, olhava para os lados e corria de volta para dentro.
+report: Gate closed. He kept reaching the street, looking around and running back inside.
+
+[fre_lad_mureta]
+titulo: Um ladrão dobrado por cima da mureta da varanda, de cabeça para baixo
+tipo: corpo
+grav: O
+forca: 3
+noites: 2 3
+lugar: alpendre
+olhar: 1
+laudo: Homem retirado da mureta. Ele estava com os bolsos cheios de terra do porão.
+report: Man taken off the wall. His pockets were full of earth from the basement.
+
+[fre_carregam]
+titulo: Dois de capuz levam um corpo em lençol para a rua
+tipo: presenca
+grav: O
+forca: 3
+noites: 2 3
+lugar: caminho portao
+quadros: 8
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 10.0, "espera": 3.0}
+laudo: Ninguém da equipe carregou nada esta noite. A van saiu de casa com quatro e está com cinco.
+report: Nobody on the team carried anything tonight. The van left with four and now has five.
+
+[fre_vizinhos]
+titulo: A rua inteira saiu de casa e está parada no muro, olhando
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: muro rua
+olhar: 1
+laudo: Calçada vazia. Metade daquela gente já morreu. A outra metade estava em casa, dormindo.
+report: Pavement empty. Half of those people are dead. The other half were at home, asleep.
+
+[fre_caixao]
+titulo: Um velório na varanda: o caixão está aberto e tem alguém dentro
+tipo: corpo
+grav: O
+forca: 3
+noites: 2 3
+lugar: alpendre vaso_alp
+olhar: 1
+laudo: Caixão fechado e levado. Na placa da tampa está o seu número, e a data ainda vai chegar.
+report: Coffin closed and taken. The plate on the lid has your number, and the date has not come yet.
+
+[fre_poleiro]
+titulo: Alguém de cócoras no alto da van, e mais perto a cada olhada
+tipo: aparicao
+grav: M
+forca: 2
+noites: 2 3
+lugar: van muro toco
+quadros: i3
+olhar: 1
+passos: 3
+visual: {"tipo": "passos"}
+laudo: Teto da van lavado. Tem marca de pé descalço só na subida.
+report: Van roof washed. There are bare footprints only on the way up.
+
+[fre_lencois]
+titulo: Os lençóis do varal saíram andando em fila
+tipo: fantasma
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: varal gramado
+quadros: 8
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 10.0, "espera": 3.0}
+laudo: Três lençóis recolhidos e pendurados de novo. Embaixo deles o capim estava amassado de pé.
+report: Three sheets collected and hung up again. The grass under them was flattened by feet.
+
+[fre_muro_costas]
+titulo: Alguém anda de costas dobradas em cima da grade, de mãos e pés
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: muro portao
+quadros: 8
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 8.0, "espera": 3.0}
+laudo: Grade conferida. As pontas estão limpas e ninguém se machucou: não pesava nada.
+report: Railing checked. The spikes are clean and nobody was hurt: it weighed nothing.
+
+[fre_iguais]
+titulo: A mesma mulher em cinco lugares do gramado, na mesma pose
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: gramado caminho
+olhar: 1
+laudo: Gramado liberado. Eram cinco, e as cinco respondiam pelo mesmo nome.
+report: Lawn cleared. There were five, and all five answered to the same name.
+historia: 1974 | A moça do carro quebrado chamava Marlene. A Albertina escreveu o nome dela no caderno cinco vezes.
+
+[fre_vidro]
+titulo: Alguém bate com as duas mãos no vidro da sala, por dentro
+tipo: aparicao
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: janela casa_frente
+quadros: i2
+olhar: 1
+visual: {"tipo": "passos", "cada": 0.6}
+laudo: Vidro limpo dos dois lados. Quem batia queria sair, e não entrar.
+report: Glass cleaned on both sides. Whoever was knocking wanted out, not in.
+
+[fre_chega]
+titulo: A porta está aberta e uma pessoa sem cabelo sai da casa, mais perto a cada olhada
+tipo: aparicao
+grav: O
+forca: 3
+noites: 3
+lugar: porta_frente caminho
+quadros: i3
+olhar: 1
+passos: 3
+visual: {"tipo": "passos"}
+laudo: Porta fechada e trancada. Ela veio andando para trás por dentro da casa inteira.
+report: Door closed and locked. She had walked backwards through the whole house.
+
+[fre_tabua]
+titulo: Um homem de suspensório leva uma tábua no ombro até a porta
+tipo: aparicao
+grav: M
+forca: 2
+noites: 2 3
+lugar: caminho porta_frente
+quadros: 8
+olhar: 1
+visual: {"tipo": "vaivem_q", "ciclo": 9.0}
+laudo: Nenhuma tábua a mais na casa. Ele faz esse caminho desde 1975 e nunca chega.
+report: No extra boards in the house. He has been walking this path since 1975 and never arrives.
+
+[fre_poste_rosto]
+titulo: No lugar da luz do poste tem uma cabeça acesa
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: poste
+quadros: i6
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 8.0, "espera": 4.0}
+laudo: Lâmpada trocada. A antiga estava quente e pediu para não apagar.
+report: Bulb replaced. The old one was warm, and asked not to be switched off.
+
+[fre_forro]
+titulo: Um homem de terno e chapéu em pé no forro da varanda, de cabeça para baixo
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: alpendre casa_frente
+olhar: 1
+laudo: Forro raspado. As pegadas começam no meio do teto, como se ele tivesse caído para cima.
+report: Ceiling scraped. The footprints start in the middle, as if he had fallen upwards.
+historia: 1920 | O Joaquim fez a planta da casa com o porão em cima. O mestre de obras achou que ele tinha virado a folha.
+
+[fre_pescador]
+titulo: Um homem pesca sentado no toco, com a linha enterrada no gramado
+tipo: aparicao
+grav: M
+forca: 2
+noites: 2 3
+lugar: toco gramado
+quadros: i6
+olhar: 1
+visual: {"tipo": "passos", "cada": 1.3}
+laudo: Linha recolhida: catorze metros. Na ponta tinha um anzol e um dente.
+report: Line pulled in: fourteen metres. On the end there was a hook and a tooth.
+
+[fre_ceia]
+titulo: A ceia está posta no gramado para quatro pessoas de saco na cabeça
+tipo: presenca
+grav: O
+forca: 3
+noites: 2 3
+lugar: gramado caminho
+olhar: 1
+laudo: Mesa recolhida. Os pratos estavam limpos e tinha um quinto, com o seu crachá em cima.
+report: Table cleared. The plates were clean, and there was a fifth one with your badge on it.
+
+[fre_colo]
+titulo: Uma mulher de braços para cima, como quem pede colo, mais perto a cada olhada
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: gramado caminho
+quadros: i3
+olhar: 1
+passos: 3
+visual: {"tipo": "passos"}
+laudo: Gramado regado com água e sal. Ela não pedia colo: estava segurando alguma coisa que não aparece.
+report: Lawn watered with salt water. She was not asking to be held: she was holding something that does not show.
+
+[fre_vigia_olhos]
+titulo: Um vigia sentado na grama, tapando os olhos com as mãos
+tipo: aparicao
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: gramado
+olhar: 1
+laudo: Uniforme antigo recolhido, vazio. Quem tapa os olhos deixa ela andar.
+report: Old uniform collected, empty. Whoever covers their eyes lets her walk.
+
+[fre_na_arvore]
+titulo: Gente empoleirada no galho da árvore, em fila, como passarinho
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: arvore balanco
+olhar: 1
+laudo: Galho podado. Eles ficaram olhando para a janela dele até a serra ligar.
+report: Branch cut. They kept looking at his window until the saw started.

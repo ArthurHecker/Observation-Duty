@@ -285,3 +285,251 @@ noites: 1 2 3
 lugar: porta_gua janela_gua
 laudo: Fita retirada. O boletim preso nela tem a data de amanhã.
 report: Tape removed. The police report pinned to it is dated tomorrow.
+
+# ── rodada 8 ──
+[gua_atras]
+titulo: Uma mulher dentro da guarita, mais perto das suas costas a cada olhada
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: dentro_gua janela_gua
+quadros: i3
+olhar: 1
+passos: 3
+visual: {"tipo": "passos"}
+laudo: Guarita lavada com você dentro. Você jurou que não tinha sentido nada.
+report: Booth washed with you inside. You swore you had not felt a thing.
+
+[gua_teto]
+titulo: Uma pessoa pendurada no teto da guarita, com o rosto na altura do seu
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: dentro_gua janela_gua
+quadros: v7
+olhar: 1
+visual: {"tipo": "vaivem_q", "ciclo": 4.0}
+laudo: Teto conferido. As marcas de pé vão da lâmpada até a sua cadeira.
+report: Ceiling checked. The footprints go from the lamp to your chair.
+
+[gua_embaixo]
+titulo: Tem alguém agachado embaixo da sua mesa
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: dentro_gua
+olhar: 1
+laudo: Vão da mesa fechado com tábua. O seu cadarço estava amarrado no pé da cadeira.
+report: Space under the desk boarded up. Your shoelace had been tied to the chair leg.
+
+[gua_lad_porta]
+titulo: Um ladrão força a sua porta, com a lanterna na mão
+tipo: corpo
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: porta_gua
+quadros: i2
+olhar: 1
+visual: {"tipo": "passos", "cada": 0.8}
+laudo: Porta reforçada. Ele parou quando você olhou para trás, e você não olhou para trás.
+report: Door reinforced. He stopped when you looked back, and you did not look back.
+
+[gua_lad_vidro]
+titulo: Um ladrão com o rosto colado na sua janela, olhando você trabalhar
+tipo: corpo
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: janela_gua
+olhar: 1
+laudo: Vidro limpo. A marca do rosto tinha dois narizes.
+report: Glass cleaned. The face print had two noses.
+
+[gua_lad_van]
+titulo: Um ladrão morto em cima da van da equipe
+tipo: corpo
+grav: O
+forca: 3
+noites: 2 3
+lugar: van_gua
+olhar: 1
+laudo: Homem retirado do teto da van. Os quatro que estavam dentro não ouviram ele subir.
+report: Man taken off the van roof. The four inside never heard him climb.
+
+[gua_guardas]
+titulo: Dois de capuz montam guarda, um de cada lado da sua janela
+tipo: presenca
+grav: O
+forca: 3
+noites: 2 3
+lugar: porta_gua janela_gua
+olhar: 1
+laudo: Calçada liberada. Eles não estavam ali para impedir de entrar.
+report: Pavement cleared. They were not there to stop anyone getting in.
+
+[gua_corpo_pe]
+titulo: Um corpo enrolado em lençol, em pé, encostado na sua porta
+tipo: corpo
+grav: O
+forca: 3
+noites: 2 3
+lugar: porta_gua
+olhar: 1
+laudo: Volume retirado. Estava amarrado com o mesmo nó do seu tênis.
+report: Bundle removed. It was tied with the same knot as your shoes.
+
+[gua_maos_vidro]
+titulo: Mãos sobem pelo lado de dentro do vidro, uma ao lado da outra
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: janela_gua
+quadros: 8
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 9.0, "espera": 3.0}
+laudo: Vidro lavado. São oito mãos e só você estava lá dentro.
+report: Glass washed. There are eight hands, and you were the only one inside.
+
+[gua_procissao]
+titulo: Uma procissão de velas sobe a rua, mais perto a cada olhada
+tipo: fantasma
+grav: O
+forca: 3
+noites: 2 3
+lugar: rua_gua van_gua
+quadros: i3
+olhar: 1
+passos: 3
+visual: {"tipo": "passos"}
+laudo: Rua varrida. A cera no calçamento é velha: tem poeira de sessenta anos por cima.
+report: Street swept. The wax on the stones is old: there are sixty years of dust on it.
+historia: 1938 | A fila de quem vinha buscar água do poço dobrava a esquina. Depois que tamparam o poço, a fila continuou vindo, de noite.
+
+[gua_menino]
+titulo: Um menino em pé do seu lado, dentro da guarita, olhando para a câmera
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: dentro_gua janela_gua
+olhar: 1
+laudo: Guarita vazia. O Davi estava dormindo no quarto dele. Os dois tinham a mesma camiseta.
+report: Booth empty. Davi was asleep in his room. They both wore the same T-shirt.
+
+[gua_pescoco]
+titulo: O seu pescoço está crescendo
+tipo: aparicao
+grav: M
+forca: 2
+noites: 2 3
+lugar: dentro_gua
+quadros: i3
+olhar: 1
+passos: 3
+visual: {"tipo": "passos"}
+laudo: Você foi medido e está com a altura de sempre. A gola da farda é que alargou.
+report: You were measured and are your usual height. It is the collar of the uniform that stretched.
+
+[gua_vazio]
+titulo: A sua farda está sentada na cadeira, sem ninguém dentro
+tipo: presenca
+grav: O
+forca: 3
+noites: 1 2 3
+lugar: dentro_gua
+olhar: 1
+laudo: Farda conferida: tem alguém dentro, e é você. Olhe para as suas mãos de vez em quando.
+report: Uniform checked: there is someone inside, and it is you. Look at your hands now and then.
+
+[gua_dois]
+titulo: Você está sentado. E está em pé, do lado, olhando para a câmera
+tipo: presenca
+grav: O
+forca: 3
+noites: 2 3
+lugar: dentro_gua janela_gua
+olhar: 1
+laudo: Ficou um só. A equipe não quis dizer qual dos dois saiu na van.
+report: Only one is left. The team would not say which of the two went away in the van.
+
+[gua_testa]
+titulo: Uma mulher bate com a testa na sua porta, devagar, sem parar
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: porta_gua
+quadros: i2
+olhar: 1
+visual: {"tipo": "passos", "cada": 0.7}
+laudo: Porta lixada na altura da testa. Ela batia no ritmo do seu relógio.
+report: Door sanded at forehead height. She was keeping time with your clock.
+
+[gua_pernas]
+titulo: Duas pernas balançam na beira do telhado da guarita
+tipo: aparicao
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: telhado_gua janela_gua
+quadros: v7
+olhar: 1
+visual: {"tipo": "vaivem_q", "ciclo": 3.0}
+laudo: Telhado conferido. Tem um lugar limpo na poeira, do tamanho de quem senta e espera.
+report: Roof checked. There is a clean patch in the dust, the size of someone sitting and waiting.
+
+[gua_atravessa]
+titulo: Um vulto atravessa a sua porta fechada e para do seu lado
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: porta_gua dentro_gua
+quadros: 8
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 9.0, "espera": 3.0}
+laudo: Porta trancada o tempo todo. A sombra que ficou na parede não é a sua.
+report: Door locked the whole time. The shadow left on the wall is not yours.
+
+[gua_caixao]
+titulo: Um caixão em pé na sua porta, aberto, com um homem dentro
+tipo: corpo
+grav: O
+forca: 3
+noites: 2 3
+lugar: porta_gua
+olhar: 1
+laudo: Caixão devolvido. O recibo já estava assinado, com a sua letra.
+report: Coffin returned. The receipt was already signed, in your handwriting.
+
+[gua_tabuas]
+titulo: Um homem de suspensório prega tábuas na sua janela, mais uma a cada olhada
+tipo: aparicao
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: janela_gua
+quadros: i3
+olhar: 1
+passos: 3
+visual: {"tipo": "passos"}
+laudo: Tábuas arrancadas. Os pregos estavam com a ponta para o lado de dentro.
+report: Boards torn off. The nails had their points on the inside.
+
+[gua_van_rosto]
+titulo: Um rosto grande demais olha pela janela da van
+tipo: aparicao
+grav: O
+forca: 3
+noites: 1 2 3
+lugar: van_gua
+quadros: i6
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 8.0, "espera": 4.0}
+laudo: Van revistada: bancos secos, vidro inteiro. Embaçado só do lado de dentro.
+report: Van searched: seats dry, glass intact. Fogged only on the inside.

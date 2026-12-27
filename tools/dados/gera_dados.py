@@ -2,7 +2,7 @@
 """Fonte dos dados do jogo: escreve project/data/*.json (cômodos, noites, anomalias, eventos, visitantes, regras, evidências)."""
 import json, math, os, sys
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-import novas
+import novas, rodada8 as r8
 D = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "project", "data") + os.sep
 def grava(nome, obj, linhas=False):
     if linhas and isinstance(obj, list): s="[\n"+",\n".join("\t"+json.dumps(x,ensure_ascii=False) for x in obj)+"\n]\n"
@@ -37,20 +37,22 @@ ondas=lambda q,x=0.4,de="03:10":{"quantas":q,"de":de,"dura":[60,90],"x":x}
 # intervalo: segundos entre uma coisa e outra. forca: quanto cada uma (leve, estranha, medonha) pesa no sorteio.
 # teto (cerco): até onde ela chega, por hora. Na Noite 1, até as 3h, ela não passa do poste.
 # sorteio: de cada grupo de acontecimentos, entre tantos e tantos por noite (a lista está mais abaixo)
-grava("nights.json",{"comum":comum,
+NOITES={"comum":comum,
  "1":{"data":"22-12-1998","segundos_por_hora":HORA,"intervalo":[["00:00",92,124],["03:00",72,96],["05:00",48,66]],"forca":[["00:00",1,0,0],["03:00",0.25,0.5,0.25],["03:33",0.15,0.4,0.45],["05:00",0.1,0.3,0.6]],"mistura":[0.10,0.50,0.40],"ritmo_lavadores":0.9,"trabalho":[8,12],
   "max_ativas":[["00:00",4],["03:00",6],["05:00",8]],"cerco":{**cerco,"vidro_seg":30,"passos":[["00:00",1,2,3,4,5],["03:00",2,3,4,5,6],["05:00",2,3,4,6,7]],"teto":[["00:00",2],["03:00",5]]},"encara":encara(11,19,27,35),"ondas":ondas([1,2],0.45),
   "cameras":["guarita","frente","sala","cozinha","corredor","vo","banheiro"],"ferramentas":["registrar"],"alucinacao":99,"ao_vivo":[2,4],"vivo_de":0.2,"ela_anda":False,"visitantes":True,"evidencias":["E1","E2","E3","E4","E12"],
   "sorteio":{"hora333":[1,1],"evidencia":[2,3],"roubo":[0,1],"visita":[1,2],"voz":[1,3],"telefone":[0,1],"grande":[1,2],"cena":[1,2],"natural":[4,6],"som":[4,6],"truque":[3,4],"recado":[0,1],"conversa":[4,4],"fantasma":[1,2],"historia":[1,2],"camera":[0,1]}},
  "2":{"data":"23-12-1998","segundos_por_hora":HORA,"intervalo":[["00:00",70,92],["03:00",54,72],["05:00",36,50]],"forca":[["00:00",0.45,0.40,0.15],["02:00",0.3,0.4,0.3],["03:00",0.15,0.35,0.50]],"mistura":[0.30,0.45,0.25],"ritmo_lavadores":0.95,"trabalho":[8,12],
-  "max_ativas":[["00:00",7],["03:00",9],["05:00",12]],"cerco":{**cerco,"vidro_seg":26,"passos":[["00:00",1,2,3,4,5],["03:00",2,3,4,5,7],["05:00",2,3,5,6,9]]},"encara":encara(9,16,23,30),"ondas":ondas([2,3]),
+  "max_ativas":[["00:00",7],["03:00",9],["05:00",12]],"cerco":{**cerco,"vidro_seg":26,"passos":[["00:00",1,2,3,4,5],["03:00",2,3,4,5,6],["05:00",2,3,4,6,8]]},"encara":encara(9,16,23,30),"ondas":ondas([2,3]),
   "cameras":["guarita","frente","sala","cozinha","corredor","davi","vo","banheiro","jardim"],"ferramentas":["registrar","fant","ir","mic"],"alucinacao":4,"ao_vivo":[6,8],"ela_anda":False,"visitantes":True,"evidencias":["E5","E6","E7","E8","E12"],
   "sorteio":{"hora333":[1,1],"evidencia":[2,3],"roubo":[1,2],"visita":[2,4],"voz":[2,3],"telefone":[0,1],"grande":[2,3],"cena":[2,3],"natural":[3,4],"som":[5,7],"truque":[3,4],"recado":[0,1],"conversa":[4,4],"fantasma":[3,5],"historia":[4,5],"camera":[1,2]}},
  "3":{"data":"24-12-1998","segundos_por_hora":HORA,"intervalo":[["00:00",70,94],["01:30",59,79],["03:00",50,68],["05:00",32,45]],"forca":[["00:00",0.30,0.40,0.30],["02:00",0.20,0.40,0.40],["03:00",0.10,0.30,0.60]],"mistura":[0.20,0.45,0.35],"ritmo_lavadores":0.95,"trabalho":[8,12],
-  "max_ativas":[["00:00",8],["03:00",12],["05:00",15]],"cerco":{**cerco,"vidro_seg":40,"passos":[["00:00",2,3,4,5,6],["03:00",3,4,6,8,9],["05:00",3,5,7,9,11]]},"encara":encara(8,14,20,26),"ondas":ondas([3,4]),
+  "max_ativas":[["00:00",8],["03:00",12],["05:00",15]],"cerco":{**cerco,"vidro_seg":37,"passos":[["00:00",2,3,4,5,6],["03:00",2,3,5,7,8],["05:00",3,4,6,8,10]]},"encara":encara(8,14,20,26),"ondas":ondas([3,4]),
   "cameras":["guarita","frente","sala","cozinha","corredor","davi","vo","porao","banheiro","jardim","sotao"],"ferramentas":["registrar","fant","ir","mic","term"],"alucinacao":3,"ao_vivo":[7,10],"ela_anda":True,"visitantes":True,"evidencias":["E9","E10","E11","E12"],"minuto_final":25,
   "sorteio":{"hora333":[1,1],"evidencia":[1,2],"roubo":[1,2],"visita":[1,3],"voz":[2,3],"telefone":[0,1],"grande":[3,4],"cena":[2,3],"natural":[2,3],"som":[5,7],"truque":[2,4],"recado":[0,1],"conversa":[4,4],"fantasma":[3,4],"historia":[5,6],"camera":[1,2]}},
- "pesadelo":{"vidro_x":0.75,"alucinacao":2,"sem_ajuste":True}})
+ "pesadelo":{"vidro_x":0.75,"alucinacao":2,"sem_ajuste":True},"cobertura":r8.COBERTURA}
+for n in "123": NOITES[n]["sorteio"]["visita"]=r8.VISITAS_POR_NOITE[n]; NOITES[n]["regras"]=r8.REGRAS_POR_NOITE[n]
+grava("nights.json",NOITES)
 
 A=[]
 def a(id,comodo,tipo,g,noites,lugar,vivo=False,ev=(),evid=None,ferr=None,depois=None,**k):
@@ -404,6 +406,7 @@ e("nelson_1",(1,),"visita",("03:40","05:05"),"visita",visita="nelson_1",grande=T
 e("cracha",(2,3),"visita",("00:25","05:15"),"visita",visita="cracha_azul",grande=True,ocupa=30,peso=1.5); e("davi_voz",(2,3),"visita",("00:25","05:15"),"visita",visita="davi_voz",grande=True,ocupa=30,peso=1.5)
 e("padeiro",(1,2),"visita",("03:50","05:15"),"visita",visita="padeiro",grande=True,ocupa=30,peso=1.3); e("moca",(1,2,3),"visita",("00:25","05:00"),"visita",visita="moca",grande=True,ocupa=30,peso=1.3,noite={"1":["03:40","05:10"]})
 e("celia_porta",(2,3),"visita",("00:25","05:15"),"visita",visita="celia_porta",grande=True,ocupa=30,peso=1.3); e("onze",(3,),"visita",("00:25","05:15"),"visita",visita="onze",grande=True,ocupa=30,peso=2.5)      # é quem conta a saída
+for i,n,q,p in r8.CHEGADAS: e("vis_"+i,n,"visita",q,"visita",visita=i,grande=True,ocupa=30,peso=p,**({"noite":{"1":["03:40","05:10"]}} if 1 in n else {}))
 # ── o Ademar conta a história aos poucos: duas ou três conversas por noite, e as que você ainda não ouviu vêm antes ──
 for n,l in {1:"AGENTES VEU NOME CADEIRA BENZIA QUATRO",2:"47 ROSA DOZE PORAO MENINO MENINOS",3:"POCO OLAVO VIGIAS FUNDOS OLHOS DESCULPA"}.items():
     for k in l.split(): e("h_"+k.lower(),(n,),"fala",("03:12","05:40") if k in ("VEU","NOME","CADEIRA") else ("00:25","02:55") if n==1 else ("00:15","05:40"),"conversa",fala="HIST_"+k)
@@ -421,16 +424,7 @@ grava("events.json",E,True); print(len(E),"acontecimentos"); ids=[x["id"] for x 
 
 # cam0: o que a CAM 0 mostra na porta da guarita enquanto a pessoa espera (tools/blender/comodo_guarita.py). Sem isso, não há ninguém ali. Quem não é gente tem sempre alguma
 # coisa errada na imagem, ou não aparece.
-grava("visitors.json",{
- "nelson_1":{"gente":True,"rosto":"nelson","cam0":"gua_visita_nelson","perguntas":["QUEM","QUER","DOCUMENTO"],"abrir":{},"nao_abrir":{}},
- "cracha_azul":{"gente":False,"rosto":"cracha","cam0":"gua_visita_cracha","perguntas":["QUEM","CRACHA","ADEMAR"],"abrir":{"passos":1,"anomalia":"sala_cracha_azul","fala":"ADEMAR_PORTAO"},"nao_abrir":{},"mente":True},
- "davi_voz":{"gente":False,"rosto":"davi","perguntas":["MAE","ANOS","QUER"],"abrir":{"passos":2,"marcas":"maos_pequenas"},"nao_abrir":{"batidas":3}},
- "nelson_2":{"gente":True,"rosto":"nelson_medo","cam0":"gua_visita_nelson","perguntas":["QUEM","JANELA"],"abrir":{"arquivo":"NELSON_VIVO"},"nao_abrir":{"arquivo":"NELSON_CHAPEU","chapeu":35}},
- "padeiro":{"gente":True,"rosto":"padeiro","cam0":"gua_visita_padeiro","perguntas":["QUEM","QUER","MORREU"],"abrir":{"passos":-1},"nao_abrir":{}},
- "moca":{"gente":False,"rosto":"moca","cam0":"gua_visita_moca","perguntas":["QUEM","CARRO","QUER"],"abrir":{"passos":1,"batidas":3},"nao_abrir":{}},
- "celia_porta":{"gente":False,"rosto":"celia_porta","cam0":"gua_visita_celia","perguntas":["QUEM","DAVI","QUER"],"abrir":{"passos":1,"anomalia":"sala_porta_frente","fala":"ADEMAR_PORTAO"},"nao_abrir":{}},
- "onze":{"gente":True,"rosto":"onze","cam0":"gua_visita_onze","perguntas":["QUEM","CRACHA","ADEMAR"],"abrir":{"passos":-1},"nao_abrir":{}},
- "comum":{"tempo":25,"perguntas_max":3,"espiar":15}})
+grava("visitors.json",r8.VISITAS); grava("upgrades.json",r8.MELHORIAS); grava("night_rules.json",r8.REGRAS,True); print(len(r8.VISITAS)-1,"visitas,",len(r8.REGRAS),"regras de uma noite só")
 
 grava("rules.json",[
  {"n":1,"noites":{"1":"v","2":"v","3":"v"}},{"n":2,"noites":{"1":"v","2":"v","3":"mentira"},"riscada":3},{"n":3,"noites":{"1":"v","2":"mentira","3":"v"},"extra":2},{"n":4,"noites":{"1":"v","2":"v","3":"v"}},

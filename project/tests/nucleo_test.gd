@@ -13,6 +13,8 @@ func ok(c: bool, o_que: String) -> void:
 
 
 func sim(n: int, sem := 1, op := {}) -> NightSim:
+	op = op.duplicate()
+	op.merge({"regras": false})                                    # as regras de uma noite só têm o teste delas (tests/rodada8_test.gd)
 	return NightSim.new().inicia(D, n, sem, op)
 
 

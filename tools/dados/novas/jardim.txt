@@ -520,3 +520,236 @@ ferramenta: mic
 visual: {"tipo": "som", "sem_arte": true, "som": "mic_corrente"}
 laudo: Corrente examinada, sem defeito. Ela está presa, e o som vinha andando.
 report: Chain checked, no fault found. It is bolted down, and the sound was walking.
+
+# ── rodada 8 ──
+[jar_fila_cerca]
+titulo: Nove pessoas paradas do outro lado da cerca, lado a lado, olhando para a casa
+tipo: presenca
+grav: O
+forca: 2
+noites: 2 3
+lugar: cerca portao mata
+olhar: 1
+laudo: Cerca vistoriada por fora. O mato está amassado, e as marcas não vêm de lugar nenhum.
+report: Fence inspected from outside. The grass is flattened, and the tracks do not come from anywhere.
+
+[jar_roda_preto]
+titulo: Cinco mulheres de preto em volta do espantalho, de frente para ele
+tipo: presenca
+grav: O
+forca: 3
+noites: 2 3
+lugar: espantalho trilha
+olhar: 1
+laudo: Quintal vazio. O espantalho estava molhado de lágrima só de um lado do rosto.
+report: Yard empty. The scarecrow was wet with tears on one side of its face only.
+
+[jar_lad_tanque]
+titulo: Um ladrão morto, dobrado por cima do tanque, com a cabeça na água
+tipo: corpo
+grav: O
+forca: 2
+noites: 2 3
+lugar: tanque
+olhar: 1
+laudo: Homem retirado do tanque. Os bolsos dele estavam cheios de pedrinhas brancas, contadas: treze.
+report: Man taken out of the tank. His pockets were full of small white stones, counted out: thirteen.
+
+[jar_corpos]
+titulo: Um corpo amarrado em lençol em cima de cada canteiro da horta
+tipo: corpo
+grav: O
+forca: 3
+noites: 2 3
+lugar: horta
+olhar: 1
+laudo: Canteiros liberados. As couves cresceram um palmo embaixo de cada um.
+report: Beds cleared. The cabbages had grown a hand taller under each one.
+
+[jar_embaixo]
+titulo: Uma mulher parada bem embaixo da câmera, olhando para cima, de boca aberta
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: frente_cam chao
+olhar: 1
+laudo: Calçada lavada. A câmera fica a três metros, e a lente estava embaçada de bafo.
+report: Paving washed. The camera is three metres up, and the lens was fogged with breath.
+
+[jar_lad_galinheiro]
+titulo: Um ladrão parado na porta do galinheiro, com a mão para a frente
+tipo: presenca
+grav: O
+forca: 2
+noites: 2 3
+lugar: galinheiro
+olhar: 1
+laudo: Homem levado pelo braço. Ele olhava para dentro do galinheiro, e as galinhas não fizeram barulho nenhum.
+report: Man led away by the arm. He was staring into the coop, and the hens never made a sound.
+
+[jar_familia]
+titulo: Três pessoas de outro tempo sentadas no banco da árvore, posando
+tipo: aparicao
+grav: O
+forca: 2
+noites: 2 3
+lugar: arvore banco
+olhar: 1
+laudo: Banco vazio. O assento está mais gasto em três lugares, e o do meio ainda balançava.
+report: Bench empty. The seat is worn in three places, and the middle one was still rocking.
+historia: 1949 | Todo domingo a Rosa, a Albertina e o noivo sentavam no banco da árvore, de costas para a mata. A Rosa não deixava ninguém sentar de frente.
+
+[jar_ela_casinha]
+titulo: Ela agachada em cima do telhado da casinha do quintal
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: casinha
+olhar: 1
+laudo: Telhado conferido. As telhas aguentam um gato, e nenhuma quebrou.
+report: Roof checked. The tiles can hold a cat, and none of them broke.
+
+[jar_troca]
+titulo: No lugar do espantalho há uma pessoa com um saco na cabeça
+tipo: presenca
+grav: O
+forca: 3
+noites: 2 3
+lugar: espantalho
+olhar: 1
+laudo: Espantalho recolocado no pau. O saco na cabeça dele é novo, e a palha estava quente.
+report: Scarecrow put back on its pole. The sack on its head is new, and the straw was warm.
+
+[jar_no_ar]
+titulo: Uma mulher de branco parada no ar, em cima da horta
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: horta trilha
+quadros: i3
+olhar: 1
+visual: {"tipo": "flutua", "passo": 1.9}
+laudo: Quintal vazio. As folhas embaixo dela estavam todas viradas para cima.
+report: Yard empty. The leaves beneath her were all turned upwards.
+
+[jar_lavadores]
+titulo: Quatro Lavadores parados em volta de um corpo no quintal
+tipo: presenca
+grav: O
+forca: 2
+noites: 2 3
+lugar: chao trilha
+olhar: 1
+laudo: Quintal liberado. A equipe reconheceu a van deles na foto, mas não reconheceu os quatro.
+report: Yard cleared. The team recognised their van in the photo, but not the four men.
+
+[jar_olhos_mata]
+titulo: A mata cheia de olhos, piscando atrás da cerca
+tipo: aparicao
+grav: M
+forca: 2
+noites: 2 3
+lugar: mata
+quadros: i4
+olhar: 1
+visual: {"tipo": "passos", "cada": 0.9}
+laudo: Mata iluminada com o farol da van. Os olhos ficam a dois metros do chão, e não há bicho dessa altura aqui.
+report: Woods lit with the van's headlights. The eyes are two metres off the ground, and no animal here stands that tall.
+
+[jar_cabelo_arvore]
+titulo: Cabelos compridos pendurados nos galhos da árvore, balançando
+tipo: aparicao
+grav: M
+forca: 2
+noites: 2 3
+lugar: arvore
+quadros: v5
+olhar: 1
+visual: {"tipo": "vaivem_q", "ciclo": 6.0}
+laudo: Galhos podados. O cabelo nascia da casca.
+report: Branches pruned. The hair was growing out of the bark.
+
+[jar_doze]
+titulo: Doze vigias de uniforme no quintal, em três fileiras, de costas para a casa
+tipo: presenca
+grav: O
+forca: 3
+noites: 2 3
+lugar: chao trilha espantalho horta
+olhar: 1
+laudo: Quintal vazio. No livro de ponto há doze assinaturas novas, todas de saída.
+report: Yard empty. There are twelve new signatures in the log book, all of them signing out.
+
+[jar_voce]
+titulo: Você, sentado numa cadeira no meio do quintal, de costas, olhando a mata
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: chao trilha
+olhar: 1
+laudo: Cadeira devolvida à guarita. Faltava uma lá, e ninguém tinha notado.
+report: Chair returned to the booth. One was missing there, and nobody had noticed.
+
+[jar_bananeira]
+titulo: Um homem alto demais, de terno, parado no meio das bananeiras
+tipo: presenca
+grav: M
+forca: 2
+noites: 2 3
+lugar: mata bananeiras
+olhar: 1
+laudo: Bananal vistoriado. As folhas estão cortadas na altura do rosto, a três metros do chão.
+report: Banana trees inspected. The leaves are cut at face height, three metres off the ground.
+
+[jar_plantado]
+titulo: Um ladrão plantado de cabeça para baixo no canteiro, com as pernas para o ar
+tipo: corpo
+grav: O
+forca: 3
+noites: 2 3
+lugar: horta
+olhar: 1
+laudo: Homem retirado com a pá. A terra em volta dele estava regada.
+report: Man dug out with the spade. The soil around him had been watered.
+
+[jar_passa_cerca]
+titulo: Alguém alto demais anda atrás da cerca, de um lado para o outro, olhando para dentro
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: cerca portao mata
+quadros: 8
+olhar: 1
+visual: {"tipo": "vaivem_q", "ciclo": 11.0}
+laudo: Cerca conferida. A trilha do lado de fora tem um palmo de fundura e muitos anos.
+report: Fence checked. The trail outside is a hand deep and many years old.
+
+[jar_cresce]
+titulo: Ela no fundo do quintal, maior a cada olhada
+tipo: aparicao
+grav: O
+forca: 3
+noites: 2 3
+lugar: mata portao
+quadros: i3
+olhar: 1
+passos: 3
+visual: {"tipo": "passos"}
+laudo: Fundo do quintal vazio. As copas das árvores estão quebradas na altura em que o senhor a viu.
+report: Back of the yard empty. The treetops are broken at the height where you saw her.
+
+[jar_santas]
+titulo: Três santas de pedra no meio do quintal, viradas para a casa
+tipo: aparicao
+grav: O
+forca: 2
+noites: 2 3
+lugar: chao trilha
+olhar: 1
+laudo: Imagens retiradas com o guincho. São do cemitério, e lá os pedestais continuam ocupados.
+report: Statues removed with the winch. They belong to the cemetery, where the pedestals are still occupied.

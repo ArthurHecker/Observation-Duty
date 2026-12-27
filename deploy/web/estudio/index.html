@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Vigia 13 · Estúdio de vozes</title>
+<style>
+@font-face { font-family: "Maquina"; src: url("SpecialElite-Regular.ttf"); font-display: swap }
+@font-face { font-family: "Courier 13"; src: url("CourierPrime-Regular.ttf"); font-display: swap }
+:root { --papel: #e9e1cf; --papel2: #d9cfb8; --tinta: #1d1a15; --fundo: #121110; --linha: #35322d; --claro: #f3efe6; --cinza: #a9a297; --verm: #c9202b; --ok: #7f9f6b }
+* { box-sizing: border-box; margin: 0 }
+html, body { height: 100% }
+body { background: var(--fundo); color: var(--claro); font: 17px/1.5 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left) }
+button { font: inherit; color: inherit; background: none; border: 1px solid var(--linha); border-radius: 12px; min-height: 48px; padding: 10px 18px; cursor: pointer; touch-action: manipulation }
+button:hover { border-color: #6b665d } button:disabled { opacity: .38; cursor: default }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--papel); outline-offset: 2px }
+main { max-width: 1080px; margin: 0 auto; padding: 28px 20px 60px }
+header { display: flex; gap: 16px 28px; align-items: end; justify-content: space-between; flex-wrap: wrap; border-bottom: 1px solid var(--linha); padding-bottom: 18px }
+h1 { font: 400 34px/1.1 "Maquina", monospace } h1 small { display: block; font: 15px/1.5 Inter, system-ui, sans-serif; color: var(--cinza); margin-top: 6px }
+.barra { height: 6px; border-radius: 3px; background: var(--linha); overflow: hidden } .barra i { display: block; height: 100%; background: var(--papel); width: 0; transition: width .3s }
+.acoes { display: flex; gap: 10px; flex-wrap: wrap } .cheio { background: var(--papel); color: var(--tinta); border-color: var(--papel); font-weight: 600 }
+.dica { color: var(--cinza); max-width: 68ch; margin: 18px 0 22px }
+#gente { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px }
+#gente button { text-align: left; padding: 14px 16px; display: grid; gap: 8px; align-content: start; min-height: 118px }
+#gente b { font-weight: 600; font-size: 18px } #gente span { color: var(--cinza); font-size: 14.5px; line-height: 1.4 } #gente em { font-style: normal; font-size: 14px; font-variant-numeric: tabular-nums } #gente .toda em { color: var(--ok) }
+#cena { display: none; grid-template-columns: minmax(0, 1fr) 250px; gap: 26px; margin-top: 22px } .grava #cena { display: grid } .grava #casa { display: none }
+.folha { background: var(--papel); color: var(--tinta); border-radius: 6px; padding: 26px 28px 30px; min-height: 260px; display: flex; flex-direction: column; gap: 16px }
+.folha .quem { display: flex; justify-content: space-between; gap: 12px; font: 16px/1.4 "Courier 13", monospace; color: #5d564a } .folha .fala { font: 27px/1.45 "Maquina", monospace; text-wrap: pretty } .folha .jeito { font: 17px/1.5 "Courier 13", monospace; color: #5d564a; margin-top: auto }
+.botoes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px }
+#gravar { grid-column: 1 / -1; min-height: 84px; background: var(--verm); border-color: var(--verm); color: #fff; font-size: 21px; font-weight: 600; position: relative; overflow: hidden } #gravar i { position: absolute; left: 0; bottom: 0; height: 7px; background: #fff; width: 0 } #gravar.on { background: #fff; color: var(--verm) } #gravar.on i { background: var(--verm) }
+#aviso { min-height: 26px; color: var(--cinza); margin-top: 12px } #aviso.ruim { color: #f0a08f }
+#lista { display: grid; gap: 4px; align-content: start; max-height: 520px; overflow: auto; padding-right: 4px } #lista button { text-align: left; font-size: 14.5px; min-height: 40px; padding: 7px 10px; border-color: transparent; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--cinza) } #lista .aqui { border-color: var(--papel); color: var(--claro) } #lista .tem::before { content: "✓ "; color: var(--ok) }
+footer { margin-top: 34px; border-top: 1px solid var(--linha); padding-top: 18px; color: var(--cinza); font-size: 15.5px; max-width: 72ch } footer p + p { margin-top: 10px } code { font: 15px "Courier 13", monospace; color: var(--claro) }
+@media (max-width: 760px) { main { padding: 18px 14px 40px } h1 { font-size: 27px } #cena { grid-template-columns: minmax(0, 1fr) } #lista { display: none } .folha { padding: 20px 18px 22px; min-height: 210px } .folha .fala { font-size: 23px } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Estúdio de vozes<small id="conta">Abrindo as falas…</small></h1>
+    <div class="acoes"><button id="voltar" hidden>Todos os personagens</button><button id="baixar" class="cheio" disabled>Baixar gravações</button></div>
+  </header>
+  <div class="barra" style="margin-top:14px"><i id="total"></i></div>
+  <section id="casa">
+    <p class="dica">Escolha um personagem e leia as falas dele. Cada um pode ser gravado por uma pessoa diferente. Grave num lugar quieto, a um palmo do celular, e fale limpo: o chiado do rádio e o do interfone entram depois.</p>
+    <div id="gente"></div>
+  </section>
+  <section id="cena">
+    <div>
+      <div class="folha"><div class="quem"><span id="nome"></span><span id="n"></span></div><p class="fala" id="fala"></p><p class="jeito" id="jeito"></p></div>
+      <div class="botoes">
+        <button id="gravar"><span>Gravar</span><i></i></button>
+        <button id="hoje">Ouvir a de hoje</button><button id="minha" disabled>Ouvir a sua</button>
+        <button id="antes">Anterior</button><button id="depois">Próxima</button>
+      </div>
+      <p id="aviso" role="status"></p>
+    </div>
+    <div id="lista"></div>
+  </section>
+  <footer>
+    <p>As gravações ficam só neste aparelho até você baixar. O arquivo que desce tem um som por fala, já com o nome certo.</p>
+    <p>Para entrar no jogo, ponha o arquivo na pasta <code>docs/vozes_gravadas</code> do projeto e rode <code>tools/audio/poe_vozes.sh</code>. Fala que você não gravar continua com a voz de hoje.</p>
+  </footer>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id), cria = (t, x, c) => { const e = document.createElement(t); if (x != null) e.textContent = x; if (c) e.className = c; return e };
+let D, G = null, k = 0, tem = {}, bd, ctx, fluxo, grav = null, tocando = null;
+
+// ── onde as gravações ficam (neste aparelho) ──
+const abre = () => new Promise((ok, ruim) => { const p = indexedDB.open("vigia13-vozes", 1); p.onupgradeneeded = () => p.result.createObjectStore("voz"); p.onsuccess = () => ok(p.result); p.onerror = () => ruim(p.error) });
+const loja = (modo, f) => new Promise((ok, ruim) => { const t = bd.transaction("voz", modo), r = f(t.objectStore("voz")); t.oncomplete = () => ok(r && r.result); t.onerror = () => ruim(t.error) });
+
+// ── som ──
+function onda(x, sr) {                                       // mono, 16 bits
+  const b = new ArrayBuffer(44 + x.length * 2), v = new DataView(b), s = (o, t) => [...t].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  s(0, "RIFF"); v.setUint32(4, 36 + x.length * 2, true); s(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); s(36, "data"); v.setUint32(40, x.length * 2, true);
+  for (let i = 0; i < x.length; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x[i])) * 32767, true);
+  return b;
+}
+function apara(x, sr) {                                      // tira o silêncio das pontas, com uma folga
+  let p = 0; for (const a of x) p = Math.max(p, Math.abs(a));
+  const lim = Math.max(0.006, p * 0.045), j = Math.round(sr * 0.02), forte = i => { let s = 0; for (let q = i; q < Math.min(i + j, x.length); q++) s = Math.max(s, Math.abs(x[q])); return s > lim };
+  let a = 0, b = x.length; while (a < b && !forte(a)) a += j; while (b > a && !forte(Math.max(0, b - j))) b -= j;
+  return { x: x.slice(Math.max(0, a - Math.round(sr * 0.12)), Math.min(x.length, b + Math.round(sr * 0.25))), pico: p };
+}
+const contexto = () => { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === "suspended") ctx.resume(); return ctx };
+function para() { if (tocando) { tocando.onended = null; try { tocando.stop ? tocando.stop() : tocando.pause() } catch (e) {} tocando = null } }
+async function toca(buf) { para(); const c = contexto(), f = c.createBufferSource(); f.buffer = await c.decodeAudioData(buf.slice(0)); f.connect(c.destination); f.start(); tocando = f }
+
+async function grava() {
+  if (grav) return termina();
+  para(); diz("");
+  try { fluxo = fluxo && fluxo.active ? fluxo : await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: false, noiseSuppression: true, autoGainControl: false } }) }
+  catch (e) { return diz("O navegador não liberou o microfone. Procure o cadeado ao lado do endereço e permita.", true) }
+  const c = contexto(), f = c.createMediaStreamSource(fluxo), p = c.createScriptProcessor(4096, 1, 1), partes = []; let n = 0;
+  p.onaudioprocess = e => { const x = new Float32Array(e.inputBuffer.getChannelData(0)); partes.push(x); n += x.length; let m = 0; for (const a of x) m = Math.max(m, Math.abs(a)); $("gravar").lastElementChild.style.width = Math.min(100, m * 110) + "%"; if (n > c.sampleRate * 60) termina() };
+  f.connect(p); p.connect(c.destination); grav = { f, p, partes, fala: D.falas[atual()].id, sr: c.sampleRate, n: () => n };
+  $("gravar").classList.add("on"); $("gravar").firstElementChild.textContent = "Gravando. Toque para parar"; ["hoje", "minha", "antes", "depois"].forEach(i => $(i).disabled = true);
+}
+async function termina() {
+  const g = grav; grav = null; g.p.disconnect(); g.f.disconnect(); $("gravar").classList.remove("on"); $("gravar").firstElementChild.textContent = "Gravar de novo"; $("gravar").lastElementChild.style.width = 0;
+  const x = new Float32Array(g.n()); let i = 0; for (const p of g.partes) { x.set(p, i); i += p.length }
+  const r = apara(x, g.sr), dura = r.x.length / g.sr;
+  if (r.pico < 0.02 || dura < 0.25) { mostra(); return diz("Não ouvi nada. Confira o microfone e tente de novo.", true) }
+  const b = onda(r.x, g.sr); await loja("readwrite", l => l.put({ som: b, dura, quando: Date.now() }, g.fala)); tem[g.fala] = dura; mostra(); toca(b);
+  diz(r.pico > 0.985 ? "Estourou: fale um pouco mais longe do microfone." : r.pico < 0.10 ? "Ficou baixo. Dá para usar, mas de perto fica melhor." : `Guardada: ${dura.toFixed(1).replace(".", ",")} s.`, r.pico > 0.985);
+}
+
+// ── tela ──
+const minhas = g => D.falas.map((f, i) => [f, i]).filter(([f]) => f.g === g), atual = () => minhas(G)[k][1];
+function diz(t, ruim) { $("aviso").textContent = t; $("aviso").className = ruim ? "ruim" : "" }
+function conta() {
+  const n = D.falas.filter(f => tem[f.id]).length; $("conta").textContent = `${n} de ${D.falas.length} falas gravadas`; $("total").style.width = 100 * n / D.falas.length + "%"; $("baixar").disabled = !n;
+}
+function casa() {
+  G = null; para(); document.body.classList.remove("grava"); $("voltar").hidden = true; const l = $("gente"); l.replaceChildren(); conta();
+  for (const g of D.gente) { const f = minhas(g.id).map(q => q[0]), n = f.filter(q => tem[q.id]).length, b = cria("button", null, n === f.length ? "toda" : ""); b.append(cria("b", g.nome), cria("span", g.quem), cria("em", n === f.length ? "Pronto" : `${n} de ${f.length}`)); b.onclick = () => { G = g.id; k = Math.max(0, minhas(G).findIndex(([q]) => !tem[q.id])); document.body.classList.add("grava"); $("voltar").hidden = false; mostra(); scrollTo(0, 0) }; l.append(b) }
+}
+function mostra() {
+  const g = D.gente.find(q => q.id === G), l = minhas(G), f = l[k][0]; conta(); $("nome").textContent = g.nome; $("n").textContent = `${k + 1} de ${l.length}`; $("fala").textContent = f.t; $("jeito").textContent = f.d || g.jeito;
+  $("minha").disabled = !tem[f.id]; $("hoje").disabled = !D.som; $("antes").disabled = k === 0; $("depois").disabled = k === l.length - 1; $("gravar").firstElementChild.textContent = tem[f.id] ? "Gravar de novo" : "Gravar";
+  const li = $("lista"); li.replaceChildren(...l.map(([q], i) => { const b = cria("button", q.t, (tem[q.id] ? "tem " : "") + (i === k ? "aqui" : "")); b.onclick = () => { if (!grav) { k = i; diz(""); para(); mostra() } }; return b })); const a = li.querySelector(".aqui"); if (a && li.offsetParent) li.scrollTop = a.offsetTop - li.offsetTop - 180;
+}
+const anda = d => { const n = minhas(G).length; if (!grav && k + d >= 0 && k + d < n) { k += d; diz(""); para(); mostra() } };
+
+// ── um .zip sem compressão, com um .wav por fala ──
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let j = 0; j < 8; j++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0 } return b => { let c = ~0; for (const x of b) c = t[(c ^ x) & 255] ^ (c >>> 8); return ~c >>> 0 } })();
+function zip(l) {
+  const partes = [], fim = []; let o = 0; const e = new TextEncoder();
+  for (const [nome, som] of l) {
+    const n = e.encode(nome), d = new Uint8Array(som), c = CRC(d), h = new DataView(new ArrayBuffer(30)), m = new DataView(new ArrayBuffer(46));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint32(10, 0x5D9B0000, true); h.setUint32(14, c, true); h.setUint32(18, d.length, true); h.setUint32(22, d.length, true); h.setUint16(26, n.length, true);
+    m.setUint32(0, 0x02014b50, true); m.setUint16(4, 20, true); m.setUint16(6, 20, true); m.setUint32(12, 0x5D9B0000, true); m.setUint32(16, c, true); m.setUint32(20, d.length, true); m.setUint32(24, d.length, true); m.setUint16(28, n.length, true); m.setUint32(42, o, true);
+    partes.push(h.buffer, n, d); fim.push(m.buffer, n); o += 30 + n.length + d.length;
+  }
+  const t = fim.reduce((a, b) => a + b.byteLength, 0), r = new DataView(new ArrayBuffer(22)); r.setUint32(0, 0x06054b50, true); r.setUint16(8, l.length, true); r.setUint16(10, l.length, true); r.setUint32(12, t, true); r.setUint32(16, o, true);
+  return new Blob([...partes, ...fim, r.buffer], { type: "application/zip" });
+}
+async function baixa() {
+  const l = []; for (const f of D.falas) if (tem[f.id]) { const v = await loja("readonly", s => s.get(f.id)); l.push([f.id + ".wav", v.som]) }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(zip(l)); a.download = "vozes_vigia13.zip"; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+}
+
+$("gravar").onclick = grava; $("antes").onclick = () => anda(-1); $("depois").onclick = () => anda(1); $("voltar").onclick = () => { if (!grav) casa() }; $("baixar").onclick = baixa;
+$("minha").onclick = async () => toca((await loja("readonly", s => s.get(D.falas[atual()].id))).som);
+$("hoje").onclick = () => { para(); const a = new Audio(D.som + "v_" + D.falas[atual()].id + ".mp3"); a.onerror = () => diz("Essa fala ainda não tem voz no jogo.", true); a.play().catch(() => {}); tocando = a };
+addEventListener("keydown", e => { if (!G || e.repeat || e.target.closest("button:not(#gravar)") && e.key === " ") return; if (e.key === " ") { e.preventDefault(); grava() } else if (e.key === "ArrowRight") anda(1); else if (e.key === "ArrowLeft") anda(-1) });
+addEventListener("pagehide", () => { if (fluxo) fluxo.getTracks().forEach(t => t.stop()) });
+
+(async () => {
+  try {
+    [D, bd] = await Promise.all([fetch("falas.json").then(r => { if (!r.ok) throw 0; return r.json() }), abre()]);
+    const l = await loja("readonly", s => s.getAllKeys()), v = await loja("readonly", s => s.getAll()); l.forEach((i, j) => tem[i] = v[j].dura); if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); casa();
+  } catch (e) { $("conta").textContent = "Não consegui abrir as falas. Recarregue a página." }
+})();
+</script>
+</body>
+</html>

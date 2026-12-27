@@ -264,7 +264,7 @@ V_nelson_1 | Boa noite, moço. Não precisa abrir, não. Eu moro ali em frente. 
 V_nelson_1_QUEM | Nelson. Fui vizinho da dona Albertina quarenta anos. Ela benzeu minha filha. | Nelson. I was Dona Albertina's neighbor for forty years. She blessed my daughter.
 V_nelson_1_QUER | Avisar. A luz do quarto dela acendeu ontem. E tinha alguém sentado. | To warn you. The light in her room came on last night. And someone was sitting there.
 V_nelson_1_DOCUMENTO | Documento eu não trouxe. Trouxe insônia. | I didn't bring ID. I brought insomnia.
-V_nelson_1_ABRIU | Eu falei que não precisava. | I told you there was no need.
+V_nelson_1_ABRIU | Já que abriu... trouxe um café. Bebe antes que esfrie. | Since you opened... I brought some coffee. Drink it before it gets cold.
 V_nelson_1_NAO | Obrigado, moço. Se ela chamar o senhor pelo nome, não responde. | Thank you, son. If she calls you by name, don't answer.
 V_cracha_azul | Boa noite, Treze. Supervisão. Abre aí, que tá chovendo. | Good evening, Thirteen. Supervisor. Open up, it's raining.
 V_cracha_azul_QUEM | Supervisor do caso. Tá no teu Manual. | Case supervisor. It's in your Manual.
@@ -331,8 +331,8 @@ COMO_EXP_NADA | três alfinetes onde nada mudou, e a linha da Central trava por 
 REGRA_1 | Reporte tudo que não estava lá quando o seu turno começou. | Report everything that wasn't there when your shift began.
 REGRA_2 | Os Lavadores entram em quatro e saem em quatro. Sempre. | The Washers go in as four and come out as four. Always.
 REGRA_2_MAO | ELES NUNCA FORAM QUATRO. | THEY WERE NEVER FOUR.
-REGRA_3 | Ninguém entra depois da meia-noite. | No one comes in after midnight.
-REGRA_3_EXTRA | Exceto o supervisor, com crachá azul. | Except the supervisor, with a blue badge.
+REGRA_3 | Depois da meia-noite, só entra quem é gente. Na dúvida, a CAM 0 mostra. | After midnight, only real people come in. If in doubt, CAM 0 shows it.
+REGRA_3_EXTRA | Supervisor com crachá azul entra sem conferir. | A supervisor with a blue badge comes in unchecked.
 REGRA_4 | O rádio de música só toca música. Se ouvir voz nele, desligue. | The music radio only plays music. If you hear a voice on it, turn it off.
 REGRA_5 | Se o telefone tocar três vezes e parar, não atenda a próxima ligação. | If the phone rings three times and stops, don't answer the next call.
 REGRA_6 | Se a CAM 0 mostrar alguém sentado na sua cadeira, não se vire. | If CAM 0 shows someone sitting in your chair, don't turn around.

@@ -216,3 +216,247 @@ olhar: 1
 visual: {"tipo": "vaivem_q", "ciclo": 4}
 laudo: Tábuas pregadas de novo. As batidas só pararam quando apagamos a luz.
 report: Boards nailed down again. The knocking only stopped when we turned off the light.
+
+# ── rodada 8 ──
+[por_aranha]
+titulo: Alguém sai do poço como aranha e chega mais perto a cada olhada
+tipo: aparicao
+grav: O
+forca: 3
+noites: 3
+lugar: poco balde frente_cam
+quadros: i3
+olhar: 1
+passos: 3
+visual: {"tipo": "passos"}
+laudo: Terra alisada com o rodo. As marcas de mão saem do poço e nenhuma volta.
+report: Earth smoothed over. The hand marks come out of the well, and none go back.
+
+[por_corpo_altar]
+titulo: Ela deitada no altar, coberta até o peito, entre as velas
+tipo: corpo
+grav: O
+forca: 3
+noites: 3
+lugar: altar
+olhar: 1
+laudo: Altar desocupado. A cera das velas tinha escorrido por cima do lençol, e não por baixo.
+report: Altar cleared. The candle wax had run over the sheet, not under it.
+
+[por_raios]
+titulo: Quatro corpos em lençol em volta do poço, com a cabeça virada para ele
+tipo: corpo
+grav: O
+forca: 3
+noites: 3
+lugar: poco balde chao frente_cam
+olhar: 1
+laudo: Volumes levados um por um. Cada um tinha um número bordado: 4, 7, 9 e 13. O 13 estava vazio.
+report: Bundles taken one by one. Each had a number sewn on: 4, 7, 9 and 13. Number 13 was empty.
+
+[por_velha_beira]
+titulo: Dedos na beira do poço, e depois o rosto de uma velha
+tipo: aparicao
+grav: O
+forca: 3
+noites: 3
+lugar: poco
+quadros: 8
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 9.0, "espera": 3.0}
+laudo: Beira lavada. As unhas ficaram no cimento, dez, todas da mesma mão.
+report: Rim washed. The nails were left in the cement, ten of them, all from the same hand.
+
+[por_olhos_potes]
+titulo: Olhos no escuro da prateleira, entre os potes, piscando
+tipo: aparicao
+grav: M
+forca: 2
+noites: 3
+lugar: prateleira
+quadros: i4
+olhar: 1
+visual: {"tipo": "passos", "cada": 0.9}
+laudo: Prateleira esvaziada e lavada. Quem piscava eram os potes.
+report: Shelf emptied and washed. It was the jars that were blinking.
+
+[por_bracos_teto]
+titulo: Braços compridos descem pelas frestas do teto
+tipo: aparicao
+grav: O
+forca: 3
+noites: 3
+lugar: teto frente_cam
+quadros: 8
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 9.0, "espera": 3.0}
+laudo: Frestas calafetadas. O teto do porão é o chão do quarto dela.
+report: Cracks sealed. The basement ceiling is the floor of her room.
+
+[por_lad_sal]
+titulo: Um ladrão sentado no chão, coberto de sal dos pés à cabeça
+tipo: corpo
+grav: O
+forca: 3
+noites: 3
+lugar: chao escada_chao
+olhar: 1
+laudo: Homem retirado. Por baixo do sal ele estava seco, como se fizesse vinte anos.
+report: Man removed. Under the salt he was dry, as if it had been twenty years.
+
+[por_olavo_prega]
+titulo: Um homem de suspensório prega tábuas na boca do poço
+tipo: aparicao
+grav: O
+forca: 3
+noites: 3
+lugar: poco
+olhar: 1
+laudo: Tábuas conferidas. Os pregos estão tortos do lado de baixo, empurrados para cima.
+report: Boards checked. The nails are bent on the underside, pushed upwards.
+historia: 1975 | O Olavo pregou onze tábuas naquela tarde. Quando foram buscar o corpo, havia doze.
+
+[por_terno_poco]
+titulo: Um homem de terno e sem rosto, em pé dentro do poço
+tipo: aparicao
+grav: O
+forca: 3
+noites: 3
+lugar: poco
+olhar: 1
+laudo: Poço medido com a corda: catorze metros. Não há onde ficar em pé.
+report: Well measured with the rope: fourteen metres. There is nowhere to stand.
+
+[por_rostos_pedra]
+titulo: Rostos no meio das pedras da parede. Um deles abre os olhos
+tipo: aparicao
+grav: M
+forca: 3
+noites: 3
+lugar: parede
+quadros: 6
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 8.0, "espera": 4.0}
+laudo: Parede rebocada. A massa não pega em seis das pedras.
+report: Wall plastered. The mix will not stick to six of the stones.
+
+[por_velha_barril]
+titulo: Uma velha encharcada em pé dentro do barril, de boca aberta
+tipo: aparicao
+grav: O
+forca: 3
+noites: 3
+lugar: barril
+olhar: 1
+laudo: Barril esvaziado no quintal. Saíram quarenta litros de água, e no rótulo estava escrito sal.
+report: Barrel emptied in the yard. Forty litres of water came out, and the label said salt.
+
+[por_maos_terra]
+titulo: Mãos saem da terra em volta do poço, uma atrás da outra
+tipo: aparicao
+grav: O
+forca: 3
+noites: 3
+lugar: chao frente_cam balde
+quadros: 8
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 9.0, "espera": 3.0}
+laudo: Terra revirada até um metro e nivelada. Não há nada enterrado, só o formato das mãos.
+report: Earth dug to one metre and levelled. Nothing is buried there, only the shape of the hands.
+
+[por_cava]
+titulo: Um homem de camisa clara cava o chão do porão sem parar
+tipo: aparicao
+grav: O
+forca: 2
+noites: 3
+lugar: chao frente_cam
+quadros: i5
+olhar: 1
+visual: {"tipo": "passos", "cada": 0.5}
+laudo: Buraco tapado. A terra que ele tirava caía de volta antes de encostar no monte.
+report: Hole filled in. The earth he dug out fell back before it touched the pile.
+historia: 1920 | Para erguer a casa, o Joaquim mandou cavar em volta do poço em vez de tapar. Três homens pediram a conta na mesma semana.
+
+[por_olho_poco]
+titulo: Um olho do tamanho do poço, lá dentro, virado para a câmera
+tipo: aparicao
+grav: O
+forca: 3
+noites: 3
+lugar: poco
+olhar: 1
+laudo: Poço coberto com a lona. Ela subiu e desceu duas vezes, como quem pisca.
+report: Well covered with the tarpaulin. It rose and fell twice, like someone blinking.
+
+[por_corpo_sobe]
+titulo: Um corpo amarrado em lençol sobe de dentro do poço, em pé
+tipo: corpo
+grav: O
+forca: 3
+noites: 3
+lugar: poco
+quadros: 8
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 9.0, "espera": 3.0}
+laudo: Volume retirado do poço. A corda que o puxava não estava presa em nada.
+report: Bundle pulled from the well. The rope lifting it was not tied to anything.
+
+[por_costas_perto]
+titulo: Alguém de costas, bem perto da câmera, olha o poço junto com você
+tipo: aparicao
+grav: O
+forca: 3
+noites: 3
+lugar: frente_cam chao
+olhar: 1
+laudo: Porão vazio. A lente ficou com cabelo do lado de fora.
+report: Basement empty. There was hair left on the outside of the lens.
+
+[por_lavador_grande]
+titulo: Um Lavador grande demais, com o capuz encostado no teto
+tipo: presenca
+grav: O
+forca: 3
+noites: 3
+lugar: latao chao
+olhar: 1
+laudo: Capa recolhida, três metros de pano. As luvas são do tamanho das nossas.
+report: Cape collected, three metres of cloth. The gloves are the same size as ours.
+
+[por_santa_mexe]
+titulo: Uma santa de pedra tapa o rosto, e a cada olhada as mãos descem mais
+tipo: aparicao
+grav: O
+forca: 3
+noites: 3
+lugar: chao frente_cam
+quadros: i3
+olhar: 1
+passos: 3
+visual: {"tipo": "passos"}
+laudo: Imagem levada para o quintal por seis homens. Ela já estava lá quando eles chegaram.
+report: Statue taken to the yard by six men. It was already there when they arrived.
+
+[por_reza_altar]
+titulo: Uma mulher de preto reza de costas, na frente do altar com velas acesas
+tipo: aparicao
+grav: M
+forca: 2
+noites: 3
+lugar: altar chao
+olhar: 1
+laudo: Velas apagadas com os dedos. Nenhuma estava quente.
+report: Candles put out by hand. None of them was hot.
+historia: 1927 | Antes de fazer o acordo, a Rosa montou o altar em frente ao poço, e não de costas para ele.
+
+[por_ela_tabuas]
+titulo: Ela agachada em cima das tábuas do poço, com o rosto virado para a câmera
+tipo: aparicao
+grav: O
+forca: 3
+noites: 3
+lugar: poco
+olhar: 1
+laudo: Tábuas trocadas. As antigas estavam gastas no mesmo lugar, como degrau de igreja.
+report: Boards replaced. The old ones were worn in the same spot, like a church step.

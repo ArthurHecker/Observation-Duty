@@ -1,0 +1,561 @@
+# CHAVE | português | inglês. Rodada 8: visitas novas, regras de uma noite só, plantão curto, Almoxarifado, laudo com o tempo.
+# ── interfone: perguntas ──
+V_P_ENTERRO | E o enterro dela? | What about her funeral?
+V_P_MEDO | O senhor tem medo? | Are you afraid?
+V_P_ATESTADO | De que eles morreram? | What did they die of?
+V_P_OLHOS | Por que os olhos dela não fecharam? | Why wouldn't her eyes close?
+V_P_RELOGIO | Para trás como? | Backwards how?
+V_P_CASA | Que casa era? | Which house was it?
+V_P_ANTES | Por que não benzeu antes? | Why didn't you bless it before?
+V_P_QUATRO | São quatro mesmo? | Are there really four of them?
+V_P_CARTAS | Devolvidas por quê? | Returned why?
+V_P_HORA | Por que de madrugada? | Why at this hour?
+V_P_DENTRO | Quem está aqui dentro, então? | Then who's in here?
+V_P_ALCAPAO | Que alçapão? | What trapdoor?
+V_P_QUANDO | Desde quando o senhor mora aí? | How long have you lived there?
+V_P_CANTA | Cantem daí mesmo. | Sing from out there.
+V_P_QUANTOS | Moram quantos, na sua ficha? | How many does your form say?
+V_P_ROSTO | Chega mais perto da câmera. | Step closer to the camera.
+V_P_MANDOU | Quem mandou? | Who sent these?
+V_P_BEBE | Quantos meses tem? | How many months old?
+V_P_HOSPITAL | Por que não vai para um hospital? | Why don't you go to a hospital?
+V_P_CAPUZ | Tira o capuz. | Take off the hood.
+V_P_motorista_QUEM | Quem é você? | Who are you?
+V_P_motorista_QUER | O que você quer? | What do you want?
+V_P_motorista_MEDO | Você olha para eles? | Do you look at them?
+V_P_carteiro_QUEM | Quem é você? | Who are you?
+V_P_carteiro_QUER | O que você quer? | What do you want?
+V_P_eletricista_QUEM | Quem é você? | Who are you?
+V_P_eletricista_QUER | O que você quer? | What do you want?
+V_P_jair_QUEM | Quem é você? | Who are you?
+V_P_jair_QUER | O que você quer? | What do you want?
+V_P_voce_QUEM | Quem é você? | Who are you?
+V_P_voce_QUER | O que você quer? | What do you want?
+V_P_cantores_QUEM | Quem são vocês? | Who are you kids?
+V_P_cantores_QUER | O que vocês querem? | What do you want?
+V_P_cantores_MAE | Cadê a mãe de vocês? | Where's your mother?
+V_P_flores_QUEM | Quem está aí? | Who's there?
+V_P_flores_QUER | É para quem? | Who are they for?
+V_P_trouxa_QUEM | Quem é a senhora? | Who are you, ma'am?
+V_P_trouxa_QUER | O que a senhora quer? | What do you want, ma'am?
+# ── interfone: quem vem ──
+V_coveiro | Boa noite. Eu sou o coveiro. Vim devolver uma pá. | Good evening. I'm the gravedigger. I came to return a shovel.
+V_coveiro_QUEM | Anselmo. Enterrei a dona Albertina. Três vezes. | Anselmo. I buried Dona Albertina. Three times.
+V_coveiro_QUER | Devolver a pá do seu Olavo. Ela aparece encostada na minha porta toda segunda. | To return Seu Olavo's shovel. It turns up leaning on my door every Monday.
+V_coveiro_ENTERRO | Enterrei na quinta. Na sexta a terra estava aberta, por dentro. Fechei. No sábado, de novo. | I buried her on Thursday. On Friday the earth was open, from the inside. I closed it. Saturday, again.
+V_coveiro_MEDO | De morto, não. De cova vazia, sim. | Of the dead, no. Of an empty grave, yes.
+V_coveiro_ABRIU | Fica com ela. Quem cavou três vezes aprende a errar sem pressa. | Keep it. Dig the same grave three times and you learn to be wrong without rushing.
+V_coveiro_NAO | Deixo a pá no portão. De manhã ela já vai estar lá em casa. | I'll leave the shovel at the gate. By morning it'll be back at my place.
+V_medico | Boa noite. Doutor Amadeu. Fui médico desta família. | Good evening. Doctor Amadeu. I was this family's physician.
+V_medico_QUEM | Amadeu. Assinei três óbitos nesta casa. Os três às três e trinta e três. | Amadeu. I signed three death certificates in this house. All three at 3:33.
+V_medico_QUER | Conferir a hora no seu relógio. O meu para quando eu passo do portão. | To check the time on your clock. Mine stops when I walk past the gate.
+V_medico_ATESTADO | Escrevi coração. Não existe linha no papel para o que eu vi. | I wrote heart. The form has no line for what I saw.
+V_medico_OLHOS | Eu tentei. A funerária tentou. Ela estava esperando alguém chegar. | I tried. The funeral home tried. She was waiting for someone to arrive.
+V_medico_ABRIU | Vou deixar uns atestados assinados com o senhor. Morto com papel não levanta. | I'll leave you some signed certificates. The dead don't get up once there's paperwork.
+V_medico_NAO | Faz bem. Eu também não abriria para mim. | Wise. I wouldn't open for me either.
+V_eletricista | Boa noite. Companhia de luz. Reclamaram do relógio desta rua. | Good evening. Power company. We had a complaint about a meter on this street.
+V_eletricista_QUEM | Valdir. Faço esta rua desde setenta e cinco. | Valdir. I've worked this street since '75.
+V_eletricista_QUER | Olhar o seu quadro. O relógio desta casa anda para trás. | To check your panel. This house's meter runs backwards.
+V_eletricista_RELOGIO | Ela devolve luz. Desde que o velho morreu, a companhia é que deve para esta casa. | It gives power back. Since the old man died, the company owes this house.
+V_eletricista_DOCUMENTO | Tá aqui. Olha a foto, olha o meu pé, olha o que quiser. Eu entendo. | Here. Look at the photo, look at my feet, look at whatever you want. I get it.
+V_eletricista_ABRIU | Pronto. Reforcei o seu quadro. Hoje, escuro só lá dentro. | Done. I reinforced your panel. Tonight the dark stays in there.
+V_eletricista_NAO | Tranquilo. Se cair, são cinco disjuntores, e nunca na mesma ordem. | No problem. If it goes out, there are five breakers, and never in the same order.
+V_padre | Boa noite, meu filho. Padre Olímpio. Vi a sua luz acesa. | Good evening, my son. Father Olímpio. I saw your light on.
+V_padre_QUEM | Olímpio. Fui pároco daqui. Fui eu que mostrei a primeira casa ao Véu, em sessenta e um. | Olímpio. I was the priest here. It was I who showed the Véu their first house, in '61.
+V_padre_QUER | Benzer a sua soleira. Era para eu ter feito isso no enterro da Rosa. | To bless your doorstep. I should have done it at Rosa's funeral.
+V_padre_CASA | Não era esta. Esta já tinha quem benzesse. O problema era esse. | Not this one. This one already had someone to do the blessing. That was the problem.
+V_padre_ANTES | Ela me recebeu no portão e disse: pode entrar, padre. Eu não entrei. | She met me at the gate and said: come in, Father. I did not go in.
+V_padre_ABRIU | Pronto. Se chamarem pelo rádio hoje, é só barulho. | There. If they call on the radio tonight, it's only noise.
+V_padre_NAO | Então rezo daqui. Daqui também pega, só demora mais. | Then I'll pray from here. It works from here too, only slower.
+V_motorista | Opa. Sou o motorista da van. Dá para tomar uma água aí? | Hey. I'm the van driver. Can I get some water in there?
+V_motorista_QUEM | Lourival. Dirijo para os Lavadores faz nove anos. | Lourival. Nine years driving for the Washers.
+V_motorista_QUER | Água, e dois minutos de conversa com gente. Na van ninguém fala. | Water, and two minutes talking to a person. No one talks in the van.
+V_motorista_QUATRO | Levo quatro e trago quatro. Ontem a van pesou por cinco. | I take four and bring back four. Last night the van weighed like five.
+V_motorista_MEDO | Só pelo retrovisor. No retrovisor, os bancos estão vazios. | Only in the rearview mirror. In the mirror, the seats are empty.
+V_motorista_ABRIU | Valeu. Vou encostar mais perto e deixar o motor ligado. | Thanks. I'll park closer and keep the engine running.
+V_motorista_NAO | Tá certo. Eu também não abro para ninguém a esta hora. | Fair enough. I don't open for anyone at this hour either.
+V_carteiro | Correio! Eu sei que horas são. É carta devolvida, só dá para devolver de noite. | Mail! I know what time it is. These are returned letters. You can only return them at night.
+V_carteiro_QUEM | Geraldo. Faço este bairro há vinte anos. | Geraldo. I've had this neighborhood for twenty years.
+V_carteiro_QUER | Devolver estas. Vinte e duas cartas da Célia para a mãe. Voltaram todas. | To return these. Twenty-two letters from Célia to her mother. They all came back.
+V_carteiro_CARTAS | Carimbo de destinatário ausente. Só que esse carimbo não é do correio. | Stamped addressee absent. Except that stamp isn't ours.
+V_carteiro_HORA | Porque de dia a caixa desta casa está sempre cheia de terra. | Because in the daytime this house's mailbox is always full of dirt.
+V_carteiro_ABRIU | De tanto passar, aprendi a ler esta casa por fora. Eu aviso onde tem coisa parada. | After all these years I can read this house from outside. I'll tell you where something's been sitting.
+V_carteiro_NAO | Então ponho na caixa. Amanhã elas voltam para mim. | Then they go in the mailbox. Tomorrow they'll come back to me.
+V_jair | Ô, colega. Abre. Esqueci o meu crachá aí na mesa. | Hey, pal. Open up. I left my badge on that desk.
+V_jair_QUEM | Jair. O Doze. Essa cadeira é minha. | Jair. Number Twelve. That's my chair.
+V_jair_CRACHA | (ele vira o crachá. A foto é da sua cadeira, vazia) | (he turns the badge around. The photo shows your chair, empty)
+V_jair_ADEMAR | Ele falou que eu fui transferido. Eu fui. | He said I was transferred. I was.
+V_jair_QUER | Terminar o meu turno. Faltam dez minutos desde o dia dezessete. | To finish my shift. There have been ten minutes left since the seventeenth.
+V_jair_ABRIU | (o portão abre. A sua cadeira range com o peso de mais alguém) | (the gate opens. Your chair creaks under someone else's weight)
+V_jair_NAO | Eu espero. Eu sou bom de esperar. | I'll wait. I'm good at waiting.
+V_voce | Abre. Sou eu. | Open up. It's me.
+V_voce_QUEM | Eu. Escuta a voz. Sou eu. | Me. Listen to the voice. It's me.
+V_voce_CRACHA | (crachá 13. O seu está preso na sua camisa) | (badge 13. Yours is pinned to your shirt)
+V_voce_QUER | Entrar. Eu saí para olhar o portão e você trancou. | To come in. I stepped out to check the gate and you locked it.
+V_voce_DENTRO | É isso que eu queria saber. | That's what I'd like to know.
+V_voce_ABRIU | (o portão abre. No monitor, agora, são dois de costas) | (the gate opens. On the monitor, there are now two of you with your backs turned)
+V_voce_NAO | Tá. Mas quando clarear, só um de nós vai embora. | Fine. But when it gets light, only one of us goes home.
+V_olavo | Boa noite. Vim consertar o alçapão. | Good evening. I came to fix the trapdoor.
+V_olavo_QUEM | Olavo. Marceneiro. Eu moro aí. | Olavo. Carpenter. I live there.
+V_olavo_QUER | Pregar. Ela pediu onze tábuas. Falta uma. | To nail it down. She asked for eleven boards. One is missing.
+V_olavo_ALCAPAO | Aquele que o senhor já olhou pela câmera. Ele olhou de volta. | The one you've been looking at on camera. It looked back.
+V_olavo_QUANDO | De quarenta e um a setenta e cinco. Depois, de setenta e cinco em diante. | From forty-one to seventy-five. After that, from seventy-five on.
+V_olavo_ABRIU | (marteladas dentro da casa. Ele começa pelas câmeras) | (hammering inside the house. He starts with the cameras)
+V_olavo_NAO | Então eu prego daqui de fora. | Then I'll nail it from out here.
+V_cantores | (vozes de criança) Boa noite, meu senhor. A gente veio cantar. | (children's voices) Good evening, sir. We came to sing.
+V_cantores_QUEM | A gente é desta rua. A rua era outra. | We're from this street. It was a different street.
+V_cantores_QUER | Cantar três músicas. Na terceira, o senhor canta junto. | To sing three songs. On the third one, you sing along.
+V_cantores_MAE | Tá na janela. Dá tchau para ela. | She's at the window. Wave to her.
+V_cantores_CANTA | (cantam baixinho. É a música da caixinha) | (they sing softly. It's the music box song)
+V_cantores_ABRIU | (eles entram de costas, sem parar de cantar) | (they walk in backwards, still singing)
+V_cantores_NAO | Então a gente canta aqui fora. Até o senhor abrir. | Then we'll sing out here. Until you open.
+V_censo | Boa noite. Recenseamento. Quantas pessoas moram na casa? | Good evening. Census. How many people live in the house?
+V_censo_QUEM | Recenseamento. Eu só preciso de um número. | Census. I only need a number.
+V_censo_QUER | Contar. Da última vez faltou uma pessoa. | To count. Last time we were one short.
+V_censo_QUANTOS | Pela ficha, nenhuma. Pelas janelas, nove. | By the form, none. By the windows, nine.
+V_censo_ROSTO | (ele chega. Não muda nada) | (he steps closer. Nothing changes)
+V_censo_ABRIU | Obrigado. Vou de cômodo em cômodo. | Thank you. I'll go room by room.
+V_censo_NAO | Anotado: na guarita, uma. Por enquanto. | Noted: in the booth, one. For now.
+V_flores | (ninguém. Só uma coroa de flores, na altura do peito de alguém) | (no one. Just a funeral wreath, at the height of someone's chest)
+V_flores_QUEM | (a fita da coroa se vira sozinha. Está escrito o seu número) | (the ribbon turns by itself. Your number is written on it)
+V_flores_MANDOU | (um cartão encosta na lente: com saudade, a casa) | (a card is pressed to the lens: missing you, the house)
+V_flores_QUER | (as flores se viram na sua direção) | (the flowers turn toward you)
+V_flores_ABRIU | (a coroa entra sozinha. A sua lâmpada começa a falhar) | (the wreath comes in by itself. Your lamp starts to flicker)
+V_flores_NAO | (a coroa fica encostada na grade. De manhã, só tem o arame) | (the wreath stays against the fence. By morning, only the wire is left)
+V_trouxa | Moço, segura a criança um minuto? Ela está ficando pesada. | Sir, hold the baby for a minute? She's getting heavy.
+V_trouxa_QUEM | Ninguém. Eu só trouxe. | No one. I only brought her.
+V_trouxa_QUER | Que o senhor segure. Só enquanto eu desço no poço. | For you to hold her. Just while I go down the well.
+V_trouxa_BEBE | Setenta e sete anos. | Seventy-seven years.
+V_trouxa_HOSPITAL | Ela já foi. Deram alta em novembro. | She's been. They discharged her in November.
+V_trouxa_ABRIU | (ela lhe entrega a trouxa. O braço que sai do pano é comprido demais) | (she hands you the bundle. The arm that comes out of the cloth is far too long)
+V_trouxa_NAO | (ela cobre a criança e vai embora. O braço vai arrastando no chão) | (she covers the baby and walks away. The arm drags along the ground)
+V_auditor | Boa noite. Auditoria do Véu. É rotina. | Good evening. Véu audit. Just routine.
+V_auditor_QUEM | Auditoria. Viemos ver se o posto está limpo. | Audit. We are here to see if the post is clean.
+V_auditor_CRACHA | (o crachá está em branco. A mão que o segura usa luva de borracha) | (the badge is blank. The hand holding it wears a rubber glove)
+V_auditor_QUER | Contar a equipe. Disseram que anda faltando um. Ou sobrando. | To count the crew. They say one is missing. Or one too many.
+V_auditor_CAPUZ | Não é capuz. | It is not a hood.
+V_auditor_ABRIU | Obrigado. De agora em diante, nós acompanhamos cada chamado. | Thank you. From now on, we will attend every call.
+V_auditor_NAO | Está anotado. O posto não está limpo. | It is noted. The post is not clean.
+# ── o que cada um muda ──
+EFE_nelson_1 | Café do Seu Nelson: por uns minutos, eles demoram mais a perceber que você está olhando. | Seu Nelson's coffee: for a few minutes, they take longer to notice you're watching.
+EFE_nelson_2 | Seu Nelson está segurando a porta com você: Ela demora bem mais para entrar. | Seu Nelson is holding the door with you: She takes much longer to get in.
+EFE_padeiro | Pão na porta: Ela foi buscar. A casa fica quieta por um tempo. | Bread at the door: She went to get it. The house stays quiet for a while.
+EFE_onze | A Onze ensinou a segurar a porta: até de manhã, Ela demora mais para entrar. | Eleven showed you how to hold the door: until morning, She takes longer to get in.
+EFE_coveiro | A pá do coveiro: os próximos três chamados à toa não contam. | The gravedigger's shovel: your next three wasted calls don't count.
+EFE_medico | Atestados assinados: por uns minutos, quem já morreu quase não se mexe. | Signed certificates: for a few minutes, the dead barely move.
+EFE_eletricista | Quadro reforçado: a luz não cai mais hoje, e a câmera fantasma dura mais. | Reinforced panel: no more blackouts tonight, and the ghost camera lasts longer.
+EFE_padre | Soleira benzida: voz no rádio não chama mais ninguém, e Ela anda mais devagar até de manhã. | Blessed doorstep: voices on the radio call no one, and She walks slower until morning.
+EFE_motorista | Van com o motor ligado: por uns minutos, a equipe chega bem mais depressa. | Van with the engine running: for a few minutes, the crew arrives much faster.
+EFE_carteiro | O carteiro vai avisar três vezes em que câmera tem coisa parada. | The mailman will tell you three times which camera has something sitting there.
+EFE_cracha_azul | Ele mandou a equipe embora. Os chamados que estavam na fila se perderam. | He sent the crew away. The calls in the queue are lost.
+EFE_davi_voz | O menino quer brincar: o monitor vai trocar de câmera sozinho. | The boy wants to play: the monitor will switch cameras by itself.
+EFE_moca | Ela está usando o telefone. Enquanto isso, a Central não ouve você. | She's using the phone. Meanwhile, Central can't hear you.
+EFE_celia_porta | Ela tem a chave. Tem mais porta se abrindo na casa. | She has the key. More doors are opening in the house.
+EFE_jair | O Doze voltou para a cadeira: às vezes, quem escolhe a câmera é ele. | Twelve is back in the chair: sometimes, he's the one picking the camera.
+EFE_voce | Tem mais alguém chamando a equipe, com a sua voz. | Someone else is calling the crew, in your voice.
+EFE_olavo | Olavo começou a pregar: de tempos em tempos, uma câmera sai do ar. | Olavo started nailing: every so often, a camera goes off the air.
+EFE_cantores | Enquanto eles cantam, Ela fica um passo mais perto. | While they sing, She stays one step closer.
+EFE_censo | Ele está indo de cômodo em cômodo: por uns minutos, a casa muda muito mais depressa. | He's going room by room: for a few minutes, the house changes much faster.
+EFE_flores | As flores entraram. A luz não vai aguentar. | The flowers are inside. The power won't hold.
+EFE_trouxa | Você segurou a trouxa: por uns minutos, eles percebem você muito antes. | You held the bundle: for a few minutes, they notice you much sooner.
+EFE_auditor | Auditoria: por uns minutos, a equipe anda e limpa mais devagar. | Audit: for a few minutes, the crew walks and cleans slower.
+CURTO_nelson_1 | Café do Seu Nelson | Seu Nelson's coffee
+CURTO_medico | Atestados do Dr. Amadeu | Dr. Amadeu's certificates
+CURTO_motorista | Van de motor ligado | Van's engine running
+CURTO_cracha_azul | Fila cortada | Queue cut
+CURTO_jair | O Doze na cadeira | Twelve in the chair
+CURTO_censo | Contando os cômodos | Counting the rooms
+CURTO_trouxa | A trouxa no colo | Bundle in your arms
+CURTO_auditor | Auditoria | Audit
+J_SOPRO_carteiro | O carteiro avisa: tem coisa parada na CAM %d. | The mailman says: something's been sitting on CAM %d.
+J_SOPRO_doze | O Doze sussurra: CAM %d. | Twelve whispers: CAM %d.
+J_SOPRO_NADA | O carteiro avisa: por enquanto, nada parado. | The mailman says: nothing sitting for now.
+J_FILA_PERDIDA | Os chamados da fila foram cancelados. | The queued calls were canceled.
+J_OUVIU | Alguma coisa mudou na casa. | Something changed in the house.
+J_HOJE | Hoje | Tonight
+V_FALTAM_P | Perguntas: %d | Questions: %d
+# ── regra da noite: vale só nesta partida. {cam} {comodo} {de} {ate} {n} {seg} {porque} são trocados na hora ──
+RN_TIT | Só por hoje | Tonight only
+RN_PE | A lápis. Some quando clarear. | In pencil. Gone by sunrise.
+RN_NENHUMA | Hoje, só as de sempre. | Tonight, just the usual ones.
+RN_AVISO_1 | Regra nova no Manual, a lápis. Vale só hoje. | A new rule in the Manual, in pencil. Tonight only.
+RN_AVISO_N | %d regras novas no Manual, a lápis. Valem só hoje. | %d new rules in the Manual, in pencil. Tonight only.
+RN_QUEBROU | Você quebrou uma regra de hoje. Ela andou um passo. | You broke one of tonight's rules. She took a step closer.
+RN_PERDOADA | Você quebrou uma regra de hoje, e o santinho segurou. A próxima ele não segura. | You broke one of tonight's rules, and the saint card covered it. It won't cover the next.
+RN_CUMPRIU | Regra de hoje cumprida. Ela recuou um passo. | Tonight's rule fulfilled. She stepped back.
+RN_HORA | Uma hora inteira sem quebrar regra. Ela recuou um passo. | A full hour without breaking a rule. She stepped back.
+RN_proibida | Das {de} às {ate}, ninguém olha a CAM {cam}. {porque} | From {de} to {ate}, no one looks at CAM {cam}. {porque}
+RN_proibida_C | CAM {cam} proibida: {de} às {ate} | CAM {cam} forbidden: {de} to {ate}
+RN_PQ_frente | É quando o enterro dela passa. | That's when her funeral goes by.
+RN_PQ_sala | É quando ela costura, e ela não gosta que reparem. | That's when she sews, and she doesn't like being noticed.
+RN_PQ_cozinha | É a hora em que ela põe a mesa para os que já foram. | That's when she sets the table for those who are gone.
+RN_PQ_corredor | É a hora em que ela conta as portas. | That's when she counts the doors.
+RN_PQ_davi | É a hora em que ele dorme de olho aberto. | That's when he sleeps with his eyes open.
+RN_PQ_vo | É a hora em que ela procura os chinelos. | That's when she looks for her slippers.
+RN_PQ_porao | É a hora em que o poço bebe. | That's when the well drinks.
+RN_PQ_banheiro | É a hora em que a água volta pelo ralo. | That's when the water comes back up the drain.
+RN_PQ_jardim | É quando ela colhe arruda, e volta com mais do que levou. | That's when she picks rue, and comes back with more than she took.
+RN_PQ_sotao | É quando o Olavo sobe. | That's when Olavo goes up.
+RN_de_hora | Olhe a CAM {cam} pelo menos uma vez a cada hora. Se ninguém olha, ela acha que pode. | Look at CAM {cam} at least once every hour. If no one looks, she thinks she's allowed.
+RN_de_hora_C | CAM {cam}: olhar toda hora | CAM {cam}: check every hour
+RN_piscar | Não fique mais de {seg} segundos na mesma câmera. Quem é olhado aprende a olhar. | Never stay more than {seg} seconds on one camera. What gets watched learns to watch.
+RN_piscar_C | Máximo {seg} s por câmera | {seg} s max per camera
+RN_pular | Nunca passe de uma câmera para a vizinha: da 3, nem a 2 nem a 4. O que está numa anda junto para a outra. | Never go from one camera to the next number: from 3, neither 2 nor 4. What's on one walks along to the other.
+RN_pular_C | Nunca câmeras vizinhas | Never neighboring cameras
+RN_voltar | Não volte direto para a câmera de onde você acabou de sair. É nessa hora que ela troca de lugar. | Don't go straight back to the camera you just left. That's when she switches places.
+RN_voltar_C | Não voltar direto | Don't go straight back
+RN_primeira | Toda vez que a hora virar, a primeira câmera que você abrir tem de ser a {cam}. | Every time the hour turns, the first camera you open must be {cam}.
+RN_primeira_C | Virou a hora: CAM {cam} primeiro | Hour turns: CAM {cam} first
+RN_espelho | Quando a hora virar, olhe a CAM 0 e confira se é você mesmo na cadeira. | When the hour turns, look at CAM 0 and make sure it's really you in the chair.
+RN_espelho_C | Virou a hora: CAM 0 | Hour turns: CAM 0
+RN_badalada | Quando a hora virar, vá até a janela. Ela gosta de ver se ainda tem alguém. | When the hour turns, go to the window. She likes to see if anyone is still here.
+RN_badalada_C | Virou a hora: janela | Hour turns: window
+RN_pares | Das {de} às {ate}, só câmeras de número par. As outras estão com visita. | From {de} to {ate}, even-numbered cameras only. The others have company.
+RN_pares_C | {de} às {ate}: só pares | {de} to {ate}: even only
+RN_impares | Das {de} às {ate}, só câmeras de número ímpar. Ela conta de dois em dois. | From {de} to {ate}, odd-numbered cameras only. She counts by twos.
+RN_impares_C | {de} às {ate}: só ímpares | {de} to {ate}: odd only
+RN_olho_nu | Das {de} às {ate}, nada de câmera especial nem microfone. A olho nu. | From {de} to {ate}, no special cameras and no microphone. Bare eyes only.
+RN_olho_nu_C | {de} às {ate}: a olho nu | {de} to {ate}: bare eyes
+RN_silencio | Hoje não ligue o microfone. Ela está ensaiando a sua voz. | Don't turn on the microphone tonight. She's rehearsing your voice.
+RN_silencio_C | Sem microfone | No microphone
+RN_rua | Olhe pela janela pelo menos uma vez a cada hora. Rua sem ninguém olhando é caminho. | Look out the window at least once every hour. A street no one watches is a way in.
+RN_rua_C | Janela: uma vez por hora | Window: once an hour
+RN_cortina | Das {de} às {ate}, não olhe pela janela, nem se baterem. | From {de} to {ate}, don't look out the window, not even if they knock.
+RN_cortina_C | {de} às {ate}: sem janela | {de} to {ate}: no window
+RN_so_uma | Olhe pela janela no máximo uma vez por hora. Na segunda, ela acena. | Look out the window once an hour at most. The second time, she waves.
+RN_so_uma_C | Janela: só uma vez por hora | Window: once an hour at most
+RN_reza | Das {de} às {ate}, rádio de música desligado. É a hora da reza dela, e ela não gosta de concorrência. | From {de} to {ate}, music radio off. It's her prayer time, and she doesn't like competition.
+RN_reza_C | {de} às {ate}: sem rádio | {de} to {ate}: no radio
+RN_ouvir | Hoje, se entrar voz no rádio, deixe falar até o fim. Ela só quer ser ouvida. Esqueça a regra 4. | Tonight, if a voice comes on the radio, let it finish. She only wants to be heard. Forget rule 4.
+RN_ouvir_C | Voz no rádio: deixar falar | Radio voice: let it finish
+RN_telefone | Hoje o telefone é para atender, sempre, antes de parar de tocar. Esqueça a regra 5. | Tonight you answer the phone, always, before it stops ringing. Forget rule 5.
+RN_telefone_C | Telefone: sempre atender | Phone: always answer
+RN_portao | Hoje não abra o portão para ninguém, nem para gente. O Véu está contando quem entra. | Don't open the gate for anyone tonight, not even real people. The Véu is counting who comes in.
+RN_portao_C | Não abrir para ninguém | Open for no one
+RN_primeiro | O primeiro que tocar o interfone tem de entrar. Seja quem for. | The first to ring the intercom must be let in. Whoever it is.
+RN_primeiro_C | O primeiro entra | First one gets in
+RN_nome | Não pergunte o nome de ninguém hoje. Nome dito nesta casa fica. | Don't ask anyone's name tonight. A name said in this house stays.
+RN_nome_C | Não perguntar nome | Don't ask names
+RN_conferir | Só responda no interfone depois de olhar a CAM 0. Toda vez. | Only answer the intercom after looking at CAM 0. Every time.
+RN_conferir_C | CAM 0 antes de responder | CAM 0 before answering
+RN_dela | O que acontecer na CAM {cam} ({comodo}) hoje é dela. Não reporte nada ali. | Whatever happens on CAM {cam} ({comodo}) tonight is hers. Don't report anything there.
+RN_dela_C | CAM {cam} é dela: não reportar | CAM {cam} is hers: don't report
+RN_dobro | Hoje a CAM {cam} ({comodo}) pesa em dobro: o que ficar errado ali chama Ela duas vezes. Comece por lá. | Tonight CAM {cam} ({comodo}) counts double: anything left wrong there calls Her twice. Start there.
+RN_dobro_C | CAM {cam} vale por dois | CAM {cam} counts double
+RN_corpo | Corpo não espera: apareceu um, você tem {seg} segundos para apontar. Depois disso, ele lembra que pode levantar. | A body won't wait: when one appears, you have {seg} seconds to point it out. After that, it remembers it can get up.
+RN_corpo_C | Corpo: {seg} s para apontar | Body: {seg} s to point
+RN_um_por_vez | Um chamado de cada vez: só peça outro quando a equipe estiver saindo. Eles se perdem lá dentro. | One call at a time: only ask for another when the crew is leaving. They get lost in there.
+RN_um_por_vez_C | Um chamado por vez | One call at a time
+RN_movimento | Pelo menos {n} chamados por hora. Equipe parada na van começa a contar os bancos. | At least {n} calls an hour. A crew sitting in the van starts counting the seats.
+RN_movimento_C | Mínimo {n} chamados por hora | At least {n} calls an hour
+RN_economia | No máximo {n} chamados por hora. O sal está acabando. | No more than {n} calls an hour. The salt is running out.
+RN_economia_C | Máximo {n} chamados por hora | {n} calls an hour at most
+RN_revezar | Não chame a equipe duas vezes seguidas para o mesmo cômodo. Eles começam a achar que moram ali. | Never call the crew to the same room twice in a row. They start to think they live there.
+RN_revezar_C | Nunca o mesmo cômodo seguido | Never the same room in a row
+RN_faxina | Até as {ate}, resolva {n} coisas na CAM {cam} ({comodo}). Quando ela acordar, esse cômodo tem de estar limpo. | By {ate}, fix {n} things on CAM {cam} ({comodo}). When she wakes up, that room must be clean.
+RN_faxina_C | Até {ate}: {n} na CAM {cam} | By {ate}: {n} on CAM {cam}
+RN_portas | Hoje porta, gaveta e janela aberta é normal: a Célia veio arejar a casa. Não reporte. | Tonight open doors, drawers and windows are normal: Célia came to air out the house. Don't report them.
+RN_portas_C | Porta aberta é normal | Open doors are normal
+RN_luzes | Hoje luz acesa ou apagada é normal: a companhia está mexendo na rua. Não reporte. | Tonight lights on or off are normal: the power company is working on the street. Don't report them.
+RN_luzes_C | Luz estranha é normal | Odd lights are normal
+RN_aparelhos | Hoje aparelho ligado sozinho é normal: TV, rádio, gramofone. Estão com saudade. Não reporte. | Tonight appliances turning on by themselves are normal: TV, radio, gramophone. They're homesick. Don't report them.
+RN_aparelhos_C | Aparelho ligado é normal | Running appliances are normal
+RN_retratos | Hoje quadro e retrato mudado é normal. Eles também cansam da mesma pose. Não reporte. | Tonight changed pictures and portraits are normal. They get tired of the same pose too. Don't report them.
+RN_retratos_C | Retrato mudado é normal | Changed portraits are normal
+RN_contar | Toda vez que a equipe voltar para a van, confira na CAM 1 quantos voltaram. | Every time the crew returns to the van, check on CAM 1 how many came back.
+RN_contar_C | Equipe voltou: CAM 1 | Crew back: CAM 1
+RN_licenca | Antes de cada chamado, passe pelo quarto dela (CAM {cam}) e peça licença. | Before each call, stop by her room (CAM {cam}) and ask permission.
+RN_licenca_C | Antes de chamar: CAM {cam} | Before calling: CAM {cam}
+RN_oferenda | Deixe sempre alguma coisa errada na casa. Casa limpa demais chama atenção. | Always leave something wrong in the house. A house too clean draws attention.
+RN_oferenda_C | Nunca limpar tudo | Never clean everything
+RN_brava | A equipe de hoje é de outra casa: anda rápido e não perdoa. Chamado à toa vale por dois. | Tonight's crew is from another house: they're fast and unforgiving. A wasted call counts as two.
+RN_brava_C | Equipe rápida, erro dobrado | Fast crew, mistakes count double
+RN_ladroes | Abriram a cadeia velha ontem. Hoje tem mais gente viva rondando do que morta. | They opened the old jail yesterday. Tonight there are more living prowlers than dead ones.
+RN_ladroes_C | Noite de ladrão | Burglar night
+RN_quieta | A casa está quieta demais. Quando ela fica assim, Ela anda mais depressa. | The house is too quiet. When it gets like this, She walks faster.
+RN_quieta_C | Casa quieta, Ela depressa | Quiet house, She's faster
+RN_finados | Hoje eles vieram visitar. A câmera fantasma não gasta bateria: use. | They came to visit tonight. The ghost camera uses no battery: use it.
+RN_finados_C | Noite de fantasma | Ghost night
+RN_fila | Espalharam que tem gente acordada aqui. Vai ter fila no portão. | Word got out that someone's awake here. There will be a line at the gate.
+RN_fila_C | Fila no portão | Line at the gate
+RN_enxergam | Hoje eles enxergam melhor que você. Não fique olhando: percebem na metade do tempo. | Tonight they see better than you do. Don't stare: they notice in half the time.
+RN_enxergam_C | Eles percebem rápido | They notice fast
+RN_cegos | Hoje eles estão cegos: pode olhar à vontade. Mas escutam: rádio de música desligado a noite inteira. | Tonight they're blind: look all you want. But they can hear: music radio off all night.
+RN_cegos_C | Sem rádio. Pode encarar | No radio. Staring is fine
+RN_apagao | A companhia avisou: a luz vai cair duas vezes. Ela também foi avisada. | The power company warned us: the lights will go out twice. She was warned too.
+RN_apagao_C | A luz cai duas vezes | Two blackouts
+RN_fita_velha | As fitas novas acabaram: as câmeras vão cair mais. Reporte, que elas voltam. | We're out of new tapes: cameras will drop more often. Report them and they come back.
+RN_fita_velha_C | Câmeras caem mais | Cameras drop more
+RN_sal | Chegou sal novo: a equipe limpa na metade do tempo. Mas só cabe um chamado na fila. | New salt arrived: the crew cleans in half the time. But the queue only holds one call.
+RN_sal_C | Limpeza rápida, fila de um | Fast cleaning, queue of one
+RN_sono | Você não dormiu. Vai ver coisa que não existe: confira na câmera fantasma ou no infravermelho. | You haven't slept. You'll see things that aren't there: check with the ghost camera or infrared.
+RN_sono_C | Você vai ver coisas | You'll see things
+# ── laudo: quanto tempo cada coisa ficou ali ──
+L_FICOU | Ficou %s %s. | It spent %s %s.
+L_VEZES_1 | Você passou por ali uma vez sem ver. | You looked right past it once.
+L_VEZES_N | Você passou por ali %d vezes sem ver. | You looked right past it %d times.
+L_MAIS | Demorou mais a ver | Longest to be seen
+L_SEG | %d segundos | %d seconds
+L_MIN_1 | 1 minuto | 1 minute
+L_MIN_N | %d minutos | %d minutes
+L_MIN_E_MEIO_1 | um minuto e meio | a minute and a half
+L_MIN_CURTO | %d min | %d min
+L_SEG_CURTO | %d s | %d s
+L_REGRAS | Regras de hoje | Tonight's rules
+L_REGRAS_V | %d de %d sem quebrar | %d of %d unbroken
+L_GANHOU | +%d vales | +%d vouchers
+L_GANHOU_V | Turno %d · Nota %d · Regras %d | Shift %d · Grade %d · Rules %d
+L_GANHOU_P | Turno %d · Nota %d · Regras %d · Pesadelo x1,5 | Shift %d · Grade %d · Rules %d · Nightmare x1.5
+L_CONSOLO | O Véu paga as horas que você aguentou: +%d vales. | The Véu pays for the hours you held out: +%d vouchers.
+FIM_ONDE | Ainda tinha coisa errada em: %s | Something was still wrong in: %s
+FIM_CAM | CAM %d %s | CAM %d %s
+LAUDO_OUTRO | Aqui não tinha nada, mas havia outra coisa errada neste cômodo. | Nothing here, but something else was wrong in this room.
+LAUDO_HOJE_NAO | Isso estava na lista do Manual de hoje. Era para deixar como estava. | That was on tonight's Manual list. You were meant to leave it alone.
+ONDE_meio | no meio do cômodo | in the middle of the room
+ONDE_frente_cam | bem na frente da câmera | right in front of the camera
+ONDE_chao | no chão | on the floor
+ONDE_passadeira | na passadeira | on the runner rug
+ONDE_tapete | em cima do tapete | on the rug
+ONDE_parede | na parede | on the wall
+ONDE_cadeira | na cadeira | in the chair
+ONDE_cama | na cama | on the bed
+ONDE_porta | na porta | at the door
+ONDE_mesa | na mesa | at the table
+ONDE_fundo | lá no fundo | at the far end
+ONDE_chao_meio | no meio do chão | in the middle of the floor
+ONDE_ela | à vista de quem olhasse | in plain sight
+ONDE_poco | no poço | at the well
+ONDE_gramado | no gramado | on the lawn
+ONDE_janela | na janela | at the window
+ONDE_balde | no balde | at the bucket
+ONDE_banheira | na banheira | in the bathtub
+ONDE_caminho | no caminho do portão | on the path to the gate
+ONDE_teto | no teto | on the ceiling
+ONDE_janela_gua | do lado de fora do seu vidro | outside your window
+ONDE_porta_gua | na sua porta | at your door
+ONDE_meio_cor | no meio do corredor | in the middle of the hallway
+ONDE_tapete_pe | ao pé da cama | at the foot of the bed
+ONDE_chao_frente | no chão, bem na frente | on the floor, up close
+ONDE_coelho | onde fica o coelho | where the rabbit sits
+ONDE_lampada | na lâmpada | at the light bulb
+ONDE_sofa | no sofá | on the sofa
+ONDE_mesinha | na mesinha | at the side table
+ONDE_pia | na pia | at the sink
+ONDE_cortina | na cortina | at the curtain
+ONDE_cortina_V | atrás da cortina | behind the curtain
+ONDE_chinelos | onde ficam os chinelos | where the slippers go
+ONDE_dentro_gua | dentro da guarita, com você | inside the booth, with you
+ONDE_portao | no portão | at the gate
+ONDE_poltrona | na poltrona | in the armchair
+ONDE_poltrona1 | na poltrona | in the armchair
+ONDE_cadeiras | nas cadeiras | at the chairs
+ONDE_bau | no baú | at the trunk
+ONDE_trilha | na trilha | on the path
+ONDE_espelho | no espelho | in the mirror
+ONDE_cubos | nos cubos de letras | at the letter blocks
+ONDE_banquinho | no banquinho | at the stool
+ONDE_espantalho | onde fica o espantalho | where the scarecrow stands
+ONDE_muro | no muro | at the wall
+ONDE_porta_frente | na porta da frente | at the front door
+ONDE_geladeira | na geladeira | at the fridge
+ONDE_horta | na horta | in the vegetable patch
+ONDE_mata | na beira da mata | at the edge of the woods
+ONDE_rua | na rua | on the street
+ONDE_varal | no varal | at the clothesline
+ONDE_chao_fundo | no chão, lá no fundo | on the floor, at the far end
+ONDE_poste | no poste | at the lamp post
+ONDE_balanco | no balanço | at the swing
+ONDE_arvore | na árvore | at the tree
+ONDE_chao_pia | no chão, perto da pia | on the floor by the sink
+ONDE_porta_vo | na porta do quarto dela | at her bedroom door
+ONDE_guarda_roupa | no guarda-roupa | at the wardrobe
+ONDE_trem | no trenzinho | at the toy train
+ONDE_vaso | no vaso | at the vase
+ONDE_criado | no criado-mudo | at the nightstand
+ONDE_alpendre | no alpendre | on the porch
+ONDE_malas | nas malas | at the suitcases
+ONDE_vigas | nas vigas | in the rafters
+ONDE_relogio | no relógio | at the clock
+ONDE_retratos | nos retratos | at the portraits
+ONDE_retrato | no retrato | at the portrait
+ONDE_fogao | no fogão | at the stove
+ONDE_quadro | no quadro | at the picture
+ONDE_quadros | nos quadros | at the pictures
+ONDE_lousa | na lousa | on the chalkboard
+ONDE_cesto | no cesto | at the basket
+ONDE_banco | no banco | on the bench
+ONDE_banco_alp | no banco do alpendre | on the porch bench
+ONDE_tanque | no tanque | at the wash tub
+ONDE_van | na van | at the van
+ONDE_van_gua | na van, atrás de você | at the van, behind you
+ONDE_cavalinho | no cavalinho | at the rocking horse
+ONDE_pipa | na pipa | at the kite
+ONDE_velas | nas velas | at the candles
+ONDE_pedra | na pedra | at the stone
+ONDE_fotos | nas fotos | at the photos
+ONDE_prateleira | na prateleira | on the shelf
+ONDE_pa | onde fica a pá | where the shovel goes
+ONDE_tv | na TV | on the TV
+ONDE_roca | na roca | at the spinning wheel
+ONDE_cabideiro | no cabideiro | at the coat rack
+ONDE_parede_esq | na parede da esquerda | on the left wall
+ONDE_casa_frente | na fachada | on the front of the house
+ONDE_casinha | na casinha | at the outhouse
+ONDE_alcapao | no alçapão | at the trapdoor
+ONDE_manequim | no manequim | at the mannequin
+ONDE_cristaleira | na cristaleira | at the china cabinet
+ONDE_vassoura | na vassoura | at the broom
+ONDE_ar | no ar | in midair
+ONDE_crucifixo | no crucifixo | at the crucifix
+ONDE_caixinha | na caixinha de música | at the music box
+ONDE_debaixo | debaixo da cama | under the bed
+ONDE_bola | na bola | at the ball
+ONDE_abajur | no abajur | at the lamp
+ONDE_cruz | na cruz | at the cross
+ONDE_tigelas | nas tigelas | at the bowls
+ONDE_escada | na escada | on the stairs
+ONDE_barril | no barril | at the barrel
+ONDE_canto | no canto | in the corner
+ONDE_plantas | nas plantas | at the plants
+ONDE_chao_porta | no chão, perto da porta | on the floor by the door
+ONDE_vaso_alp | no vaso do alpendre | at the porch planter
+ONDE_toco | no toco | on the tree stump
+ONDE_galinheiro | no galinheiro | at the chicken coop
+ONDE_berco | no berço | in the crib
+ONDE_bolas | nas bolas de Natal | at the Christmas balls
+ONDE_radio | no rádio | at the radio
+ONDE_pinguim | no pinguim da geladeira | at the fridge penguin
+ONDE_rodape | rente ao chão | along the baseboard
+ONDE_toalhas | nas toalhas | at the towels
+ONDE_ceu | no céu | in the sky
+ONDE_parede_gua | na parede atrás de você | on the wall behind you
+ONDE_rua_gua | na rua, do lado da sua cabine | on the street, next to your booth
+ONDE_telhado_gua | em cima do seu telhado | on top of your roof
+ONDE_carrinho | no carrinho | at the wheelbarrow
+ONDE_vasos | nos vasos | at the flower pots
+ONDE_cao | na casinha do cachorro | at the doghouse
+ONDE_cerca | na cerca | at the fence
+ONDE_lampioes | nos lampiões | at the lanterns
+ONDE_foice | na foice | at the sickle
+ONDE_altar | no altar | at the altar
+ONDE_gaiola | na gaiola | at the birdcage
+ONDE_gramofone | no gramofone | at the gramophone
+ONDE_C_guarita | na sua guarita | in your booth
+ONDE_C_frente | na frente da casa | in front of the house
+ONDE_C_sala | na sala | in the living room
+ONDE_C_cozinha | na cozinha | in the kitchen
+ONDE_C_corredor | no corredor | in the hallway
+ONDE_C_davi | no quarto do Davi | in Davi's room
+ONDE_C_vo | no quarto dela | in her bedroom
+ONDE_C_porao | no porão | in the basement
+ONDE_C_banheiro | no banheiro | in the bathroom
+ONDE_C_jardim | no jardim dos fundos | in the back garden
+ONDE_C_sotao | no sótão | in the attic
+# ── plantão curto ──
+M_CURTO | Plantão curto | Short shift
+M_ALMOX | Almoxarifado | Supply room
+K_TIT | PLANTÃO CURTO | SHORT SHIFT
+K_TXT | Entre o Vigia 12 e você, este posto passou quatro noites sem dono. O Véu chamava quem estivesse livre, só das três às seis. Cubra um desses turnos: são 15 minutos. Quem cobre não assina. A história não anda e nada entra no Arquivo, mas o Véu paga. | Between Watchman 12 and you, this post went four nights without an owner. The Véu called in whoever was free, from three to six only. Cover one of those shifts: 15 minutes. Those who cover don't sign. The story doesn't move and nothing goes into the Archive, but the Véu pays.
+K_DATA_1 | 18 de dezembro | December 18
+K_DATA_2 | 19 de dezembro | December 19
+K_DATA_3 | 20 de dezembro | December 20
+K_DATA_4 | 21 de dezembro | December 21
+K_CENA_1 | A casa ainda estranha a cadeira vazia. | The house still isn't used to the empty chair.
+K_CENA_2 | O substituto de ontem não quis voltar. | Last night's substitute refused to come back.
+K_CENA_3 | O de ontem voltou. Mas não era ele. | Last night's man came back. It wasn't him.
+K_CENA_4 | Este turno não tem assinatura no fim. | This shift has no signature at the bottom.
+K_CAMERAS | %d câmeras | %d cameras
+K_PAGA | A partir de %d vales | From %d vouchers
+K_VEZES_1 | Coberto uma vez | Covered once
+K_VEZES_N | Coberto %d vezes | Covered %d times
+K_TRAVA_1 | Termine o treino da primeira noite | Finish the first night's training
+K_TRAVA_2 | Vença a Noite 1 | Beat Night 1
+K_TRAVA_3 | Vença a Noite 2 | Beat Night 2
+K_TRAVA_4 | Chegue ao fim da história | Reach the end of the story
+K_ABRE | Cobertura de %s, das 03h às 06h. | Covering %s, 3 AM to 6 AM.
+K_LAUDO | COBERTURA DE %s | COVERING %s
+K_FIM | Ninguém assina este laudo. O Véu paga igual. | No one signs this report. The Véu pays all the same.
+K_OUTRO | Cobrir outro turno | Cover another shift
+# ── Almoxarifado ──
+W_TIT | ALMOXARIFADO | SUPPLY ROOM
+W_SUB | O Véu paga em vale, e vale se troca aqui. Cada linha termina num poder que só ela tem. | The Véu pays in vouchers, and vouchers are spent here. Each line ends in a power only it has.
+W_VALES | %d vales | %d vouchers
+W_VALES_1 | 1 vale | 1 voucher
+W_TROCAR | Trocar por %d vales | Get it for %d vouchers
+W_JA | Já está com você | Already yours
+W_ANTES | Pegue antes: %s | Get this first: %s
+W_FALTAM | Faltam %d vales | %d vouchers short
+W_PODER | Poder | Power
+W_COMO | Vença uma noite ou cubra um plantão curto para ganhar vales. | Beat a night or cover a short shift to earn vouchers.
+W_VALE_SEMPRE | Vale em todas as noites e nos plantões. | Works on every night and short shift.
+W_L_olho | Olho | Eye
+W_L_equipe | Equipe | Crew
+W_L_porta | Porta | Door
+W_L_nervo | Nervo | Nerve
+W_L_escuta | Escuta | Ear
+W_olho_1 | Colírio | Eye drops
+W_olho_1_D | Eles demoram 8% mais a perceber que você está olhando. | They take 8% longer to notice you're watching.
+W_olho_2 | Bateria nova | New battery
+W_olho_2_D | A câmera fantasma dura 25% mais. | The ghost camera lasts 25% longer.
+W_olho_3 | Óculos do Véu | Véu glasses
+W_olho_3_D | Mais 10% de tempo antes de eles perceberem o seu olhar. | Another 10% before they notice your eyes on them.
+W_olho_4 | Lápis grosso | Thick pencil
+W_olho_4_D | O alfinete pega uma área 12% maior. | The pin covers an area 12% wider.
+W_olho_5 | Varredura | Sweep
+W_olho_5_D | Um botão que acende, por 7 segundos, toda câmera em que há coisa errada. Recarrega em 4 minutos. | A button that lights up, for 7 seconds, every camera with something wrong. Recharges in 4 minutes.
+W_equipe_1 | Galocha seca | Dry boots
+W_equipe_1_D | A equipe anda 6% mais depressa. | The crew walks 6% faster.
+W_equipe_2 | Água sanitária | Bleach
+W_equipe_2_D | A limpeza leva 10% menos tempo. | Cleaning takes 10% less time.
+W_equipe_3 | Bloco de pedidos | Order pad
+W_equipe_3_D | Cabe mais um chamado na fila. | The queue holds one more call.
+W_equipe_4 | Pneu novo | New tires
+W_equipe_4_D | A equipe anda mais 8% depressa. | The crew walks another 8% faster.
+W_equipe_5 | Sirene | Siren
+W_equipe_5_D | Um botão que faz a equipe chegar em segundos no próximo chamado. Recarrega em 5 minutos. | A button that makes the crew reach the next call in seconds. Recharges in 5 minutes.
+W_porta_1 | Trinco novo | New latch
+W_porta_1_D | Você aguenta mais 2 segundos quando Ela está no vidro. | You last 2 more seconds when She's at the glass.
+W_porta_2 | Arruda na grade | Rue on the fence
+W_porta_2_D | Quando a casa está em ordem, Ela vai embora mais depressa. | When the house is in order, She leaves faster.
+W_porta_3 | Vidro grosso | Thick glass
+W_porta_3_D | Mais 3 segundos com Ela no vidro. | 3 more seconds with Her at the glass.
+W_porta_4 | Santinho na gaveta | Saint card in the drawer
+W_porta_4_D | A primeira regra de hoje que você quebrar não chama ninguém. | The first of tonight's rules you break calls no one.
+W_porta_5 | Tranca de sal | Salt lock
+W_porta_5_D | Uma vez por noite, quando Ela for entrar, o sal segura a porta e a manda de volta para a rua. Funciona sozinha. | Once a night, when She's about to get in, the salt holds the door and sends her back to the street. Works by itself.
+W_nervo_1 | Chá de cidreira | Lemon balm tea
+W_nervo_1_D | O primeiro chamado à toa de cada hora não conta. | The first wasted call of each hour doesn't count.
+W_nervo_2 | Lanterna | Flashlight
+W_nervo_2_D | Quando a luz cai, um disjuntor já está no lugar. | When the power goes out, one breaker is already set.
+W_nervo_3 | Comprimido | Pills
+W_nervo_3_D | Você vê menos coisa que não existe. | You see fewer things that aren't there.
+W_nervo_4 | Amigo na Central | Friend at Central
+W_nervo_4_D | Depois de muitos erros, a Central fica muda só metade do tempo. | After too many mistakes, Central stays silent only half as long.
+W_nervo_5 | Fôlego | Held breath
+W_nervo_5_D | Um botão que faz a casa inteira parar por 20 segundos: nada muda, nada anda. Recarrega em 7 minutos. | A button that makes the whole house stop for 20 seconds: nothing changes, nothing moves. Recharges in 7 minutes.
+W_escuta_1 | Interfone limpo | Clean intercom
+W_escuta_1_D | Mais uma pergunta e mais 10 segundos com quem toca. | One more question and 10 more seconds with whoever rings.
+W_escuta_2 | Boa prosa | Small talk
+W_escuta_2_D | A ajuda de quem é gente dura 25% mais. | Help from real visitors lasts 25% longer.
+W_escuta_3 | Arruda no portão | Rue on the gate
+W_escuta_3_D | O mal de quem não é gente dura metade. | Harm from visitors who aren't people lasts half as long.
+W_escuta_4 | Ouvido de vigia | Watchman's ear
+W_escuta_4_D | Com o rádio de música desligado, você ouve quando alguma coisa muda na casa. | With the music radio off, you hear when something changes in the house.
+W_escuta_5 | O Doze avisa | Twelve's warning
+W_escuta_5_D | Com o rádio de música ligado, de tempos em tempos o Doze diz a câmera onde tem coisa errada há mais tempo. | With the music radio on, every so often Twelve names the camera where something has been wrong the longest.
+# ── poderes na mesa ──
+PD_varredura | Varredura | Sweep
+PD_sirene | Sirene | Siren
+PD_folego | Fôlego | Breath
+PD_USOU_varredura | Varredura: as câmeras acesas têm coisa errada. | Sweep: the lit cameras have something wrong.
+PD_LIMPA | Varredura: nada errado agora. | Sweep: nothing wrong right now.
+PD_USOU_sirene | Sirene ligada: o próximo chamado chega em segundos. | Siren on: the next call arrives in seconds.
+PD_USOU_folego | A casa prendeu o fôlego. Você tem 20 segundos. | The house is holding its breath. You have 20 seconds.
+PD_USOU_tranca | A tranca de sal segurou. Ela voltou para a rua. Não segura duas vezes. | The salt lock held. She's back on the street. It won't hold twice.
+# ── rádio: a regra de hoje ──
+FALA_AD_REGRA_1 | Tem uma regra nova hoje. Tá a lápis, no teu Manual. | There's a new rule tonight. It's in pencil, in your Manual.
+FALA_AD_REGRA_N | Tem regra nova hoje, mais de uma. Tá a lápis, no teu Manual. | There are new rules tonight, more than one. They're in pencil, in your Manual.
+FALA_AD_COBRE | Só das três às seis. Você não assina, eu não pergunto. | Just three to six. You don't sign, I don't ask.
+J_PASSOU | Acabou: %s | Over: %s
+J_OUTRO_CHAMOU | Alguém chamou a equipe para: %s. Com a sua voz. | Someone called the crew to: %s. In your voice.
+T_BILHETE | As regras de hoje estão no bilhete, ao lado das câmeras. Toque nele para ler inteiras. | Tonight's rules are on the note next to the cameras. Tap it to read them in full.

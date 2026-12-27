@@ -19,7 +19,12 @@ export_credentials.cfg
 /docs/PROGRESSO.md
 /docs/RELATORIO.md
 /docs/GDD.md
+/docs/CONTINUAR.md
 /deploy/*.modelo
+# Gravações de voz de gente, como saíram do microfone: no repositório só entra o som já tratado do jogo
+/docs/vozes_gravadas/
+# O andamento do trabalho, reescrito a cada dois minutos
+/QUANTO_FALTA.md
 # Sistema
 .DS_Store
 __pycache__/

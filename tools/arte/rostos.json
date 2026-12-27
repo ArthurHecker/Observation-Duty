@@ -538,6 +538,174 @@
    "k": "_costas",
    "seed": 27,
    "p": "woman 48 years old with short grey hair, grey cloth jacket, hood down"
+  },
+  {
+   "id": "v8_coveiro_a",
+   "k": "_lente",
+   "seed": 15,
+   "p": "brazilian gravedigger man 62 years old, weathered sunburnt face, dark cloth cap, unshaven grey stubble, dirt on his cheeks, long wooden shovel handle leaning on his shoulder, calm serious eyes"
+  },
+  {
+   "id": "v8_coveiro_b",
+   "k": "_lente",
+   "seed": 48,
+   "p": "brazilian gravedigger man 62 years old, weathered sunburnt face, dark cloth cap, unshaven grey stubble, dirt on his cheeks, long wooden shovel handle leaning on his shoulder, calm serious eyes"
+  },
+  {
+   "id": "v8_medico_a",
+   "k": "_lente",
+   "seed": 12,
+   "p": "elderly doctor 74 years old, round metal glasses, thin white hair combed back, dark raincoat over a shirt and tie, ashamed tired eyes, thin lips"
+  },
+  {
+   "id": "v8_medico_b",
+   "k": "_lente",
+   "seed": 29,
+   "p": "elderly doctor 74 years old, round metal glasses, thin white hair combed back, dark raincoat over a shirt and tie, ashamed tired eyes, thin lips"
+  },
+  {
+   "id": "v8_eletricista_a",
+   "k": "_lente",
+   "seed": 18,
+   "p": "brazilian electrician man 42 years old, white hard hat with a small lamp, grey work shirt, black moustache, tired eyes, coil of electric cable on his shoulder"
+  },
+  {
+   "id": "v8_eletricista_b",
+   "k": "_lente",
+   "seed": 36,
+   "p": "brazilian electrician man 42 years old, white hard hat with a small lamp, grey work shirt, black moustache, tired eyes, coil of electric cable on his shoulder"
+  },
+  {
+   "id": "v8_padre_a",
+   "k": "_lente",
+   "seed": 9,
+   "p": "very old catholic priest 80 years old, black cassock with white clerical collar, bald head, deep wrinkles, stern sad eyes"
+  },
+  {
+   "id": "v8_padre_b",
+   "k": "_lente",
+   "seed": 41,
+   "p": "very old catholic priest 80 years old, black cassock with white clerical collar, bald head, deep wrinkles, stern sad eyes"
+  },
+  {
+   "id": "v8_motorista_a",
+   "k": "_lente",
+   "seed": 23,
+   "p": "van driver man 50 years old, leather jacket, thick black moustache, cigarette in his mouth, holding a bunch of keys, nervous eyes, white van behind"
+  },
+  {
+   "id": "v8_motorista_b",
+   "k": "_lente",
+   "seed": 60,
+   "p": "van driver man 50 years old, leather jacket, thick black moustache, cigarette in his mouth, holding a bunch of keys, nervous eyes, white van behind"
+  },
+  {
+   "id": "v8_carteiro_a",
+   "k": "_lente",
+   "seed": 16,
+   "p": "mailman 58 years old, postal cap, light shirt with leather strap across the chest, holding a bundle of old letters close to the lens, gentle tired smile"
+  },
+  {
+   "id": "v8_carteiro_b",
+   "k": "_lente",
+   "seed": 31,
+   "p": "mailman 58 years old, postal cap, light shirt with leather strap across the chest, holding a bundle of old letters close to the lens, gentle tired smile"
+  },
+  {
+   "id": "v8_jair_a",
+   "k": "_lente",
+   "seed": 14,
+   "p": "bald security guard man 40 years old, dark uniform shirt, grey dead skin, eyes open too wide staring without blinking, mouth slightly open, wet face, uncanny, horror"
+  },
+  {
+   "id": "v8_jair_b",
+   "k": "_lente",
+   "seed": 57,
+   "p": "bald security guard man 40 years old, dark uniform shirt, grey dead skin, eyes open too wide staring without blinking, mouth slightly open, wet face, uncanny, horror"
+  },
+  {
+   "id": "v8_voce_a",
+   "k": "_lente",
+   "seed": 6,
+   "p": "security guard in dark uniform with a cap, his face completely lost in black shadow, silhouette, no face visible, standing still, uncanny, horror"
+  },
+  {
+   "id": "v8_voce_b",
+   "k": "_lente",
+   "seed": 38,
+   "p": "security guard in dark uniform with a cap, his face completely lost in black shadow, silhouette, no face visible, standing still, uncanny, horror"
+  },
+  {
+   "id": "v8_olavo_a",
+   "k": "_lente",
+   "seed": 11,
+   "p": "severe thin old man 68 years old, deep-set dark eyes, grey stubble, old white shirt buttoned to the neck without a tie, sawdust on his skin, iron hammer held near his face, uncanny, horror"
+  },
+  {
+   "id": "v8_olavo_b",
+   "k": "_lente",
+   "seed": 43,
+   "p": "severe thin old man 68 years old, deep-set dark eyes, grey stubble, old white shirt buttoned to the neck without a tie, sawdust on his skin, iron hammer held near his face, uncanny, horror"
+  },
+  {
+   "id": "v8_cantores_a",
+   "k": "_lente",
+   "seed": 19,
+   "p": "three small children seen from behind, backs of their heads, straight hair, white choir robes, holding candles, back turned to the camera, faces not visible, uncanny"
+  },
+  {
+   "id": "v8_cantores_b",
+   "k": "_lente",
+   "seed": 52,
+   "p": "three small children seen from behind, backs of their heads, straight hair, white choir robes, holding candles, back turned to the camera, faces not visible, uncanny"
+  },
+  {
+   "id": "v8_censo_a",
+   "k": "_lente",
+   "seed": 5,
+   "p": "thin young man in white shirt and tie holding a clipboard, face completely smooth and blank without eyes without nose without mouth, featureless mannequin face, uncanny, horror"
+  },
+  {
+   "id": "v8_censo_b",
+   "k": "_lente",
+   "seed": 34,
+   "p": "thin young man in white shirt and tie holding a clipboard, face completely smooth and blank without eyes without nose without mouth, featureless mannequin face, uncanny, horror"
+  },
+  {
+   "id": "v8_flores_a",
+   "k": "_lente",
+   "seed": 8,
+   "p": "big round funeral wreath of white flowers with a wide ribbon, hanging in the air in the dark, nobody, empty street behind"
+  },
+  {
+   "id": "v8_flores_b",
+   "k": "_lente",
+   "seed": 27,
+   "p": "big round funeral wreath of white flowers with a wide ribbon, hanging in the air in the dark, nobody, empty street behind"
+  },
+  {
+   "id": "v8_trouxa_a",
+   "k": "_lente",
+   "seed": 20,
+   "p": "woman with a dark shawl over her head holding a bundle of white cloth against her chest like a baby, face half hidden in shadow, dark empty eyes, uncanny, horror"
+  },
+  {
+   "id": "v8_trouxa_b",
+   "k": "_lente",
+   "seed": 46,
+   "p": "woman with a dark shawl over her head holding a bundle of white cloth against her chest like a baby, face half hidden in shadow, dark empty eyes, uncanny, horror"
+  },
+  {
+   "id": "v8_auditor_a",
+   "k": "_lente",
+   "seed": 13,
+   "p": "man in a long black raincoat with a deep black hood, his face lost in shadow, wearing black rubber gloves, holding a paper folder, water dripping, uncanny, horror"
+  },
+  {
+   "id": "v8_auditor_b",
+   "k": "_lente",
+   "seed": 39,
+   "p": "man in a long black raincoat with a deep black hood, his face lost in shadow, wearing black rubber gloves, holding a paper folder, water dripping, uncanny, horror"
   }
  ],
  "_medo": ", extreme close-up portrait, face lit from below by a weak lamp, pitch black background, black and white photograph, realistic, sharp focus, 35mm",

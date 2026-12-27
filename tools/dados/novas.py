@@ -16,11 +16,12 @@ pasta Aparicoes leem daqui.
     report: Tap closed. The street valve has been shut for a month.
     historia: 1951 | A Rosa se lavava aqui antes de rezar.      (opcional) de quando é e o que conta da história da casa
     mira: 0.10,0.20,0.30,0.45                       (opcional) onde marcar na página, quando a conta sozinha erra
+    quadros: 8                                      (opcional, rodada 8) quantas poses: 8 = de 0 a 1, v7 = de −1 a 1, i3 = 0, 1, 2 (tools/blender/r8.py lê daqui)
 Opcionais do motor: passos: 3 (anda a cada visita), vivo: 1 (pode começar com a câmera aberta), agenda: 1 (só vem quando a noite marca), depois: 03:40, ferramenta: mic|ir|term|fant."""
 import glob, json, os, re, sys
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "novas")
 TIPOS = "movimento sumico aparicao abertura luz imagem aparelho invasor marca sombra presenca fantasma corpo sangue som interferencia buraco".split()
-OBRIGA = "titulo tipo grav forca noites lugar laudo report".split(); PODE = "olhar visual historia mira passos vivo agenda depois ferramenta comodos".split()
+OBRIGA = "titulo tipo grav forca noites lugar laudo report".split(); PODE = "olhar visual historia mira passos vivo agenda depois ferramenta comodos quadros".split()
 
 
 def le(so=None):

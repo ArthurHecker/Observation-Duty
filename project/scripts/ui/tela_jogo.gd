@@ -21,6 +21,8 @@ var _bt := {}
 var _ferr := {}
 var _status: PanelContainer
 var _status_l: Label
+var _bilhete: Bilhete
+var _pod := {}                              # poder → botão
 var pin: Alfinete
 var _mapa: PanelContainer
 var _planta: Planta
@@ -73,10 +75,12 @@ func _opcao(k: String) -> void:
 
 func _ready() -> void:
 	Sfx.abafado = 0.0
-	var noite := int(_op.get("noite", Profile.d.noite))
+	var curto := int(_op.get("cobertura", 0))                       # o plantão curto: qual dos quatro turnos
+	var noite := int(DB.dados.noites.cobertura.get(str(curto), {}).get("noite", _op.get("noite", Profile.d.noite)))
 	var sem: int = _op.get("semente", randi())
 	DB.dados.sem_ver = Video.FORA if Video.simples() else []
-	sim = NightSim.new().inicia(DB.dados, noite, sem, {"tutorial": noite == 1 and not Profile.d.tutorial and not _op.get("pesadelo", false), "doze": Profile.evidencias_todas(), "pesadelo": _op.get("pesadelo", false), "pesos": Profile.pesos(), "evid": Profile.d.evidencias, "perdeu": Profile.d.perdeu.get(str(noite), 0)})
+	sim = NightSim.new().inicia(DB.dados, noite, sem, {"tutorial": noite == 1 and curto == 0 and not Profile.d.tutorial and not _op.get("pesadelo", false), "doze": Profile.evidencias_todas(), "pesadelo": _op.get("pesadelo", false), "pesos": Profile.pesos(), "evid": Profile.d.evidencias, "perdeu": Profile.d.perdeu.get(str(noite), 0) if curto == 0 else 0, "cobertura": curto, "melhorias": Profile.d.melhorias, "regras": _op.get("regras", true)})
+	noite = sim.noite
 	Profile.d.jogadas = int(Profile.d.jogadas) + 1
 	Profile.salva()
 	ev = EventosJogo.new(self)
@@ -143,13 +147,22 @@ func _primeira_imagem() -> void:
 		_desenha(0.0)
 
 
-## As tiras de aviso: debaixo do letreiro da câmera; com o interfone ou o quadro de luz abertos, na faixa livre de cima.
+## A faixa acima da imagem: os botões de poder à esquerda; no resto, o que a equipe está fazendo ou o aviso da vez. Nada disso cobre a câmera.
+func _faixa() -> Rect2:
+	var s := Tema.seguro(self)
+	if gua.visible:
+		var y := 14.0
+		if Legenda.fundo > 0.0 and not _tem_painel():                 # na guarita a frase fica no alto: o aviso desce para baixo dela
+			y = Legenda.fundo + 14.0
+		return Rect2(size.x / 2 - 620, y, 1240, 84)
+	var x := _cr.position.x + (_pod.size() * 112.0 + 14.0 if not _pod.is_empty() else 0.0)
+	var alto := clampf(_cr.position.y - 8.0 - maxf(s.y, 6.0), 56.0, 150.0)
+	return Rect2(x, _cr.position.y - 8.0 - alto, _cr.end.x - x, alto)
+
+
 func _arruma_avisos() -> void:
-	var y := _cr.position.y + maxf(_cr.size.y * 0.125, 84.0)
-	if Legenda.fundo > 0.0:                                        # na guarita a frase fica no alto: o laudo desce para baixo dela
-		y = maxf(y, Legenda.fundo + 14.0)
-	avisos.position = Vector2((size.x - 1200) / 2, 14.0 if _tem_painel() else y)
-	avisos.segura = gua.visible and gua.interfone.visible
+	avisos.faixa = _faixa()
+	avisos.segura = gua.visible and gua.interfone.visible or _mapa.visible
 
 
 func _tem_painel() -> bool:
@@ -169,10 +182,21 @@ func _liga_cameras() -> void:
 		depois(0.4, func(): Sfx.fala("PRO_7"))
 		depois(1.0, func(): Sfx.fala("PRO_8"))
 		depois(1.2, func(): Sfx.fala("PRO_9"))
+	elif sim.cobertura > 0:
+		avisos.poe(tr("K_ABRE") % tr("K_DATA_%d" % sim.cobertura), "novo", 5.0)
+		depois(1.0, func(): Sfx.fala("AD_COBRE"))
 	elif noite == 2:
 		depois(1.0, func(): Sfx.fala("ADEMAR_N2"))
 	elif noite == 3:
 		depois(1.0, func(): Sfx.fala("ADEMAR_N3"))
+	var rg: int = sim.regra.hoje.size()
+	if rg > 0:
+		avisos.poe(tr("RN_AVISO_1") if rg == 1 else tr("RN_AVISO_N") % rg, "papel", 5.5)
+		_quando_calar(2.0, func():
+			Sfx.fala("AD_REGRA_1" if rg == 1 else "AD_REGRA_N")
+			if not Profile.tem("dias", "bilhete"):
+				Profile.junta("dias", "bilhete")
+				dica("T_BILHETE"))
 	depois(4.2, func():                                            # 00:00: a van encosta na frente da casa
 		if sim.camera != "frente":
 			Sfx.toca("van_chega", 0.5)
@@ -228,6 +252,18 @@ func _monta_hud() -> void:
 	_dica.add_theme_stylebox_override("normal", Tema.caixa(Color(0, 0, 0, 0.66), Color(1, 1, 1, 0.2), 24, 2, 20))
 	_dica.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_dica.visible = false
+	_bilhete = Bilhete.new()
+	_bilhete.sim = sim
+	_bilhete.visible = not sim.regra.hoje.is_empty()
+	_bilhete.abrir.connect(_abre_manual)
+	_hud.add_child(_bilhete)
+	for k in Poderes.BOTOES:
+		if sim.poderes.tem.has(k):
+			var b := BotaoIc.novo(k, tr("PD_" + k), Vector2(104, 80), _poder.bind(k))
+			b.baixo = true
+			b.tecla()
+			_hud.add_child(b)
+			_pod[k] = b
 	_mapa = Tema.painel(Color(0.035, 0.035, 0.04, 0.96), 34, 26)
 	_planta = Planta.new()
 	_planta.sim = sim
@@ -273,7 +309,7 @@ func _arruma() -> void:
 		n.size = _cr.size
 	var f := smoothstep(0.0, 1.0, posto.perto)
 	var s := Tema.seguro(self)
-	var larg := minf(size.x - maxf(s.x, s.z) * 2 - 348.0, size.y * 16.0 / 9.0)              # a câmera, com você debruçado
+	var larg := minf(size.x - maxf(s.x, s.z) * 2 - 348.0, (size.y - Posto.FAIXA) * 16.0 / 9.0)      # a câmera, com você debruçado
 	var beira := (size.x - larg) / 2
 	var xe := maxf(s.x, (beira - 150) / 2 if beira > 220 else 0.0)
 	var xd := size.x - xe - 150
@@ -311,7 +347,16 @@ func _arruma() -> void:
 	_zoom_x.position = Vector2((size.x + 620) / 2 + 16, _cr.end.y - 140)
 	_mapa.size = Vector2(minf(size.x - 120, 1440), size.y - 24 - maxf(s.w, 24.0) - 132)          # embaixo sobra a faixa das falas
 	_mapa.position = Vector2((size.x - _mapa.size.x) / 2, 24)
-	avisos.size = Vector2(1200, 10)
+	var i := 0
+	for k in _pod:                                                    # os poderes: logo acima do canto esquerdo da imagem
+		_pod[k].position = Vector2(_cr.position.x + i * 112.0, _cr.position.y - 8.0 - 80.0)
+		i += 1
+	var sentado := posto.reserva()
+	sentado = sentado.grow_individual(12, 14, 12, 24)
+	var ao_lado := Rect2(xd - 6.0 - (maxf(0.0, minf(beira - 170.0, 90.0)) if beira > 220 else 0.0), topo + 322, 162 + (maxf(0.0, minf(beira - 170.0, 90.0)) if beira > 220 else 0.0), y - 278 - 12 - topo - 322)
+	_bilhete.position = sentado.position.lerp(ao_lado.position, f)
+	_bilhete.size = sentado.size.lerp(ao_lado.size, f)
+	_bilhete.queue_redraw()
 	_arruma_avisos()
 
 
@@ -327,7 +372,7 @@ func _monta_pausa() -> void:
 	var t := Tema.rotulo(tr("J_PAUSA"), 64, Tema.CLARO, "cam")
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	c.add_child(t)
-	for q in [["J_CONTINUAR", func(): _pausar(false)], ["M_OPCOES", _opcoes], ["J_RECOMECAR", func(): _sai("jogo", {"noite": sim.noite, "pesadelo": sim.pesadelo})], ["J_SAIR", func(): _sai("menu", {})]]:
+	for q in [["J_CONTINUAR", func(): _pausar(false)], ["M_OPCOES", _opcoes], ["J_RECOMECAR", func(): _sai("jogo", {"noite": sim.noite, "pesadelo": sim.pesadelo, "cobertura": sim.cobertura})], ["J_SAIR", func(): _sai("menu", {})]]:
 		var b := Tema.botao(tr(q[0]), q[1])
 		b.custom_minimum_size = Vector2(620, 124)
 		c.add_child(b)
@@ -350,7 +395,7 @@ func _monta_pausa() -> void:
 
 ## O que esta noite mostrou sai bem menos no sorteio das próximas.
 func _guarda_vistas() -> void:
-	Profile.viu(sim.director.usadas.keys() + sim.roteiro.feitos)
+	Profile.viu(sim.director.usadas.keys() + sim.roteiro.feitos + sim.regra.ids())
 
 
 func _opcoes() -> void:
@@ -390,7 +435,12 @@ func vendo(c: String) -> bool:
 
 func troca(d: int) -> void:
 	var i: int = sim.cameras.find(sim.camera)
-	vai(sim.cameras[posmod(i + d, sim.cameras.size())])
+	for k in range(1, sim.cameras.size()):                             # a seta pula a câmera que a regra de hoje proíbe
+		var c: String = sim.cameras[posmod(i + d * k, sim.cameras.size())]
+		if not sim.regra.barra(sim, c):
+			vai(c)
+			return
+	Sfx.toca("erro", 0.4)
 
 
 func vai(c: String) -> void:
@@ -434,6 +484,21 @@ func _atende() -> void:
 	vira("mesa")
 	if gua.visible and not sim.guarita.visita.is_empty():
 		gua.toca("interfone")
+
+
+func _abre_manual() -> void:
+	vira("mesa")
+	if gua.visible:
+		gua.toca("manual")
+
+
+func regra_quebrou() -> void:
+	_bilhete.quebrou()
+
+
+func _poder(k: String) -> void:
+	if not sim.poderes.usa(sim, k):
+		Sfx.toca("erro", 0.4)
 
 
 func vai_monitor() -> void:
@@ -630,6 +695,15 @@ func depois(seg: float, f: Callable) -> void:
 	_falta.append({"t": _rt + seg, "f": f})
 
 
+## Espera quem está falando acabar.
+func _quando_calar(seg: float, f: Callable) -> void:
+	depois(seg, func():
+		if Sfx.falando != "":
+			_quando_calar(1.0, f)
+		else:
+			f.call())
+
+
 func toque_na_tela() -> bool:
 	return DisplayServer.is_touchscreen_available()
 
@@ -772,6 +846,9 @@ func _unhandled_input(e: InputEvent) -> void:
 		KEY_C: _tecla("mic")
 		KEY_T: _tecla("term")
 		KEY_P: _pausar(true)
+		KEY_1, KEY_2, KEY_3:
+			if not gua.visible and _pod.size() > e.keycode - KEY_1:
+				_poder(_pod.keys()[e.keycode - KEY_1])
 
 
 func _tecla(f: String) -> void:
@@ -915,9 +992,25 @@ func _hud_estado(e: Dictionary) -> void:
 			"voltando": tx = tr("J_LAV_VOLTA")
 		if not l.fila.is_empty():
 			tx += "  +%d" % l.fila.size()
+	if sim.poderes.sirene:
+		tx += "  ·  " + tr("PD_sirene")
+	if sim.poderes.parada(sim):
+		tx = "%s  %d" % [tr("PD_folego"), int(ceilf(sim.poderes.parada_ate - sim.t))]
+	for q in sim.efe.soltos.slice(0, 2):                               # quem você deixou entrar, enquanto ainda pesa
+		var ck := "CURTO_" + String(q.id)
+		if tr(ck) != ck:
+			tx += "  ·  " + tr(ck)
 	_status_l.text = tx
+	_status_l.add_theme_font_size_override("font_size", 27 if tx.length() < 42 else 22)
 	_status.reset_size()
-	_status.position = Vector2((size.x - _status.size.x) / 2, maxf(_cr.position.y - 64, 16.0))
+	_status.visible = not avisos.mostrando()
+	var fx := _faixa()
+	_status.position = Vector2(maxf(fx.position.x, fx.get_center().x - _status.size.x / 2), fx.end.y - _status.size.y - 2.0)
+	for k in _pod:
+		var falta := sim.poderes.falta(sim, k)
+		_pod[k].carga(1.0 - falta, 0.0)
+		_pod[k].modulate.a = 1.0 if falta <= 0.0 else 0.55
+		_pod[k].aceso = k == "sirene" and sim.poderes.sirene or k == "folego" and sim.poderes.parada(sim) or k == "varredura" and not sim.poderes.varre.is_empty()
 	_sinal.visible = (e.sinal or e.queda) and not _mapa.visible
 	if _sinal.visible:
 		_sinal_s.text = tr("J_EQUIPE") if e.sinal else tr("J_SEM_LUZ") if sim.guarita.queda else tr("J_HORA_MORTA")
@@ -1011,14 +1104,17 @@ func acaba(como: String) -> void:
 	_acabou = true
 	Sfx.abafado = 0.0
 	fecha_tudo()
-	Profile.d.tutorial = true
 	_guarda_vistas()
+	if sim.cobertura > 0:
+		_acaba_curto(como)
+		return
+	Profile.d.tutorial = true
 	Profile.junta("dias", "n%d" % sim.noite)
 	if not sim.pesadelo:
 		Profile.d.perdeu[str(sim.noite)] = int(Profile.d.perdeu.get(str(sim.noite), 0)) + 1 if como == "contaminado" else 0
 	if como == "contaminado":                                     # perdeu: na próxima, o Ademar explica a janela de novo
 		Profile.d.dias.erase("janela")
-	var d := {"noite": sim.noite, "pesadelo": sim.pesadelo, "camera": sim.camera, "nota": sim.nota(_novas), "laudos": sim.laudos, "novas": sim.evidencias, "hora": sim.relogio(), "nelson": sim.guarita.nelson, "faltam": sim.contam(), "causa": sim.causa, "quem": sim.quem_matou}
+	var d := _resumo(como)
 	if como in ["sol", "transferencia"]:
 		var k := ("p%d" if sim.pesadelo else "%d") % sim.noite
 		Profile.nota_noite(k, d.nota.valor, d.nota.letra)
@@ -1041,6 +1137,34 @@ func acaba(como: String) -> void:
 			Profile.junta("finais", como)
 			d["final"] = como
 			Router.vai("final", d, 0.05 if como == "olhos" else 0.8)
+
+
+## O que o laudo e a tela da derrota precisam saber deste turno. Aqui também se paga: cada fim de turno dá vales.
+func _resumo(como: String) -> Dictionary:
+	var d := {"noite": sim.noite, "pesadelo": sim.pesadelo, "cobertura": sim.cobertura, "camera": sim.camera, "nota": sim.nota(_novas), "laudos": sim.laudos, "novas": sim.evidencias, "hora": sim.relogio(), "nelson": sim.guarita.nelson,
+		"faltam": sim.contam(), "onde": sim.onde_falta(), "causa": sim.causa, "quem": sim.quem_matou, "regras": sim.regra.hoje.size(), "guardadas": sim.regra.guardadas().size()}
+	d["vales"] = Vales.conta(sim.db.melhorias.vales, {"venceu": como != "contaminado", "noite": sim.noite, "cobertura": sim.cobertura, "pesadelo": sim.pesadelo, "letra": d.nota.letra, "horas": sim.hora() - sim.comeca, "regras": sim.regra.paga()})
+	Profile.paga(int(d.vales.total))
+	return d
+
+
+## O plantão curto não mexe na história: nem ficha, nem noite aberta, nem fim. Só paga.
+func _acaba_curto(como: String) -> void:
+	var d := _resumo(como)
+	if como == "contaminado":
+		Profile.salva()
+		_silencio()
+		Router.vai("gameover", d, 0.05)
+		return
+	var k := str(sim.cobertura)
+	Profile.d.cobriu[k] = int(Profile.d.cobriu.get(k, 0)) + 1
+	Profile.nota_noite("k" + k, d.nota.valor, d.nota.letra)
+	Profile.salva()
+	Sfx.para_lacos(3.0)
+	Sfx.toca("passarinhos", 0.7)
+	Sfx.legenda_som("S_PASSARINHO")
+	_clareia()
+	depois(5.0, func(): Router.vai("laudo", d, 0.8))
 
 
 func _clareia() -> void:
