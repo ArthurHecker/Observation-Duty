@@ -21,6 +21,8 @@ func _ready() -> void:
 	raiz.theme = Tema.pega()
 	add_child(raiz)
 	Router.raiz = raiz
+	Engine.max_fps = 60                                            # sem placa de vídeo, desenhar é quase todo o tempo do teste: só um quadro em cada trinta vai para a tela
+	get_tree().process_frame.connect(func(): RenderingServer.render_loop_enabled = Engine.get_process_frames() % 30 == 0)
 	var quer := OS.get_cmdline_user_args()                         # partes que rodam separadas: inicio | jogada | finais | <nome de um final>; "noite" = inicio e jogada seguidos; sem nada, tudo
 	var tudo: bool = not Array(quer).any(func(x): return x in ["inicio", "jogada", "noite", "finais"] or x in FINAIS)
 	if tudo or quer.has("noite") or quer.has("inicio"):

@@ -53,6 +53,8 @@ void fragment() {
 		float ponto = (1.0 - smoothstep(0.0012, 0.0030, abs(mod(lp.x + 0.006, 0.012) - 0.006))) * (1.0 - smoothstep(0.009, 0.013, abs(by))) * step(bx, 0.95);
 		pano *= 1.0 - 0.80 * max(risco, ponto);
 	}
-	ALBEDO = vec3(clamp(l * pano * mix(0.45, 1.0, COLOR.g) * claro * forca / 4.0, 0.0, 1.0));      // r: cor do pano; g: oclusão
+	float s = pow(clamp(l * pano * mix(0.45, 1.0, COLOR.g) * claro * forca / 4.0 + 0.0011, 0.0, 1.0), 0.4545);      // r: cor do pano; g: oclusão. O piso evita o corte seco da curva da tela perto do preto
+	s += (fract(52.9829189 * fract(dot(FRAGCOORD.xy, vec2(0.06711056, 0.00583715)))) - 0.5) / 190.0;                 // a camada guarda 256 tons: sem este grão fino, o escuro de perto sai em degraus
+	ALBEDO = vec3(pow(max(s, 0.0), 2.2));
 	if (COLOR.r > 0.985) ALBEDO = vec3(mix(0.02, 1.0, lente));                                       // o vidro da lanterna
 }

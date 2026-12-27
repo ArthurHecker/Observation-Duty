@@ -5,6 +5,8 @@
 Jogo de terror para celular, da Acker Interactive. Você é o vigia noturno de uma empresa de limpeza espiritual: por três noites, olha as câmeras de um casarão velho, percebe o que
 mudou e manda uma equipe encapuzada limpar. Cada coisa que passa despercebida traz alguém um passo mais perto da janela da sua guarita.
 
+São três noites de 30 minutos, 11 câmeras e 579 aparições, sorteadas a cada partida. Para avisar a equipe, você toca no lugar que mudou.
+
 (Observation Duty é só o codinome do repositório.)
 
 ## Rodar
@@ -35,6 +37,7 @@ prontos já estão em `project/assets/`.
 
 ## Documentos
 
+- [resumo.jpg](docs/prints/resumo.jpg): o jogo em doze telas. As outras estão em [prints/](docs/prints/).
 - [HISTORIA.md](docs/HISTORIA.md): a história inteira, do passado da casa aos finais (conta tudo).
 - [Aparicoes/](Aparicoes/): uma página com foto para cada coisa que pode acontecer, por cômodo, e como reportar.
 - [BALANCO.md](docs/BALANCO.md): quantas vezes cada tipo de jogador vence cada noite.

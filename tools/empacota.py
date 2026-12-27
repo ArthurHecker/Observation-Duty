@@ -222,7 +222,7 @@ def completa(ds):
 
 
 # mudanças certas mas discretas demais na medição de visibilidade: a diferença para a placa cresce este tanto (sem assar de novo)
-REFORCO = {"vo_alcapao_aberto": 1.55}
+REFORCO = {"vo_alcapao_aberto": 1.55, "frente_pegadas": 1.7, "frente_banco_alguem": 1.2, "por_pegadas": 1.45}
 
 
 def reforca(d, b, rect, k):

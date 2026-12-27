@@ -359,9 +359,9 @@ def frente_cortejo(C, q):
 
 
 def gua_doze(C, q):
-    """Na CAM 0: ele está de guarda atrás de você, de costas para a sua cadeira, olhando a janela."""
+    """Na CAM 0: ele está de guarda atrás de você, encostado na sua cadeira, inteiro dentro da janela (mais para a esquerda, a coluna cobria o rosto)."""
     from exterior import GX0, GZ
-    x, y, rz = GX0 + 1.72, 8.02, 78; no(doze(olho_em(C, x, y, GZ, rz) if q else None), x, y, GZ, rz)
+    x, y, rz = GX0 + 1.72, 8.55, 78; no(doze(olho_em(C, x, y, GZ, rz) if q else None), x, y, GZ, rz)
 
 
 FIG = {

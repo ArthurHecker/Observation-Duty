@@ -488,7 +488,7 @@ def lavador(var=0, sentado=False, tampa=False):
         a = (u - 0.5) * 2.5; b = (v - 0.5) * 2.45; x = math.sin(a) * math.cos(b) * 0.094; z = math.sin(b) * 0.150; y = -math.cos(a) * math.cos(b) * 0.112; nz = 0.017 * math.exp(-((x / 0.017) ** 2 + ((z + 0.012) / 0.035) ** 2)); ob = 0.012 * sum(math.exp(-(((x - s * 0.034) / 0.02) ** 2 + ((z - 0.026) / 0.017) ** 2)) for s in (-1, 1)); bo = 0.005 * math.exp(-((x / 0.03) ** 2 + ((z + 0.07) / 0.008) ** 2))
         return (q.x + x, q.y - 0.018 + y - nz + ob + bo, q.z - 0.012 + z)
     grade("mascara", 40, 44, rosto, ms, g, 0.003); lu = liso("luva_l", (0.045, 0.045, 0.045), 0.7)
-    if var == 5: lv = roupa(H, "luva", ("hand",), lu, 0.0032, 0.0011, 0.022, g, None, 1); lv.modifiers["lis"].iterations = 2; _alisa_beira(lv, 40)      # colada na lente: os dedos aparecem um por um e a borracha enruga
+    if var == 5: lv = roupa(H, "luva", ("hand",), lu, 0.0032, 0.0011, 0.022, g, None, 2); lv.modifiers["lis"].iterations = 2; lv.modifiers.remove(lv.modifiers["esp"]); _alisa_beira(lv, 40)      # colada na lente: os dedos aparecem um por um e a borracha enruga
     else: roupa(H, "luva", ("hand",), lu, 0.006, 0, 0.1, g, None, 0)
     if not sentado: roupa(H, "bota", ("foot",), lu, 0.012, 0, 0.1, g, None, 0)
     if var == 1 and not sentado:                                                          # o saco de sal, abraçado

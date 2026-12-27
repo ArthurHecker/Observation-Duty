@@ -201,7 +201,7 @@ report: Garden searched by torchlight, no one there. The handprints on the groun
 [frente_no_poste]
 titulo: Alguém agarrado no alto do poste, olhando para baixo
 tipo: presenca
-grav: O
+grav: M
 forca: 3
 noites: 2 3
 lugar: poste rua

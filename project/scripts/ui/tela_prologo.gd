@@ -20,6 +20,7 @@ var _let: Letreiro
 var _fim := false
 var _adianta := false
 var _manha: Manha
+var _pula: Button                            # só para quem já viu o prólogo
 
 
 func _ready() -> void:
@@ -63,12 +64,10 @@ func _ready() -> void:
 	var leg := Legenda.new()
 	add_child(leg)
 	if Profile.d.prologo:
-		var p := Tema.botao(tr("B_PULAR"), func(): _vai_jogo(), false, 32)
-		p.custom_minimum_size = Vector2(204, 96)
-		add_child(p)
-		p.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
-		p.position = Vector2(size.x - 234, 30)
-		resized.connect(func(): p.position = Vector2(size.x - 234, 30))
+		_pula = Tema.botao(tr("B_PULAR"), func(): _vai_jogo(), false, 32)
+		_pula.custom_minimum_size = Vector2(204, 96)
+		add_child(_pula)
+		_pula.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	resized.connect(_arruma)
 	_arruma()
 	_roteiro()
@@ -89,6 +88,9 @@ func _arruma() -> void:
 	_anuncio.position = Vector2((size.x - _anuncio.size.x) / 2, size.y / 2 + 40)
 	_os.position = Vector2(size.x * 0.5 - 860, size.y * 0.5 - 250)
 	_dica.position = Vector2((size.x - _dica.size.x) / 2, size.y * 0.72)
+	if _pula != null:                                                      # no teste das câmeras a hora fica neste canto: o botão desce para não cobrir
+		var camera := is_instance_valid(_manha) and not _manha.is_queued_for_deletion() and size.x - minf(size.x, size.y * 16 / 9) < 468
+		_pula.position = Vector2(size.x - 234, 184 if camera else 30)
 
 
 func _espera(s: float) -> void:
@@ -103,6 +105,7 @@ func _fala(id: String) -> void:
 func _roteiro() -> void:
 	await _manha.acabou
 	_manha.queue_free()
+	_arruma()
 	_t = 0.0
 	create_tween().tween_property(_anuncio, "modulate:a", 1.0, 1.6).set_delay(1.4)
 	Sfx.laco("chuva", 0.5, 0.5)

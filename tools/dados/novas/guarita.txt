@@ -1,7 +1,7 @@
 [gua_sino]
 titulo: O sino da porta toca sozinho
 tipo: movimento
-grav: M
+grav: S
 forca: 1
 noites: 1 2 3
 lugar: parede_gua

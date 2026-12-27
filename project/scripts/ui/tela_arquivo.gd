@@ -2,7 +2,10 @@ extends Control
 ## Arquivo da Véu: a história em capítulos, ocorrências limpas (com a imagem da câmera e o laudo), as 12 evidências, as pessoas e os finais.
 
 const ABAS := [["hist", "A_HISTORIA"], ["evid", "A_EVID"], ["anom", "A_ANOMALIAS"], ["gente", "A_PESSOAS"], ["fins", "A_FINS"]]
+const LUGARES := ["guarita", "frente", "sala", "cozinha", "corredor", "davi", "vo", "porao", "banheiro", "jardim", "sotao", "*"]      # na ordem das câmeras; "*" é o que aparece em qualquer uma
 var _aba := "evid"
+var _lugar := "?"                         # Ocorrências: o cômodo aberto. "?" = ainda ninguém escolheu, "" = todos fechados
+var _rola: ScrollContainer
 var _lista: VBoxContainer
 var _ficha: PanelContainer
 var _abas := {}
@@ -31,6 +34,7 @@ func _ready() -> void:
 	_lista = Tema.coluna(12)
 	_lista.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sc.add_child(_lista)
+	_rola = sc
 	add_child(sc)
 	_ficha = preload("res://scripts/ui/tela_laudo.gd").papel(900)
 	add_child(_ficha)
@@ -46,14 +50,17 @@ func _ready() -> void:
 	_abre("evid" if Historia.novos().is_empty() else "hist")
 
 
-func _item(tx: String, on: bool, f: Callable) -> void:
+func _item(tx: String, on: bool, f: Callable, recuo := 0) -> Button:
 	var b := Tema.botao(tx, f, false, 30)
-	b.custom_minimum_size = Vector2(600, 96)
+	b.custom_minimum_size = Vector2(600 - recuo, 96)
+	if recuo > 0:
+		b.size_flags_horizontal = Control.SIZE_SHRINK_END
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.clip_text = true
 	if not on:
 		b.modulate.a = 0.5
 	_lista.add_child(b)
+	return b
 
 
 func _abre(a: String) -> void:
@@ -81,17 +88,7 @@ func _abre(a: String) -> void:
 			_conta.text = tr("A_CONTA") % [Profile.d.evidencias.size(), 12]
 			_mostra_evid(DB.dados.evidencias[0])
 		"anom":
-			var n := 0
-			var tot := 0
-			for x in DB.dados.anomalias:
-				if not DB.dados.tem_visual(x.id):
-					continue
-				tot += 1
-				var on: bool = Profile.tem("fichas", x.id)
-				n += 1 if on else 0
-				_item("%s · %s" % [tr("COMODO_" + x.comodo) if x.comodo != "*" else tr("J_CASA"), _resumo(x)] if on else "—", on, _mostra_anom.bind(x))
-			_conta.text = tr("A_CONTA") % [n, tot]
-			_papel("", tr("A_VAZIO") if n == 0 else "", "", "")
+			_ocorrencias()
 		"gente":
 			for p in ["TREZE", "ADEMAR", "ZEFA", "LAVADORES", "CELIA", "DAVI", "ALBERTINA", "NELSON", "DOZE", "PADEIRO", "MOCA", "CELIA_PORTA", "CRACHA", "ONZE"]:
 				var on: bool = Profile.d.prologo and (p not in ["PADEIRO", "MOCA", "CELIA_PORTA", "CRACHA", "ONZE"] or Profile.tem("dias", p.to_lower())) and (p != "NELSON" or int(Profile.d.jogadas) > 0) and (p != "DOZE" or Profile.tem("evidencias", "E2") or Profile.tem("evidencias", "E8") or Profile.tem("evidencias", "E11"))
@@ -110,6 +107,51 @@ func _abre(a: String) -> void:
 				_item(tr("FIM_NOME_" + f) if on else "—", on, func(): _papel(tr("FIM_NOME_" + f) if on else "", {"contaminado": tr("FIM_CONT_TIT"), "transferencia": tr("FIM_TRANSF"), "lavado": tr("FIM_LAV"), "olhos": tr("FIM_OLHOS") + "\n" + tr("FIM_OLHOS_2")}[f] if on else tr("A_VAZIO"), "", ""))
 			_conta.text = tr("A_CONTA") % [Profile.d.finais.size(), 4]
 			_papel("", "", "", "")
+
+
+## O que já foi limpo, por cômodo e com a conta de cada um: são centenas, e um cômodo aberto por vez cabe na tela. A última que você viu vem primeiro.
+func _ocorrencias() -> void:
+	var vistas: Array = Profile.d.fichas
+	var tot := {}
+	var achou := {}
+	for l in LUGARES:
+		tot[l] = 0
+		achou[l] = []
+	for x in DB.dados.anomalias:
+		if DB.dados.tem_visual(x.id):
+			tot[x.comodo] += 1
+			if x.id in vistas:
+				achou[x.comodo].append(x)
+	if _lugar == "?":
+		var ult: Array = vistas.filter(func(id): return DB.dados.por_id.has(id))
+		_lugar = "" if ult.is_empty() else String(DB.dados.por_id[ult[-1]].comodo)
+	_papel("", tr("A_VAZIO") if achou.values().all(func(q): return q.is_empty()) else "", "", "")
+	for l in LUGARES:
+		var q: Array = achou[l]
+		_item("%s · %s" % [tr("COMODO_" + l) if l != "*" else tr("J_CASA"), tr("A_CONTA") % [q.size(), tot[l]]], not q.is_empty(), _abre_lugar.bind(l))
+		if l == _lugar and not q.is_empty():
+			q.sort_custom(func(a, b): return vistas.find(a.id) > vistas.find(b.id))
+			for x in q:
+				_item(_resumo(x), true, _mostra_anom.bind(x), 40)
+			_mostra_anom(q[0])
+	if _lugar != "":
+		_rola_ate(_lugar)
+	_conta.text = tr("A_CONTA") % [achou.values().reduce(func(n, q): return n + q.size(), 0), tot.values().reduce(func(n, q): return n + q, 0)]
+
+
+func _abre_lugar(l: String) -> void:
+	_lugar = "" if l == _lugar else l
+	_abre("anom")
+
+
+## Rola a lista até o cômodo aberto, com dois acima dele à vista: assim dá para ver que há mais para cima.
+func _rola_ate(l: String) -> void:
+	for k in 2:                                                     # a lista só sabe o tamanho novo no quadro seguinte
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
+	if _aba == "anom" and _lugar == l:
+		_rola.scroll_vertical = int(_lista.get_child(maxi(LUGARES.find(l) - 2, 0)).position.y)      # os de cima estão fechados: cada um é uma linha
 
 
 ## O nome de uma ocorrência na lista: a primeira frase do laudo.

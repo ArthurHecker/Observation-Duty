@@ -52,6 +52,8 @@ func _ready() -> void:
 					telas += 1
 					if c[0] == "jogo" and not cheio:
 						await _paineis(onde, rx, Rect2(Vector2(-2, -2), tam + Vector2(4, 4)))
+					if c[0] == "arquivo" and cheio:
+						await _ocorrencias(onde + " · ocorrências", rx, Rect2(Vector2(-2, -2), tam + Vector2(4, 4)))
 					get_tree().paused = false
 	print("ok %d painéis abertos por cima da noite" % paineis)
 	print("ok %d telas abertas" % telas)
@@ -89,6 +91,38 @@ func _paineis(onde: String, rx: RegEx, tela: Rect2) -> void:
 			await get_tree().process_frame
 		_olha(j, onde + " · " + k, rx, tela)
 	paineis += passos.size()
+
+
+## As ocorrências do Arquivo são centenas: uma linha por lugar, com a conta de cada um, e dentro do lugar aberto só o que já foi encontrado.
+func _ocorrencias(onde: String, rx: RegEx, tela: Rect2) -> void:
+	var a = Router.atual
+	var todas: Array = DB.dados.anomalias.filter(func(x): return DB.dados.tem_visual(x.id))
+	var sala: Array = todas.filter(func(x): return x.comodo == "sala").map(func(x): return x.id)
+	Profile.d.fichas = sala.slice(0, 5) + ["coz_geladeira"]
+	var quadros := func():
+		for i in 5:
+			await get_tree().process_frame
+	a._abre("anom")
+	await quadros.call()
+	ok(a._lista.get_child_count() == a.LUGARES.size() + 1 and a._lugar == "cozinha", "%s: não abriu no lugar da última encontrada (%s, %d linhas)" % [onde, a._lugar, a._lista.get_child_count()])
+	a._abre_lugar("sala")
+	await quadros.call()
+	ok(a._lista.get_child_count() == a.LUGARES.size() + 5, "%s: a sala tem 5 encontradas e a lista ficou com %d linhas" % [onde, a._lista.get_child_count()])
+	var cab: Button = a._lista.get_child(a.LUGARES.find("sala"))
+	ok(cab.text.contains(tr("COMODO_sala")) and cab.text.contains(tr("A_CONTA") % [5, sala.size()]), "%s: conta errada na linha da sala: %s" % [onde, cab.text])
+	ok(a._conta.text == tr("A_CONTA") % [6, todas.size()], "%s: conta geral errada: %s" % [onde, a._conta.text])
+	ok(a._lista.get_child(a.LUGARES.find("sala") + 1).text == a._resumo(DB.dados.por_id[sala[4]]), "%s: a última encontrada não vem primeiro" % onde)
+	_olha(a, onde, rx, tela)
+	a._abre_lugar("sotao")
+	await quadros.call()
+	var topo: float = a._rola.get_global_rect().position.y
+	ok(a._lista.get_child(a.LUGARES.find("sotao")).get_global_rect().end.y <= a._rola.get_global_rect().end.y + 1.0 and a._lista.get_child(0).get_global_rect().position.y < topo, "%s: a lista não rolou até o sótão" % onde)
+	a._abre_lugar("sala")
+	await quadros.call()
+	a._abre_lugar("sala")
+	await quadros.call()
+	ok(a._lista.get_child_count() == a.LUGARES.size(), "%s: tocar de novo não fechou a sala" % onde)
+	Profile.d.fichas = CHEIO.fichas.duplicate()
 
 
 func _olha(n: Node, onde: String, rx: RegEx, tela: Rect2) -> void:

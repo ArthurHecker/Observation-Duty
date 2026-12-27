@@ -822,7 +822,7 @@ func _process(dt: float) -> void:
 	var agora := Time.get_ticks_msec()
 	var parado := agora - _relogio                                 # pelo relógio: o motor nunca entrega um dt maior que uns décimos
 	_relogio = agora
-	if parado > 3000 and _rt > 0.0 and OS.has_feature("web") and not carga.trabalhando():      # a aba ficou escondida: volta pausado
+	if parado > 3000 and _rt > 4.0 and OS.has_feature("web") and not carga.trabalhando():      # a aba ficou escondida: volta pausado (nos primeiros segundos, é só a câmera sendo desenhada pela primeira vez num aparelho lento)
 		pausa_fora()
 		return
 	if carga.trabalhando():

@@ -95,7 +95,7 @@ func _percebe(f: MonitorCam, a: Dictionary, t: float, parado: Image, pares: Arra
 	print("%s %s percebe o olhar: %s" % ["ok" if passou else "FALHA", a.id, "  ".join(l.map(func(x): return "%.2f%%" % x))])
 
 
-## A porta que o cômodo vizinho mexe tem de se ver também daqui, em cada noite em que pode acontecer, tanto quanto a gravidade da coisa pede.
+## A porta que o cômodo vizinho mexe tem de se ver também daqui, em cada noite em que pode acontecer. Daqui ela aparece de lado, mais estreita: vale três quartos do que a gravidade da coisa pede.
 func _portas(f: MonitorCam, d: Dados, c: String, pares: Array) -> void:
 	var pede := {}                                                  # imagem → {noite: quanto}
 	for a in d.anomalias:
@@ -103,7 +103,7 @@ func _portas(f: MonitorCam, d: Dados, c: String, pares: Array) -> void:
 			for n in a.noites:
 				if not pede.has(v[2]):
 					pede[v[2]] = {}
-				pede[v[2]][int(n)] = maxf(pede[v[2]].get(int(n), 0.0), META[a.grav])
+				pede[v[2]][int(n)] = maxf(pede[v[2]].get(int(n), 0.0), META[a.grav] * 0.75)
 	for id in pede:
 		if not d.arte[c].has(id):
 			print("ok %s em %s: espera a arte" % [id, c])

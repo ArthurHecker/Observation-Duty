@@ -15,7 +15,7 @@ roda() { # nome, cena, argumentos
   grep -hE 'resultado|FALHA' "$B/$n.log" | tail -5
 }
 for x in "$@"; do case "$x" in
-  noite?) mkdir -p "$B/$x"; roda "$x" noites_test "noites=${x#noite}" veloc=3 "saida=$B/$x";;
+  noite?) mkdir -p "$B/$x"; roda "$x" noites_test "noites=${x#noite}" veloc=6 "saida=$B/$x";;
   abertura) roda abertura jogo_real_test inicio;;
   jogada) roda jogada jogo_real_test jogada;;
   final_*) roda "$x" jogo_real_test "${x#final_}";;

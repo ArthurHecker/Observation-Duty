@@ -36,8 +36,11 @@ func _foto(nome: String) -> void:
 	n_foto += 1
 	if pasta == "" or DisplayServer.get_name() == "headless":
 		return
-	await RenderingServer.frame_post_draw
+	RenderingServer.render_loop_enabled = true
+	for _i in 4:                                                   # as telinhas e a câmera se atualizam em quadros diferentes
+		await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_jpg("%s/%02d_%s.jpg" % [pasta, n_foto, nome.replace(":", "h").replace("/", "_").replace(" ", "_")], 0.88)
+	RenderingServer.render_loop_enabled = false
 
 
 func _hora(s: NightSim, seg: float) -> String:
@@ -53,6 +56,9 @@ func _assiste(n: int, v: float) -> void:
 	await _vai("jogo", {"noite": n, "semente": 11})
 	var j = Router.atual
 	j.veloc = v
+	await _q(3.0)                                                  # a conferência da câmera, ao abrir, precisa da tela desenhada
+	Engine.max_fps = 60
+	RenderingServer.render_loop_enabled = false                    # daqui em diante só se desenha na hora da foto: sem placa de vídeo, era quase todo o tempo do teste
 	var s: NightSim = j.sim
 	s.encara._tab[3] = INF                                         # nem por ficar olhando para alguém: o teste precisa parar em cada cena
 	var pend: Array = s.roteiro.pend.duplicate()
@@ -60,6 +66,7 @@ func _assiste(n: int, v: float) -> void:
 	var total := pend.size()
 	var saiu := {}                                                 # índice → a hora em que aconteceu, anotada a cada quadro: o teste pode estar parado assistindo a um roubo
 	var anota := func():
+		_segura(s)                                                 # também enquanto o teste está parado, assistindo a um roubo
 		for i in todos.size():
 			if not saiu.has(i) and not s.roteiro.pend.has(todos[i]):
 				saiu[i] = s.t
@@ -97,6 +104,7 @@ func _assiste(n: int, v: float) -> void:
 	if n == 3 and _viva(j):
 		await _q(1.0)
 		await _foto("n3_escolha")
+	RenderingServer.render_loop_enabled = true
 	print("noite %d acabou: %s, %s" % [n, s.acabou if s.acabou != "" else "na escolha", s.relogio()])
 
 

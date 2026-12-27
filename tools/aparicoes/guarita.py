@@ -32,7 +32,7 @@ P = [
     ("voz", "Uma voz no rádio", "Reza, uma lista de nomes, ou alguém chamando o Treze.", "1, 2, 3", ["Vá à mesa e desligue o rádio", "Depois de 6 segundos de voz, ela dá um passo"], 2, "vira:mesa+!legenda+!ev:treze+!espera:1.6"),
     ("voz_doze", "A voz do Doze no rádio", "Esta é diferente: é o vigia que sumiu, e o que ele diz é uma das 12 evidências.", "2", ["Não desligue", "Segure o rádio até gravar"], 2, "vira:mesa+!legenda+!ev:DOZE+!espera:1.6"),
     ("queda", "Queda de luz", "Tudo apaga, as câmeras caem e começam as batidas. No escuro ela anda.", "1, 2, 3", ["Vá à mesa e abra o quadro de luz", "Ligue as cinco chaves na ordem escrita na tampa", "Errou? Comece de novo", "Quando a luz volta, a casa mudou"], 2, "!ev:queda+vira:mesa+!espera:1+gua.toca:quadro+!espera:1.2"),
-    ("bandido", "O ladrão no seu vidro", "Eram dois. A casa pegou um, e o outro vem bater no seu vidro, pedindo para entrar.", "2, 3", ["Antes disso: aponte o ladrão, em qualquer câmera, e a polícia vem", "Se ele já está no vidro, não há o que fazer"], 2, "!ev:roubo_teto+!legenda+!anda:86+vira:janela+!espera:9.3"),
+    ("bandido", "O ladrão no seu vidro", "Eram dois. A casa pegou um, e o outro vem bater no seu vidro, pedindo para entrar.", "2, 3", ["Antes disso: aponte o ladrão, em qualquer câmera, e a polícia vem", "Se ele já está no vidro, não há o que fazer"], 2, "!ev:roubo_teto+!legenda+!roubo:casa+vira:janela+!espera:9.3"),
     ("troca", "O monitor troca de câmera sozinho", "Ninguém mexeu. Ele para num cômodo onde tem alguma coisa errada.", "1, 2, 3", ["Procure ali: é uma pista de graça"], 2, "vai:sala+!legenda+!ev:troca+!espera:0.9"),
     ("chuvisco", "Todas as câmeras chiam", "O sinal some por dois ou três segundos.", "1, 2, 3", ["Quando voltar, olhe de novo: mudou alguma coisa na câmera que você estava vendo"], 2, "vai:sala+!legenda+!ev:chuvisco+!espera:0.5"),
     ("morta", "A hora morta", "As câmeras apagam por alguns segundos, às vezes às 03:33.", "1, 2, 3", ["Espere voltar", "Passe por todos os cômodos: uma ou duas coisas mudaram"], 2, "vai:vo+!legenda+!ev:cochilo+!espera:1.5"),
@@ -54,7 +54,7 @@ def fotos(so):
         if ch: pega(i, n, ch)
         else: [pega(f"{i}_{k}", n, f"!legenda+vira:janela+cerco:{k}:0.35+!espera:3.2") for k in range(1, 6)]
     for a in range(0, len(alb), 7):
-        j = os.path.join(FOTOS, "album.json"); json.dump(alb[a:a + 7], open(j, "w")); subprocess.run([os.path.join(R, "tools", "foto.sh"), "x", "album=" + j], env=dict(os.environ, W="1280", H="720", LIMITE="400"), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); print("fotos", a + len(alb[a:a + 7]), "de", len(alb), flush=True)
+        j = os.path.join(FOTOS, "album.json"); json.dump(alb[a:a + 7], open(j, "w")); subprocess.run([os.path.join(R, "tools", "foto.sh"), "x", "album=" + j], env=dict(os.environ, W="1280", H="720", LIMITE=os.environ.get("LIMITE", "1500")), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); print("fotos", a + len(alb[a:a + 7]), "de", len(alb), flush=True)
 
 
 def fonte(t, peso=700):

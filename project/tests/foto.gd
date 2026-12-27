@@ -1,14 +1,15 @@
 extends Node
 ## Prints do jogo. chave=valor: saida=, tela=camera|<tela do Router>, comodo=, noite=, anom=id:tempo:extra+…, ir=1, term=1, simples=1 (o jeito simples das câmeras),
 ## encara=fase:quanto[,fase:quanto…] (a 1ª aparição percebeu você: 1 se mexe, 2 chega perto, 3 está na lente; uma por quadro), fora=1 (câmera fora do ar),
-## zoom=, cx=, cy=, dia=1, sinal=1, espera=segundos, passos=n (vários quadros: saida_0.png…), cada=segundos entre quadros,
+## limpa=1 (sem dica nem legenda por cima), zoom=, cx=, cy=, dia=1, sinal=1, espera=segundos, passos=n (vários quadros: saida_0.png…), cada=segundos entre quadros,
 ## cena=dia:quadro (os Lavadores e a Zefa de dia), toque=x:y (0–1) depois da espera, chama=metodo:arg+… na tela aberta, perfil=json para o Profile, opcoes=json para os ajustes.
 ## chama também aceita atalhos da noite: !ev:queda (acontecimento, pelo nome), !hora:03:10 (pula o relógio, sem os eventos do meio),
 ## !acha (vai para a câmera da primeira aparição ativa), !aponta:<anomalia> (o chamado sai com o alfinete em cima dela), !mira:<anomalia>:0.7 (o anel ainda se fechando, parado em 70%),
-## !anda:12 (passa 12 s de jogo), !lav:sala:0.7 (anda até o primeiro Lavador fazer 70% da Sala e congela a noite), !espera:2 (só espera), !legenda (some com a legenda).
+## !anda:12 (passa 12 s de jogo), !roubo:casa (anda até o roubo chegar nessa fase), !lav:sala:0.7 (anda até o primeiro Lavador fazer 70% da Sala e congela a noite), !espera:2 (só espera), !calma (ela não chega perto), !chega (pula a manhã do prólogo), !ate:_dica.visible (espera ficar verdadeiro), !legenda (some com a legenda).
 ## album=arquivo.json: uma lista desses pedidos, todos tirados numa abertura só (tools/prints.py).
 
 var a := {"tela": "camera", "comodo": "vo", "noite": "1", "saida": "/tmp/foto.png", "espera": "0.6", "passos": "1", "cada": "0.4", "limpo": "0"}
+var _poupa := false                          # com a tela já aberta, só se desenha na hora da foto: sem placa de vídeo, é quase todo o tempo
 
 
 func _ready() -> void:
@@ -50,6 +51,7 @@ func _album() -> void:
 		for f in get_children():
 			f.queue_free()
 		Sfx.para_lacos(0.0)
+		Sfx.para_fala()                                                # a fala de uma foto não continua na seguinte
 		await get_tree().process_frame
 		await get_tree().process_frame
 		Placas.solta_tudo()
@@ -62,18 +64,34 @@ func _json(k: String, vazio := "{}") -> Variant:
 
 
 func _grava(k: int) -> void:
-	await RenderingServer.frame_post_draw
+	for _i in 6 if _poupa else 1:                                       # as telinhas e a câmera se atualizam em quadros diferentes
+		if a.get("limpa", false):
+			_limpa(Router.atual)
+		await RenderingServer.frame_post_draw
 	var n: String = a.saida
 	if int(a.passos) > 1:
 		n = n.get_basename() + "_%d." % k + n.get_extension()
 	get_viewport().get_texture().get_image().save_png(n)
 
 
+## limpa=1: a foto sai sem a dica e sem a legenda, que cobririam a cena.
+func _limpa(n: Node) -> void:
+	if n.get("_dica") is CanvasItem:
+		n.get("_dica").visible = false
+	for f in n.get_children():
+		if f is Legenda:
+			f.visible = false
+		else:
+			_limpa(f)
+
+
 func _espera(s: float) -> void:
 	var t := 0.0
+	RenderingServer.render_loop_enabled = not _poupa
 	while t < s:
 		await get_tree().process_frame
 		t += get_process_delta_time()
+	RenderingServer.render_loop_enabled = true
 
 
 func _camera() -> void:
@@ -156,9 +174,14 @@ func _tela() -> void:
 	if a.has("opcoes"):
 		Profile.d.opcoes.merge(_json("opcoes"), true)
 	await Router.vai(a.tela, _json("dados"), 0.0)
+	RenderingServer.render_loop_enabled = a.has("carga")                # abrir as câmeras leva uma centena de quadros: sem desenhar, é questão de segundos
 	while not a.has("carga") and Router.atual.has_method("pronta") and not Router.atual.pronta():
 		await get_tree().process_frame
+	RenderingServer.render_loop_enabled = true
+	Engine.max_fps = 60
+	_poupa = a.tela != "jogo"                                         # só a noite confere, ao abrir, se a câmera apareceu na tela: precisa dela desenhada
 	await _espera(float(a.espera))
+	_poupa = true
 	for x in String(a.get("toque", "")).split("+", false):
 		await _toca(x)
 	for x in String(a.get("chama", "")).split("+", false):   # chama=vira:janela+gua.camada:ela:1 (método da tela ou de um filho dela)
@@ -171,6 +194,8 @@ func _tela() -> void:
 			cc.passo = int(p[1])
 			cc.tempo = float(p[2]) * cc.limite if p.size() > 2 else 0.0
 			cc._prox = INF
+			if Router.atual.sim.lado == "monitor" and Router.atual.sim.camera == "guarita":
+				await _espera(1.2)                                         # na CAM 0 ela muda de lugar debaixo de uma falha da fita, que corre no relógio da noite
 			Router.atual.veloc = 0.0
 			Router.atual.gua._poe_ela(cc.passo)
 			continue
@@ -185,6 +210,7 @@ func _tela() -> void:
 		await _grava(k)
 		if k < int(a.passos) - 1:
 			await _espera(float(a.cada))
+	_poupa = false
 
 
 func _atalho(p: PackedStringArray) -> void:
@@ -224,6 +250,11 @@ func _atalho(p: PackedStringArray) -> void:
 		"!anda":
 			for i in int(float(p[1]) * 10.0):
 				sim.tick()
+		"!roubo":                                                  # !roubo:casa anda até o roubo chegar nessa fase (a casa pegou um; o outro vem bater no vidro)
+			for i in 4000:
+				if sim.roteiro.band.get("fase", "") == p[1]:
+					break
+				sim.tick()
 		"!lav":                                                    # !lav:sala:0.7 anda até o primeiro Lavador passar de 70% do cômodo e congela a noite
 			for i in 900:
 				sim.tick()
@@ -232,6 +263,17 @@ func _atalho(p: PackedStringArray) -> void:
 					break
 			Router.atual.veloc = 0.0
 			await _espera(0.6)
+		"!chega":                                                  # no prólogo, pula a manhã: já é noite, e você vem chegando
+			Router.atual._manha.para()
+			Router.atual._manha.acabou.emit()
+			await _espera(0.3)
+		"!ate":                                                    # !ate:_dica.visible espera isso virar verdade (no máximo 90 s)
+			for i in 900:
+				if Router.atual.get_indexed(NodePath(p[1].replace(".", ":"))):
+					break
+				await _espera(0.1)
+		"!calma":                                                  # ela não vem: a cena que demora não vira derrota
+			sim.cerco._prox = INF
 		"!espera":
 			await _espera(float(p[1]))
 		"!legenda":

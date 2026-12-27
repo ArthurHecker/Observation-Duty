@@ -43,11 +43,11 @@ grava("nights.json",{"comum":comum,
   "cameras":["guarita","frente","sala","cozinha","corredor","vo","banheiro"],"ferramentas":["registrar"],"alucinacao":99,"ao_vivo":[2,4],"vivo_de":0.2,"ela_anda":False,"visitantes":True,"evidencias":["E1","E2","E3","E4","E12"],
   "sorteio":{"hora333":[1,1],"evidencia":[2,3],"roubo":[0,1],"visita":[1,2],"voz":[1,3],"telefone":[0,1],"grande":[1,2],"cena":[1,2],"natural":[4,6],"som":[4,6],"truque":[3,4],"recado":[0,1],"conversa":[4,4],"fantasma":[1,2],"historia":[1,2],"camera":[0,1]}},
  "2":{"data":"23-12-1998","segundos_por_hora":HORA,"intervalo":[["00:00",70,92],["03:00",54,72],["05:00",36,50]],"forca":[["00:00",0.45,0.40,0.15],["02:00",0.3,0.4,0.3],["03:00",0.15,0.35,0.50]],"mistura":[0.30,0.45,0.25],"ritmo_lavadores":0.95,"trabalho":[8,12],
-  "max_ativas":[["00:00",7],["03:00",9],["05:00",12]],"cerco":{**cerco,"vidro_seg":26,"passos":[["00:00",1,2,3,4,5],["03:00",2,3,4,5,6],["05:00",2,3,5,6,8]]},"encara":encara(9,16,23,30),"ondas":ondas([2,3]),
+  "max_ativas":[["00:00",7],["03:00",9],["05:00",12]],"cerco":{**cerco,"vidro_seg":26,"passos":[["00:00",1,2,3,4,5],["03:00",2,3,4,5,7],["05:00",2,3,5,6,9]]},"encara":encara(9,16,23,30),"ondas":ondas([2,3]),
   "cameras":["guarita","frente","sala","cozinha","corredor","davi","vo","banheiro","jardim"],"ferramentas":["registrar","fant","ir","mic"],"alucinacao":4,"ao_vivo":[6,8],"ela_anda":False,"visitantes":True,"evidencias":["E5","E6","E7","E8","E12"],
   "sorteio":{"hora333":[1,1],"evidencia":[2,3],"roubo":[1,2],"visita":[2,4],"voz":[2,3],"telefone":[0,1],"grande":[2,3],"cena":[2,3],"natural":[3,4],"som":[5,7],"truque":[3,4],"recado":[0,1],"conversa":[4,4],"fantasma":[3,5],"historia":[4,5],"camera":[1,2]}},
  "3":{"data":"24-12-1998","segundos_por_hora":HORA,"intervalo":[["00:00",70,94],["01:30",59,79],["03:00",50,68],["05:00",32,45]],"forca":[["00:00",0.30,0.40,0.30],["02:00",0.20,0.40,0.40],["03:00",0.10,0.30,0.60]],"mistura":[0.20,0.45,0.35],"ritmo_lavadores":0.95,"trabalho":[8,12],
-  "max_ativas":[["00:00",8],["03:00",12],["05:00",15]],"cerco":{**cerco,"vidro_seg":40,"passos":[["00:00",2,3,4,5,6],["03:00",2,4,5,7,8],["05:00",3,4,6,8,10]]},"encara":encara(8,14,20,26),"ondas":ondas([3,4]),
+  "max_ativas":[["00:00",8],["03:00",12],["05:00",15]],"cerco":{**cerco,"vidro_seg":40,"passos":[["00:00",2,3,4,5,6],["03:00",3,4,6,8,9],["05:00",3,5,7,9,11]]},"encara":encara(8,14,20,26),"ondas":ondas([3,4]),
   "cameras":["guarita","frente","sala","cozinha","corredor","davi","vo","porao","banheiro","jardim","sotao"],"ferramentas":["registrar","fant","ir","mic","term"],"alucinacao":3,"ao_vivo":[7,10],"ela_anda":True,"visitantes":True,"evidencias":["E9","E10","E11","E12"],"minuto_final":25,
   "sorteio":{"hora333":[1,1],"evidencia":[1,2],"roubo":[1,2],"visita":[1,3],"voz":[2,3],"telefone":[0,1],"grande":[3,4],"cena":[2,3],"natural":[2,3],"som":[5,7],"truque":[2,4],"recado":[0,1],"conversa":[4,4],"fantasma":[3,4],"historia":[5,6],"camera":[1,2]}},
  "pesadelo":{"vidro_x":0.75,"alucinacao":2,"sem_ajuste":True}})
@@ -295,7 +295,7 @@ for b in novas.le():
 # fechada (a imagem do Corredor é "": quem a fecha de lá já traz a porta na própria imagem).
 PORTAS={"frente":{"frente":["porta_frente","frente_porta"],"sala":["porta","sala_porta_frente"]},"vo":{"corredor":["porta_vo","cor_porta_vo"],"vo":["porta","vo_porta"]},"davi":{"corredor":["porta_davi",""],"davi":["porta","davi_porta_fecha"]}}
 # Quanto cada uma aparece de verdade na tela, medido por visibilidade_test: estas mudam a imagem um pouco menos do que o tipo delas pediria.
-MENOS={"sala_fant_olavo":"S","sala_ladrao_sofa":"M","coz_faca":"S","coz_sombra":"S","vo_pratos":"M"}
+MENOS={"frente_fant_rosa":"S","frente_pegadas":"S","sala_fant_olavo":"S","sala_ladrao_sofa":"M","coz_faca":"S","coz_sombra":"S","vo_pratos":"M"}
 for d in A: d["grav"]=MENOS.get(d["id"],d["grav"])
 # Quem mexe em cada uma. A porta é uma só: a câmera do outro lado mostra a mesma mudança ("viz"), e reportar de lá resolve esta aqui. Cena nova que abra ou feche uma delas entra nesta linha.
 MEXE={"sala_porta_frente":"frente","sala_bandidos":"frente","sala_ladrao_tv":"frente","vo_ladrao":"vo","cor_porta_vo":"vo","cor_fila":"davi"}
