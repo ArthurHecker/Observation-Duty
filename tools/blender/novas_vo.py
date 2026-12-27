@@ -148,8 +148,11 @@ def _sapato(x, y, rz, z=0.0):
 
 
 def _sapatos(N, m, q=0):
-    """Um par de sapatos de homem logo atrás dos chinelos dela, como quem está de pé às costas de alguém."""
-    a, b = _sapato(2.035, 2.975, 193, piso(N, 2.035, 2.975)), _sapato(2.200, 2.950, 187, piso(N, 2.200, 2.950)); m.novo(a, b); claro(filhos(a) + filhos(b), 0.050)
+    """O mesmo par de sapatos de homem, seis vezes, da porta até logo atrás dos chinelos dela: um passo por par, e o último já às costas de quem calçava."""
+    P = [(2.035, 2.975, 193), (2.200, 2.950, 187)]
+    for t in (0.20, 0.38, 0.56, 0.75, 0.94):
+        x, y = 2.12 + 1.83 * t, 2.96 - 1.56 * t; P += [(x - 0.062, y - 0.073, 229 + 4), (x + 0.062, y + 0.073, 229 - 4)]
+    S = [_sapato(x, y, rz, piso(N, x, y)) for x, y, rz in P]; m.novo(*S); claro([o for g in S for o in filhos(g)], 0.050)
 
 
 def _fita(nome, P_, larg, mt, mede, n, chao, d0, k0, pai=None, esp=0.008):

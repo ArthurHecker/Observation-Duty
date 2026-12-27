@@ -12,14 +12,14 @@ laudo: Bola guardada no armário. Continuou quicando lá dentro até amanhecer.
 report: Ball put away in the wardrobe. It kept bouncing in there until dawn.
 
 [davi_carrinhos]
-titulo: Falta um dos quatro carrinhos da prateleira
+titulo: Dos quatro carrinhos da prateleira, só sobrou um
 tipo: sumico
 grav: S
 forca: 1
 noites: 2 3
 lugar: prateleira
-laudo: Carrinho achado embaixo da cama. As rodas ainda giravam.
-report: Toy car found under the bed. Its wheels were still spinning.
+laudo: Três carrinhos achados embaixo da cama. As rodas ainda giravam.
+report: Three toy cars found under the bed. Their wheels were still spinning.
 
 [davi_duas_camas]
 titulo: Há duas camas iguais, com o mesmo coelho em cima
@@ -78,7 +78,7 @@ report: Toys returned. They were in a circle in the grandmother's room, around h
 [davi_regua]
 titulo: A régua de altura subiu até o teto, com uma marca nova lá no alto: "vó"
 tipo: marca
-grav: M
+grav: S
 forca: 2
 noites: 2 3
 lugar: regua
@@ -89,7 +89,7 @@ historia: 1998 | Nas noites depois do velório, o Davi mediu a avó na régua de
 [davi_corda]
 titulo: Uma corda de pular gira sozinha no meio do quarto
 tipo: movimento
-grav: M
+grav: S
 forca: 2
 noites: 2 3
 lugar: meio banquinho

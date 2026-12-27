@@ -161,6 +161,7 @@ func _pagina(d: Dictionary, c: String) -> void:
 
 ## Foto de documento não tem defeito de fita no meio: o filtro para num instante limpo.
 func _para_fita(sim: bool) -> void:
+	_janela(sim)
 	mon.set_process(not sim)
 	if sim:
 		mon.material_filtro().set_shader_parameter("t", FITA)
@@ -207,9 +208,15 @@ func _homens(c: String, t: float) -> int:
 	return Ladroes.do_ensaio(DB.dados, roubo, "", t).atores.filter(func(f): return Ladroes.alvo_de(DB.dados, c, [f]).x >= 0.0).size()
 
 
+## A janela inteira só é desenhada quando a foto dela vai ser lida. Para medir, basta a imagem da câmera, que se desenha sozinha (em cada página são umas nove fotos, e só duas passam pela janela).
+func _janela(sim: bool) -> void:
+	RenderingServer.viewport_set_update_mode(get_viewport().get_viewport_rid(), RenderingServer.VIEWPORT_UPDATE_ALWAYS if sim else RenderingServer.VIEWPORT_UPDATE_DISABLED)
+
+
 func _retrata(d: Dictionary, c: String, n: int, fer: String, t: float) -> Image:
+	_janela(false)
 	mon.atualiza(_estado(d, c, n, fer, t))
-	for i in 3:
+	for i in 2:
 		await RenderingServer.frame_post_draw
 	var i := mon.retrato()
 	i.convert(Image.FORMAT_L8)

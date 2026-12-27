@@ -47,7 +47,7 @@ O ícone (512 × 512), a imagem de destaque (1024 × 500) e os prints saem em `b
 | Campo | Português | Inglês |
 |---|---|---|
 | Nome | Vigia 13 | Watchman 13 |
-| Descrição curta | Três noites, oito câmeras, uma casa que muda quando você pisca. | Three nights, eight cameras, a house that changes when you blink. |
+| Descrição curta | Três noites, onze câmeras, uma casa que muda quando você pisca. | Three nights, eleven cameras, a house that changes when you blink. |
 
 **Descrição longa (português)**
 
@@ -59,10 +59,10 @@ O ícone (512 × 512), a imagem de destaque (1024 × 500) e os prints saem em `b
 > Decore cada cômodo. Quando algo mudar, reporte: quatro Lavadores saem da van, entram pela porta da frente e resolvem. Cada coisa que você
 > deixa passar traz ela um passo mais perto da janela da sua guarita.
 >
-> • Vinte minutos por noite, e um relógio que só mostra a hora
-> • Oito câmeras de segurança e mais de 240 aparições, sorteadas a cada noite
-> • Nada pula na tela: o que aparece fica parado, esperando você ver
-> • Dezessete tipos de reporte, do quadro que mudou ao corpo que não levanta mais
+> • Trinta minutos por noite, e um relógio que só mostra a hora
+> • Onze câmeras de segurança e mais de 570 aparições, sorteadas a cada noite: nenhuma partida é igual à outra
+> • Para reportar, toque no lugar que mudou. Alarme falso custa caro
+> • Nada pula na tela, mas não encare: o que é olhado por muito tempo percebe você e chega mais perto
 > • Ladrões que escolheram a casa errada. Nem todos saem
 > • Uma equipe encapuzada que obedece aos seus chamados
 > • Câmera fantasma, infravermelho, térmica e microfone. O resto é a sua memória
@@ -84,10 +84,10 @@ O ícone (512 × 512), a imagem de destaque (1024 × 500) e os prints saem em `b
 > Memorize every room. When something changes, report it: four Washers climb out of the van, walk in through the front door and deal with it. Everything
 > you miss brings her one step closer to your booth window.
 >
-> • Twenty minutes a night, and a clock that only shows the hour
-> • Eight security cameras and more than 240 apparitions, reshuffled every night
-> • Nothing leaps at the screen: whatever appears stands still and waits to be seen
-> • Seventeen kinds of report, from a picture that changed to a body that won't get up
+> • Thirty minutes a night, and a clock that only shows the hour
+> • Eleven security cameras and more than 570 apparitions, reshuffled every night: no two runs are alike
+> • To report, tap the spot that changed. False alarms cost you
+> • Nothing leaps at the screen, but don't stare: what you watch for too long notices you and comes closer
 > • Burglars who picked the wrong house. Not all of them leave
 > • A hooded crew that answers your calls
 > • Ghost camera, infrared, thermal and microphone. The rest is up to your memory

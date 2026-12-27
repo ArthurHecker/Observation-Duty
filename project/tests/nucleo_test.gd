@@ -63,6 +63,19 @@ func _paradas() -> void:
 		elif not v.get("tipo", "recorte") in ["recorte", "calor", "fantasma", "ela_anda", "ator", "passos", "sequencia", "vaivem", "vaivem_q", "flutua", "funde"]:
 			ruim.append("%s: %s" % [d.id, v.tipo])
 	ok(ruim.is_empty(), "quem rouba anda, e toda aparição tem um jeito conhecido de se mostrar %s" % [ruim])
+	var some := []
+	var placas := {}
+	for d in D.anomalias:                                            # o que balança e não estava no cômodo não pode sumir quando passa pelo meio
+		var v: Dictionary = D.visuais.get(d.id, {})
+		if v.get("tipo", "") != "vaivem" or v.has("entrada") or not D.arte.get(d.comodo, []).has(d.id):
+			continue
+		if not placas.has(d.comodo):
+			placas[d.comodo] = Placas.abre(d.comodo)
+		for k in 60:
+			if Visual.de(d.id, 0.05 + k * 0.1, 0, placas[d.comodo], int(d.noites[-1])).recs.is_empty():
+				some.append(d.id)
+				break
+	ok(some.is_empty(), "o que balança está na imagem o tempo todo %s" % [some])
 	for id in ["vo_fant_olavo", "coz_fant_rosa", "frente_fant_cortejo", "vo_cadeira_volta"]:
 		var antes := {}
 		var depois := {}

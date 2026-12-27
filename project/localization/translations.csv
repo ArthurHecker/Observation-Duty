@@ -1023,7 +1023,7 @@ LAUDO_coz_mesa_levanta,"Mesa de volta ao chão. Por baixo, a madeira está gasta
 LAUDO_coz_pia_porta,Armário aberto e limpo. O trinco dele fica do lado de dentro.,Cabinet opened and cleaned. Its latch is on the inside.
 LAUDO_coz_gemeas,"Três pratos lavados. Havia um quarto prato no armário, servido e coberto.","Three plates washed. There was a fourth one in the cabinet, served and covered."
 LAUDO_davi_bola,Bola guardada no armário. Continuou quicando lá dentro até amanhecer.,Ball put away in the wardrobe. It kept bouncing in there until dawn.
-LAUDO_davi_carrinhos,Carrinho achado embaixo da cama. As rodas ainda giravam.,Toy car found under the bed. Its wheels were still spinning.
+LAUDO_davi_carrinhos,Três carrinhos achados embaixo da cama. As rodas ainda giravam.,Three toy cars found under the bed. Their wheels were still spinning.
 LAUDO_davi_duas_camas,Segunda cama retirada. As duas estavam mornas.,Second bed taken out. Both of them were warm.
 LAUDO_davi_cortina,Janela conferida: trancada. O vento vinha da parede.,Window checked: locked. The wind was coming from the wall.
 LAUDO_davi_soldadinhos,Treze soldadinhos recolhidos. A caixa diz doze.,Thirteen toy soldiers collected. The box says twelve.
@@ -1137,7 +1137,7 @@ LAUDO_por_monte,Terra retirada e pá guardada. Não há nenhum buraco de onde el
 LAUDO_por_desenhos,"Desenhos recolhidos para a pasta do menino. Em todos, alguém olha de dentro do poço.","Drawings collected for the boy's file. In every one of them, someone is looking out from inside the well."
 LAUDO_por_lampioes,Três lampiões apagados. Nenhum dos três tinha querosene.,Three lamps put out. None of the three had any kerosene in it.
 LAUDO_por_cesto,"Cesto desvirado. Embaixo dele só havia o chão, e o chão estava quente.","Basket turned over. There was only floor under it, and the floor was warm."
-LAUDO_por_foice,Foice de volta ao gancho. Estava lavada e afiada.,Scythe back on its hook. It had been washed and sharpened.
+LAUDO_por_foice,"Foice de volta ao gancho. O corte no saco foi de cima para baixo, com força de homem.","Scythe back on its hook. The cut in the sack went straight down, with a man's strength."
 LAUDO_por_potes_acesos,"Potes apagados, um por um. Dentro só havia água do poço.","Jars put out, one by one. There was only well water inside."
 LAUDO_por_muitas_fotos,Retiradas vinte e três fotos. Nenhuma daquelas pessoas sabia que estava sendo fotografada.,Twenty-three photos taken down. Not one of those people knew they were being photographed.
 LAUDO_por_corda,Balde e corda repostos. A corda que puxamos de volta tinha o dobro do comprimento.,Bucket and rope replaced. The rope we pulled back up was twice as long.
@@ -1213,7 +1213,7 @@ LAUDO_sot_terra,"Terra retirada, quatro baldes. A janela fica a seis metros do c
 LAUDO_sot_morcegos,Morcegos espantados para fora. Estavam todos virados para a câmera.,Bats driven outside. They were all facing the camera.
 LAUDO_vo_biblia,"Bíblia fechada e guardada na gaveta. Ela abre sempre na mesma página, e essa página está em branco.","Bible closed and put away in the drawer. It always opens at the same page, and that page is blank."
 LAUDO_vo_trincos,"Trincos e corrente retirados. Os furos dos parafusos já estavam na porta, cobertos de tinta velha.","Bolts and chain removed. The screw holes were already in the door, covered in old paint."
-LAUDO_vo_sapatos,"Sapatos recolhidos. Número 41, com terra do porão na sola, ainda úmida.","Shoes removed. Size 41, with basement dirt on the soles, still damp."
+LAUDO_vo_sapatos,"Seis pares recolhidos, todos o mesmo. Número 41, com terra do porão na sola, ainda úmida.","Six pairs removed, all of them the same one. Size 41, with basement dirt on the soles, still damp."
 LAUDO_vo_santinhos,"Santinhos de volta na parede. Estavam debaixo do colchão, virados para baixo.","Saints back on the wall. They were under the mattress, face down."
 LAUDO_vo_colcha_buraco,Cama arrumada. O colchão voltou a afundar assim que a equipe virou as costas.,Bed made. The mattress sank again as soon as the team turned away.
 LAUDO_vo_trico,"Cachecol enrolado e guardado. Mede 47 metros, um para cada ano que ela passou nessa cadeira.","Scarf rolled up and stored. It is 47 meters long, one for each year she spent in that chair."

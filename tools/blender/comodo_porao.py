@@ -218,7 +218,7 @@ def _fechado(N, m, q=0):
     ped = textura("pedra_poco", "stone_wall_04", 1.1, (0.92, 0.88, 0.80)); rn = random.Random(4); [bola(rn.uniform(0.09, 0.13), x, y, 0.13, ped, sx=1.2, sy=0.95, sz=0.72, pai=g, seg=18) for x, y in ((-0.20, 0.10), (0.12, -0.16), (0.20, 0.20))]
 
 
-def _pegadas(N, m, q=0): pegadas(m, [(1.72, 1.28), (1.10, 0.92), (0.55, 0.62)], 0.036, 0.13, "pegada_sal.png"); pegadas(m, [(1.72, 2.10), (1.20, 2.40), (0.86, 2.86)], 0.036, 0.13, "pegada_sal.png")
+def _pegadas(N, m, q=0): pegadas(m, [(1.72, 1.28), (1.10, 0.92), (0.55, 0.62)], 0.036, 0.145, "pegada_sal.png"); pegadas(m, [(1.72, 2.10), (1.20, 2.40), (0.86, 2.86)], 0.036, 0.145, "pegada_sal.png")
 
 
 # ── rodada 5: ficam paradas até alguém limpar ──────────────────────

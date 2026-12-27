@@ -2,6 +2,7 @@
 Cada função muda o cômodo parado e desfaz sozinha no fim. q de 0 a 1 nas que acontecem uma vez; número do quadro nas que se repetem. As pessoas e o sapo são de gente7_porao.py."""
 from comodo_porao import *
 import comodo_porao as C
+import comum
 from lore_porao import _soltas, _pregos_boca, _luz_em
 from mathutils import noise
 
@@ -160,9 +161,16 @@ def _cesto(N, m, q=0):
     p = vazio(c.x + anda, c.y - anda, 0.016, rz, "cesto_p"); m.novo(p); p.rotation_euler[0] = rad(-inc); b.parent = p; b.location = (0, -d / 2, h); b.rotation_euler = (math.pi, 0, 0); _discreta(p)
 
 
+def _foice_no_sal(m):
+    f = vazio(nome="foice_cravada"); foice_forma(liso("ferro_foice_p", (0.42, 0.41, 0.40), 0.40, 0.1, brilho=0.7), madeira("cabo_foice_p", (0.34, 0.24, 0.155), (0.19, 0.13, 0.082), 2, 0.7), f, fio=liso("fio_foice_p", (0.86, 0.86, 0.84), 0.35, 0.0, brilho=0.7)); r = Euler((rad(134), 0, rad(240)))
+    f.rotation_euler = r; f.location = Vector((2.16, 0.34, 0.350)) - r.to_matrix() @ Vector((0, -0.56, 1.625)); m.novo(f)                      # a ponta entra um palmo no saco de cima
+    rasgo = comum._sal_monte(lambda s: Vector((2.05 + s * 0.35, 0.30 + s * 0.55, 0)), lambda s: Vector((-0.84, 0.54, 0)), 0.26, 0.075, lambda s: 1.0, 5, None); rasgo.location.z = 0.420; m.novo(rasgo)
+    a = 0.30; chao = comum._sal_monte(lambda s: Vector((1.915 + a * 0.10 * math.sin(s * 9), 0.08 + s, 0)), lambda s: Vector((-1.0, 0.0, 0)), 0.52, 0.15, lambda s: 1.0, 7, None); m.novo(chao)
+
+
 def _foice(N, m, q=0):
-    """A foice não está no gancho: ficou a marca dela na pedra, mais clara que o resto da parede."""
-    m.esconder(N["foice"]); g = vazio(L - 0.0025, FY, 0, 0, "marca_foice"); m.novo(g); p = textura("pedra_limpa", "old_stone_wall", 2.1, (2.05, 1.97, 1.84), rel=1.6, sujeira=0.0); foice_forma(p, p, g, True)
+    """A foice saiu do gancho: ficou a marca dela na pedra, mais clara que o resto da parede, e ela está cravada nos sacos de sal, com o sal escorrendo do rasgo."""
+    _foice_no_sal(m); m.esconder(N["foice"]); g = vazio(L - 0.0025, FY, 0, 0, "marca_foice"); m.novo(g); p = textura("pedra_limpa", "old_stone_wall", 2.1, (2.05, 1.97, 1.84), rel=1.6, sujeira=0.0); foice_forma(p, p, g, True)
     for o in filhos(g): o.visible_shadow = False
 
 

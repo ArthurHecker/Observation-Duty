@@ -22,15 +22,15 @@ laudo: Trincos e corrente retirados. Os furos dos parafusos já estavam na porta
 report: Bolts and chain removed. The screw holes were already in the door, covered in old paint.
 
 [vo_sapatos]
-titulo: Sapatos de homem atrás dos chinelos dela
+titulo: O mesmo par de sapatos de homem, seis vezes, da porta até os chinelos dela
 tipo: aparicao
 grav: S
 forca: 1
 noites: 1 2
 lugar: chinelos tapete
 historia: 1975 | O Olavo calçou os sapatos bons para descer ao porão. Tiraram o corpo de lá descalço, e ninguém achou o par.
-laudo: Sapatos recolhidos. Número 41, com terra do porão na sola, ainda úmida.
-report: Shoes removed. Size 41, with basement dirt on the soles, still damp.
+laudo: Seis pares recolhidos, todos o mesmo. Número 41, com terra do porão na sola, ainda úmida.
+report: Six pairs removed, all of them the same one. Size 41, with basement dirt on the soles, still damp.
 
 [vo_santinhos]
 titulo: Os três santinhos sumiram da parede
@@ -77,7 +77,7 @@ report: Camera removed. The film held a single photo, and it shows the team walk
 [vo_dentadura]
 titulo: No lugar da moringa, uma dentadura que abre e fecha
 tipo: movimento
-grav: M
+grav: S
 forca: 2
 noites: 1 2 3
 lugar: criado
@@ -110,7 +110,7 @@ report: Cloth replaced. The old one was wet on the inside, at mouth level.
 [vo_raizes]
 titulo: A cadeira de balanço criou raízes no assoalho
 tipo: aparicao
-grav: M
+grav: S
 forca: 2
 noites: 1 2 3
 lugar: cadeira tapete chinelos
@@ -143,7 +143,7 @@ report: Hole filled with fresh straw. The team dropped a flashlight in and never
 [vo_abajur_rosto]
 titulo: Um rosto empurra a cúpula do abajur por dentro
 tipo: presenca
-grav: M
+grav: S
 forca: 2
 noites: 1 2 3
 lugar: abajur
@@ -154,7 +154,7 @@ report: Lampshade replaced. On the old one, the cloth is worn from the inside in
 [vo_papel_olhos]
 titulo: As flores do papel de parede são olhos
 tipo: imagem
-grav: O
+grav: M
 forca: 3
 noites: 2 3
 lugar: parede_porta cruz
@@ -190,7 +190,7 @@ report: Bed empty and remade. Five company caps were left behind, and no two num
 [vo_tapete_sobe]
 titulo: Alguém empurra o alçapão por baixo do tapete
 tipo: movimento
-grav: O
+grav: M
 forca: 3
 noites: 2
 lugar: tapete

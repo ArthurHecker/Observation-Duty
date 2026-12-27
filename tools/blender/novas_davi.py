@@ -95,7 +95,7 @@ def _bola(N, m, q=0):
     t = q / 8.0; h = 4 * 0.50 * t * (1 - t); a = 0.12 * max(0.0, 1 - h / 0.10); m.mover(N["bola"], (0, 0, h - 0.105 * a), (0, 0, 0)); m.escala(N["bola"], (1 + a * 0.5, 1 + a * 0.5, 1 - a))
 
 
-def _carrinhos(N, m, q=0): m.esconder(N["carrinhos"][2])
+def _carrinhos(N, m, q=0): m.esconder(*N["carrinhos"][1:])
 
 
 def _duas_camas(N, m, q=0):
@@ -176,9 +176,9 @@ def _corda(N, m, q=0):
 
 def _latinha(N, m, q=0):
     """A lata deitada na beira da cama; o barbante sai do fundo dela, esticado, passa entre as barras do pé da cama e some por baixo da folha da porta."""
-    g = m.novo(vazio(nome="latinha")); B, D = Vector((0.858, 1.365, 0.524)), Vector((0.680, 0.734, 0)); r = 0.062; F = Vector((B.x, B.y, 0)) + D * 0.16 + Vector((0, 0, CZ + 0.044 + r)); fl = liso("lata_tel", (0.60, 0.59, 0.55), 0.28, 0.45, brilho=0.7); t = vazio(*F, 0, "lata_t", g); t.rotation_mode = "QUATERNION"; t.rotation_quaternion = (D + Vector((0, 0, 0.02))).to_track_quat("Z", "Y")
+    g = m.novo(vazio(nome="latinha")); B, D = Vector((0.858, 1.365, 0.524)), Vector((0.680, 0.734, 0)); r = 0.062; F = Vector((B.x, B.y, 0)) + D * 0.16 + Vector((0, 0, CZ + 0.044 + 1.5 * r)); fl = liso("lata_tel", (0.60, 0.59, 0.55), 0.28, 0.45, brilho=0.7); t = vazio(*F, 0, "lata_t", g); t.scale = (1.5, 1.5, 1.5); t.rotation_mode = "QUATERNION"; t.rotation_quaternion = (D + Vector((0, 0, 0.02))).to_track_quat("Z", "Y")
     torno([(0.001, 0), (r - 0.003, 0), (r, 0.003), (r - 0.002, 0.007), (r - 0.002, 0.148), (r, 0.152), (r - 0.003, 0.155), (r - 0.006, 0.152), (r - 0.006, 0.008), (0.001, 0.008)], 0, 0, 0, fl, 34, t); grade("rotulo", 40, 1, lambda u, v: ((r - 0.0012) * math.cos(6.2832 * u), (r - 0.0012) * math.sin(6.2832 * u), 0.030 + 0.090 * v), liso("rotulo_t", (0.40, 0.045, 0.035), 0.6), t); grade("rotulo_c", 40, 1, lambda u, v: ((r - 0.0008) * math.cos(6.2832 * u), (r - 0.0008) * math.sin(6.2832 * u), 0.060 + 0.030 * v), liso("rotulo_u", (0.66, 0.61, 0.47), 0.6), t)
-    fi = liso("barbante_t", (0.74, 0.70, 0.58), 0.8); P = [F, B, Vector((0.0, 0.440, 0.014)), Vector((-0.20, 0.224, 0.009))]; [_gomo(a, b, 0.0070, 0.0070, fi, g, 8) for a, b in zip(P, P[1:])]; bola(0.0085, *B, fi, pai=g, seg=10); bola(0.013, *(F + D * 0.012), fi, pai=t.parent, seg=10)
+    fi = liso("barbante_t", (0.74, 0.70, 0.58), 0.8); P = [F, B, Vector((0.0, 0.440, 0.014)), Vector((-0.20, 0.224, 0.009))]; [_gomo(a, b, 0.0115, 0.0115, fi, g, 8) for a, b in zip(P, P[1:])]; bola(0.0130, *B, fi, pai=g, seg=10); bola(0.018, *(F + D * 0.012), fi, pai=t.parent, seg=10)
 
 
 def _coelhos(N, m, q=0):

@@ -67,7 +67,6 @@ GRUPOS = {
         jogo("foto_noite2", 2, ["!hora:00:10", "vira:mesa", "gua.toca:pasta", HUD], entre=1.2), jogo("desenho_do_davi", 2, ["!hora:00:45", "vai:davi", "sim.nasce_id:davi_desenho", HUD]),
         jogo("potes_na_geladeira", 2, ["!hora:01:05", "vai:cozinha", "sim.nasce_id:coz_potes", HUD]), jogo("cracha_azul", 2, ["!hora:01:30", "vira:mesa", "!ev:cracha", "gua.toca:interfone", "!espera:4", HUD]),
         jogo("alguem_na_sua_cadeira", 2, ["!hora:02:00", "vai:guarita", "!ev:outro", "!espera:3", HUD]), jogo("bandidos_no_muro", 2, ["!hora:02:15", "vai:frente", "!ev:roubo_teto", "!anda:4", "!espera:1", HUD]),
-        jogo("bandidos_na_sala", 2, ["!hora:02:16", "vai:sala", "sim.nasce_id:sala_bandidos", HUD]),
         jogo("homem_no_vidro", 2, ["!hora:02:15", "vira:mesa", "vira:janela", "!ev:roubo_teto", "!anda:86", "!espera:10", HUD]), jogo("so_ficou_a_mao", 2, ["!hora:02:15", "vira:mesa", "vira:janela", "!ev:roubo_teto", "!anda:86", "!espera:10", "!anda:60", "!espera:2.2", "!legenda", HUD]), jogo("cadeira_voltou", 2, ["!hora:03:34", "vai:vo", "sim.nasce_id:vo_cadeira_volta", HUD]),
         jogo("quadro_de_luz", 2, ["!hora:04:00", "vira:mesa", "!ev:queda", "!espera:1.5", "vira:janela", "gua.toca:quadro", HUD], entre=1.0), jogo("ela_no_tapete", 2, ["!hora:04:41", "vai:vo", "sim.nasce_id:vo_ela_em_pe", HUD]),
         jogo("ela_no_infravermelho", 2, ["!hora:04:41", "vai:vo", "sim.nasce_id:vo_ela_em_pe", "_liga:ir:true", HUD])],
@@ -92,7 +91,7 @@ GRUPOS = {
     "etapa_7": [                                                 # o que entrou em 23 e 24-12: só a hora, visita no interfone, roubos e aparições paradas
         jogo("so_a_hora", 1, ["!hora:02:20", "vai:sala", HUD]), jogo("visita_no_interfone", 1, ["!hora:03:50", "vai:guarita", "!ev:nelson_1", "!espera:1.5", HUD]),
         *[jogo(n, k, ["!hora:" + h, "vai:" + c, "sim.nasce_id:" + a, "!espera:0.8", HUD]) for n, k, h, c, a in (
-            ("roubo_1_televisao", 1, "02:20", "sala", "sala_ladrao_tv"), ("roubo_1_no_sofa", 1, "03:05", "sala", "sala_ladrao_sofa"), ("roubo_no_teto", 2, "03:05", "corredor", "cor_ladrao_teto"), ("roubo_facas", 2, "03:05", "cozinha", "coz_ladrao_facas"),
+            ("roubo_1_no_sofa", 1, "03:05", "sala", "sala_ladrao_sofa"), ("roubo_no_teto", 2, "03:05", "corredor", "cor_ladrao_teto"), ("roubo_facas", 2, "03:05", "cozinha", "coz_ladrao_facas"),
             ("roubo_bau", 2, "03:05", "vo", "vo_ladrao_bau"), ("roubo_armario", 2, "03:05", "davi", "davi_ladrao_armario"), ("roubo_velas", 2, "03:05", "frente", "frente_ladrao_morto"), ("roubo_poco", 3, "03:05", "porao", "por_ladrao_poco"),
             ("mulher_comprida", 2, "04:05", "corredor", "cor_comprida"), ("dobrada_para_tras", 2, "04:05", "corredor", "cor_ponte"), ("sem_rosto", 2, "04:05", "sala", "sala_sem_rosto"), ("jantar", 2, "04:05", "cozinha", "coz_jantar"),
             ("maos_embaixo_da_cama", 3, "04:05", "davi", "davi_maos_cama"), ("encapuzados", 2, "04:05", "vo", "vo_encapuzados"), ("de_pe_no_canto", 3, "04:05", "porao", "por_no_canto"), ("maos_na_terra", 2, "04:05", "frente", "frente_maos_terra"))]],
@@ -102,6 +101,14 @@ GRUPOS = {
         *[tela("derrota_" + n, "gameover", {"noite": 1, "hora": "04:26"}, espera=0.5, chama=f"pula:{t}+!espera:0.6") for n, t in (("1_no_vidro", 5.8), ("2_na_porta", 8.0), ("3_entrou", 10.0), ("4_atras", 12.2), ("5_as_maos", 14.6), ("6_ouvido", 17.2), ("7_o_rosto", 21.2), ("8_reflexo", 28.6))],
         jogo("1979_na_camera_fantasma", 3, ["!hora:01:01", "vai:vo", "sim.nasce_id:vo_1979", "chega:true", "_ferramenta:fant", "!espera:5", HUD]),
         *[jogo("historia_" + a, k, ["!hora:04:05", "vai:" + c, "sim.nasce_id:" + a, "!espera:0.8", HUD]) for k, c, a in ((2, "frente", "frente_fila"), (3, "sala", "sala_moedas"), (2, "cozinha", "coz_tabuas"), (3, "corredor", "cor_quatro_costas"), (2, "davi", "davi_cabana"), (2, "vo", "vo_rosa_morta"), (3, "porao", "por_olavo"))]],
+    "etapa_9": [                                                 # 25 a 27-12: três câmeras novas, vinte aparições a mais por cômodo, o olhar que é percebido e a câmera que sai do ar
+        cam("cam8_banheiro", "banheiro", 1), cam("cam9_jardim", "jardim", 2), cam("cam10_sotao", "sotao", 3),
+        *[jogo(f"{c}_{n}", k, ["!hora:04:05", "vai:" + c, "sim.nasce_id:" + a, "!anda:14", "!espera:0.8", HUD]) for k, c, a, n in (
+            (2, "banheiro", "ban_velhas", "as_velhas"), (2, "banheiro", "ban_corpo", "o_corpo"), (2, "jardim", "jar_cao_gente", "o_cao"), (3, "jardim", "jar_gigante", "o_gigante"), (3, "sotao", "sot_folia", "a_folia"), (3, "sotao", "sot_boneca_grande", "a_boneca"),
+            (2, "guarita", "gua_mesa", "em_cima_da_mesa"), (3, "guarita", "gua_tres", "os_tres_vigias"), (2, "frente", "frente_rosto_arvore", "o_rosto_na_arvore"), (3, "frente", "frente_mula", "a_mula"), (2, "sala", "sala_boi", "o_boi"), (2, "cozinha", "coz_padeiro", "o_padeiro"),
+            (3, "corredor", "cor_meninas", "as_meninas"), (3, "davi", "davi_montado", "montado"), (3, "vo", "vo_mosquiteiro", "o_mosquiteiro"), (3, "porao", "por_guardados", "os_guardados"))],
+        *[cam(f"encarar_{i}", "porao", 3, anom="por_sapo:12", **e) for i, e in ((1, {}), (2, {"encara": "1:0.95"}), (3, {"encara": "2:0.95"}))],
+        jogo("ladrao_na_sala", 1, ["!hora:02:15", "vai:sala", "!ev:roubo_1", "!anda:75", "!espera:1.5", HUD]), jogo("camera_fora_do_ar", 2, ["!hora:02:15", "vai:cozinha", "sim.nasce_id:cam_fora", "!espera:1", HUD])],
     "loja": [
         jogo("1_ela_no_quarto", 2, ["!hora:04:41", "vai:vo", "sim.nasce_id:vo_ela_em_pe", HUD]), jogo("2_lavadores", 1, ["!hora:01:32", "vai:sala", "sim.nasce_id:cor_crucifixo", "!aponta:cor_crucifixo", "!lav:sala:0.75", HUD]),
         jogo("3_alfinete", 2, ["!hora:02:20", "vai:cozinha", "sim.nasce_id:coz_geladeira", HUD, "!mira:coz_geladeira:0.7"]), jogo("4_guarita", 1, ["!hora:00:30", "vira:mesa", HUD], entre=1.2),
@@ -128,9 +135,10 @@ def main():
         itens = [i for i in GRUPOS[g] if not filtro or any(f in i["nome"] for f in filtro)]
         if not itens: continue
         d = os.path.join(SAIDA, g); os.makedirs(d, exist_ok=True)
+        if not filtro: [os.remove(os.path.join(d, n)) for n in os.listdir(d) if n.endswith((".jpg", ".png")) and os.path.splitext(n)[0] not in {i["nome"] for i in GRUPOS[g]}]      # o que não está mais na lista sai da pasta
         with tempfile.TemporaryDirectory() as t:
             lista = [{**{k: v for k, v in i.items() if k != "nome"}, "saida": os.path.join(t, i["nome"] + ".png")} for i in itens]; arq = os.path.join(t, "album.json"); json.dump(lista, open(arq, "w"), ensure_ascii=False)
-            r = subprocess.run([os.path.join(RAIZ, "tools", "foto.sh"), os.path.join(t, "x.png"), "album=" + arq], env={**os.environ, "XDG_DATA_HOME": t, "LIMITE": str(120 + 45 * len(itens))}, capture_output=True, text=True)
+            r = subprocess.run([os.path.join(RAIZ, "tools", "foto.sh"), os.path.join(t, "x.png"), "album=" + arq], env={**os.environ, "XDG_DATA_HOME": t, "LIMITE": str(max(int(os.environ.get("LIMITE", 0)), 120 + 45 * len(itens)))}, capture_output=True, text=True)
             erros = [l for l in r.stdout.splitlines() if "SCRIPT ERROR" in l or "sem placa" in l]
             for i in lista:
                 n = os.path.basename(i["saida"])[:-4]

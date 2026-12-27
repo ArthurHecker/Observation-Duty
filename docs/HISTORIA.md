@@ -282,7 +282,7 @@ no vidro. Quanto mais coisa errada nos cômodos, mais perto. No vidro corre o te
 cara na mesa, e a última coisa que vê é a foto de 1979, com **duas pessoas a mais** sentadas ao lado da Vó: Rosa e Olavo.
 A câmera fantasma mostra os mesmos dois quando a Vó aparece sentada na cadeira de balanço do quarto.
 
-**A câmera fantasma** mostra quem ficou. Reporte como **Fantasma**; Presença também vale.
+**A câmera fantasma** mostra quem ficou. Para reportar, ponha o alfinete em cima dela.
 
 | Quem | Onde |
 |---|---|
@@ -309,17 +309,18 @@ Abrir para gente viva faz ela recuar um passo; abrir para quem não é gente tra
 
 ## 11. Mudanças de 23-12-2026 à tarde
 
-**Cada noite dura 20 minutos, e o relógio só mostra a hora.** Ninguém sabe quanto falta para a próxima. A única exceção é
+**Cada noite dura 30 minutos, e o relógio só mostra a hora.** Ninguém sabe quanto falta para a próxima. A única exceção é
 **03:33**: o relógio trava ali, com os minutos à vista, porque é a hora da casa.
 
 **A Noite 1 engana.** Até as 3 da manhã tudo ainda tem explicação: um objeto fora do lugar, uma luz que falha, um quadro
-torto, um ladrão de verdade. Às 3 a casa para de fingir, e a ficha de reporte ganha os tipos que não têm explicação.
+torto, um ladrão de verdade. Às 3 a casa para de fingir.
 
-**O que aparece, fica.** Nenhuma aparição se mexe, avança na câmera ou some sozinha. Ela está ali, parada, até alguém
-reportar e a equipe limpar. Só se mexem os móveis, as lâmpadas e os brinquedos.
+**O que aparece, fica, mas percebe quem olha.** Nenhuma aparição some sozinha: ela está ali até alguém apontar o lugar e a
+equipe limpar. Mas fantasma, corpo e entidade não gostam de ser encarados. Quem fica olhando por muito tempo vê a coisa
+virar o pescoço, vir para perto da lente e, se insistir, não chega ao fim da noite. Tirar os olhos acalma.
 
 **Casa vazia chama ladrão.** Eles são gente viva e entram pela Frente. Passam de cômodo em cômodo, parados em cada um, e
-a polícia leva quem for reportado como **Invasor**. Quem ninguém denuncia, a casa pega. São sete roubos:
+a polícia leva quem for reportado (basta pôr o alfinete em cima dele). Quem ninguém denuncia, a casa pega. São sete roubos:
 
 | Por onde ele passa | Onde o corpo aparece | O que a equipe escreve |
 |---|---|---|
@@ -421,3 +422,130 @@ mostra os outros dois ao lado, nos mesmos lugares da foto.** Nada no jogo avisa.
 
 Outras quatro cenas também escondem alguém da câmera comum: a árvore de Natal, os pratos em volta do tapete, a cadeira
 dentro do círculo de sal e a porta em pé no gramado.
+
+## 13. Mudanças de 25 e 26-12-2026
+
+**A casa ganhou três câmeras.** O banheiro (CAM 8) aparece desde a noite 1, o jardim dos fundos (CAM 9) desde a noite 2 e o sótão (CAM 10) na noite 3. A CAM 0,
+que mostra a sua guarita por fora, deixou de ser enfeite: é por ela que se confere se quem tocou o interfone é gente.
+
+**Mais 65 cenas contam a história.** Como as de antes, cada uma fica parada (ou se mexe devagar) na frente da câmera até alguém reportar, e o laudo do dia seguinte dá a pista.
+
+### Guarita (CAM 0)
+
+| O que aparece | De quando é | O que conta |
+|---|---|---|
+| A placa da guarita diz 14 | 1998 | O Doze sumiu na madrugada do dia 17. O 13 foi pregado aqui cinco dias depois. |
+| Dez fotos suas pregadas na porta, cada uma tirada de mais perto | 1998 | Cada vigia desta casa foi fotografado de costas, sem saber. |
+| Três vigias de antes olhando você pela janela | 1998 | Olavo, Albertina e o Doze vigiaram esta casa antes de você. Nenhum pediu demissão. |
+| Um vigia de olhos vendados levanta a cabeça na sua porta | 1998 | O Doze deixou um aviso antes de sumir: não olhe no nascer do sol. |
+| Você está virado para a câmera, e a sua boca vai abrindo | 1951 | Rosa morreu na cadeira às 03:33. Albertina sentou no lugar dela antes de amanhecer. |
+
+### Frente (CAM 1)
+
+| O que aparece | De quando é | O que conta |
+|---|---|---|
+| Doze jornais enrolados na porta, sem ninguém ter pegado | 1998 | Os doze têm a mesma data: 12 de novembro, o dia seguinte à morte da dona Albertina. |
+| A janela da casa em frente acende e abre, e alguém fica ali | 1998 | O Seu Nelson, 71 anos, mora em frente e quase não dorme. Desde novembro ele conta as luzes da casa. |
+| A cama da Vó está arrumada no gramado, com o abajur aceso | 1998 | A dona Albertina passou quarenta e sete anos de noites em claro, na cadeira. A cama dela nunca precisou ser arrumada. |
+| Os quatro da van estão em fila na grade, olhando a casa | 1998 | A regra dos Lavadores é contar: entram quatro, saem quatro. Fora de serviço, ninguém desce da van. |
+| Uma velha varre a varanda, de costas | 1998 | A dona Albertina varria a varanda todo dia, assim que o sol nascia. Morreu em novembro, e o chão continua limpo. |
+| Quatro crianças brincam de roda no escuro, de costas para dentro | 1935 | Enquanto a fila dos doentes esperava pela Rosa, as crianças brincavam de roda no jardim. A roda só parava quando a porta abria. |
+
+### Sala (CAM 2)
+
+| O que aparece | De quando é | O que conta |
+|---|---|---|
+| Tem cinco retratos na parede. O quinto é de uma cadeira vazia | 1998 | A cadeira vazia do retrato é a de balanço. Desde que a Albertina morreu, em novembro, ninguém mais sentou nela. |
+| A porta do relógio de pé abre devagar, e o pêndulo não está lá | 1951 e 1998 | Os ponteiros param em 03:33. É a hora em que a Rosa morreu, em 1951, e a Albertina, em 1998. |
+| Cartas entram por baixo da porta da frente, uma atrás da outra | 1980 a 1998 | São as cartas que a Célia escreveu para a mãe depois que foi embora. A Albertina não abriu nenhuma: lendo, ela tiraria o olho do tapete. |
+| Uma coruja branca na poltrona vira a cabeça toda para trás | 10-11-1998 | É a rasga-mortalha. Dizem que ela só pousa em casa onde alguém vai morrer. Uma passou a noite no telhado na véspera da morte da Albertina. |
+| O chão coberto de sal, com pegadas que param no meio da sala | 1998 | Foi a Dona Zefa quem espalhou o sal, de dia. O bilhete dela avisava: o sal não segura ele, segura você. |
+| Um casal antigo dança de rosto colado, sem música, sem encostar os pés no chão | 1975 | Olavo e Albertina. Ele está com o terno em que foi enterrado, e ela com o vestido de moça. |
+
+### Cozinha (CAM 3)
+
+| O que aparece | De quando é | O que conta |
+|---|---|---|
+| Um bolo de aniversário na mesa, e as treze velas apagam uma por uma | 1998 | Um bolo com treze velas é deixado na cozinha no dia em que o vigia 13 assina o contrato. |
+| O padeiro da madrugada está sentado à mesa, de touca, esperando | 1998 | O Tião passa todo dia às quatro da manhã com o pão que a Albertina deixou pago antes de morrer. |
+| Um Lavador de costas lava a louça, e a pilha de pratos já chegou no teto | 1998 | "Entram quatro, saem quatro" é a regra da Véu. Ninguém da equipe sabe dizer quem ficou lavando a louça. |
+
+### Corredor (CAM 4)
+
+| O que aparece | De quando é | O que conta |
+|---|---|---|
+| A chave do Porão não está no quadro | 1975 | Olavo desceu ao porão neste ano e pregou o alçapão por dentro. A chave ficou no quadro, e ninguém mais tirou do gancho. |
+| A bengala da Albertina em pé, sozinha, e cada vez mais perto | 1998 | Albertina vigiou a casa por quarenta e sete anos. Nos últimos, quem estava no corredor ouvia a bengala antes de ver a Vó. |
+| A mulher do quadro está saindo da moldura | 1951 | Rosa vigiou a casa por vinte e quatro anos e morreu sentada na cadeira, às 3h33. Este retrato já estava na parede. |
+
+### Quarto do Davi (CAM 5)
+
+| O que aparece | De quando é | O que conta |
+|---|---|---|
+| Lençóis amarrados um no outro, da cama até o lado de fora da janela | 1998 | Na noite depois do velório da avó, o Davi amarrou os lençóis e tentou sair de casa pela janela. |
+| A régua de altura subiu até o teto, com uma marca nova lá no alto: "vó" | 1998 | Nas noites depois do velório, o Davi mediu a avó na régua dele. Ela já não cabia no quarto. |
+| Um telefone de latinha na cama, com o barbante esticado por baixo da porta | 1997 | O Davi e a avó conversavam por um telefone de lata, de um quarto para o outro, depois da hora de dormir. |
+| Uma mulher comprida demais reza de joelhos ao lado da cama, com a cabeça quase no teto | 1929 | A Rosa ensinou a Albertina, aos oito anos, a rezar assim ao lado da cama, sem fechar os olhos. |
+| Um homem grande demais balança no cavalinho | 1962 | O Olavo fez o cavalinho para a Célia, e montou nele primeiro, para ver se aguentava. |
+
+### Quarto da Vó (CAM 6)
+
+| O que aparece | De quando é | O que conta |
+|---|---|---|
+| O mesmo par de sapatos de homem, seis vezes, da porta até os chinelos dela | 1975 | O Olavo calçou os sapatos bons para descer ao porão. Tiraram o corpo de lá descalço, e ninguém achou o par. |
+| Uma máquina fotográfica num tripé, apontada para a cadeira | 1979 | No Natal, a Célia fotografou a mãe nessa cadeira. Foi a última foto que ela tirou na casa. |
+| A cadeira de balanço criou raízes no assoalho | 1927 | Desde este ano tem sempre alguém sentado nessa cadeira à noite. Quem senta ali não levanta mais. |
+| Duas cadeiras balançam, uma de frente para a outra | 1951 | Nos últimos meses da Rosa, a Albertina trazia outra cadeira e vigiava junto com a mãe. |
+| Cinco vigias deitados na cama dela, de olhos abertos | 1998 | Doze vigias passaram por esta casa antes de você. A firma diz que todos pediram transferência. |
+
+### Porão (CAM 7)
+
+| O que aparece | De quando é | O que conta |
+|---|---|---|
+| Desenhos do Davi pregados na parede de pedra | 11-1998 | Davi desenhou o poço muitas vezes, com alguém dentro. Ele nunca tinha descido ao porão. |
+| Dezenas de fotos de gente de costas nas vigas | 1961 a 1998 | Um retrato para cada vigia das outras casas da Véu, sempre de costas. Na viga ainda sobra um lugar vazio. |
+| Raízes furam o teto e descem para dentro do poço | 1927 a 1998 | A cadeira de balanço de onde a Rosa e a Albertina vigiavam fica bem em cima do poço. |
+| A sua mesa da guarita, com a cadeira virada para o poço | 24-12-1998 | É aqui que senta o próximo vigia: de frente para o poço, e não para as câmeras. |
+| Cinco Lavadores encostados na parede do fundo | 1961 a 1998 | Os Lavadores que sobram ficam guardados em pé, no escuro, até a próxima casa. |
+| Um velho sentado na beira, pescando no poço | 1920 | Joaquim Faria ergueu a casa em cima do poço. Diziam que de noite ele descia para pescar. |
+
+### Banheiro (CAM 8)
+
+| O que aparece | De quando é | O que conta |
+|---|---|---|
+| Três capas cinza penduradas no lugar das toalhas | 1998 | Os Lavadores são vigias que não aguentaram. A quarta capa está sendo costurada. |
+| Uma trouxa amarrada se mexe em cima da balança | 11-11-1998 | A Dona Albertina morreu às 03:33. No atestado, pesava cinquenta e dois quilos. |
+| O Vigia 12 sentado no chão, de olhos enfaixados | 16-12-1998 | Jair, o Vigia 12, entrou na casa e enfaixou os olhos para não olhar no nascer do sol. |
+| Um homem faz a barba, e o espelho não mostra ninguém | 1975 | Olavo fez a barba, vestiu a camisa limpa e desceu para fechar o poço. Não subiu. |
+| A tampa do cesto sobe e um menino espia | 11-1998 | Davi, de oito anos, se escondia da vó comprida no cesto do banheiro, de olhos fechados. |
+| Na banheira cheia de sal afunda a forma de um corpo | 12-1998 | A Rezadeira encheu a banheira de sal grosso e deitou ali para ver se segurava. Saiu sem dizer nada. |
+| A Dona Albertina coberta, na tábua em cima da banheira | 11-11-1998 | Lavaram a Dona Albertina no banheiro, antes do velório. Os olhos não fecharam. |
+
+### Jardim dos fundos (CAM 9)
+
+| O que aparece | De quando é | O que conta |
+|---|---|---|
+| Um homem de terno claro vem chegando da mata | 1920 | O Joaquim Faria mandou erguer a casa em cima do poço. Só usava terno de linho claro. |
+| Cinco capas de chuva secando num varal | 1998 | O Jair, Vigia 12, sumiu na terceira noite. Entram quatro Lavadores, e na terceira noite saem cinco. |
+| Dois homens carregam uma rede fechada | 1935 | Quem não aguentava a fila da Rosa voltava para casa na rede, no ombro dos parentes. |
+| Um homem leva embora as tábuas da cerca | 1975 | O Olavo tirou tábuas da cerca do quintal para tampar o poço, e pregou o alçapão por dentro. |
+| Uma mulher de costas lava panos no tanque | 1935 | A Rosa benzia o dia inteiro, e de madrugada lavava os panos dos doentes com sal grosso. |
+| O espantalho está vestido de vigia | 1998 | O Jair, Vigia 12, deixou o uniforme dobrado na guarita. O seguinte já estava bordado. |
+| A cadeira de balanço queima no quintal | 1998 | Depois do enterro da Albertina, a família tentou queimar a cadeira duas vezes. |
+| Escreveram no chão que ela está no telhado | 1998 | Depois que a bisavó morreu, o Davi, de oito anos, dizia que ela andava em cima da casa. |
+| Uma moça vai embora com uma mala | 1980 | A Célia foi embora de madrugada, pelo portão dos fundos, para a casa não ver. |
+
+### Sótão (CAM 10)
+
+| O que aparece | De quando é | O que conta |
+|---|---|---|
+| Uma mala que não estava aqui, com o número 13 | 1998 | Aqui ficaram as malas dos doze vigias que vieram antes. Cada uma tem o número de quem não voltou para buscar. |
+| Um projetor passa os slides do Natal de 1979 | 1979 | A Célia tirou uma foto da mãe na cadeira. Na janela atrás dela já tinha alguém olhando. |
+| Uma mulher embala um embrulho de braço comprido | 1927 | Rosa, a primeira que vigiou, fez o acordo neste ano. Foi vista ninando um embrulho que ela não deixava ninguém abrir. |
+| Um Lavador sentado nas malas, com a mala 13 aberta do lado | 1961 | A Véu atende desde este ano. Os Lavadores são vigias antigos, e cada um trouxe a própria mala. |
+| Doze cabeças saindo do assoalho | 1998 | Antes de você foram doze vigias. A casa ficou com todos. |
+| O baú do Olavo abre devagar, e tem alguém dentro | 1975 | Seu Olavo pregou o alçapão do quarto por dentro e foi achado morto no porão, de olhos abertos. O baú dele veio para cá, e ninguém abriu. |
+| Um Papai Noel sentado na poltrona que estava coberta | 1979 | No último Natal da Célia nesta casa, a mãe não saiu do quarto nem para a ceia. Ninguém se fantasiou naquele ano. |
+| Três mascarados de joelhos em volta do berço | 1960 | No janeiro depois que a Célia nasceu, a Folia de Reis parou no portão e não quis cantar para esta casa. |
+| Um braço comprido entra pela janela e balança o berço | 1960 | A Célia nasceu nesta casa. A mãe dizia que o berço balançava sem ninguém, e que por isso ela dormia bem. |
+| A farda do Vigia 12 estendida no chão, vazia | 1998 | Jair, o Vigia 12, aguentou duas noites. Na ficha dele está escrito que pediu transferência. |

@@ -53,14 +53,14 @@ laudo: Cesto desvirado. Embaixo dele só havia o chão, e o chão estava quente.
 report: Basket turned over. There was only floor under it, and the floor was warm.
 
 [por_foice]
-titulo: A foice sumiu e ficou a marca na pedra
-tipo: sumico
+titulo: A foice saiu da parede e está cravada no saco de sal
+tipo: movimento
 grav: M
 forca: 1
 noites: 3
-lugar: foice
-laudo: Foice de volta ao gancho. Estava lavada e afiada.
-report: Scythe back on its hook. It had been washed and sharpened.
+lugar: foice sacos
+laudo: Foice de volta ao gancho. O corte no saco foi de cima para baixo, com força de homem.
+report: Scythe back on its hook. The cut in the sack went straight down, with a man's strength.
 
 [por_potes_acesos]
 titulo: Os potes de conserva acendem por dentro
@@ -172,7 +172,7 @@ report: Rim stones replaced. The teeth we removed are milk teeth.
 [por_emparedado]
 titulo: Alguém preso na parede, só o rosto e as mãos para fora
 tipo: presenca
-grav: O
+grav: M
 forca: 3
 noites: 3
 lugar: parede lampioes

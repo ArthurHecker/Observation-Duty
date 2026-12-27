@@ -97,7 +97,7 @@ report: Runner pulled back into place. The far end came back bitten.
 [cor_bengala]
 titulo: A bengala da Albertina em pé, sozinha, e cada vez mais perto
 tipo: movimento
-grav: M
+grav: S
 forca: 2
 noites: 1 2 3
 lugar: passadeira
@@ -142,7 +142,7 @@ report: Ladder pushed back up and ceiling closed. The last rungs were warm.
 [cor_fio]
 titulo: O fone sumiu por baixo da porta da Vó
 tipo: sumico
-grav: M
+grav: S
 forca: 2
 noites: 1 2 3
 lugar: mesinha porta_vo

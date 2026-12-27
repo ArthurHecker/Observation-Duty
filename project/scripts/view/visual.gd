@@ -18,7 +18,7 @@ static func de(id: String, t: float, sem: int, placa: Placas, noite: int, extra 
 			r.recs.append({"id": img, "q": 0, "m": clampf(t, 0.0, 1.0)})
 		"vaivem":                                                   # balança de verdade: seno, com entrada lenta
 			var amp: float = float(v.amp) * smoothstep(0.0, float(v.get("entrada", 4.0)), t) * float(extra.get("forca", 1.0))
-			_perto(r, placa, img, noite, amp * sin(TAU * t / float(v.periodo)))
+			_perto(r, placa, img, noite, amp * sin(TAU * t / float(v.periodo)), v.has("entrada"))
 		"sequencia":                                                # uma vez, devagar, e fica
 			var n := placa.quadros(img, noite).size()
 			var k := Portas.sequencia(v, t, float(extra.get("olhada", -1.0)))
@@ -109,7 +109,7 @@ static func _entre(r: Dictionary, placa: Placas, img: String, noite: int, a: flo
 			dd = x - a
 			dep = {"v": x, "i": i}
 	if da == INF or dd == INF or ant.i == dep.i:
-		_perto(r, placa, img, noite, a)
+		_perto(r, placa, img, noite, a, true)
 		return
 	var k: float = (a - ant.v) / maxf(dep.v - ant.v, 0.001)
 	for p in [[ant.i, 1.0 - k], [dep.i, k]]:
@@ -126,10 +126,11 @@ static func _bulbo(l: Array, a: float) -> Vector4:
 	return Vector4.ZERO
 
 
-static func _perto(r: Dictionary, placa: Placas, img: String, noite: int, a: float) -> void:
+## da_casa: o que balança já estava no cômodo (o cavalinho, a cadeira), então parado no meio é a própria placa. Senão ele sumiria a cada volta.
+static func _perto(r: Dictionary, placa: Placas, img: String, noite: int, a: float, da_casa: bool) -> void:
 	var qs := placa.quadros(img, noite)
 	var melhor := -1
-	var d := absf(a)                                               # 0 = a própria placa
+	var d := absf(a) if da_casa else INF
 	for i in qs.size():
 		if absf(qs[i] - a) < d:
 			d = absf(qs[i] - a)

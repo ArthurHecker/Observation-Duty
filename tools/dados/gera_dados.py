@@ -295,7 +295,7 @@ for b in novas.le():
 # fechada (a imagem do Corredor é "": quem a fecha de lá já traz a porta na própria imagem).
 PORTAS={"frente":{"frente":["porta_frente","frente_porta"],"sala":["porta","sala_porta_frente"]},"vo":{"corredor":["porta_vo","cor_porta_vo"],"vo":["porta","vo_porta"]},"davi":{"corredor":["porta_davi",""],"davi":["porta","davi_porta_fecha"]}}
 # Quanto cada uma aparece de verdade na tela, medido por visibilidade_test: estas mudam a imagem um pouco menos do que o tipo delas pediria.
-MENOS={"sala_fant_olavo":"S","sala_ladrao_sofa":"M","coz_faca":"S","coz_sombra":"S"}
+MENOS={"sala_fant_olavo":"S","sala_ladrao_sofa":"M","coz_faca":"S","coz_sombra":"S","vo_pratos":"M"}
 for d in A: d["grav"]=MENOS.get(d["id"],d["grav"])
 # Quem mexe em cada uma. A porta é uma só: a câmera do outro lado mostra a mesma mudança ("viz"), e reportar de lá resolve esta aqui. Cena nova que abra ou feche uma delas entra nesta linha.
 MEXE={"sala_porta_frente":"frente","sala_bandidos":"frente","sala_ladrao_tv":"frente","vo_ladrao":"vo","cor_porta_vo":"vo","cor_fila":"davi"}

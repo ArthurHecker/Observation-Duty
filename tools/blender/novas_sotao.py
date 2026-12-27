@@ -106,8 +106,8 @@ def _malas_sumiram(N, m, q=0): m.esconder(*[N["malas"][i]["g"] for i in range(4)
 
 # ── brinquedo e coisa velha ────────────────────────────────────────
 def _gramofone(N, m, q=0):
-    """O disco gira, a manivela gira junto, e o braço está em cima do disco."""
-    g = N["gramofone"]; m.mover(g["disco"], (0, 0, 0), (0, 0, -60 * q)); m.mover(g["manivela"], (0, 0, 0), (60 * q, 0, 0)); m.mover(g["braco"], (0, 0, -0.004), (0, 0, -9))
+    """O disco gira, o braço está em cima dele, e a corneta vira devagar de um lado para o outro, como uma cabeça que procura (q = graus)."""
+    g = N["gramofone"]; m.mover(g["disco"], (0, 0, 0), (0, 0, -23 * q)); m.mover(g["manivela"], (0, 0, 0), (23 * q, 0, 0)); m.mover(g["braco"], (0, 0, -0.004), (0, 0, -9)); m.mover(g["corneta"], (0, 0, 0), (0, 0, q))
 
 
 def _gaiola(N, m, q=0):
@@ -463,7 +463,7 @@ ANOM = {"sot_alcapao": _alcapao, "sot_janela": _janela, "sot_bau": _bau, "sot_le
         "sot_bolas_ar": _bolas_ar, "sot_tv": _tv}
 NOITES = {k: [3] for k in ANOM}
 Q = lambda n: [round(k / (n - 1), 3) for k in range(n)]
-QUADROS = {"sot_alcapao": Q(10), "sot_janela": Q(9), "sot_bau": Q(10), "sot_lencol": Q(6), "sot_manequim": Q(9), "ela_sotao": [0, 1], "sot_gramofone": [0, 1, 2, 3, 4, 5], "sot_gaiola": [-9, -7, -5, -3, -1, 1, 3, 5, 7, 9], "sot_bonecas": Q(9),
+QUADROS = {"sot_alcapao": Q(10), "sot_janela": Q(9), "sot_bau": Q(10), "sot_lencol": Q(6), "sot_manequim": Q(9), "ela_sotao": [0, 1], "sot_gramofone": [-38, -28, -19, -9, 0, 9, 19, 28, 38], "sot_gaiola": [-9, -7, -5, -3, -1, 1, 3, 5, 7, 9], "sot_bonecas": Q(9),
            "sot_projetor": [0, 1, 2, 3], "sot_berco_mao": [-7, -4.2, -1.4, 1.4, 4.2, 7], "sot_valsa": [0, 1, 2, 3, 4, 5, 6, 7], "sot_maquina": [0, 1, 2, 3],
            "sot_poltrona": Q(8), "sot_assoalho": Q(10), "sot_espelho": [0, 0.5, 1], "sot_sombra_lua": [-1, -0.7, -0.4, -0.1, 0.2, 0.5, 0.8], "sot_bolas_ar": [0, 1, 2], "sot_morcegos": [0, 1, 2, 3]}
 PODE = [("bau", "olavo_bau"), ("cabeca_m", "gaiola")]

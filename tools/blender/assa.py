@@ -111,6 +111,28 @@ def onde_muda(a, b, r, lim=0.012, t=8):
 
 
 VISTA = {}                                                                             # (anomalia, noite) → as imagens pequenas dela, por quadro
+LAMP = {}                                                                              # (anomalia, noite, quadro) → quantas lâmpadas a cena acende a mais que a casa
+
+
+def lampadas(): return sum(o.type == "LIGHT" and not o.hide_render for o in bpy.context.scene.objects)
+
+
+def casa(noite, k):
+    """A imagem pequena da casa da noite, com k lâmpadas quase apagadas a mais. O Cycles sorteia entre as lâmpadas que existem: uma a mais troca o granulado da imagem inteira.
+    Com o mesmo número dos dois lados o sorteio é o mesmo, e sobra só a mudança de verdade. Chame com a cena já desfeita."""
+    if k <= 0: return peq[noite]
+    if (noite, k) not in peq:
+        L = []
+        for i in range(k):
+            d = bpy.data.lights.new("nula", "AREA"); d.energy = 1e-6; d.size = 0.1; o = bpy.data.objects.new("nula", d); o.location = (0, 0, -60); o.lightgroup = "amb"; bpy.context.scene.collection.objects.link(o); L.append((o, d))
+        render.prepara(AM, W, H); peq[(noite, k)] = rapida()
+        for o, d in L: bpy.data.objects.remove(o, do_unlink=True); bpy.data.lights.remove(d)
+    return peq[(noite, k)]
+
+
+def olha(aid, func, m, q, noite):
+    """A imagem pequena da cena num quadro, e quantas lâmpadas ela tem a mais que a casa."""
+    func(R, m, q); render.prepara(AM, W, H); v = rapida(); LAMP[(aid, noite, q)] = lampadas() - LAMPS; m.desfazer(); return v
 
 
 def pedacos(aid, n, noite, c):
@@ -236,7 +258,7 @@ for noite in range(1, max(NOITES) + 1):
     if TROCA:
         if noite in NOITES: troca(noite, VELHAS[noite])
         continue
-    render.prepara(AM, W, H); peq[noite] = rapida(); arq = os.path.join(SAI, f"n{noite}")
+    render.prepara(AM, W, H); peq[noite] = rapida(); LAMPS = lampadas(); arq = os.path.join(SAI, f"n{noite}")
     if noite == MIN:
         if refaz or not os.path.isfile(arq + ".npz"):
             if not so: d = cheia(None); grava(arq + ".npz", d, (0, 0, W, H), ("alb", "nrm", "z") + GRUPOS); log("placa", noite, "luz", {g: round(float(d[g].mean()), 3) for g in GRUPOS})
@@ -252,11 +274,11 @@ for noite in range(1, max(NOITES) + 1):
         tres = sorted(set((qs[0], qs[len(qs) // 2], qs[-1])), key=qs.index)
         if os.path.isfile(info) and not refaz:
             if "igual" not in json.load(open(info)) and any(k > noite and k in NOITES and not os.path.isfile(os.path.join(SAI, f"{aid}_n{k}.json")) for k in nn):      # falta uma noite seguinte: ela vai querer comparar com esta
-                for q in tres: func(R, m, q); render.prepara(AM, W, H); VISTA.setdefault((aid, noite), {})[q] = rapida().astype(np.float16); m.desfazer()
+                for q in tres: VISTA.setdefault((aid, noite), {})[q] = olha(aid, func, m, q, noite).astype(np.float16)
             continue
         # recorte: união do que mudou no primeiro, no meio e no último quadro
-        cs = []; ultimo = None
-        for q in tres: func(R, m, q); render.prepara(AM, W, H); ultimo = rapida(); VISTA.setdefault((aid, noite), {})[q] = ultimo.astype(np.float16); cs += caixas(peq[noite], ultimo); m.desfazer()
+        cs = []
+        for q in tres: ultimo = olha(aid, func, m, q, noite); VISTA.setdefault((aid, noite), {})[q] = ultimo.astype(np.float16); cs += caixas(casa(noite, LAMP[(aid, noite, q)]), ultimo)
         if not cs: log("NADA MUDOU em", aid, noite); continue
         c = uniao(cs); f = W // w
         ant = [n for n in nn if n < noite and os.path.isfile(os.path.join(SAI, f"{aid}_n{n}.json"))]; igual = None            # a base não mudou ali? aproveita o recorte da noite anterior
@@ -276,13 +298,13 @@ for noite in range(1, max(NOITES) + 1):
         if n: continue
         for i, q in enumerate(qs):                                                      # do 2º quadro em diante, só o pedaço que difere do 1º
             V = VISTA[(aid, noite)]; cq = c
-            if q not in V: func(R, m, q); render.prepara(AM, W, H); V[q] = rapida().astype(np.float16); m.desfazer()
-            v = V[q].astype(np.float32)
+            if q not in V: V[q] = olha(aid, func, m, q, noite).astype(np.float16)
+            v = V[q].astype(np.float32); l0, lq = LAMP[(aid, noite, qs[0])], LAMP[(aid, noite, q)]
             if i == 0: zero = v
             else:
-                k = caixas(zero, v, 0.018); k = uniao(k) if k else [c[0], c[1], c[0] + 32, c[1] + 32]; k = [max(k[0], c[0]), max(k[1], c[1]), min(k[2], c[2]), min(k[3], c[3])]
+                k = caixas(zero, v, 0.018) if l0 == lq else caixas(casa(noite, l0), zero, 0.018) + caixas(casa(noite, lq), v, 0.018); k = uniao(k) if k else [c[0], c[1], c[0] + 32, c[1] + 32]; k = [max(k[0], c[0]), max(k[1], c[1]), min(k[2], c[2]), min(k[3], c[3])]
                 if k[2] > k[0] and k[3] > k[1] and area(k) < 0.75 * area(c): cq = k
-            P = onde_muda(peq[noite], v, cq)
+            P = onde_muda(casa(noite, lq), v, cq)
             if "cheio" not in kv and sum(map(area, P)) + CHAMADA * len(P) < 0.9 * area(cq) + CHAMADA: d = pedaco_a_pedaco(func, q, noite, cq, P, am_)
             else: P = [cq]; func(R, m, q); render.prepara(am_, W, H); d = render.renderiza(cq, True, am_, W, H); m.desfazer()
             grava(os.path.join(SAI, f"{aid}_n{noite}_{i}.npz"), d, cq, GRUPOS); tam.append(round(100 * sum(map(area, P)) / area(c)))

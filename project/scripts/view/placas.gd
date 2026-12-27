@@ -97,9 +97,10 @@ static func _v4(a: Array) -> Vector4:
 	return Vector4(a[0], a[1], a[2], a[3]) if a.size() == 4 else Vector4(a[0], a[0], a[0], a[0])
 
 
-## Até onde ler dentro de cada quarto da imagem (três quartos de ponto de folga), para uma luz não vazar na vizinha.
+## Até onde ler dentro de cada quarto da imagem, para uma luz não vazar na vizinha.
 static func _lim(t: Vector2) -> Vector4:
-	return Vector4(0.75 / t.x, 0.75 / t.y, 0.5 - 0.75 / t.x, 0.5 - 0.75 / t.y)
+	# 3,5 pontos para dentro: a compressão mistura os dois primeiros com a luz vizinha, e a lente esticava esse fio na borda da câmera
+	return Vector4(3.5 / t.x, 3.5 / t.y, 0.5 - 3.5 / t.x, 0.5 - 3.5 / t.y)
 
 
 static func _ret(r: Array) -> Vector4:

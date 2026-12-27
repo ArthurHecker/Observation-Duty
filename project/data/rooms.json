@@ -33,11 +33,12 @@
 			"trecho": 11.1,
 			"pai": "van",
 			"ela_nao": [
-				"frente_bandidos",
+				"frente_banco_alguem",
 				"frente_fila",
 				"frente_janela_acesa",
 				"frente_ladrao_morto",
 				"frente_porta_fundos",
+				"frente_rosto_arvore",
 				"frente_sangue"
 			]
 		},
@@ -53,14 +54,26 @@
 			"pai": "frente",
 			"ela_nao": [
 				"davi_coelho_fora",
+				"sala_armario_gente",
 				"sala_bandidos",
+				"sala_boi",
 				"sala_cadeira_a_mais",
 				"sala_caixote",
+				"sala_cartas",
 				"sala_casaco",
-				"sala_ladrao_tv",
+				"sala_copo",
+				"sala_danca",
+				"sala_lencois",
 				"sala_moedas",
+				"sala_novelos",
+				"sala_pegadas",
+				"sala_piano",
+				"sala_poltrona_voa",
 				"sala_porta_frente",
+				"sala_relogio_rosto",
+				"sala_sal",
 				"sala_sofa_virado",
+				"sala_tacas",
 				"sala_tapete",
 				"sala_tres_lencois"
 			]
@@ -77,16 +90,26 @@
 			"ela_nao": [
 				"coz_agachado",
 				"coz_armarios",
+				"coz_boca_costurada",
 				"coz_cabeca",
 				"coz_cadeiras_voam",
+				"coz_cafe",
 				"coz_facas",
+				"coz_farinha",
 				"coz_fuligem",
 				"coz_gavetas",
 				"coz_geladeira_anda",
+				"coz_gemeas",
 				"coz_grita",
 				"coz_ladrao",
+				"coz_lavador_louca",
+				"coz_mesa_levanta",
+				"coz_pia_porta",
 				"coz_pratos_voam",
-				"coz_sangue_pia"
+				"coz_sangue_pia",
+				"coz_tabuas",
+				"coz_tapete_gira",
+				"coz_torre"
 			]
 		},
 		"corredor": {
@@ -104,20 +127,34 @@
 			"ela_nao": [
 				"cor_agua",
 				"cor_arrasto",
+				"cor_bengala",
 				"cor_bola",
 				"cor_buraco",
 				"cor_cadeira_rodas",
 				"cor_comprida",
+				"cor_doze_olhos",
+				"cor_escada_sotao",
 				"cor_fila",
+				"cor_fio",
+				"cor_gato",
 				"cor_ladrao",
 				"cor_ladrao_teto",
 				"cor_lampada",
+				"cor_ligacao",
+				"cor_mao_fundo",
 				"cor_mesa_voa",
+				"cor_noiva",
 				"cor_parede_rosto",
 				"cor_passadeira",
+				"cor_passadeira_puxada",
+				"cor_plantas",
 				"cor_ponte",
+				"cor_promessas",
+				"cor_quatro_costas",
+				"cor_sem_fim",
 				"cor_telefone",
 				"cor_teto",
+				"cor_teto_casa",
 				"cor_velas",
 				"cor_vulto",
 				"davi_coelho_fora"
@@ -132,11 +169,22 @@
 			"trecho": 1.6,
 			"pai": "corredor",
 			"ela_nao": [
+				"davi_balao",
+				"davi_boca_cama",
+				"davi_cabana",
 				"davi_cama_voa",
+				"davi_casinha",
+				"davi_duas_camas",
 				"davi_guarda_porta",
+				"davi_guarda_roupa",
 				"davi_ladrao_armario",
 				"davi_lousa",
-				"davi_maos_cama"
+				"davi_maos_cama",
+				"davi_marionete",
+				"davi_pipa",
+				"davi_reza",
+				"davi_roupas_pes",
+				"davi_tres_desenhos"
 			]
 		},
 		"vo": {
@@ -167,7 +215,18 @@
 			],
 			"ida": 10,
 			"trecho": 1.6,
-			"pai": "corredor"
+			"pai": "corredor",
+			"ela_nao": [
+				"ban_corpo",
+				"ban_cortina",
+				"ban_em_pe",
+				"ban_lavada",
+				"ban_maos",
+				"ban_penteia",
+				"ban_sal",
+				"ban_velhas",
+				"ban_vultos"
+			]
 		},
 		"jardim": {
 			"cam": 9,
@@ -176,7 +235,8 @@
 			],
 			"ida": 11,
 			"trecho": 1.6,
-			"pai": "cozinha"
+			"pai": "cozinha",
+			"ela_nao": []
 		},
 		"sotao": {
 			"cam": 10,
@@ -185,7 +245,12 @@
 			],
 			"ida": 13,
 			"trecho": 1.6,
-			"pai": "corredor"
+			"pai": "corredor",
+			"ela_nao": [
+				"sot_berco_mao",
+				"sot_janela",
+				"sot_tv"
+			]
 		}
 	},
 	"portas": {

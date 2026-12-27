@@ -253,13 +253,13 @@ laudo: Quatro malas repostas. A poeira embaixo delas não tinha marca nenhuma.
 report: Four suitcases put back. There was no mark in the dust beneath them.
 
 [sot_gramofone]
-titulo: O gramofone toca sozinho
+titulo: O gramofone toca sozinho, e a corneta vira de um lado para o outro
 tipo: aparelho
 grav: S
 forca: 1
 noites: 3
 lugar: gramofone
-visual: {"tipo": "passos", "cada": 0.14}
+visual: {"tipo": "vaivem", "amp": 38, "periodo": 6.5}
 laudo: Disco retirado do prato. O lado que tocava não tem nada gravado.
 report: Record taken off the turntable. The side that was playing is blank.
 

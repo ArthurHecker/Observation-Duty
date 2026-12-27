@@ -315,8 +315,8 @@ def _agua(): return liso("agua_vo", (0.010, 0.010, 0.010), 0.05, brilho=1.0)
 
 
 def _chinelos(N, m, q=0):
-    """Sumiram; do tapete até a porta ficou o rastro de barro de quem saiu descalço. O barro vai acabando no caminho."""
-    m.esconder(*N["chinelos"]); pegadas(m, [(2.26, 1.63), (4.34, 1.36)], 0.0045, 0.130, ("pegada_barro_0.png", "pegada_barro_0.png", "pegada_barro_1.png"), 0.95)
+    """Sumiram; do tapete até a porta ficou o rastro de barro de quem saiu descalço. """
+    m.esconder(*N["chinelos"]); pegadas(m, [(2.26, 1.63), (4.34, 1.36)], 0.0045, 0.165, "pegada_barro_0.png", 0.95)
 
 
 def _chinelos_porta(N, m, q=0):

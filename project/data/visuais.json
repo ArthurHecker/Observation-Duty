@@ -1070,8 +1070,9 @@
 		"tipo": "passos"
 	},
 	"sot_gramofone": {
-		"tipo": "passos",
-		"cada": 0.14
+		"tipo": "vaivem",
+		"amp": 38,
+		"periodo": 6.5
 	},
 	"sot_berco_mao": {
 		"tipo": "vaivem_q",

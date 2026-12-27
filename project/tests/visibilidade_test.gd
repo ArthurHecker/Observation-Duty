@@ -58,7 +58,7 @@ func _ready() -> void:
 					melhor = m
 					img = com
 					quando = t
-			var pede: float = META[a.grav] * (0.85 if v.get("tipo", "") in ["vaivem_q", "passos", "sequencia"] else 1.0)      # o que se mexe sozinho já chama o olho
+			var pede: float = META[a.grav] * (0.85 if v.get("tipo", "") in ["vaivem_q", "passos", "sequencia"] else (0.75 if c == "corredor" and v.get("tipo", "") == "ela_anda" else 1.0))      # o que se mexe sozinho já chama o olho; Ela entra no corredor pelo fundo, pequena
 			var passou: bool = melhor >= pede * 0.92      # a medida oscila um pouco com o chiado
 			if not passou:
 				ruins += 1
