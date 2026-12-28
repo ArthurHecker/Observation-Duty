@@ -2159,7 +2159,6 @@ LAUDO_coz_tapete_fogao,Tapete devolvido. Tinha a marca de dois pés parados por 
 LAUDO_coz_toalha_some,Toalha reposta. O café nas xícaras nem balançou quando ela foi puxada.,Tablecloth put back. The coffee in the cups never stirred when it was pulled.
 LAUDO_coz_fruteira_some,Fruteira devolvida. Veio com uma mordida em cada fruta.,Fruit bowl put back. It came back with one bite in every fruit.
 LAUDO_cor_fone_some,"Telefone devolvido. Estava fora do gancho, e a linha continuava aberta.","Phone returned. It was off the hook, and the line was still open."
-LAUDO_cor_planta_falta,"Planta devolvida. A terra do vaso estava seca fazia anos. As folhas, não.",Plant returned. The soil in its pot had been dry for years. The leaves hadn't.
 LAUDO_cor_mesinha_fundo,Mesinha devolvida. O fio do telefone não tem esse comprimento.,Side table put back. The phone cord isn't that long.
 LAUDO_cor_quadro_parede,"Quadro desvirado. No verso, a lápis, está escrito: agora não.","Picture turned around. On the back, in pencil: not now."
 LAUDO_cor_quadro_falta,Quadro pendurado de volta. Na parede não havia nem prego.,Picture hung back. There wasn't even a nail in the wall.
@@ -2203,7 +2202,6 @@ LAUDO_por_foto_falta,Foto pendurada de volta. O vigia dela continua na folha de 
 LAUDO_por_fotos_troca,Fotos na ordem. Estavam arrumadas por quem sumiu primeiro.,Photos back in order. They'd been arranged by who went missing first.
 LAUDO_por_tabua_falta,Tábua pregada de volta. Os pregos estavam tortos para fora.,Board nailed back. The nails were bent outward.
 LAUDO_por_lampiao_falta,Lampião pendurado. Voltou aceso.,Lantern hung back. It came back lit.
-LAUDO_por_pa_some,Pá devolvida. A terra presa nela ainda estava úmida.,Shovel returned. The dirt stuck to it was still damp.
 LAUDO_ban_banquinho,Banquinho devolvido. Alguém se sentou ali para lavar as costas de outra pessoa.,Stool put back. Someone sat there to wash someone else's back.
 LAUDO_ban_toalhas_some,"Toalhas repostas. As antigas estavam na banheira, encharcadas e ainda dobradas.","Towels replaced. The old ones were in the tub, soaked and still folded."
 LAUDO_ban_cesto_anda,Cesto devolvido. A roupa dentro dele não é de ninguém da casa.,Hamper put back. The clothes inside belong to no one in the house.

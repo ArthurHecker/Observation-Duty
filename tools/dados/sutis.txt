@@ -30,7 +30,6 @@ coz_toalha_some | sumico | toalha | some('toalha') | A toalha sumiu, e a louça 
 coz_fruteira_some | sumico | fruteira | some('@fruteira') | A fruteira sumiu da mesa | Fruteira devolvida. Veio com uma mordida em cada fruta. | Fruit bowl put back. It came back with one bite in every fruit.
 ## corredor
 cor_fone_some | sumico | telefone | some('telefone') | O telefone sumiu da mesinha | Telefone devolvido. Estava fora do gancho, e a linha continuava aberta. | Phone returned. It was off the hook, and the line was still open.
-cor_planta_falta | sumico | planta | some('planta_alta.001') | Falta uma das plantas do fundo do corredor | Planta devolvida. A terra do vaso estava seca fazia anos. As folhas, não. | Plant returned. The soil in its pot had been dry for years. The leaves hadn't.
 cor_mesinha_fundo | movimento | mesinha telefone | foi('mesinha', d=(0, -2.55), sobe=1) | A mesinha do telefone está no fundo do corredor | Mesinha devolvida. O fio do telefone não tem esse comprimento. | Side table put back. The phone cord isn't that long.
 cor_quadro_parede | movimento | q_esq | foi('quadro', giro=180, centro=1) | Um quadro está virado para a parede | Quadro desvirado. No verso, a lápis, está escrito: agora não. | Picture turned around. On the back, in pencil: not now.
 cor_quadro_falta | sumico | q_3 | some('quadro.002') | Falta o quadro pequeno do corredor | Quadro pendurado de volta. Na parede não havia nem prego. | Picture hung back. There wasn't even a nail in the wall.
@@ -77,7 +76,6 @@ por_foto_falta | sumico | fotos | some('foto_vigia.001') | Falta uma foto dos vi
 por_fotos_troca | movimento | fotos | troca('foto_vigia', 'foto_vigia.003', parede=1) | As fotos dos vigias trocaram de ordem | Fotos na ordem. Estavam arrumadas por quem sumiu primeiro. | Photos back in order. They'd been arranged by who went missing first.
 por_tabua_falta | sumico | tabuas | some('tabua.005') | Falta uma tábua na tampa do poço | Tábua pregada de volta. Os pregos estavam tortos para fora. | Board nailed back. The nails were bent outward.
 por_lampiao_falta | sumico | lampioes | some('Lantern_01.004') | Falta um lampião na parede do porão | Lampião pendurado. Voltou aceso. | Lantern hung back. It came back lit.
-por_pa_some | sumico | pa | some('rusted_spade_01') | A pá sumiu do porão | Pá devolvida. A terra presa nela ainda estava úmida. | Shovel returned. The dirt stuck to it was still damp.
 ## banheiro
 ban_banquinho | movimento | banquinho dobradas | foi('wooden_stool_01', 'dobrada', 'dobrada.001', 'dobrada.002', d=(-1.05, 0.35)) | O banquinho das toalhas está ao lado da banheira | Banquinho devolvido. Alguém se sentou ali para lavar as costas de outra pessoa. | Stool put back. Someone sat there to wash someone else's back.
 ban_toalhas_some | sumico | dobradas | some('dobrada', 'dobrada.001', 'dobrada.002') | As toalhas dobradas sumiram do banquinho | Toalhas repostas. As antigas estavam na banheira, encharcadas e ainda dobradas. | Towels replaced. The old ones were in the tub, soaked and still folded.

@@ -33,6 +33,12 @@
 			"trecho": 11.1,
 			"pai": "van",
 			"ela_nao": [
+				"fre_caixao",
+				"fre_chega",
+				"fre_lad_foge",
+				"fre_lencois",
+				"fre_poste_rosto",
+				"fre_tabua",
 				"frente_banco_alguem",
 				"frente_fila",
 				"frente_janela_acesa",

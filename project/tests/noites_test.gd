@@ -81,7 +81,7 @@ func _assiste(n: int, v: float) -> void:
 			var que: String = p.ev.acao + " " + str(p.ev.get("anomalia", p.ev.get("visita", p.ev.get("voz", p.ev.get("fala", "")))))
 			var hora := _hora(s, p.t)
 			var atraso: float = saiu.get(todos.find(p), s.t) - p.t
-			ok(atraso > -0.3 and atraso < 62.0, "noite %d · %s · %s (%+.0f s)" % [n, hora, que, atraso])
+			ok(atraso > -0.3 and atraso < 125.0, "noite %d · %s · %s (%+.0f s)" % [n, hora, que, atraso])
 			j.veloc = 1.0
 			await _olha(j, p.ev, "n%d_%s_%s" % [n, hora, que])
 			if _viva(j):

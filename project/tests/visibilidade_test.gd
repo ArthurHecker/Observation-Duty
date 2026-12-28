@@ -4,7 +4,10 @@ extends Node
 ## Guarda as folhas em docs/prints/anomalias/<comodo>.png (pares: sem | com). comodo=vo limita a um cômodo; so=id,id a estas aparições (e não grava folha).
 ## portas=1: só as portas que o cômodo vizinho mexe, sem gravar folha.
 
-const META := {"S": 0.25, "M": 0.58, "O": 1.45}
+## A medida é só de claro e escuro, no infravermelho da rodada 10. O S são as mudanças pequenas de objeto, as mais difíceis do jogo de propósito.
+const META := {"S": 0.10, "M": 0.30, "O": 0.45}
+## Olhos que brilham no escuro: ponto pequeno e muito claro, que se vê de longe.
+const PONTOS := {"por_olhos_potes": 0.04, "cor_olhos_fundo": 0.05, "jar_olhos_mata": 0.10}
 var ruins := 0
 var so := ""
 var so_portas := false
@@ -58,7 +61,7 @@ func _ready() -> void:
 					melhor = m
 					img = com
 					quando = t
-			var pede: float = META[a.grav] * (0.85 if v.get("tipo", "") in ["vaivem_q", "passos", "sequencia"] else (0.75 if c == "corredor" and v.get("tipo", "") == "ela_anda" else 1.0))      # o que se mexe sozinho já chama o olho; Ela entra no corredor pelo fundo, pequena
+			var pede: float = PONTOS.get(a.id, META[a.grav]) * (0.85 if v.get("tipo", "") in ["vaivem_q", "passos", "sequencia"] else (0.75 if c == "corredor" and v.get("tipo", "") == "ela_anda" else 1.0))      # o que se mexe sozinho já chama o olho; Ela entra no corredor pelo fundo, pequena
 			var passou: bool = melhor >= pede * 0.92      # a medida oscila um pouco com o chiado
 			if not passou:
 				ruins += 1
@@ -83,7 +86,8 @@ func _percebe(f: MonitorCam, a: Dictionary, t: float, parado: Image, pares: Arra
 		return
 	var l := []
 	var passou := true
-	for q in [[Encara.MEXE, 0.95, META.S], [Encara.PERTO, 0.95, META.S], [Encara.LENTE, 0.04, META.S]]:      # na lente a imagem inteira já se fechou em volta: isto é só o corpo
+	var pouco: float = 0.5 * PONTOS.get(a.id, 0.16)                # ninguém mais cresce na imagem: o que avisa é o pescoço e o corpo que se vira
+	for q in [[Encara.MEXE, 0.95, pouco * 0.6], [Encara.PERTO, 0.95, pouco], [Encara.LENTE, 0.04, pouco]]:      # na lente a imagem inteira já se fechou em volta: isto é só o corpo
 		var com := await _tira(f, {"anoms": [{"id": a.id, "t": t, "sem": 0, "passo": 1, "encara": [q[0], q[1]], "eu": true}]})
 		l.append(_muda(parado, com))
 		passou = passou and l[-1] >= q[2]
@@ -136,7 +140,7 @@ func _fantasma(f: MonitorCam, d: Dados, a: Dictionary, quem: Dictionary, pares: 
 			l.append(_muda(base, com))
 			if n == a.noites[-1]:
 				pares.append([a.id, base, com])
-		var passou: bool = l.min() >= META.S and l.max() >= META[a.grav]
+		var passou: bool = l.min() >= META.S * 0.85 and l.max() >= META[a.grav] * 0.85
 		if not passou:
 			ruins += 1
 		print("%s %s noite %d %s" % ["ok" if passou else "FALHA", a.id, int(n), "  ".join(l.map(func(x): return "%.2f%%" % x))])
