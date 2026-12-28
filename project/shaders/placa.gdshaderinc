@@ -51,7 +51,8 @@ void junta(vec4 g, vec4 b, float prio, inout vec4 soma, inout float total) {
 }
 
 float gela(float t, vec4 q, float frio, float base_l) {
-	return frio == 0.0 ? t : mix(t, 0.5 + 0.44 * frio, smoothstep(0.35, 1.1, dot(abs(q), vec4(0.25)) / base_l));
+	float k = abs(frio) > 1.0 ? 0.36 : 1.0;                    // acima de 1: gente na porta, de roupa escura contra a porta escura. Qualquer mudança já é ela
+	return frio == 0.0 ? t : mix(t, 0.5 + 0.44 * clamp(frio, -1.0, 1.0), smoothstep(0.35 * k, 1.1 * k, dot(abs(q), vec4(0.25)) / base_l));
 }
 
 // De quem a imagem traz a silhueta, vale a silhueta inteira (frio com 2 a mais, para um lado ou para o outro, avisa que ela existe).

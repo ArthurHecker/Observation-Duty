@@ -14,8 +14,8 @@ var dur := 0.0
 const OLAVO := 3                           # o quarto da fila (contado do zero)
 const CAI := 0.46                          # em que ponto da passagem pelo cômodo se cai
 const PENSA := 2.4                         # quem desiste fica parado este tempo antes de dar as costas (s)
-const DESISTE := [0.45, 0.70, 0.80]        # a chance de um deles ir embora, em cada noite
-const MAIS_LENTO := [1.9, 1.9, 1.5, 1.2]   # quantas vezes mais demora a limpeza com nenhum, um, dois e três
+const DESISTE := [0.30, 0.40, 0.45]        # a chance de um deles ir embora, em cada noite
+const MAIS_LENTO := [1.45, 1.32, 1.16, 1.06]  # quantas vezes mais demora a limpeza com nenhum, um, dois e três
 const MAIS := 3.0                          # segundos a mais para cada alfinete além do primeiro no mesmo cômodo
 var fila: Array = []                       # os alfinetes que esperam: {comodo, p, t}
 var atuais: Array = []                     # os do cômodo aonde vão agora, ou em que estão
@@ -212,7 +212,7 @@ func _cai(s: NightSim, p: Dictionary, por: int) -> void:
 	_sai(p.n)
 	caidos.append({"n": p.n, "comodo": p.comodo, "de": p.de, "para": p.para, "f": p.f, "seg": p.seg, "por": por, "t": s.t})
 	var h: int = hash([s.semente, p.n, "medo"])
-	if larga_em < INF or h % 2 == 0:                               # quem viu o colega cair pensa duas vezes
+	if larga_em < INF or h % 4 == 0:                               # quem viu o colega cair pensa duas vezes
 		larga_em = minf(larga_em, s.t + 50.0 + h % 120)
 	s.avisa("caiu", {"comodo": p.comodo, "n": p.n, "por": por})
 

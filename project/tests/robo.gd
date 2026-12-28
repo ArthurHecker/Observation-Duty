@@ -201,6 +201,8 @@ func _troca(s: NightSim) -> void:
 			var v: float = j.ve[["S", "M", "O"].find(a.grav)]
 			if a.def.has("ferramenta"):
 				v *= 0.55                                       # só com a ferramenta certa ligada
+			elif s.ferramentas.has("term") and Encara.percebe(a.def) == 1:
+				v *= 1.15                                       # a temperatura do cômodo caiu: ele procura melhor
 			v = minf(0.99, v * atento)
 			if a.falsa and r.randf() < j.regra * 0.8:
 				continue                                        # conferiu no infravermelho
@@ -290,6 +292,12 @@ func _reage(s: NightSim, e: Dictionary) -> void:
 		"encara":                                                # quem não conhece a regra ainda aguenta o primeiro movimento; de perto, ninguém
 			if s.vendo(e.comodo) and (certo or int(e.fase) >= Encara.PERTO):
 				desvia = minf(desvia, s.t + r.randf_range(SUSTO[0], SUSTO[1]))
+		"caiu":                                                  # o aviso diz o cômodo, e que há alguma coisa ali: ele vai lá procurar
+			if int(e.por) > 0:
+				em(s, r.randf_range(3.0, 8.0), func():
+					for a in s.ativas:
+						if a.n == e.por and not pedido.has(a.n) and r.randf() < minf(0.97, 0.35 + float(j.ve[["S", "M", "O"].find(a.grav)])) and onde(s, a).x >= 0.0:
+							visto[a.n] = {"c": a.comodo, "p": onde(s, a)})
 		"laudo":
 			for k in pedido.keys():                              # se ainda está lá, tenta de novo
 				if k is String or s.ativas.any(func(a): return a.n == k and a.comodo == e.comodo):

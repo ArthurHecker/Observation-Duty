@@ -258,7 +258,9 @@
 			"ida": 11,
 			"trecho": 1.6,
 			"pai": "cozinha",
-			"ela_nao": []
+			"ela_nao": [
+				"jar_corpos"
+			]
 		},
 		"sotao": {
 			"cam": 10,

@@ -508,7 +508,9 @@ func _calor(r: Dictionary) -> float:
 	var v := -1.0 if FRIOS.any(func(k): return id.begins_with(k)) else 0.85 * Termico.vida(DB.dados, id)
 	if v != 0.0 and not placa.gente(id, noite, r.q).is_empty():
 		return v + 2.0 * signf(v)
-	return 0.0 if v > 0.0 and not id.begins_with("gua_visita_") else v      # a porta que o ladrão arrombou não está quente
+	if id.begins_with("gua_visita_"):
+		return v * 1.3
+	return 0.0 if v > 0.0 else v      # a porta que o ladrão arrombou não está quente
 
 
 ## No infravermelho, o fundo do olho devolve a luz da câmera: dois pontos acesos em quem está de frente, mesmo parado. De vez em quando, piscam.
@@ -519,12 +521,12 @@ func _olhos_no_escuro(grupos: Array) -> void:
 		for r in g.recs:
 			var q: Dictionary = placa.gente(r.id, noite, r.q) if r.m > 0.5 else {}
 			var ol: Array = q.get("olhos", [])
-			if ol.is_empty():
+			if ol.size() < 2:
 				continue
 			var sem := float(hash(r.id) % 97)
 			var abre := 0.0 if fposmod(_q + sem, 5.0 + fposmod(sem, 3.0)) < 0.18 else 1.0
 			_mat.set_shader_parameter("vai_o", Vector4(ol[0][0], ol[0][1] * Chega.ASP, ol[-1][0], ol[-1][1] * Chega.ASP))
-			_mat.set_shader_parameter("vai_b", Vector4(0.30 * abre * float(r.m), float(q.cab[2]) * 0.09, 0.0, 1.0))
+			_mat.set_shader_parameter("vai_b", Vector4(0.48 * abre * float(r.m), float(q.cab[2]) * 0.13, 0.0, 1.0))
 			return
 	_mat.set_shader_parameter("vai_b", Vector4.ZERO)
 

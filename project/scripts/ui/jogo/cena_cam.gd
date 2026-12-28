@@ -216,9 +216,9 @@ func _cobre(s: NightSim, c: String, e: Dictionary) -> void:
 	var onde := "%s %s %s" % [c, term, fant]
 	if _antes.get("onde", "") != onde:
 		_troca = -1.0
-	elif e.get("falha", 0.0) < 0.5 and (fixos.any(func(a): return not _antes.tem.has(_nome(a))) or _antes.vistos.any(func(a): return not tem.has(_nome(a)))):      # acima disso, quem mudou já trouxe a própria falha
+	elif (_troca < 0.0 or s.t - _troca >= PISCO * 0.5) and e.get("falha", 0.0) < 0.5 and (fixos.any(func(a): return not _antes.tem.has(_nome(a))) or _antes.vistos.any(func(a): return not tem.has(_nome(a)))):      # acima disso, quem mudou já trouxe a própria falha. E a segunda mudança dentro da mesma falha não a reinicia: ainda se está vendo a imagem de antes das duas
 		_troca = s.t
-		_velho = _antes.vistos
+		_velho = _antes.mostrou                                    # o que estava na tela, e não o que ia aparecer: duas mudanças podem vir quase juntas
 		engasgou = true
 	_antes = {"onde": onde, "tem": tem, "vistos": e.anoms.filter(func(a): return _fixo(a) or float(a.get("abre", 0.0)) > 0.12)}      # a porta que fecha devagar some já no fim do caminho
 	if _troca >= 0.0 and s.t - _troca < PISCO:
@@ -227,6 +227,7 @@ func _cobre(s: NightSim, c: String, e: Dictionary) -> void:
 		if u < 0.5:
 			var v := _velho.map(_nome)
 			e.anoms = _velho + e.anoms.filter(func(a): return not _fixo(a) and not v.has(_nome(a)))
+	_antes["mostrou"] = e.anoms.filter(func(a): return _fixo(a) or float(a.get("abre", 0.0)) > 0.12)
 
 
 static func _nome(a: Dictionary) -> String:

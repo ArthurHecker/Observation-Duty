@@ -300,7 +300,7 @@ func _larga() -> void:
 			q.tutorial = 0
 			q.lavadores._perigo(q)
 			quantas[n - 1] += int(q.lavadores.larga_em < INF)
-	ok(quantas[0] > 12 and quantas[0] < 45 and quantas[2] > 35 and quantas[2] < 60, "não é toda noite: em 60 partidas de cada, %s" % str(quantas))
+	ok(quantas[0] > 8 and quantas[0] < 35 and quantas[2] > quantas[0] and quantas[2] < 45, "não é toda noite: em 60 partidas de cada, %s" % str(quantas))
 
 
 func _guardado() -> void:
