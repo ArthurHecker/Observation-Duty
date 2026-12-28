@@ -12,6 +12,14 @@
 			"qualquer": 14,
 			"igual": 70
 		},
+		"marcas": 8,
+		"marca_passa": 120,
+		"busca": 9,
+		"escuta": {
+			"demais": 26,
+			"passa": 45,
+			"dica": 75
+		},
 		"erros_max": 3,
 		"erros_janela": 90,
 		"bloqueio": 30,
@@ -65,6 +73,15 @@
 	"1": {
 		"data": "22-12-1998",
 		"segundos_por_hora": 300,
+		"vultos": {
+			"de": "03:05",
+			"cada": [
+				150,
+				260
+			],
+			"muda": 0.4
+		},
+		"mudancas": 3,
 		"intervalo": [
 			[
 				"00:00",
@@ -91,33 +108,34 @@
 			],
 			[
 				"03:00",
-				0.25,
 				0.5,
-				0.25
+				0.32,
+				0.18
 			],
 			[
 				"03:33",
-				0.15,
-				0.4,
-				0.45
+				0.42,
+				0.3,
+				0.28
 			],
 			[
 				"05:00",
-				0.1,
-				0.3,
-				0.6
+				0.35,
+				0.28,
+				0.37
 			]
 		],
 		"mistura": [
-			0.1,
-			0.5,
-			0.4
+			0.35,
+			0.4,
+			0.25
 		],
 		"ritmo_lavadores": 0.9,
 		"trabalho": [
 			8,
 			12
 		],
+		"marcas": 10,
 		"max_ativas": [
 			[
 				"00:00",
@@ -202,8 +220,8 @@
 			"sala",
 			"cozinha",
 			"corredor",
-			"vo",
-			"banheiro"
+			"banheiro",
+			"vo"
 		],
 		"ferramentas": [
 			"registrar"
@@ -297,6 +315,15 @@
 	"2": {
 		"data": "23-12-1998",
 		"segundos_por_hora": 300,
+		"vultos": {
+			"de": "00:40",
+			"cada": [
+				130,
+				230
+			],
+			"muda": 0.5
+		},
+		"mudancas": 4,
 		"intervalo": [
 			[
 				"00:00",
@@ -317,33 +344,34 @@
 		"forca": [
 			[
 				"00:00",
-				0.45,
-				0.4,
-				0.15
+				0.65,
+				0.25,
+				0.1
 			],
 			[
 				"02:00",
-				0.3,
-				0.4,
-				0.3
+				0.52,
+				0.28,
+				0.2
 			],
 			[
 				"03:00",
-				0.15,
-				0.35,
-				0.5
+				0.42,
+				0.26,
+				0.32
 			]
 		],
 		"mistura": [
-			0.3,
-			0.45,
-			0.25
+			0.5,
+			0.33,
+			0.17
 		],
 		"ritmo_lavadores": 0.95,
 		"trabalho": [
 			8,
 			12
 		],
+		"marcas": 9,
 		"max_ativas": [
 			[
 				"00:00",
@@ -359,7 +387,7 @@
 			]
 		],
 		"cerco": {
-			"vidro_seg": 26,
+			"vidro_seg": 29,
 			"vem": 6,
 			"volta": 4,
 			"sem_radio": 1.4,
@@ -417,17 +445,17 @@
 			"frente",
 			"sala",
 			"cozinha",
+			"jardim",
 			"corredor",
-			"davi",
-			"vo",
 			"banheiro",
-			"jardim"
+			"davi",
+			"vo"
 		],
 		"ferramentas": [
 			"registrar",
 			"fant",
-			"ir",
-			"mic"
+			"mic",
+			"caixa"
 		],
 		"alucinacao": 4,
 		"ao_vivo": [
@@ -517,6 +545,15 @@
 	"3": {
 		"data": "24-12-1998",
 		"segundos_por_hora": 300,
+		"vultos": {
+			"de": "00:20",
+			"cada": [
+				100,
+				190
+			],
+			"muda": 0.5
+		},
+		"mudancas": 5,
 		"intervalo": [
 			[
 				"00:00",
@@ -542,33 +579,34 @@
 		"forca": [
 			[
 				"00:00",
-				0.3,
-				0.4,
-				0.3
+				0.58,
+				0.26,
+				0.16
 			],
 			[
 				"02:00",
-				0.2,
-				0.4,
-				0.4
+				0.48,
+				0.28,
+				0.24
 			],
 			[
 				"03:00",
-				0.1,
-				0.3,
-				0.6
+				0.4,
+				0.25,
+				0.35
 			]
 		],
 		"mistura": [
-			0.2,
-			0.45,
-			0.35
+			0.5,
+			0.33,
+			0.17
 		],
 		"ritmo_lavadores": 0.95,
 		"trabalho": [
 			8,
 			12
 		],
+		"marcas": 8,
 		"max_ativas": [
 			[
 				"00:00",
@@ -642,19 +680,19 @@
 			"frente",
 			"sala",
 			"cozinha",
+			"jardim",
 			"corredor",
+			"banheiro",
 			"davi",
 			"vo",
 			"porao",
-			"banheiro",
-			"jardim",
 			"sotao"
 		],
 		"ferramentas": [
 			"registrar",
 			"fant",
-			"ir",
 			"mic",
+			"caixa",
 			"term"
 		],
 		"alucinacao": 3,
@@ -823,6 +861,7 @@
 				2,
 				3
 			],
+			"marcas": 7,
 			"ritmo": [
 				0.66,
 				0.82
@@ -839,10 +878,11 @@
 				3,
 				4
 			],
+			"marcas": 6,
 			"ferramentas": [
 				"fant",
-				"ir",
-				"mic"
+				"mic",
+				"caixa"
 			],
 			"ritmo": [
 				0.74,
@@ -860,10 +900,11 @@
 				5,
 				6
 			],
+			"marcas": 6,
 			"ferramentas": [
 				"fant",
-				"ir",
 				"mic",
+				"caixa",
 				"term"
 			],
 			"ritmo": [
@@ -882,10 +923,11 @@
 				5,
 				6
 			],
+			"marcas": 6,
 			"ferramentas": [
 				"fant",
-				"ir",
 				"mic",
+				"caixa",
 				"term"
 			],
 			"alucinacao": 2,

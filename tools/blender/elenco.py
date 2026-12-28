@@ -32,7 +32,7 @@ def G3():
     return gente3
 
 
-for _n in ("ladrao_carrega", "ladrao_revira", "ladrao_morto", "ladrao_sentado", "ladrao_dobrado", "ladrao_teto", "ladrao_pernas", "ladrao_sofa", "onze", "padeiro", "sem_rosto", "grita", "comprida", "comprida_olha", "pendente", "pelo_joelho", "debaixo", "ponte", "encapuzado", "no_canto", "meninas", "jantar", "ela_olha", "ela_rua", "ela_fim", "ela_espelho", "lencol", "lavador_banco"):
+for _n in ("lavador_fila", "ladrao_carrega", "ladrao_revira", "ladrao_morto", "ladrao_sentado", "ladrao_dobrado", "ladrao_teto", "ladrao_pernas", "ladrao_sofa", "onze", "padeiro", "sem_rosto", "grita", "comprida", "comprida_olha", "pendente", "pelo_joelho", "debaixo", "ponte", "encapuzado", "no_canto", "meninas", "jantar", "ela_olha", "ela_rua", "ela_fim", "ela_espelho", "lencol", "lavador_banco"):
     FIG[_n] = lambda n=_n: getattr(G3(), n)()                                           # rodada 5: o ladrão, quem toca o interfone e as que ficam paradas
 
 

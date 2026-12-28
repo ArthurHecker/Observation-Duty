@@ -1,0 +1,112 @@
+# Rodada 9. Uma chave que já existe nos outros arquivos fica com o texto daqui.
+# ── reportar pelo botão ──
+J_REPORTAR | Reportar | Report
+J_DESISTIR | Desistir | Cancel
+J_CAIXA | Escuta | Listen
+J_GUARDA | Sair guarda este turno. Morrer apaga. | Quitting saves this shift. Dying erases it.
+J_VOLTOU | De volta ao posto. São %s. | Back at your post. It's %s.
+J_VOLTOU_FILA | A equipe continua de onde estava. | The crew carries on where it was.
+J_MARCA | Chamado à toa: %d de %d. | Wasted call: %d of %d.
+J_MARCA_SAIU | A Central esqueceu um chamado à toa. | Dispatch forgot one wasted call.
+J_BUSCA | OS LAVADORES SAÍRAM DA VAN | THE WASHERS LEFT THE VAN
+J_TECLAS | Setas: câmeras e mesa · R ou Espaço: reportar · Z: perto da tela · M: planta · F: câmera fantasma · C: microfone · E: escuta | Arrows: cameras and desk · R or Space: report · Z: lean in · M: floor plan · F: ghost camera · C: microphone · E: spirit listener
+F_CAIXA | Escuta | Listener
+T_ACHOU | Achou? Toque em Reportar e depois em cima do que mudou. | Found it? Tap Report, then tap right on what changed.
+T_ACHOU_PC | Achou? Clique em Reportar e depois em cima do que mudou. | Found it? Click Report, then click right on what changed.
+T_ONDE | Olhe a CAM %d. Pode tocar em qualquer parte do que mudou. | Look at CAM %d. Any part of what changed will do.
+T_ONDE_TOCA | Toque em cima do que mudou. | Tap right on what changed.
+T_ONDE_CLICA | Clique em cima do que mudou. | Click right on what changed.
+T_FORA | Essa câmera caiu e não volta sozinha. Reporte para chamar a equipe. | That camera is down and won't come back on its own. Report it to call the crew.
+T_FANT_2 | Quem é da casa não olha para você. Reporte quem olha, e coisa que só existe aqui. | The ones who live here don't look at you. Report whoever does, and things that only exist here.
+T_CAIXA | Ligue a Escuta num cômodo com alguém de casa. Não escute demais. | Turn on the Listener in a room where one of the family is. Don't listen too long.
+T_TELINHA | Desconfiou? Sente e olhe a telinha: o que é da sua cabeça não aparece nela. | Not sure? Sit back and check the small screen: what's only in your head doesn't show there.
+COMO_EXP_PONTO | mudou de lugar, sumiu, apareceu, abriu ou acendeu: toque em Reportar e depois em cima. vale qualquer parte. | moved, missing, new, open or lit: tap Report, then tap right on it. any part will do.
+COMO_EXP_ENCARA | fantasma, corpo ou vulto: reporte e troque de câmera. quem fica olhando vê a coisa se mexer, chegar perto e entrar. | ghost, body or figure: report it and change cameras. keep looking and it moves, comes closer and gets in.
+COMO_EXP_GENTE | reporte o ladrão do mesmo jeito: a viatura vai sozinha. ele também percebe quem olha demais, e quebra a câmera. | report the burglar the same way: the patrol car goes on its own. he notices being watched too, and he breaks the camera.
+COMO_EXP_FANT | imagem engasgando: ligue a câmera fantasma. quem é da casa não olha para você. reporte quem olha, e móvel que só existe nela. | picture stuttering: turn on the ghost camera. the ones who live here don't look at you. report whoever does, and furniture that only exists there.
+COMO_EXP_NADA | três chamados à toa seguidos travam a linha por meio minuto. e a equipe conta: chegando no limite da noite, ela vem buscar você. | three wasted calls in a row lock the line for half a minute. and the crew keeps count: hit the night's limit and they come for you.
+RN_sono | Você não dormiu. Vai ver coisa que não existe: confira na telinha, que ela não mente. | You haven't slept. You'll see things that aren't there: check the small screen, it doesn't lie.
+W_olho_4_D | O chamado cobre uma área 12% maior. | Each call covers an area 12% wider.
+# ── vozes novas ──
+FALA_ADEMAR_CAIXA | Treze, na gaveta tem uma caixa que era do Doze. Liga ela e escuta. Quem morreu nessa casa ainda conversa. Só não fica ouvindo muito. Quem escuta, também é escutado. | Thirteen, there's a box in the drawer that used to be Twelve's. Turn it on and listen. The ones who died in that house still talk. Just don't listen too long. When you listen, something listens back.
+FALA_ADEMAR_TELINHA | Outra coisa. Se a tela grande mostrar e a telinha não, não tá lá, Treze. É a tua cabeça. Não reporta. | One more thing. If the big screen shows it and the small one doesn't, it isn't there, Thirteen. It's your head. Don't report it.
+FALA_ADEMAR_MARCAS | Treze, chega de chamado à toa. Mais um, e eles vêm ver o que é que você tem. Eu não consigo segurar. | Thirteen, no more wasted calls. One more, and they'll come and see what's wrong with you. I can't hold them back.
+FALA_ADEMAR_BUSCA | Treze. ...Eles saíram da van. E não é pra casa que eles tão indo. | Thirteen. ...They're out of the van. And it's not the house they're heading for.
+# ── voltar ao turno, e a equipe que vem buscar ──
+M_VOLTAR | Voltar ao posto | Back to your post
+M_VOLTAR_NOTA | Começar outro turno apaga este. | Starting another shift erases this one.
+M_DO_COMECO | Do começo | From the start
+FIM_CHAM_TIT | Levado pela equipe | Taken by the crew
+FIM_CHAM | Você chamou à toa vezes demais. Eles vieram buscar quem chama. | You called for nothing too many times. They came for the one who calls.
+# ── quem corre pela casa, a visita errada e as câmeras que mentem ──
+LAUDO_VULTO | Quem correu por aqui não fica para esperar. | Whoever ran through here doesn't stay and wait.
+J_CASA_MEXE | Entrou. A casa inteira se mexeu. | It got in. The whole house stirred.
+S_CORRE_CASA | [alguém corre dentro da casa] | [someone runs through the house]
+T_VULTO | Quem corre não dá para reportar. Veja o que mudou no cômodo onde sumiu. | You can't report a runner. Check what changed in the room where they vanished.
+FALA_ADEMAR_VULTO | Viu alguém correndo aí dentro? Não corre atrás com a câmera, Treze. Vai ver o que ele deixou diferente. | Saw someone running in there? Don't chase them with the camera, Thirteen. Go see what they left changed.
+# ── a Escuta: quem morreu na casa ──
+ESC_AVO_1 | Não era medo. Era serviço. | It wasn't fear. It was work.
+ESC_AVO_2 | Tem uma porta debaixo do tapete. | There's a door under the rug.
+ESC_AVO_3 | Enquanto eu olhava, ele ficava quieto. | As long as I watched, he kept still.
+ESC_AVO_4 | Minha mãe morreu nesta cadeira. Eu sentei na noite seguinte. | My mother died in this chair. I sat down the very next night.
+ESC_AVO_5 | Quarenta e sete anos. Nunca vi um sol nascer sem ele junto. | Forty-seven years. I never saw a sunrise without him there.
+ESC_AVO_6 | Quem anda pela casa com a minha roupa não sou eu. | Whoever walks this house in my clothes isn't me.
+ESC_ROSA_1 | Eu só queria curar os outros. | I only wanted to heal people.
+ESC_ROSA_2 | Ele me pediu os olhos. Eu achei barato. | He asked for my eyes. I thought it was cheap.
+ESC_ROSA_3 | Prometi por mim. Quem pagou foi a menina. | I made the promise. The girl paid for it.
+ESC_ROSA_4 | O sal não segura. Só mostra o pé dele. | Salt won't hold him. It only shows his footprints.
+ESC_ROSA_5 | Não reza alto. Ele aprende. | Don't pray out loud. He learns it.
+ESC_OLAVO_1 | Eu desci para acabar com isso. | I went down there to end it.
+ESC_OLAVO_2 | Preguei por dentro. Era para ele não sair comigo. | I nailed it from the inside. So he couldn't leave with me.
+ESC_OLAVO_3 | As tábuas abriram de baixo para cima. | The boards broke upward.
+ESC_OLAVO_4 | Quando eles entram, eu entro junto. Ninguém conta. | When they come in, I come in with them. Nobody counts.
+ESC_JOAQUIM_1 | O poço já estava aqui. Eu só fiz a casa em cima. | The well was already here. I just built the house on top.
+ESC_JOAQUIM_2 | Bati na pedra, e bateram de volta. | I knocked on the stone, and something knocked back.
+ESC_JOAQUIM_3 | Tampei três vezes. Três vezes amanheceu aberto. | I sealed it three times. Three times it was open by morning.
+ESC_MENINA_1 | A mãe falou para não brincar no quarto dela. | Mom said not to play in her room.
+ESC_MENINA_2 | Tem um moço embaixo do tapete. | There's a man under the rug.
+ESC_MENINA_3 | Quando eu crescer, vou sentar na cadeira da mãe. | When I grow up, I'm going to sit in Mom's chair.
+ESC_MENINA_4 | Meu nome é Albertina. Eu tenho seis anos. | My name is Albertina. I'm six years old.
+ESC_DOZE_1 | Eu aguentei duas noites. Na terceira, pisquei. | I lasted two nights. On the third, I blinked.
+ESC_DOZE_2 | Me deram a capa ainda molhada. | They gave me the cloak still wet.
+ESC_DOZE_3 | Conta quem respira dentro da van. São três. | Count who's breathing inside the van. It's three.
+ESC_LUTO_1 | Os olhos não fechavam. A gente tentou. | Her eyes wouldn't close. We tried.
+ESC_LUTO_2 | O caixão saiu leve demais. | The coffin was far too light.
+ESC_TREZE_1 | Treze. A gente também está te ouvindo. | Thirteen. We can hear you too.
+ESC_TREZE_2 | Desliga. Ela está vindo pelo som. | Turn it off. She's following the sound.
+ESC_TREZE_3 | Fala alguma coisa, Treze. A gente espera. | Say something, Thirteen. We'll wait.
+ESC_LUGAR | ...%s... | ...%s...
+ESC_QUEM_AVO | Dona Albertina | Dona Albertina
+ESC_QUEM_ROSA | Rosa, a mãe dela | Rosa, her mother
+ESC_QUEM_OLAVO | Olavo, o marido | Olavo, the husband
+ESC_QUEM_JOAQUIM | Joaquim, que fez a casa | Joaquim, who built the house
+ESC_QUEM_MENINA | A menina | The girl
+ESC_QUEM_DOZE | O Doze | Twelve
+ESC_QUEM_LUTO | Quem veio ao velório | The mourners
+S_CAIXA | [estações passando depressa, gente falando pela metade] | [stations flicking by, people cut off mid-word]
+S_CAIXA_NADA | [uma voz, cortada antes da palavra] | [a voice, cut off before the word]
+J_VOZ_NOVA | Voz guardada no Arquivo. | Voice saved to the Archive.
+J_ESCUTAM | Escuta ligada demais. Ela ouviu. | The Listener ran too long. She heard it.
+A_VOZES | Vozes | Voices
+A_VOZES_NADA | Ligue a Escuta num cômodo onde a câmera fantasma mostra alguém de casa. | Turn on the Listener in a room where the ghost camera shows one of the family.
+
+# ── a virada: o quarto Lavador ──
+FALA_ADEMAR_FOLHA | Treze. A gente escreve quatro no Manual porque todo vigia que senta aí vê quatro. Na folha de pagamento são três. ... Não conta isso para eles. | Thirteen. The Manual says four because every watchman who sits there sees four. On the payroll, there are three. ... Don't tell them that.
+PES_LAVADORES_TRES | Na folha de pagamento são três, e sempre foram três. O último da fila não tem ficha, não recebe diária e não faz sombra. A térmica não o encontra. A Zefa diz que é o Olavo: em 1975 ele desceu para tampar o poço, e ainda não terminou o serviço. | There are three on the payroll, and there have always been three. The last one in line has no file, draws no pay and casts no shadow. The thermal camera can't find him. Zefa says it's Olavo: in 1975 he went down to seal the well, and he still hasn't finished the job.
+L_DIARIAS | Diárias da equipe | Crew day rates
+L_DIARIAS_4 | 3. Você via 4 | 3. You saw 4
+V_motorista_MEDO | Só pelo retrovisor. No retrovisor, eu conto três. | Only in the rearview mirror. In the mirror, I count three.
+
+# ── o segredo do quarto da avó ──
+J_ACORDAR | Toque de novo para acordar | Tap again to wake up
+A_SONHO | O que ela contou no sonho: | What she told you in the dream:
+SONHO_1 | Mil novecentos e vinte e sete. Eu tinha seis anos. Minha mãe me levou lá embaixo uma vez só, para eu ver. | Nineteen twenty-seven. I was six. My mother took me down there only once, so I would see.
+SONHO_2 | No fundo do poço tinha um homem em pé. Ele olhava para cima e não piscava. | At the bottom of the well, a man was standing. He was looking up, and he didn't blink.
+SONHO_3 | Enquanto alguém olha, ele fica parado. Minha mãe piscou, e ele já estava um degrau mais alto. | As long as someone is watching, he stays still. My mother blinked, and he was one step higher.
+SONHO_4 | Por isso ela se sentava em cima dele, toda noite, até o dia nascer. | That's why she sat above him, every night, until daybreak.
+SONHO_5 | Quando a vista dela falhou, eu trouxe a outra cadeira. | When her eyes began to fail, I brought the other chair.
+SONHO_6 | Em cinquenta e um, ela fechou os olhos. Eram três e trinta e três. | In fifty-one, she closed her eyes. It was three thirty-three.
+SONHO_7 | Na noite seguinte, eu me sentei. Ele subiu com o rosto da minha mãe. Olhei para ele por quarenta e sete anos. | The next night, I sat down. He came up wearing my mother's face. I watched him for forty-seven years.
+SONHO_8 | Até eu fechar os meus. Quem anda pela casa agora está com o meu rosto. Não sou eu. | Until I closed mine. What walks through the house now is wearing my face. It isn't me.
+SONHO_9 | Não senta na minha cadeira. | Don't sit in my chair.
+FALA_ADEMAR_SONHO | Treze? ... Treze! Faz um tempão que eu te chamo. Você dormiu aí? | Thirteen? ... Thirteen! I've been calling you for ages. Did you fall asleep in there?

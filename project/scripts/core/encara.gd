@@ -23,13 +23,13 @@ static func percebe(d: Dictionary) -> int:
 	return int(d.get("encara", 0))
 
 
-## Dá para ver isto agora na tela? Fantasma, só com a câmera dele; o que é da sua cabeça some no infravermelho.
+## Dá para ver isto agora na tela? Fantasma, só com a câmera dele. O que é da sua cabeça também percebe você.
 func _a_vista(s: NightSim, a: Dictionary) -> bool:
 	if not s.vendo(a.comodo) or not s.sinal(a.comodo) or s.fora_do_ar(a.comodo):
 		return false
 	if s.db.visuais.get(a.id, {}).get("tipo", "") == "fantasma":
 		return s.ligadas.get("fant", false)
-	return not (a.falsa and s.ligadas.get("ir", false))
+	return true
 
 
 ## gente: um ladrão, que volta ao que fazia quando ninguém está olhando; os outros, uma vez perto, ficam perto.

@@ -88,7 +88,7 @@ def monta():
     for yy in (2.5, 3.9): caixa(0.17, 0.10, 2.55, L + 0.05, yy, 0, ar, 0.008)
     caixa(0.19, 1.52, 0.12, L + 0.05, 3.2, 2.45, ar, 0.01); caixa(1.4, 2.2, 0.02, L + 0.8, 3.2, -0.012, piso, 0); caixa(0.02, 2.4, 2.6, L + 1.5, 3.2, 0, M("breu"), 0); [caixa(1.4, 0.02, 2.6, L + 0.8, yy, 0, M("breu"), 0) for yy in (2.1, 4.3)]
     # porta da frente e janela
-    N["porta"] = porta("W", 1.1, L, P, 0.92, 2.3, luz=0.10); N["janela"] = janela("N", 2.7, L, P, 1.1, 1.5, 0.85, 0.34, fora=(0.30, 0.04, 0.58, 0.86))
+    N["porta"] = porta("W", 1.1, L, P, 0.92, 2.3, luz=0.10); N["janela"] = janela("N", 2.7, L, P, 1.1, 1.5, 0.85, 0.34, fora=(0, 0, 1, 1), vista="fora_rua.png")
     cor = pano("cortina_sala", (0.55, 0.51, 0.44), 0.3, 120, 0.5); N["cort_m"] = cor; N["cort"] = [cortina(a, b, P - 0.13, 2.62, 2.5, cor, 0.09, 0.08, semente=s) for a, b, s in ((1.98, 2.32, 3), (3.08, 3.42, 5))]; cil(0.014, 1.7, 2.7, P - 0.13, 2.64, M("ferro"), "X", 12)
     N["poste"] = area(2.7, P + 0.6, 1.7, 40, (-0.15, -1, -0.45), 0.9, "out", (0.8, 0.86, 1.0), 1.3)
     # sofá, poltronas, crochê

@@ -505,6 +505,20 @@ def treze_grande():
     rgba(_suave(a, 1.6), SANGUE, "treze_grande.png")
 
 
-TUDO = dict(sangue_porta=sangue_porta, sangue_pia=sangue_pia, sangue_toalha=sangue_toalha, sangue_cabeca=sangue_cabeca, sangue_altar=sangue_altar, sangue_poco=sangue_poco, unhas=unhas, fora_noite=fora_noite, saco_sal=saco_sal, nao_olhe=nao_olhe, pegada=pegada, umido=umido, tapete_vo=tapete_vo, cobertor=cobertor, vigias_de_frente=vigias_de_frente, ele_sobe=ele_sobe, colcha_croche=colcha_croche, chita=chita, retratos=retratos, espelho=espelho, tapetes=tapetes, mostrador=mostrador, mostrador_cozinha=mostrador_cozinha, calendario=calendario, lousas=lousas, televisao=televisao, sangue_parede=sangue_parede, sangue_poca=sangue_poca, sangue_arrasto=sangue_arrasto, fuligem=fuligem, garras=garras, garranchos=garranchos, terra=terra, escritos=escritos, rosto_parede=rosto_parede, sangue_quadro=sangue_quadro, treze_grande=treze_grande)
+def fora_muro():
+    """O que a janela do banheiro vê: o muro de pedra do vizinho a um metro dali, o cano da caixa-d'água, a trepadeira e uma tira de céu."""
+    w, h = 700, 760; D_ = os.path.join(RAIZ, "build", "ativos", "texturas", "old_stone_wall"); q = 900; pega = lambda a: np.asarray(Image.open(os.path.join(D_, a)).convert("RGB").resize((q, q), Image.LANCZOS), np.float32)[60:60 + h, 40:40 + w] / 255
+    c = pega("cor.jpg") @ np.array([0.21, 0.72, 0.07], np.float32); n_ = pega("normal.jpg") * 2 - 1; l = np.array([-0.55, 0.62, 0.56]); s = np.clip((n_ * l).sum(-1), 0, 1.4); yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); yy /= h; xx /= w
+    a = np.clip(c * (0.28 + 1.05 * s) * (1.25 - 0.95 * yy), 0, 1); topo = 0.225 + 0.012 * np.sin(xx * 9) + 0.006 * np.sin(xx * 31); nv = ruido(w, h, 4, 71); ceu = 0.50 + 0.30 * (nv - 0.5) + 0.25 * np.exp(-((xx - 0.18) ** 2 / 0.05 + (yy - 0.05) ** 2 / 0.02)); a = np.where(yy < topo, ceu, a)
+    b_ = (yy >= topo) & (yy < topo + 0.045); a = np.where(b_, 0.40 - 3.4 * (yy - topo) + 0.10 * (ruido(w, h, 30, 72) - 0.5), a); a = np.where((yy >= topo + 0.045) & (yy < topo + 0.085), a * 0.42, a)                      # a pedra de cima do muro e a sombra dela
+    x0 = 0.70; r_ = 0.030; d = (xx - x0) / r_; a = np.where((np.abs(xx - x0 - 0.052) < r_ * 1.1) & (yy >= topo), a * 0.45, a); a = np.where(np.abs(d) < 1, 0.10 + 0.34 * np.sqrt(np.clip(1 - (d + 0.35) ** 2, 0, 1)), a)                                 # o cano e a sombra
+    for y in (0.40, 0.80): a = np.where((np.abs(d) < 1.35) & (np.abs(yy - y) < 0.013), 0.16 + 0.22 * np.sqrt(np.clip(1 - (d / 1.35 + 0.3) ** 2, 0, 1)), a)
+    im = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)); dr = ImageDraw.Draw(im); rnd = random.Random(23)
+    for i in range(420):                                                              # a trepadeira desce do alto, à esquerda
+        x = rnd.uniform(0, 0.36) ** 1.0 * w; y = h * (0.20 + rnd.random() ** 1.7 * (0.55 - x / w)); e = rnd.uniform(5, 12); g_ = rnd.randint(26, 74); t = rnd.uniform(0, 3.14); dr.polygon([(x + e * math.cos(t + k) * (1.0 if j % 2 else 0.55), y + e * math.sin(t + k) * (1.0 if j % 2 else 0.55)) for j, k in enumerate(np.linspace(0, 6.28, 7)[:-1])], fill=g_)
+    a = np.asarray(im.filter(ImageFilter.GaussianBlur(0.9)), np.float32) / 255; salva(Image.fromarray((np.clip(np.stack([a * 0.94, a * 0.97, a], -1), 0, 1) * 255).astype(np.uint8)), "fora_muro.png")
+
+
+TUDO = dict(fora_muro=fora_muro, sangue_porta=sangue_porta, sangue_pia=sangue_pia, sangue_toalha=sangue_toalha, sangue_cabeca=sangue_cabeca, sangue_altar=sangue_altar, sangue_poco=sangue_poco, unhas=unhas, fora_noite=fora_noite, saco_sal=saco_sal, nao_olhe=nao_olhe, pegada=pegada, umido=umido, tapete_vo=tapete_vo, cobertor=cobertor, vigias_de_frente=vigias_de_frente, ele_sobe=ele_sobe, colcha_croche=colcha_croche, chita=chita, retratos=retratos, espelho=espelho, tapetes=tapetes, mostrador=mostrador, mostrador_cozinha=mostrador_cozinha, calendario=calendario, lousas=lousas, televisao=televisao, sangue_parede=sangue_parede, sangue_poca=sangue_poca, sangue_arrasto=sangue_arrasto, fuligem=fuligem, garras=garras, garranchos=garranchos, terra=terra, escritos=escritos, rosto_parede=rosto_parede, sangue_quadro=sangue_quadro, treze_grande=treze_grande)
 if __name__ == "__main__":
     for n in sys.argv[1:] or TUDO: TUDO[n]()

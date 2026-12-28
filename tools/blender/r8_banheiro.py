@@ -1,4 +1,4 @@
-"""CAM 8 · Banheiro: as vinte aparições da rodada 8. Peças comuns em r8.py; fichas em tools/dados/novas/banheiro.txt."""
+"""CAM 6 · Banheiro: as vinte aparições da rodada 8. Peças comuns em r8.py; fichas em tools/dados/novas/banheiro.txt."""
 from comodo_banheiro import *
 from r8 import *
 C = Cena(CAM)
@@ -48,7 +48,12 @@ def _lavadores(N, m, q=0):
     for x, y, r, v in ((0.62, 2.22, 176, 1), (1.72, 2.42, 130, 0)): C.g(m, "por_guardado", x, y, rz=r, v=v, luz=0.10, alto=1.3)
 
 
-def _janela(N, m, q=0): m.esconder(N["janela"]["ceu"]); g = vazio(nome="escuro_janela"); m.novo(g); caixa(1.9, 0.02, 2.2, JAN[0], P + 1.35, JAN[2] - 0.6, M("breu"), 0, pai=g); C.g(m, "espia", JAN[0], P + 0.31, rz=0, z=2.17, luz=0.55, alto=-0.1, e=2.45)
+def _por_fora(P_, n):
+    """O que não cabe no vão da janela fica do lado de fora da parede."""
+    P_ = P_.copy(); x, z = P_[:, 0] * 2.45, P_[:, 2] * 2.45 + 2.17; fora = (np.abs(x) > JAN[1] / 2 - 0.02) | (z < JAN[2] + 0.02) | (z > JAN[2] + JAN[3] - 0.02); P_[fora, 1] = np.maximum(P_[fora, 1], -0.05); return P_
+
+
+def _janela(N, m, q=0): m.esconder(N["janela"]["ceu"]); g = vazio(nome="escuro_janela"); m.novo(g); caixa(1.9, 0.02, 2.2, JAN[0], P + 1.35, JAN[2] - 0.6, M("breu"), 0, pai=g); f = C.g(m, "espia", JAN[0], P + 0.31, rz=0, z=2.17, luz=0.55, alto=-0.1, e=2.45); cada(f, _por_fora)
 
 
 def _molhada(N, m, q=0): x, y = [(2.10, 2.85), (1.98, 2.00), (1.80, 1.10)][int(q)]; m.esconder(*N["chinelos"]); m.novo(poca(x, y, 0.36, 0.28, 0.0045, 6, 10, agua())); C.g(m, "molhada", x, y, v=min(1, int(q)), luz=0.24, alto=1.4)

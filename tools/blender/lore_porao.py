@@ -1,4 +1,4 @@
-"""CAM 7 · Porão: as cinco cenas da história, todas da terceira noite: o trato, a morte do Olavo, a comida que descia, o caixão dela e a capa que espera por você.
+"""CAM 9 · Porão: as cinco cenas da história, todas da terceira noite: o trato, a morte do Olavo, a comida que descia, o caixão dela e a capa que espera por você.
 Entram no cômodo por base.historia(), na última linha de comodo_porao.py. As pessoas são de gente5b.py."""
 from comodo_porao import *
 import comodo_porao as C

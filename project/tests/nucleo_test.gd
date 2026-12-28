@@ -29,6 +29,8 @@ func corre(s: NightSim, seg: float) -> Array:
 func limpo(n: int) -> NightSim:            # noite sem sorteio nem eventos, para medir uma regra só
 	var s := sim(n)
 	s.director.prox = INF
+	s.vultos.prox = INF
+	s.avo.em = INF
 	s.director.vivos = []
 	s.director.ondas = []
 	s.roteiro.pend = []
@@ -93,9 +95,9 @@ func _cerco() -> void:
 	s.t = s.hora_s("03:05")                                        # na primeira noite ela só chega ao portão depois das três
 	var passos: Array = s._pela_hora(s.cfg.cerco.passos, s.t)      # com quantas coisas erradas ela chega a cada passo, a esta hora
 	var cheia := int(passos[-1])
-	var ids := ["coz_geladeira", "sala_radio", "vo_abajur", "frente_poste"].filter(func(i): return D.por_id.has(i))
+	var ids := ["coz_geladeira", "sala_radio", "vo_abajur", "frente_poste"].filter(func(i): return D.por_id.has(i) and D.por_id[i].grav != "S")      # objeto pequeno pesa meia: a conta dele vem depois
 	for d in D.anomalias:                                          # completa a lista com o que houver, menos quem mata quem fica olhando: aqui ninguém troca de câmera
-		if ids.size() < cheia and not ids.has(d.id) and d.comodo != "*" and s.cameras.has(d.comodo) and s.na_noite(d) and not d.get("especial", false) and Encara.percebe(d) == 0:
+		if ids.size() < cheia and not ids.has(d.id) and d.grav != "S" and d.comodo != "*" and s.cameras.has(d.comodo) and s.na_noite(d) and not d.get("especial", false) and Encara.percebe(d) == 0:
 			ids.append(d.id)
 	var lugares := []
 	var ev := []
@@ -123,6 +125,12 @@ func _cerco() -> void:
 		s.nasce(D.por_id[ids[i]], D.por_id[ids[i]].comodo, {"falsa": true})
 	corre(s, 30.0)
 	ok(s.cerco.passo == 0, "alucinação não a chama")
+	s = limpo(2)
+	var leves: Array = D.anomalias.filter(func(d): return d.grav == "S" and d.comodo != "*" and s.cameras.has(d.comodo) and s.na_noite(d) and not d.get("especial", false) and not d.has("ferramenta"))
+	s.nasce(leves[0], leves[0].comodo)
+	ok(s.pesam() == 0 and s.contam() == 1, "uma coisa pequena fora do lugar ainda não a chama, mas conta como coisa errada")
+	s.nasce(leves[1], leves[1].comodo)
+	ok(s.pesam() == 1, "duas coisas pequenas pesam como uma")
 	s = limpo(1)
 	for i in cheia:
 		s.nasce(D.por_id[ids[i]], D.por_id[ids[i]].comodo)
@@ -294,7 +302,7 @@ func _vozes_e_visitas() -> void:
 ## O sorteio da noite: o que a noite não dispensa vem sempre, tudo dentro da hora permitida, sem amontoar, e cada noite sai diferente.
 func _agenda() -> void:
 	const Q := 200
-	const OBRIGA := {1: ["fant", "ir"], 2: [], 3: ["acorda", "ela_sai", "escolha", "olha"]}      # as ferramentas chegarem, Ela sair do quarto, a escolha das 05:59: o resto todo é sorteio
+	const OBRIGA := {1: ["caixa", "fant"], 2: ["telinha"], 3: ["acorda", "ela_sai", "escolha", "folha", "olha"]}      # as ferramentas chegarem, Ela sair do quarto, a escolha das 05:59: o resto todo é sorteio
 	for n in [1, 2, 3]:
 		var certos := D.eventos.filter(func(e): return e.get("sempre", false) and e.noites.any(func(k): return int(k) == n)).map(func(e): return e.id)
 		certos.sort()
@@ -514,7 +522,7 @@ func _robos() -> void:
 						nasc[h] += 1
 						ids.append(e.id)
 			listas.append(ids)
-			if s.causa != "":
+			if s.causa != "" and s.causa != "chamados":
 				mortes.append(s.quem_matou)
 		print("medida: noite %d, por hora: ao mesmo tempo %s, nascem %s; três num cômodo %s" % [n, ha.map(func(x): return snappedf(x, 0.1)), nasc.map(func(x): return snappedf(float(x) / Q, 0.1)), cheio.map(func(x): return snappedf(x * NightSim.DT / Q, 0.1))])
 		ok(mortes.is_empty(), "noite %d: quem não insiste em olhar não morre por isso %s" % [n, mortes])

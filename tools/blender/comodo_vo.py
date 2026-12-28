@@ -1,4 +1,4 @@
-"""CAM 6 · Quarto da Vó: a foto de 1979, 19 anos depois (docs/HISTORIA.md, seção 4).
+"""CAM 8 · Quarto da Vó: a foto de 1979, 19 anos depois (docs/HISTORIA.md, seção 4).
 monta() devolve o dicionário de peças; ESTADOS muda a base por noite; ANOM são as anomalias."""
 from medo import *
 

@@ -112,7 +112,7 @@ def _cabeca(H, v, cab, boca, olho=1.0, sob=None, partes=("torso", "hips", "uarm"
         om = [tuple(H.junta("upperarm01." + l)) for l in LADOS]; cabelo(H, cabelo_mat("fan_fio", (0.10, 0.10, 0.10), 0.5), 1100, (0.34, 0.50), 0.0044, 24, True, 5, v, [(om[0], 0.07), (om[1], 0.07)], queda=0.95, volume_=0.006, frente=0.35)
 
 
-def rosa(pose="pe", olha=None, boca=1.35, tomba=0, colo=False):
+def rosa(pose="pe", olha=None, boca=1.35, tomba=0, colo=False, bracos=None):
     """Rosa, a mãe da Albertina: vestido escuro até o chão, avental claro, coque."""
     H = Corpo(dict(age=46, male=0.0, muscle=0.25, weight=0.22, height=0.55), 1.66); g = vazio(nome="rosa"); v = vazio(nome="v0", pai=g)
     if pose == "pe":
@@ -120,6 +120,7 @@ def rosa(pose="pe", olha=None, boca=1.35, tomba=0, colo=False):
         if colo:                                                                           # um embrulho de pano nos braços
             S = H.joint("spine02")
             H.braco("L", np.array([S[0] + 0.24, -0.10, S[2] - 0.02]), (-0.4, 0.9, -0.5)); H.braco("R", np.array([S[0] + 0.27, 0.12, S[2] - 0.13]), (-0.4, -0.9, -0.5)); [H.dedos(l, 0.6) for l in LADOS]
+        elif bracos: bracos(H)
         else: _pe(H, 0.06, 0.03)
         H.gira("spine02", (0, 1, 0), 7); H.gira("neck01", (0, 1, 0), 16); H.assenta(); c = corpo_malha(H, tom("pele")); ve = _camisola(H, 0.05, 0.96, 0.95, 18, c, massa=0.28, pregas=0.022); veste(ve, tom("meio"), 0.004, 1, g); bpy.data.objects.remove(c, do_unlink=True)
         if colo:
@@ -331,7 +332,7 @@ def cor_doze(C, q):
 
 def cor_rodas(C, q):
     """Rosa, na cadeira de rodas."""
-    x, y, rz = ((0.78, 1.05, 174), (0.70, 2.85, 188), (0.80, 4.72, 178))[q]; no(rosa("colo", olho_em(C, x, y, 0.06, rz) if q else None), x, y, 0.07, rz)
+    x, y, rz = ((0.78, 1.05, 174), (0.70, 2.85, 188), (0.80, 4.72, 178))[q % 3 + (q > 2)]; no(rosa("colo", olho_em(C, x, y, 0.06, rz) if q in (1, 2) else None), x, y, 0.07, rz)      # 3 e 4: nos mesmos lugares de 1 e 2, sem olhar
 
 
 def por_vigias(C, q):
@@ -369,12 +370,16 @@ FIG = {
     "vo_balanca": ("vo", vo_balanca, [(l, a) for l in (0, 1) for a in BAL]), "vo_camera": ("vo", vo_camera, [0]), "vo_costas": ("vo", vo_costas, [(l, a) for l in (0, 1) for a in BAL]), "vo_dois": ("vo", vo_dois, [0, 1]),
     "sala_celia79": ("sala", natal_celia, [0, 1]), "coz_voce": ("cozinha", cadeira_voce, [0, 1]), "vo_braco": ("vo", pratos_braco, [0, 1]), "frente_ademar": ("frente", porta_ademar, [0, 1]),
     "davi_cavalo": ("davi", davi_cavalo, [(l, a) for l in (0, 1) for a in (-11, -7.4, -3.7, 0, 3.7, 7.4, 11)]), "frente_pneu": ("frente", frente_pneu, [(l, a) for l in (0, 1) for a in (-26, -18, -9, 0, 9, 18, 26)]),
-    "sala_roca": ("sala", _um(lambda o: rosa("roca", o), 3.42, 3.18, 0.0, 8), [0, 1]), "cor_rodas": ("corredor", cor_rodas, [0, 1, 2]), "sala_poltrona": ("sala", sala_poltrona, [0, 1, 2]),
+    "sala_roca": ("sala", _um(lambda o: rosa("roca", o), 3.42, 3.18, 0.0, 8), [0, 1]), "cor_rodas": ("corredor", cor_rodas, [0, 1, 2, 3, 4]), "sala_poltrona": ("sala", sala_poltrona, [0, 1, 2]),
     # quem não mexe em nada: só a câmera fantasma mostra
     "vo_olavo": ("vo", _um(lambda o: olavo("cama", o, 1.2), 0.93, 2.80, 0.15, 128), [0, 1]), "sala_familia": ("sala", sala_familia, [0, 1]), "coz_rosa": ("cozinha", _um(lambda o: rosa("pe", o, colo=True), 3.30, 2.78, 0.0, 18), [0, 1]), "cor_doze": ("corredor", cor_doze, [0, 1, 2]),
     "davi_vo": ("davi", _um(lambda o: avo(o, z=0.50), 1.16, 2.10, 0.0, 90), [0, 1]), "davi_menina": ("davi", _um(lambda o: menina("pe", o, 1.4), 2.42, 2.22, 0.0, 10), [0, 1]), "por_vigias": ("porao", por_vigias, [0, 1]),
     "frente_rosa": ("frente", _um(lambda o: rosa("pe", o), -0.38, 6.55, 0.06, 178), [0, 1]), "frente_cortejo": ("frente", frente_cortejo, [0, 1, 2]), "gua_doze": ("guarita", gua_doze, [0, 1]),
 }
+
+
+import assombra_casa
+FIG.update(assombra_casa.fig(globals()))
 
 
 def principal():

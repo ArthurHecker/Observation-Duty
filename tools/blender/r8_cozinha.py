@@ -23,12 +23,12 @@ def _lad_pia(N, m, q=0): C.g(m, "ladrao_dobrado", 4.02, 3.18, rz=180, z=0.92, lu
 
 
 def _bracos(N, m, q=0):
-    g = C.g(m, "bracos_poco", 2.3, 1.8, 180, z=H + 1.1 * (1 - suave(q)), ry=180, luz=0.03, alto=-0.8); escurece(g, 0.5)
+    g = C.g(m, "bracos_poco", 2.3, 1.8, 180, z=H + 1.1 * (1 - suave(q)), ry=180, luz=0.02, alto=-0.8); escurece(g, 0.20)
 
 
 def _mascaras(N, m, q=0):
     _limpa(N, m)
-    for k, (dx, v) in enumerate(((-0.42, 0), (0.0, 1), (0.42, 2))): C.g(m, "davi_mascara", MX + dx, MY + 0.05, z=MZ + 0.008, v=v, luz=0.05, e=0.80, alto=0.5)
+    for k, (dx, v) in enumerate(((-0.42, 0), (0.0, 1), (0.42, 2))): escurece(C.g(m, "davi_mascara", MX + dx, MY + 0.05, z=MZ + 0.008, v=v, luz=0.03, e=0.80, alto=0.5), 0.42)
 
 
 def _voce(N, m, q=0): c = N["cad"][2]; m.mover(c, (3.45, 1.05, 0), abs_=True); r = olha_camera(CAM, 3.45, 1.05); c.rotation_euler[2] = rad(r); C.g(m, "vigia_vira", 3.45, 1.05, z=-0.03, v=min(7, round(q * 7)), luz=0.26, alto=1.0)

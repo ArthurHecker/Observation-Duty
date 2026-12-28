@@ -1,4 +1,4 @@
-"""CAM 5 · Quarto do Davi. Medidas da maquete aprovada: 3,6 × 3,4 × 3,0 m."""
+"""CAM 7 · Quarto do Davi. Medidas da maquete aprovada: 3,6 × 3,4 × 3,0 m."""
 from medo import *
 from cavalinho import cavalinho
 
@@ -60,7 +60,7 @@ def monta():
     N["casca"] = casca(L, P, H, al, piso, buracos=[("W", 1.30, 2.10, 1.0, 2.2), ("W", 0.12, 0.88, 0, 2.62)]); bar = textura("barrado", "plastered_wall_04", 2.4, (0.33, 0.37, 0.40), rel=0.5, sujeira=0.5, suj_esc=1.0)           # barrado de tinta a óleo até 1 m
     [caixa(b - a, 0.008, 0.86, (a + b) / 2, P - 0.004, 0.17, bar, 0) for a, b in ((0, L),)]; [caixa(0.008, b - a, 0.86, 0.004, (a + b) / 2, 0.17, bar, 0) for a, b in ((0.97, P),)]; caixa(L, 0.012, 0.03, L / 2, P - 0.006, 1.03, M("escura_x"), 0.003); caixa(0.012, P - 0.97, 0.03, 0.006, (P + 0.97) / 2, 1.03, M("escura_y"), 0.003)
     N["porta"] = porta("W", 0.50, L, P, 0.74, 2.2, dobra=-1, fundo=False, luz=0.08); N["porta"]["folha"].rotation_euler[2] = rad(ENTREABERTA); corredor_atras(-0.12, -1, 2.9, 0.0, 1.25, 11, False)
-    N["janela"] = janela("W", 1.70, L, P, 0.8, 1.2, 1.0, 0.30, vidros=(2, 2), fora=(0.172, 0.0915, 0.924, 1.166)); ce = [o for o in filhos(N["janela"]) if o.name.startswith("vidraca")][0]; ce.location.y += 0.55; ce.scale = (2.6, 1.7, 1)
+    N["janela"] = janela("W", 1.70, L, P, 0.8, 1.2, 1.0, 0.30, vidros=(2, 2), fora=(-0.892, -0.047, 2.18, 1.43), vista="fora_galinheiro.png"); ce = [o for o in filhos(N["janela"]) if o.name.startswith("vidraca")][0]; ce.location.y += 0.55; ce.scale = (2.6, 1.7, 1)
     for k in (0, 3): ce.data.vertices[k].co.x = -0.169; ce.data.uv_layers[0].data[k].uv.x = 0.289      # o céu acaba antes da porta: a parte que sobra não aparece pela janela, e pela fresta se veria a rua no lugar do Corredor
     N["luar"] = area(-0.6, 1.70, 1.85, 30, (1, 0.10, -0.62), 0.7, "out", (0.8, 0.86, 1.0), 1.0)
     ct = pano("cortina_d", (0.52, 0.50, 0.46), 0.3, 120, 0.5); [grade("cort_d", 20, 12, lambda u, v, a=a, s=s: (0.13 + 0.022 * math.sin(u * 26 + s), a + (u - 0.5) * 0.20 + 0.01 * math.sin(v * 7), 2.36 - 1.55 * v), ct, None, 0.006) for a, s in ((1.24, 0), (2.17, 2))]; cil(0.011, 1.3, 0.13, 1.70, 2.38, M("ferro"), "Y", 10)

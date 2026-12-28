@@ -19,6 +19,8 @@ func perto(a: float, b: float, tol := 0.15) -> bool:
 func limpo(n: int, sem := 1) -> NightSim:            # sem sorteio nem eventos: mede uma regra só
 	var s := NightSim.new().inicia(D, n, sem, {"regras": false})
 	s.director.prox = INF
+	s.vultos.prox = INF
+	s.avo.em = INF
 	s.director.vivos = []
 	s.director.ondas = []
 	s.roteiro.pend = []
@@ -798,7 +800,7 @@ func _diretor() -> void:
 		print("medida: noite %d: ao vivo %.1f por noite, %d na câmera aberta em %d noites, %d além do limite, limite batido em %d de %d, num cômodo só %s" % [n, float(vivas) / limpas, olhando, Q, sobra, chegou, Q - limpas, juntas])
 		ok(not dupla, "noite %d: nenhuma anomalia repete na mesma noite" % n)
 		ok(olhando <= Q * 3, "noite %d: quase nada nasce na câmera aberta, só evento marcado (%d em %d noites)" % [n, olhando, Q])
-		ok(sobra <= 5 and chegou >= 3, "noite %d: sem ninguém arrumando, a casa enche até o limite da hora (%d no fim), com os eventos por cima (%d)" % [n, D.da_noite(n).max_ativas[-1][1], sobra])
+		ok(sobra <= 8 and chegou >= 3, "noite %d: sem ninguém arrumando, a casa enche até o limite da hora (%d no fim), com os eventos por cima (%d)" % [n, D.da_noite(n).max_ativas[-1][1], sobra])
 		ok(juntas[1] >= 3 and juntas[1] <= 5 and juntas[0] <= 4, "noite %d: até três sorteadas no mesmo cômodo no fim da noite, com os eventos por cima %s" % [n, juntas])
 		ok(vivas >= [0, 1.5, 4, 6][n] * limpas, "noite %d: ao vivo, %.1f por noite" % [n, float(vivas) / limpas])
 
@@ -876,7 +878,7 @@ func _comeco_justo() -> void:
 		parado.roteiro.pend = []
 		var ev := corre(parado, float(parado.cfg.decora) + 90.0).filter(func(x): return x.e == "nasceu")
 		ok(ev.size() >= 1, "noite %d: ficar parado numa câmera só não impede a casa de mudar" % n)
-	ok(["1", "2", "3"].map(func(k): return D.noites[k].ferramentas) == [["registrar"], ["registrar", "fant", "ir", "mic"], ["registrar", "fant", "ir", "mic", "term"]], "ferramentas de cada noite, sem nada que mostre o cômodo de antes")
+	ok(["1", "2", "3"].map(func(k): return D.noites[k].ferramentas) == [["registrar"], ["registrar", "fant", "mic", "caixa"], ["registrar", "fant", "mic", "caixa", "term"]], "ferramentas de cada noite, sem nada que mostre o cômodo de antes")
 
 
 ## 05:59 (§5.12): só nesse minuto, apontar para si mesmo na CAM 0 acaba a noite; e a Central aceita mesmo ocupada ou com a fila cheia.

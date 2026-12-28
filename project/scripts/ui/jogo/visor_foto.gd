@@ -15,6 +15,8 @@ var _dedos := {}
 var _d0 := 0.0
 var _z0 := 1.0
 var _vira := 0.0
+var _virando := false
+var _lados: Array[Texture2D] = []            # frente e verso já na memória: virar não espera o disco
 var _leg: Label                              # o verso é manuscrito em português: em inglês, a tradução vai por baixo
 var _alt := -1.0                             # altura livre: no verso, a foto encolhe para a legenda não tapar a frase a lápis
 var _pe := INF
@@ -49,19 +51,24 @@ func mostra(n: int) -> void:
 	verso = false
 	_z = 1.0
 	_c = Vector2(0.5, 0.5)
-	_t.texture = imagem(n)
+	_lados = [imagem(n), imagem(n, true)]
+	_t.texture = _lados[0]
 
 
 func vira() -> void:
+	if _virando:                                                   # dois toques seguidos: uma virada de cada vez
+		return
+	_virando = true
 	Sfx.toca("papel_vira", 0.8)
 	var tw := create_tween()
 	tw.tween_property(self, "_vira", 1.0, 0.16)
 	tw.tween_callback(func():
 		verso = not verso
-		_t.texture = imagem(noite, verso)
+		_t.texture = _lados[1 if verso else 0]
 		_z = 1.0
 		_c = Vector2(0.5, 0.5))
 	tw.tween_property(self, "_vira", 0.0, 0.18)
+	tw.tween_callback(func(): _virando = false)
 
 
 func amplia() -> void:
@@ -111,11 +118,11 @@ func _area() -> Rect2:
 
 ## Onde a foto pode terminar: acima da legenda da fala e, em inglês, acima da tradução. Entre uma fala e a seguinte ela não fica crescendo e encolhendo.
 func _espaco(dt: float) -> void:
-	var fala := verso and Legenda.topo < INF
+	var fala := Legenda.topo < INF
 	_sem_fala = 0.0 if fala else _sem_fala + dt
 	if fala:
 		_pe = Legenda.topo - 16.0 - global_position.y
-	elif not verso or _sem_fala > 1.6:
+	elif _sem_fala > 1.6:
 		_pe = INF
 	var pe := minf(_pe, size.y)
 	_leg.position = Vector2((size.x - _leg.size.x) / 2, pe - _leg.size.y - 6)

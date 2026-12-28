@@ -14,6 +14,7 @@ uniform float forca = 4.6;                    // acerto visual com o cômodo ass
 uniform float costura = 1.0;                 // só os Lavadores têm a boca costurada na máscara
 uniform vec4 mao = vec4(0.0);                // a claridade que volta da lanterna de quem anda com uma: onde bate e quanto
 uniform float lente = 0.0;                   // a lanterna acesa: o vidro dela brilha
+uniform float alma = 0.0;                    // 0 = gente viva; daí para cima falta linha do tubo na imagem dele, até sumir em 1
 varying vec3 wp;
 varying vec3 wn;
 varying vec3 lp;                             // posição no corpo, antes de andar e virar: serve para a costura da boca
@@ -35,6 +36,10 @@ void fragment() {
 	float z = -VERTEX.z;
 	float d = texture(prof, SCREEN_UV).r * zmax;
 	if (z > d + 0.12 + z * 0.012) discard;
+	if (alma > 0.0) {
+		float y = floor(FRAGCOORD.y);
+		if (0.5 * fract(sin(dot(vec2(y, floor(TIME * 11.0)), vec2(12.9898, 78.233))) * 43758.5453) + 0.5 * mod(y, 2.0) < alma) discard;
+	}
 	vec3 n = normalize(wn) * (FRONT_FACING ? 1.0 : -1.0);
 	vec3 e = vec3(fundo.x, fundo.y, fundo.z) * (0.72 + 0.28 * n.y);
 	e.y += lampada(lam0, wp, n) + lampada(lam1, wp, n) + lampada(lam2, wp, n) + lampada(lam3, wp, n);

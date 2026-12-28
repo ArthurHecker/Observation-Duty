@@ -216,14 +216,15 @@ func _rosto() -> void:
 	ok(g._vidro > 0.9, "a luz volta: ele também não some de uma vez")
 
 
-## O que é só da sua cabeça: precisa do infravermelho para existir, e não some com você olhando.
+## O que é só da sua cabeça: vem quando a cabeça está ruim, e não some com você olhando.
 func _so_da_cabeca() -> void:
 	abre(1)
 	var s: NightSim = tela.sim
 	s.guarita.delirio_ate = INF
-	s.ferramentas.erase("ir")
 	anda(40.0)
-	ok(not s.ativas.any(func(a): return a.falsa), "sem o infravermelho, nada é imaginado")
+	ok(s.ativas.any(func(a): return a.falsa), "com a cabeça ruim, aparece o que não está lá")
+	s.ativas = s.ativas.filter(func(a): return not a.falsa)
+	s.guarita.delirio_ate = -1.0
 	var a: Dictionary = s.nasce(s.db.por_id["sala_radio"], "sala", {"falsa": true, "fim": s.t + 2.0})
 	tela.vai("sala")
 	anda(6.0)
@@ -484,11 +485,12 @@ func _fantasma() -> void:
 	anda(30.0)
 	ok(not tela.sim.ativas.any(func(a): return a.id == "coz_fant_rosa") and tela.sim.erros == 0, "os Lavadores levam a figura embora")
 	abre(3)
-	tela._ferramenta("ir")
+	tela._ferramenta("term")
 	anda(2.0)
+	ok(tela.cena.term, "a térmica liga")
 	tela._ferramenta("fant")
 	anda(2.0)
-	ok(tela.cena.fant and not tela.cena.ir, "a câmera fantasma troca de lugar com o infravermelho")
+	ok(tela.cena.fant and not tela.cena.term, "a câmera fantasma troca de lugar com a térmica")
 	poe("sala_poltrona_camera", "sala").falsa = true
 	tela.vai("sala")
 	anda(2.0)
@@ -560,7 +562,7 @@ func _decora() -> void:
 		tela.vai("sala")
 		anda(6.0)
 		ok(tela._dica.visible and tela._dica.text == tr("T_DECORA" if n == 1 else "T_DECORA_2"), "noite %d: a dica manda decorar a casa" % n)
-		ok(tela._ferr.keys() == [[], ["fant", "ir", "mic"], ["fant", "ir", "term", "mic"]][n - 1], "noite %d: ferramentas na tela %s" % [n, tela._ferr.keys()])
+		ok(tela._ferr.keys() == [[], ["fant", "mic", "caixa"], ["fant", "term", "mic", "caixa"]][n - 1], "noite %d: ferramentas na tela %s" % [n, tela._ferr.keys()])
 		abre(n)
 		tela.vai("sala")
 		anda(6.0)

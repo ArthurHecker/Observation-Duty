@@ -21,6 +21,8 @@ var evid := {}
 var visuais := {}
 var caminhos := {}
 var fantasmas := {}                         # quem a câmera fantasma mostra: figura → {comodo, q: [[x0, y0, x1, y1, distância]…], v: ângulos}
+var planta := {}                            # a planta desenhada no mapa: medidas dos cômodos e móveis (ui/jogo/planta.gd)
+var moradores := {}                         # os da casa, que ela mostra sem que nada tenha mudado: cômodo → quem fica ali (core/moradores.gd)
 var arte := {}
 var exige_arte := true
 var sem_ver: Array = []                    # aparições que este aparelho não consegue mostrar: não nascem
@@ -58,6 +60,8 @@ func abre() -> Dados:
 	visuais = pega.call("visuais")
 	caminhos = pega.call("paths")
 	fantasmas = pega.call("fantasmas")
+	moradores = pega.call("moradores")
+	planta = pega.call("planta")
 	regioes = pega.call("regioes")
 	chao = pega.call("chao")
 	roubo = pega.call("roubo")

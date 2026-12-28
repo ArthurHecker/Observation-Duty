@@ -5,9 +5,10 @@ extends Control
 
 const IMG := Vector2(2400, 1800)                 # a imagem do posto: num celular comprido aparece só a faixa do meio
 const ARTE := "res://assets/guarita/"
-const ORDEM := ["guarita", "frente", "sala", "cozinha", "corredor", "davi", "vo", "porao", "banheiro", "jardim", "sotao"]
+const ORDEM := ["guarita", "frente", "sala", "cozinha", "jardim", "corredor", "banheiro", "davi", "vo", "porao", "sotao"]
 const FILA := 6                                  # telinhas em cada coluna
 const FAIXA := 88.0                              # debruçado, sobra esta altura acima da imagem: é onde os avisos aparecem
+const PE := 98.0                                 # e esta embaixo dela: é onde a legenda aparece
 const RESERVA := 11                              # a telinha que nunca acende: é nela que fica colado o bilhete com as regras de hoje
 var sim: NightSim
 var perto := 0.0
@@ -68,7 +69,7 @@ func _ready() -> void:
 		var q := MonitorCam.new()
 		q.mini = true
 		q.noite = sim.noite
-		q.fps = 5.0
+		q.fps = 12.0
 		q.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(q)
 		minis[c] = q
@@ -101,8 +102,9 @@ func _sentado() -> Rect2:
 	var alto := tela.position.y                                                     # da primeira telinha até a faixa de botões: num celular comprido, é isso que tem de caber
 	for c in _lugar:
 		alto = minf(alto, _lugar[c].position.y)
-	var k := minf(maxf(size.x / IMG.x, size.y / IMG.y), (size.y - 26.0) / (painel.end.y - alto))
-	var y := (size.y - (painel.end.y - alto) * k) / 2.0 - alto * k
+	var k := minf(maxf(size.x / IMG.x, size.y / IMG.y), (size.y - 62.0) / (painel.end.y - alto))
+	var sobra := size.y - (painel.end.y - alto) * k                                   # embaixo do painel fica ao menos uma linha: a legenda dos sons
+	var y := minf(sobra / 2.0, maxf(10.0, sobra - 46.0)) - alto * k
 	if IMG.y * k >= size.y:
 		y = clampf(y, size.y - IMG.y * k, 0.0)
 	return Rect2(Vector2((size.x - IMG.x * k) / 2.0, y), IMG * k)
@@ -110,14 +112,14 @@ func _sentado() -> Rect2:
 
 func _debrucado() -> Rect2:
 	var s := Tema.seguro(self)
-	var k := minf(size.x - maxf(s.x, s.z) * 2 - 174.0 * 2, (size.y - FAIXA) * 16.0 / 9.0) / tela.size.x
+	var k := minf(size.x - maxf(s.x, s.z) * 2 - 174.0 * 2, (size.y - FAIXA - PE) * 16.0 / 9.0) / tela.size.x
 	return Rect2(_meio(k) - tela.get_center() * k, IMG * k)
 
 
-## O centro da imagem com você debruçado: o da tela, ou um pouco abaixo, para a faixa dos avisos caber em cima.
+## O centro da imagem com você debruçado: o da tela, desde que a faixa dos avisos caiba em cima e a da legenda embaixo.
 func _meio(k: float) -> Vector2:
 	var alto := tela.size.y * k
-	return Vector2(size.x / 2, maxf(size.y / 2, FAIXA + alto / 2))
+	return Vector2(size.x / 2, maxf(FAIXA + alto / 2, minf(size.y / 2, size.y - PE - alto / 2)))
 
 
 ## A telinha apagada, na tela do jogo.
@@ -203,13 +205,13 @@ func _desenha_marca() -> void:
 		_marca.draw_style_box(st, r)
 
 
-## Uma telinha por quadro: nenhuma custa nada, e todas ficam vivas.
+## Duas telinhas por quadro: nenhuma custa nada, e todas ficam vivas.
 func passo(dt: float, cena: CenaCam, ativo: bool) -> void:
 	_t += dt
 	perto = move_toward(perto, quer, dt / 0.30)
 	for c in minis:
 		minis[c].set_process(ativo)
-	if ativo and not _vivas.is_empty():
+	for i in 2 if ativo and not _vivas.is_empty() else 0:
 		_vez = (_vez + 1) % _vivas.size()
 		var c: String = _vivas[_vez]
 		minis[c].atualiza(cena.estado(sim, c, true))

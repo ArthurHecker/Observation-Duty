@@ -1,4 +1,4 @@
-"""CAM 4 · Corredor: as vinte aparições da rodada 8. A câmera olha para o fundo (y desce de 6,85 até o escuro em −1,7). Peças comuns em r8.py; fichas em tools/dados/novas/corredor.txt."""
+"""CAM 5 · Corredor: as vinte aparições da rodada 8. A câmera olha para o fundo (y desce de 6,85 até o escuro em −1,7). Peças comuns em r8.py; fichas em tools/dados/novas/corredor.txt."""
 from comodo_corredor import *
 from r8 import *
 C = Cena(CAM)
@@ -69,10 +69,10 @@ def _lad_parede(N, m, q=0): C.g(m, "bandido", 0.10, 3.10, rz=52, luz=0.22, alto=
 def _arco(N, m, q=0): C.g(m, "cabeca_vaso", 0.76, 0.12, rz=180, ry=180, z=2.95 - 0.62 * suave(q), luz=0.40, e=2.7, alto=-0.4)
 
 
-def _ajoelhada(N, m, q=0): m.esconder(N["banco"]); C.g(m, "davi_reza", 0.76, 1.75, luz=0.055, alto=2.0)
+def _ajoelhada(N, m, q=0): m.esconder(N["banco"]); escurece(C.g(m, "davi_reza", 0.76, 1.75, luz=0.03, alto=2.0), 0.40)
 
 
-def _menina(N, m, q=0): C.g(m, "fr_crianca", L - 0.005, 2.95, z=1.50, rz=180, ry=90, luz=0.045, alto=0)
+def _menina(N, m, q=0): escurece(C.g(m, "fr_crianca", L - 0.005, 2.95, z=1.50, rz=180, ry=90, luz=0.03, alto=0), 0.42)
 
 
 def _dois(N, m, q=0): m.esconder(N["banco"]); C.g(m, "ladrao_sentado", 0.05, 3.00, rz=90, v=0, luz=0.08, alto=0.6); C.g(m, "ladrao_sentado", L - 0.05, 2.55, rz=-90, v=1, luz=0.08, alto=0.6)

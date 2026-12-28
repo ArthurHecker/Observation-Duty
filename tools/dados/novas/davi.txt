@@ -1,4 +1,4 @@
-# CAM 5 · Quarto do Davi: as aparições da rodada 7
+# CAM 7 · Quarto do Davi: as aparições da rodada 7
 
 [davi_bola]
 titulo: A bola quica sozinha, sempre no mesmo lugar
@@ -456,3 +456,17 @@ olhar: 1
 visual: {"tipo": "passos", "cada": 0.8}
 laudo: Vão da cama lavado com sal. Eram seis pares, e só cinco se mexeram quando a lanterna passou.
 report: Space under the bed washed with salt. There were six pairs, and only five moved when the torch went by.
+
+# ── rodada 9: só a câmera fantasma mostra ──
+[davi_fant_berco]
+titulo: Um berço balança sozinho no quarto do menino
+tipo: fantasma
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: fant_davi meio
+ferramenta: fant
+agenda: 1
+visual: {"tipo": "fantasma", "sem_arte": true, "fantasma": {"fig": "davi_berco", "modo": "anda", "quadros": [0, 1, 2, 1], "periodo": 2.8}}
+laudo: Berço parado com a mão. É o mesmo que está guardado no sótão.
+report: Cradle stilled by hand. It is the same one that is stored in the attic.

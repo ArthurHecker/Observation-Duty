@@ -27,7 +27,7 @@ func _mede(s: NightSim) -> void:
 
 
 func alvo(s: NightSim) -> int:
-	var n: int = s.contam() + s.regra.a_mais(s) + (1 if s.ela.fora_do_quarto() else 0)
+	var n: int = s.pesam() + s.regra.a_mais(s) + (1 if s.ela.fora_do_quarto() else 0)
 	var base := 0
 	for q in s._pela_hora(s.cfg.cerco.passos, s.t):                # com quantas coisas erradas ela chega a cada passo, a esta hora
 		base += 1 if n >= int(q) else 0

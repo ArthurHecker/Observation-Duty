@@ -1,15 +1,11 @@
 extends Control
-## Primeira cena: monta o tema, prepara o roteador e abre o aviso (primeira vez) ou o menu. Também cuida do botão Voltar e da tela em pé.
-
-var _gire: Control
-
+## Primeira cena: monta o tema, prepara o roteador e abre o aviso (primeira vez) ou o menu. Também cuida do botão Voltar.
 
 func _ready() -> void:
 	theme = Tema.pega()
 	Router.raiz = self
 	get_tree().quit_on_go_back = false
-	_gire = _tela_gire()
-	add_child(_gire)
+	add_child(Gire.new())
 	var v := Video.new()
 	add_child(v)
 	if Video.modo == "":
@@ -40,32 +36,6 @@ func _marca() -> void:
 	tw.tween_property(t, "modulate:a", 0.0, 0.5)
 	await tw.finished
 	t.queue_free()
-
-
-func _tela_gire() -> Control:
-	var c := Control.new()
-	Tema.cheio(c)
-	c.z_index = 90
-	c.add_child(Tema.fundo())
-	var l := Tema.rotulo(tr("GIRE"), 84, Tema.CLARO, "uib")
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	Tema.cheio(l)
-	c.add_child(l)
-	c.mouse_filter = Control.MOUSE_FILTER_STOP
-	c.visible = false
-	return c
-
-
-func _process(_dt: float) -> void:
-	var j := DisplayServer.window_get_size()
-	var em_pe := j.y > j.x * 1.05
-	if em_pe and not _gire.visible:
-		_gire.move_to_front()
-		if Router.atual != null and Router.atual.has_method("pausa_fora"):
-			Router.atual.pausa_fora()
-	_gire.visible = em_pe
 
 
 func _volta() -> void:

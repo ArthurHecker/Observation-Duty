@@ -89,7 +89,7 @@ func _arruma() -> void:
 	_os.position = Vector2(size.x * 0.5 - 860, size.y * 0.5 - 250)
 	_dica.position = Vector2((size.x - _dica.size.x) / 2, size.y * 0.72)
 	if _pula != null:                                                      # no teste das câmeras a hora fica neste canto: o botão desce para não cobrir
-		var camera := is_instance_valid(_manha) and not _manha.is_queued_for_deletion() and size.x - minf(size.x, size.y * 16 / 9) < 468
+		var camera := is_instance_valid(_manha) and not _manha.is_queued_for_deletion() and size.x - minf(size.x, (size.y - Manha.PE) * 16 / 9) < 468
 		_pula.position = Vector2(size.x - 234, 184 if camera else 30)
 
 
@@ -230,7 +230,7 @@ func _vira_camera() -> void:
 	_let.em(_mon)
 	_let.size = _mon.size
 	_let.position = _mon.position
-	_let.titulo = "CAM 6  " + tr("CAM_vo")
+	_let.titulo = "CAM %d  %s" % [int(DB.dados.comodos.vo.cam), tr("CAM_vo")]
 	_let.data = DB.dados.noites["1"].data
 	_let.hora = "00:00:00"
 	_let.visible = false

@@ -69,6 +69,7 @@ static func novo(noite: int, db: Dados, s: NightSim = null) -> ManualUI:
 	m.add_child(x)
 	m.resized.connect(func():
 		p.reset_size()
+		p.reset_size.call_deferred()                                # de novo, já com as frases quebradas na largura certa: senão a folha ficava mais alta depois de virar o celular
 		p.position = (m.size - p.size) / 2
 		x.position = Vector2(m.size.x - 150, 30))
 	p.resized.connect(func(): p.position = (m.size - p.size) / 2)

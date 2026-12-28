@@ -1,4 +1,4 @@
-"""CAM 6 · Quarto da Vó: as cinco cenas da história. A casa põe de volta, parado, um instante do que aconteceu ali.
+"""CAM 8 · Quarto da Vó: as cinco cenas da história. A casa põe de volta, parado, um instante do que aconteceu ali.
 Entram no cômodo por base.historia(), na última linha de comodo_vo.py. As pessoas são de gente5b.py."""
 from comodo_vo import *
 import comodo_vo as C

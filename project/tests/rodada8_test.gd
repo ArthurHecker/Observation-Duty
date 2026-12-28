@@ -25,6 +25,8 @@ func calma(n: int, op := {}) -> NightSim:
 	op.merge({"regras": false})
 	var s := NightSim.new().inicia(D, n, 7, op)
 	s.director.prox = INF
+	s.vultos.prox = INF
+	s.avo.em = INF
 	s.director.vivos = []
 	s.director.ondas = []
 	s.roteiro.pend = []

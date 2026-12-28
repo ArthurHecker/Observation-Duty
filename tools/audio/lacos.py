@@ -153,6 +153,19 @@ def chiado_radio():
     return y
 
 
+def caixa_varre():
+    """A Escuta sem ninguém: um pedaço de estação atrás do outro. Chiado, um apito, meia nota de música, meia sílaba."""
+    t = 9.0; r = dado(131); y = banda(ruido(t, 130), 350, 5200) * 0.16; q = 0.0; k = 0
+    while q < t - 0.05:
+        d = min(r.uniform(0.10, 0.19), t - q); e = np.minimum(1, np.minimum(tempo(d), d - tempo(d)) / 0.006); tipo = r.integers(0, 6)
+        if tipo <= 1: x = banda(ruido(d, 200 + k), 500, r.uniform(1800, 5000)) * r.uniform(0.3, 0.7)
+        elif tipo == 2: f = r.uniform(500, 2300); x = np.sin(PI2 * (f + r.uniform(-500, 500) * tempo(d)) * tempo(d)) * 0.22
+        elif tipo == 3: x = sum(np.sin(PI2 * 220 * 2 ** (m / 12) * tempo(d)) * 0.16 for m in (r.integers(0, 12), r.integers(7, 19), r.integers(12, 24)))
+        else: f = r.uniform(110, 230); x = banda(norma(garganta(d, [(0, f), (d, f * r.uniform(0.85, 1.2))], 1, 0.25, VOGAIS["aeiou"[int(r.integers(0, 5))]], 0.03, 300 + k)), 420, 2700) * r.uniform(0.35, 0.6)
+        m = min(len(x), len(e)); poe(y, x[:m] * np.clip(e[:m], 0, 1), q, 1.0, True); poe(y, banda(ruido(0.022, 400 + k), 900, 6000) * ad(0.022, 0.0005, 0.005), q, 0.8, True); q += d; k += 1
+    return banda(y, 260, 5600)
+
+
 def tensao():
     t = 16.0; y = sum(cordas(t, m, 9, 1.1, k) * v for k, (m, v) in enumerate(((26, 1.0), (38, 0.8), (39, 0.55), (45, 0.4)))); return sala(banda(y, 30, 800, 2) * lento(t, 5, 0.25, 0.55) + banda(ruido(t, 6), 40, 240) * 0.3, 1.6, 0.3, 40, 1500, circ=True)
 
@@ -214,5 +227,15 @@ def fant_ar():
     return sala(y, 1.8, 0.5, 200, 4200, circ=True)
 
 
-LACOS = {"amb_guarita": (amb_guarita, -33, 1), "chiado_radio": (chiado_radio, -27, 1), "tensao": (tensao, -25, 0), "tensao_alta": (tensao_alta, -23, 0), "mic_casa": (mic_casa, -30, 0), "mic_fora": (mic_fora, -29, 0), "mic_limpeza": (mic_limpeza, -24, 0), "mic_mastiga": (mic_mastiga, -23, 0), "mic_passos": (mic_passos, -24, 0), "mic_poco": (mic_poco, -22, 0), "mic_range": (mic_range, -24, 0), "mic_corrente": (mic_corrente, -26, 0), "mic_corda": (mic_corda, -24, 0), "mic_unhas": (mic_unhas, -26, 0), "mic_cavalinho": (mic_cavalinho, -25, 0), "mic_relogio": (mic_relogio, -25, 0), "passos_equipe": (passos_equipe, -24, 1), "chuva": (chuva, -28, 0), "dia": (dia, -29, 0), "mic_trem": (mic_trem, -25, 0), "mic_roca": (mic_roca, -25, 0), "mic_chiado": (mic_chiado, -27, 0),
+def sonho():
+    """O sonho da avó: a cadeira de balanço rangendo devagar, um sopro que vai e volta e duas notas graves que batem uma na outra."""
+    t = 11.6; q = tempo(t); y = 0.20 * np.sin(PI2 * 55 * q) * (1 + 0.35 * np.sin(PI2 * q * 2 / t)) + 0.13 * np.sin(PI2 * round(82.6 * t) / t * q) + 0.05 * np.sin(PI2 * round(165.2 * t) / t * q) * (0.5 + 0.5 * np.sin(PI2 * q * 3 / t))
+    y = y + banda(ruido(t, 611), 180, 900) * 0.30 * (0.5 - 0.5 * np.cos(PI2 * q * 4 / t)) ** 2
+    for k in range(4):
+        for a, f in ((0.35, 410), (1.75, 335)):
+            d = 0.42; u = tempo(d); r = np.cumsum(f * (1 + 0.22 * np.sin(np.pi * u / d)) * (1 + 0.02 * dado(620 + k).normal(0, 1, len(u))) / SR); poe(y, banda(np.sign(np.sin(PI2 * r)) * np.sin(np.pi * u / d) ** 2 * (0.6 + 0.4 * np.sin(PI2 * 31 * u)), 250, 2600) * 0.085, k * 2.9 + a, 1.0, True)
+    return sala(y, 1.8, 0.35, 60, 3800, 9, True)
+
+
+LACOS = {"caixa_varre": (caixa_varre, -27, 1), "sonho": (sonho, -26, 0), "amb_guarita": (amb_guarita, -33, 1), "chiado_radio": (chiado_radio, -27, 1), "tensao": (tensao, -25, 0), "tensao_alta": (tensao_alta, -23, 0), "mic_casa": (mic_casa, -30, 0), "mic_fora": (mic_fora, -29, 0), "mic_limpeza": (mic_limpeza, -24, 0), "mic_mastiga": (mic_mastiga, -23, 0), "mic_passos": (mic_passos, -24, 0), "mic_poco": (mic_poco, -22, 0), "mic_range": (mic_range, -24, 0), "mic_corrente": (mic_corrente, -26, 0), "mic_corda": (mic_corda, -24, 0), "mic_unhas": (mic_unhas, -26, 0), "mic_cavalinho": (mic_cavalinho, -25, 0), "mic_relogio": (mic_relogio, -25, 0), "passos_equipe": (passos_equipe, -24, 1), "chuva": (chuva, -28, 0), "dia": (dia, -29, 0), "mic_trem": (mic_trem, -25, 0), "mic_roca": (mic_roca, -25, 0), "mic_chiado": (mic_chiado, -27, 0),
          "mic_choro": (mic_choro, -24, 0), "mic_reza": (mic_reza, -25, 0), "mic_canta": (mic_canta, -25, 0), "fant_ar": (fant_ar, -29, 0)}

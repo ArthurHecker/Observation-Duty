@@ -1,4 +1,4 @@
-"""CAM 8 · Banheiro. 3,0 × 3,4 × 3,1 m. Feito em 1920, mexido nos anos 50 e usado pela Dona Albertina até novembro de 1998.
+"""CAM 6 · Banheiro. 3,0 × 3,4 × 3,1 m. Feito em 1920, mexido nos anos 50 e usado pela Dona Albertina até novembro de 1998.
 A porta (parede do fundo, à direita) dá no fim do Corredor, embaixo da câmera dele: por ela se vê o Corredor inteiro, em profundidade.
 Parede da esquerda, de perto para longe: pia com o armarinho, três toalhas e cinco vidros, vaso com a caixa alta. Fundo: banheira com a janela em cima, roupão, porta."""
 from medo import *
@@ -91,7 +91,7 @@ def corre(C, f, m=None):
 
 
 # ── janela, pia, armarinho, vaso ────────────────────────────────────
-def janela_folhas(pos, larg, alt, z, noite=0.17, fora=(0.08, 0.25, 0.545, 0.75)):
+def janela_folhas(pos, larg, alt, z, noite=0.17, fora=(0, 0, 1, 1)):
     """Janela de duas folhas na parede do fundo, pintada de branco. Cada folha gira na sua dobradiça, para dentro."""
     g = vazio(pos, P, z, 0, "janela"); m = madeira("ban_esquadria", (0.56, 0.545, 0.50), (0.42, 0.405, 0.365), rugos=0.55); fo = []
     for s in (-1, 1): caixa(0.075, 0.17, alt + 0.10, s * (larg / 2 + 0.0375), 0.05, -0.05, m, 0.006, pai=g)
@@ -100,7 +100,7 @@ def janela_folhas(pos, larg, alt, z, noite=0.17, fora=(0.08, 0.25, 0.545, 0.75))
         q = vazio(s * lw, 0.015, 0, 0, "folha_j", g); c = lambda a: -s * a; [caixa(0.046, 0.034, alt - 0.012, c(a), 0, 0.006, m, 0.004, pai=q) for a in (0.024, lw - 0.024)]; [caixa(lw - 0.09, 0.032, h, c(lw / 2), 0, zz, m, 0.004, pai=q) for zz, h in ((0.006, 0.070), (alt * 0.60, 0.028), (alt - 0.056, 0.050))]
         v = plano(lw - 0.07, alt - 0.10, c(lw / 2), 0, alt / 2, M("vidro"), 90, 0, q, "vidro_j"); v.visible_shadow = False; fo.append(q)
         if s > 0: caixa(0.020, 0.016, 0.16, c(lw - 0.024), -0.024, alt * 0.40, M("latao"), 0.003, pai=q); bola(0.015, c(lw - 0.024), -0.042, alt * 0.40 + 0.08, M("latao"), pai=q, seg=12)
-    ceu = plano(1.46, 1.56, -0.62, 0.95, alt / 2 - 0.26, fora_mat(noite, (0.45, 0.52, 0.66), "out", fora), 90, 0, g, "vidraca"); ceu.lightgroup = "out"; ceu.visible_shadow = False
+    ceu = plano(1.46, 1.56, -0.62, 0.95, alt / 2 - 0.26, fora_mat(noite, (0.45, 0.52, 0.66), "out", fora, "fora_muro.png"), 90, 0, g, "vidraca"); ceu.lightgroup = "out"; ceu.visible_shadow = False
     return dict(g=g, folhas=fo, ceu=ceu)
 
 

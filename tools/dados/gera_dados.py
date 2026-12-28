@@ -9,17 +9,17 @@ def grava(nome, obj, linhas=False):
     else: s=json.dumps(obj,ensure_ascii=False,indent="\t")+"\n"
     open(D+nome,"w",encoding="utf-8").write(s)
 
-grava("game.json",{"nome":{"pt_BR":"VIGIA 13","en":"WATCHMAN 13"},"versao":"1.0.0","cor_guarita":True,"vozes":True,"anuncios":False,"marca_na_abertura":False,"modo_teste":True,"fps_camera":14})
+grava("game.json",{"nome":{"pt_BR":"VIGIA 13","en":"WATCHMAN 13"},"versao":"1.0.0","cor_guarita":True,"vozes":True,"anuncios":False,"marca_na_abertura":False,"modo_teste":True,"fps_camera":30})
 
 # ida: segundos da van até lá. trecho: metros que os Lavadores andam à vista daquela câmera (conferido com paths.json, lá embaixo): o tempo da viagem é
 # repartido por ele, para o passo ser o mesmo em todas as câmeras.
 com=lambda cam,viz,ida,seg,pai:{"cam":cam,"vizinhos":viz,"ida":ida,"trecho":seg,"pai":pai}
 TRECHO={"frente":11.1,"sala":7.6,"corredor":7.2}
-grava("rooms.json",{"ordem":["guarita","frente","sala","cozinha","corredor","davi","vo","porao","banheiro","jardim","sotao"],"comodos":{
+grava("rooms.json",{"ordem":["guarita","frente","sala","cozinha","jardim","corredor","banheiro","davi","vo","porao","sotao"],"comodos":{
  "guarita":com(0,["frente"],4,1.6,"van"),"frente":com(1,["sala","guarita"],3,TRECHO["frente"],"van"),"sala":com(2,["frente","corredor","cozinha"],6,TRECHO["sala"],"frente"),
- "cozinha":com(3,["sala","jardim"],8,1.6,"sala"),"corredor":com(4,["sala","vo","davi","banheiro","sotao"],9,TRECHO["corredor"],"sala"),"davi":com(5,["corredor"],11,1.6,"corredor"),
- "vo":com(6,["corredor","porao"],11,1.6,"corredor"),"porao":com(7,["vo"],14,1.6,"vo"),
- "banheiro":com(8,["corredor"],10,1.6,"corredor"),"jardim":com(9,["cozinha"],11,1.6,"cozinha"),"sotao":com(10,["corredor"],13,1.6,"corredor")}})
+ "cozinha":com(3,["sala","jardim"],8,1.6,"sala"),"corredor":com(5,["sala","vo","davi","banheiro","sotao"],9,TRECHO["corredor"],"sala"),"davi":com(7,["corredor"],11,1.6,"corredor"),
+ "vo":com(8,["corredor","porao"],11,1.6,"corredor"),"porao":com(9,["vo"],14,1.6,"vo"),
+ "banheiro":com(6,["corredor"],10,1.6,"corredor"),"jardim":com(4,["cozinha"],11,1.6,"cozinha"),"sotao":com(10,["corredor"],13,1.6,"corredor")}})
 
 # Noites. Tabela por hora: [[a partir de que hora, valores…], …]; vale a última linha que já começou.
 # cerco: ela, do lado de fora. passos: com quantas coisas erradas ela chega a cada um dos cinco; no vidro (o quinto), vidro_seg segundos. vem/volta: segundos entre um passo e outro.
@@ -29,26 +29,30 @@ cerco={"vidro_seg":32,"vem":6,"volta":4,"sem_radio":1.4,"nelson":0.6}
 # ritmo: cada noite sorteia o seu. ondas: a partir de "de", tantas vezes por noite, por tantos segundos, tudo muda bem mais depressa (x vezes o intervalo).
 # alivio: quem perde a mesma noite seguida ganha tantos segundos a mais com ela no vidro, por derrota, até tantas derrotas (no Pesadelo, não).
 # vivo_de: a partir de que parte da noite uma coisa pode mudar na sua frente. ela_quarto/ela_comodo: quanto ela fica no quarto e em cada cômodo, na última noite.
+# marcas: quantos chamados à toa a Central aguenta (esquece um a cada marca_passa segundos); no limite, a equipe vem buscar você em "busca" segundos.
+# escuta: com quantos segundos de escuta seguida ela ouve, quantos de silêncio para esquecer, e o tempo entre um nome de cômodo e outro.
+# vultos: a partir de que hora alguém atravessa a casa correndo, de quanto em quanto tempo, e quantas vezes o último cômodo amanhece mexido. mudancas: quantas coisas mudam quando entra quem não era gente.
 # encara (cada noite): segundos olhando para a mesma aparição até ela se mexer, chegar perto, encostar na lente e matar. esquece: quanto cada segundo sem olhar desconta.
-comum={"cerco":cerco,"folga":{"grande":26,"qualquer":14,"igual":70},"erros_max":3,"erros_janela":90,"bloqueio":30,"fila_max":4,"por_comodo":[["00:00",2],["03:00",3]],"respiro":[24,38],"calma":[42,58],"decora":130,"vazio":80,"vivo_de":0.14,"ritmo":[0.88,1.14],"ela_quarto":[110,165],"ela_comodo":[50,75],"ajuste":0.15,"alivio":{"seg":6,"max":3},"segurar_registro":3.0,"zoom_evidencia":2.5,"ferramenta_seg":1.5,"passo_volta":1.5,"fant_dura":16,"fant_recarga":24,"fant_minimo":0.25}
+comum={"cerco":cerco,"folga":{"grande":26,"qualquer":14,"igual":70},"marcas":8,"marca_passa":120,"busca":9,"escuta":{"demais":26,"passa":45,"dica":75},"erros_max":3,"erros_janela":90,"bloqueio":30,"fila_max":4,"por_comodo":[["00:00",2],["03:00",3]],"respiro":[24,38],"calma":[42,58],"decora":130,"vazio":80,"vivo_de":0.14,"ritmo":[0.88,1.14],"ela_quarto":[110,165],"ela_comodo":[50,75],"ajuste":0.15,"alivio":{"seg":6,"max":3},"segurar_registro":3.0,"zoom_evidencia":2.5,"ferramenta_seg":1.5,"passo_volta":1.5,"fant_dura":16,"fant_recarga":24,"fant_minimo":0.25}
 HORA=300                                    # segundos por hora do jogo: cada noite dura 30 minutos
 encara=lambda *f:{"fases":list(f),"esquece":0.5}
 ondas=lambda q,x=0.4,de="03:10":{"quantas":q,"de":de,"dura":[60,90],"x":x}
+# (rodada 9: a maior parte do que muda é objeto pequeno; os bichos ficaram raros, e por isso assustam mais)
 # intervalo: segundos entre uma coisa e outra. forca: quanto cada uma (leve, estranha, medonha) pesa no sorteio.
 # teto (cerco): até onde ela chega, por hora. Na Noite 1, até as 3h, ela não passa do poste.
 # sorteio: de cada grupo de acontecimentos, entre tantos e tantos por noite (a lista está mais abaixo)
 NOITES={"comum":comum,
- "1":{"data":"22-12-1998","segundos_por_hora":HORA,"intervalo":[["00:00",92,124],["03:00",72,96],["05:00",48,66]],"forca":[["00:00",1,0,0],["03:00",0.25,0.5,0.25],["03:33",0.15,0.4,0.45],["05:00",0.1,0.3,0.6]],"mistura":[0.10,0.50,0.40],"ritmo_lavadores":0.9,"trabalho":[8,12],
+ "1":{"data":"22-12-1998","segundos_por_hora":HORA,"vultos":{"de":"03:05","cada":[150,260],"muda":0.4},"mudancas":3,"intervalo":[["00:00",92,124],["03:00",72,96],["05:00",48,66]],"forca":[["00:00",1,0,0],["03:00",0.50,0.32,0.18],["03:33",0.42,0.30,0.28],["05:00",0.35,0.28,0.37]],"mistura":[0.35,0.40,0.25],"ritmo_lavadores":0.9,"trabalho":[8,12],"marcas":10,
   "max_ativas":[["00:00",4],["03:00",6],["05:00",8]],"cerco":{**cerco,"vidro_seg":30,"passos":[["00:00",1,2,3,4,5],["03:00",2,3,4,5,6],["05:00",2,3,4,6,7]],"teto":[["00:00",2],["03:00",5]]},"encara":encara(11,19,27,35),"ondas":ondas([1,2],0.45),
-  "cameras":["guarita","frente","sala","cozinha","corredor","vo","banheiro"],"ferramentas":["registrar"],"alucinacao":99,"ao_vivo":[2,4],"vivo_de":0.2,"ela_anda":False,"visitantes":True,"evidencias":["E1","E2","E3","E4","E12"],
+  "cameras":["guarita","frente","sala","cozinha","corredor","banheiro","vo"],"ferramentas":["registrar"],"alucinacao":99,"ao_vivo":[2,4],"vivo_de":0.2,"ela_anda":False,"visitantes":True,"evidencias":["E1","E2","E3","E4","E12"],
   "sorteio":{"hora333":[1,1],"evidencia":[2,3],"roubo":[0,1],"visita":[1,2],"voz":[1,3],"telefone":[0,1],"grande":[1,2],"cena":[1,2],"natural":[4,6],"som":[4,6],"truque":[3,4],"recado":[0,1],"conversa":[4,4],"fantasma":[1,2],"historia":[1,2],"camera":[0,1]}},
- "2":{"data":"23-12-1998","segundos_por_hora":HORA,"intervalo":[["00:00",70,92],["03:00",54,72],["05:00",36,50]],"forca":[["00:00",0.45,0.40,0.15],["02:00",0.3,0.4,0.3],["03:00",0.15,0.35,0.50]],"mistura":[0.30,0.45,0.25],"ritmo_lavadores":0.95,"trabalho":[8,12],
-  "max_ativas":[["00:00",7],["03:00",9],["05:00",12]],"cerco":{**cerco,"vidro_seg":26,"passos":[["00:00",1,2,3,4,5],["03:00",2,3,4,5,6],["05:00",2,3,4,6,8]]},"encara":encara(9,16,23,30),"ondas":ondas([2,3]),
-  "cameras":["guarita","frente","sala","cozinha","corredor","davi","vo","banheiro","jardim"],"ferramentas":["registrar","fant","ir","mic"],"alucinacao":4,"ao_vivo":[6,8],"ela_anda":False,"visitantes":True,"evidencias":["E5","E6","E7","E8","E12"],
+ "2":{"data":"23-12-1998","segundos_por_hora":HORA,"vultos":{"de":"00:40","cada":[130,230],"muda":0.5},"mudancas":4,"intervalo":[["00:00",70,92],["03:00",54,72],["05:00",36,50]],"forca":[["00:00",0.65,0.25,0.10],["02:00",0.52,0.28,0.20],["03:00",0.42,0.26,0.32]],"mistura":[0.50,0.33,0.17],"ritmo_lavadores":0.95,"trabalho":[8,12],"marcas":9,
+  "max_ativas":[["00:00",7],["03:00",9],["05:00",12]],"cerco":{**cerco,"vidro_seg":29,"passos":[["00:00",1,2,3,4,5],["03:00",2,3,4,5,6],["05:00",2,3,4,6,8]]},"encara":encara(9,16,23,30),"ondas":ondas([2,3]),
+  "cameras":["guarita","frente","sala","cozinha","jardim","corredor","banheiro","davi","vo"],"ferramentas":["registrar","fant","mic","caixa"],"alucinacao":4,"ao_vivo":[6,8],"ela_anda":False,"visitantes":True,"evidencias":["E5","E6","E7","E8","E12"],
   "sorteio":{"hora333":[1,1],"evidencia":[2,3],"roubo":[1,2],"visita":[2,4],"voz":[2,3],"telefone":[0,1],"grande":[2,3],"cena":[2,3],"natural":[3,4],"som":[5,7],"truque":[3,4],"recado":[0,1],"conversa":[4,4],"fantasma":[3,5],"historia":[4,5],"camera":[1,2]}},
- "3":{"data":"24-12-1998","segundos_por_hora":HORA,"intervalo":[["00:00",70,94],["01:30",59,79],["03:00",50,68],["05:00",32,45]],"forca":[["00:00",0.30,0.40,0.30],["02:00",0.20,0.40,0.40],["03:00",0.10,0.30,0.60]],"mistura":[0.20,0.45,0.35],"ritmo_lavadores":0.95,"trabalho":[8,12],
+ "3":{"data":"24-12-1998","segundos_por_hora":HORA,"vultos":{"de":"00:20","cada":[100,190],"muda":0.5},"mudancas":5,"intervalo":[["00:00",70,94],["01:30",59,79],["03:00",50,68],["05:00",32,45]],"forca":[["00:00",0.58,0.26,0.16],["02:00",0.48,0.28,0.24],["03:00",0.40,0.25,0.35]],"mistura":[0.50,0.33,0.17],"ritmo_lavadores":0.95,"trabalho":[8,12],"marcas":8,
   "max_ativas":[["00:00",8],["03:00",12],["05:00",15]],"cerco":{**cerco,"vidro_seg":37,"passos":[["00:00",2,3,4,5,6],["03:00",2,3,5,7,8],["05:00",3,4,6,8,10]]},"encara":encara(8,14,20,26),"ondas":ondas([3,4]),
-  "cameras":["guarita","frente","sala","cozinha","corredor","davi","vo","porao","banheiro","jardim","sotao"],"ferramentas":["registrar","fant","ir","mic","term"],"alucinacao":3,"ao_vivo":[7,10],"ela_anda":True,"visitantes":True,"evidencias":["E9","E10","E11","E12"],"minuto_final":25,
+  "cameras":["guarita","frente","sala","cozinha","jardim","corredor","banheiro","davi","vo","porao","sotao"],"ferramentas":["registrar","fant","mic","caixa","term"],"alucinacao":3,"ao_vivo":[7,10],"ela_anda":True,"visitantes":True,"evidencias":["E9","E10","E11","E12"],"minuto_final":25,
   "sorteio":{"hora333":[1,1],"evidencia":[1,2],"roubo":[1,2],"visita":[1,3],"voz":[2,3],"telefone":[0,1],"grande":[3,4],"cena":[2,3],"natural":[2,3],"som":[5,7],"truque":[2,4],"recado":[0,1],"conversa":[4,4],"fantasma":[3,4],"historia":[5,6],"camera":[1,2]}},
  "pesadelo":{"vidro_x":0.75,"alucinacao":2,"sem_ajuste":True},"cobertura":r8.COBERTURA}
 for n in "123": NOITES[n]["sorteio"]["visita"]=r8.VISITAS_POR_NOITE[n]; NOITES[n]["regras"]=r8.REGRAS_POR_NOITE[n]
@@ -235,6 +239,8 @@ a("int_repete","*","interferencia","S",(2,3),"camera",comodos=Q)
 a("int_gira","*","interferencia","M",(2,3),"camera",comodos=["sala","cozinha","corredor","davi","vo","porao","banheiro","sotao"])
 a("int_rosto_lente","*","interferencia","O",(2,3),"camera",comodos=Q)
 a("int_dia","*","interferencia","M",(2,3),"camera",comodos=["frente","sala","cozinha","corredor","davi","vo","banheiro","jardim"])
+a("int_data","*","interferencia","S",T,"letras",comodos=Q+["guarita"],forca=1); a("int_hora","*","interferencia","S",T,"letras",comodos=Q+["guarita"],forca=1)      # o letreiro de uma câmera só está errado
+a("int_gemeo","*","interferencia","O",(2,3),"tudo_camera",comodos=["sala","cozinha","corredor","davi","vo","porao","banheiro","sotao"],forca=3)      # a câmera mostra outro cômodo, em modo fantasma
 a("cam_fora","*","interferencia","O",T,"camera",ev=T,especial=True,comodos=Q)      # a câmera morre, e fica morta até alguém reportar
 # Quem anda pela casa (só por evento)
 a("ela_anda","*","presenca","O",(3,),"ela",ev=(3,),especial=True,comodos=Q)
@@ -359,9 +365,11 @@ for i,n,q,x in (("E2",1,("00:50","02:50"),"sala_livro_visitas"),("E3",1,("03:36"
     e(i,(n,),"anomalia",q,"evidencia",anomalia=x,evidencia=i)
 e("DOZE",(2,),"voz_radio",("00:50","05:05"),"evidencia",voz="DOZE",dura=20,evidencia="E8",grande=True,ocupa=22); e("E11",(3,),"saem_cinco",("01:50","04:40"),"evidencia",evidencia="E11",dura_ate=40)
 # ── o que a noite não dispensa ──
-e("ir",(1,),"libera",("03:52","04:25"),ferramenta="ir",fala="ADEMAR_IR",sempre=True); e("fant",(1,),"libera",("03:08","03:26"),ferramenta="fant",fala="ADEMAR_FANT",sempre=True)
+e("caixa",(1,),"libera",("03:52","04:25"),ferramenta="caixa",fala="ADEMAR_CAIXA",sempre=True); e("fant",(1,),"libera",("03:08","03:26"),ferramenta="fant",fala="ADEMAR_FANT",sempre=True)
 e("ela_sai",(3,),"ela_sai",("00:40","03:10"),anomalia="vo_cadeira_camera",sempre=True)
 e("acorda",(3,),"casa_acorda",("04:55","05:30"),ate="05:58",sempre=True); e("olha",(3,),"fala",("05:50","05:50"),fala="ADEMAR_OLHA",sempre=True); e("escolha",(3,),"escolha",("05:59","05:59"),sempre=True)
+e("folha",(3,),"folha",("04:41","04:50"),fala="ADEMAR_FOLHA",sempre=True)                     # a virada: o quarto Lavador nunca esteve vivo
+e("telinha",(2,),"fala",("00:22","00:34"),fala="ADEMAR_TELINHA",sempre=True)                    # a prova do que é da sua cabeça: a telinha não mostra
 # ── uma câmera sai do ar, e só volta se alguém reportar ──
 e("camera_1",(1,2,3),"camera_fora",("00:55","05:25"),"camera"); e("camera_2",(2,3),"camera_fora",("00:40","05:35"),"camera")
 # ── 03:33: sempre alguma coisa, nunca se sabe qual ──
@@ -384,7 +392,9 @@ for i,n in (("vo_fant_olavo",T),("sala_fant_olavo",T),("coz_fant_rosa",T),("fren
     e("f_"+i,n,"anomalia",("00:36","05:25"),"fantasma",anomalia=i,**({"noite":{"1":["03:36","05:25"]}} if 1 in n else {}),apos="fant",folga=40,peso={"por_fant_vigias":3,"cor_fant_doze":2}.get(i,1))
 # ── a história da casa: uma cena na primeira noite (depois das 3h), três na segunda e quatro na última; as que você ainda não viu vêm antes ──
 for i,(f,n) in HIST.items(): e("hist_"+i,n,"anomalia",("00:36","05:20"),"historia",anomalia=i,**({"noite":{"1":["03:06","05:15"]}} if 1 in n else {}))
-for b in AGENDA: e("novo_"+b["id"],b["noites"],"anomalia",("00:36","05:20"),"cena",anomalia=b["id"],**({"noite":{"1":["03:06","05:15"]}} if 1 in b["noites"] else {}))
+for b in AGENDA:
+    so=b["tipo"]=="fantasma"                                                                  # o que só a câmera fantasma mostra espera ela chegar
+    e("novo_"+b["id"],b["noites"],"anomalia",("00:36","05:25" if so else "05:20"),"fantasma" if so else "cena",anomalia=b["id"],**({"noite":{"1":["03:36","05:25"] if so else ["03:06","05:15"]}} if 1 in b["noites"] else {}),**(dict(apos="fant",folga=40) if so else {}))
 # ── roubo: etapas = [cena de cada cômodo, por quantos segundos]; ninguém chamou a polícia, a casa pega, e o corpo fica onde ela quis ──
 # Os homens andam (core/ladroes.gd). fora: de cada passagem, os pontos do lado de lá da porta, que a câmera não vê. cenas: entra (de onde vêm, um de cada lado), sai, fechadura (onde o primeiro
 # se ajoelha para abrir a porta), fixa (a primeira parada: é ali que a bagunça aparece), tv (de onde ele a arranca). Tudo em [x, y, para que lado olha], na medida do cômodo.
@@ -421,6 +431,25 @@ e("lampada",(1,2,3),"lampada",("00:20","05:40"),"truque",dura=5,noite={"1":["00:
 ANTES="E1 E2 roubo_1 camera_1 h_agentes h_benzia h_quatro som_mato som_madeira som_sino som_correm som_portao som_caes som_rua som_onibus lampada radio_desliga chuvisco".split()
 furo=[x["id"] for x in E if 1 in x["noites"] and x.get("noite",{}).get("1",x["quando"])[0]<"03:00" and x["id"] not in ANTES]; assert not furo,("antes das 3h da Noite 1:",furo)
 grava("events.json",E,True); print(len(E),"acontecimentos"); ids=[x["id"] for x in E]; assert len(set(ids))==len(ids)
+
+# ── quem é da casa, na câmera fantasma: cada um na sua rotina, sem olhar para você. Não se reporta (core/moradores.gd) ──
+# (figura de data/fantasmas.json, quadro(s) em que não olha, pessoa, noites, o que precisa estar livre). quadros em lista: a pessoa se mexe, um quadro atrás do outro, em "periodo" segundos.
+M=lambda fig,q,pessoa,n,lug,**k:{"fig":fig,"q":q if isinstance(q,list) else [q],"pessoa":pessoa,"noites":list(n) if isinstance(n,(list,tuple)) else [n],"lugar":lug.split(),**k}
+MORADORES={
+ "vo":[M("vo_balanca",4,"avo",(1,3),"cadeira",sempre=True,livre=True),M("vo_costas",4,"avo",2,"cadeira",sempre=True,livre=True),M("vo_olavo",0,"olavo",T,"fant_vo bau cama",livre=True)],
+ "sala":[M("sala_poltrona",0,"olavo",T,"poltrona1 fant_sala",livre=True),M("sala_poltrona",2,"olavo",T,"poltrona1 fant_sala tv",livre=True),M("sala_roca",0,"rosa",T,"roca fant_sala"),
+         M("sala_familia",0,"rosa",(2,3),"meio sofa tapete fant_sala",gente=["rosa","olavo","menina","luto"],peso=0.6)],
+ "cozinha":[M("coz_rosa",0,"rosa",T,"fant_coz meio",peso=1.4),M("coz_olavo",[0,1],"olavo",T,"mesa cadeira fant_coz",livre=True,periodo=7)],
+ "corredor":[M("cor_doze",0,"doze",(2,3),"fant_cor fundo passadeira")],
+ "davi":[M("davi_menina",0,"menina",T,"fant_davi meio guarda_roupa"),M("davi_cavalo",3,"menina",T,"cavalinho",livre=True)],
+ "frente":[M("frente_rosa",0,"rosa",T,"fant_frente caminho"),M("frente_pneu",3,"menina",T,"balanco",livre=True),M("frente_cortejo",0,"luto",(2,3),"fant_frente caminho",peso=0.5),M("frente_varre",[0,1,2,3,4,3,2,1],"luto",T,"fant_frente caminho",periodo=5)],
+ "jardim":[M("jar_cava",[0,1,2,3,3,0],"joaquim",T,"fant_jar gramado",periodo=9)],
+ "banheiro":[M("ban_rosa",0,"rosa",T,"fant_ban pia")],
+ "sotao":[M("sot_menina",0,"menina",T,"fant_sot meio"),M("sot_rosa",0,"rosa",T,"fant_sot meio")],
+ "porao":[M("por_joaquim",[0,1,2,3,3,0],"joaquim",3,"fant_por meio",periodo=9)],
+ "guarita":[M("gua_doze",0,"doze",T,"janela",sempre=True,desde={"1":"02:30","2":"01:45","3":"01:00"})],
+}
+grava("moradores.json",MORADORES)
 
 # cam0: o que a CAM 0 mostra na porta da guarita enquanto a pessoa espera (tools/blender/comodo_guarita.py). Sem isso, não há ninguém ali. Quem não é gente tem sempre alguma
 # coisa errada na imagem, ou não aparece.

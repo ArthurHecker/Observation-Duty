@@ -464,3 +464,31 @@ olhar: 1
 visual: {"tipo": "sequencia", "dura": 6.0, "espera": 2.0}
 laudo: Cozinha vazia quando entramos. O dedo marcado na parede aponta para a guarita.
 report: Kitchen empty when we went in. The finger mark on the wall points to the booth.
+
+# ── rodada 9: só a câmera fantasma mostra ──
+[coz_fant_mesa]
+titulo: A mesa está posta, com os pratos virados para baixo
+tipo: fantasma
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: fant_coz mesa
+ferramenta: fant
+agenda: 1
+visual: {"tipo": "fantasma", "sem_arte": true, "fantasma": {"fig": "coz_mesa", "modo": "parado", "livre": true}}
+laudo: Louça recolhida. Eram treze pratos, e a família nunca passou de cinco pessoas.
+report: Dishes cleared. There were thirteen plates, and the family was never more than five people.
+
+# ── rodada 9: o Lavador de boca aberta ──
+[coz_lad_boca]
+titulo: Um Lavador com a cara na câmera, e a boca abrindo
+tipo: presenca
+grav: O
+forca: 3
+noites: 2 3
+lugar: frente_cam
+quadros: 3
+olhar: 1
+visual: {"tipo": "sequencia", "dura": 9.0, "espera": 3.0}
+laudo: Lente limpa por dentro da caixa. O bafo tinha cheiro de água parada.
+report: Lens cleaned inside the housing. The breath on it smelled of standing water.

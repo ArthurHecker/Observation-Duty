@@ -12,6 +12,11 @@ uniform sampler2D letras : filter_linear, repeat_disable;   // o letreiro do gra
 uniform float tem_letras = 0.0;
 
 #include "res://shaders/cctv.gdshaderinc"
+#include "res://shaders/termico.gdshaderinc"
+
+uniform float termo_cor = 0.0;                              // 1 = câmera térmica: sensor de 240 × 135 pontos, em cores, com a régua dos graus do lado
+const vec2 SENSOR = vec2(240.0, 135.0);
+const vec4 REGUA = vec4(0.906, 0.30, 0.917, 0.72);
 
 varying vec4 tinta;                                         // a cor do nó (modulate): sem isto, escurecer ou sumir com a câmera não teria efeito
 
@@ -24,6 +29,12 @@ void fragment() {
 	uv.x += escorrega(uv, q);
 	vec4 im = texture(quadro, uv);
 	float s = im.r;
+	if (termo_cor > 0.5) {
+		vec2 p = uv * SENSOR - 0.5;
+		vec2 i = floor(p), f = smoothstep(vec2(0.0), vec2(1.0), p - i);
+		i += 0.5;
+		s = mix(mix(texture(quadro, i / SENSOR).r, texture(quadro, (i + vec2(1.0, 0.0)) / SENSOR).r, f.x), mix(texture(quadro, (i + vec2(0.0, 1.0)) / SENSOR).r, texture(quadro, (i + vec2(1.0, 1.0)) / SENSOR).r, f.x), f.y);
+	}
 	if (desfoco > 0.0 && im.a < 0.98) {
 		vec2 b = vec2(0.0095, 0.0165) * desfoco * (1.0 - im.a);
 		s = 0.11 * s + 0.0742 * (texture(quadro, uv + b * vec2(1.0, 0.0)).r + texture(quadro, uv - b * vec2(1.0, 0.0)).r + texture(quadro, uv + b * vec2(0.0, 1.0)).r + texture(quadro, uv - b * vec2(0.0, 1.0)).r
@@ -48,6 +59,10 @@ void fragment() {
 		float r2 = texture(quadro, uv - vec2(d, 0.001)).r;
 		s = mix(s, max(s, 0.0) * 0.90 + 0.26 * max(r2 - 0.10, 0.0), fant);
 	}
+	if (termo_cor > 0.5) {
+		vec2 r = (uv - REGUA.xy) / (REGUA.zw - REGUA.xy);
+		if (r.x > 0.0 && r.x < 1.0 && r.y > 0.0 && r.y < 1.0) s = 1.0 - r.y;
+	}
 	vec2 le = vec2(0.0);
 	if (tem_letras > 0.5) {                                     // o gravador escreve na fita: a letra entorta, raia e granula com a imagem
 		vec4 l = texture(letras, uv);
@@ -56,5 +71,7 @@ void fragment() {
 	}
 	float g = grava(s, uv, raio, q);
 	g = mix(g, le.x * 0.9 + g * (1.0 - le.y), chiado * le.y);    // e não se perde no chiado: sem sinal, ainda se sabe que câmera é
-	COLOR = no_tubo(g, UV) * vec4(tinta.rgb * tinta.a, tinta.a);
+	vec4 c = no_tubo(termo_cor > 0.5 ? 1.0 : g, UV);
+	if (termo_cor > 0.5) c.rgb *= mix(ferro(g / max(brilho, 0.01)) * min(brilho, 1.1), vec3(g), le.y);
+	COLOR = c * vec4(tinta.rgb * tinta.a, tinta.a);
 }

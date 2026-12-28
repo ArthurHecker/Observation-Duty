@@ -46,13 +46,13 @@ func _ready() -> void:
 			var n := int(a.noites[-1])
 			f.noite = n
 			f.mostra(c, false)
-			var falsa_luz: bool = a.get("ferramenta", "") == "ir"
-			var base := await _tira(f, {"anoms": [], "ir": falsa_luz})
+			var na_termica: bool = a.get("ferramenta", "") == "term"
+			var base := await _tira(f, {"anoms": [], "term": na_termica})
 			var melhor := 0.0
 			var quando := 2.0
 			var img: Image
 			for t in [2.0, 5.6, 6.3, 8.1, 12.0, 20.0]:              # o que balança ou respira precisa de mais de um instante
-				var com := await _tira(f, {"anoms": [{"id": a.id, "t": t, "sem": 0, "passo": 1}], "ir": falsa_luz})
+				var com := await _tira(f, {"anoms": [{"id": a.id, "t": t, "sem": 0, "passo": 1}], "term": na_termica})
 				var m := _muda(base, com)
 				if m > melhor or img == null:
 					melhor = m
@@ -64,7 +64,7 @@ func _ready() -> void:
 				ruins += 1
 			print("%s %s %s %.2f%% (pede %.2f%%)" % ["ok" if passou else "FALHA", a.id, a.grav, melhor, pede])
 			pares.append([a.id, base, img])
-			if int(a.get("encara", 0)) > 0 and not falsa_luz:
+			if int(a.get("encara", 0)) > 0 and not na_termica:
 				await _percebe(f, a, quando, img, pares)
 		if so_ids.is_empty():
 			await _portas(f, d, c, pares)

@@ -124,7 +124,7 @@ func candidatas(s: NightSim, filtro := Callable(), so_em := "", olhando := false
 			continue
 		if d.has("depois") and s.t < s.hora_s(d.depois):
 			continue
-		if d.has("ferramenta") and not s.ferramentas.has(d.ferramenta):
+		if not s.tem_com_que_ver(d):                               # nenhum fantasma antes da câmera que o mostra
 			continue
 		if s.cobertura > 0 and d.has("evidencia"):                   # as provas da história são das suas noites
 			continue
@@ -197,8 +197,6 @@ func _tira(s: NightSim, l: Array, pesos: Array) -> Variant:
 
 
 func _alucina(s: NightSim) -> void:
-	if not s.ferramentas.has("ir"):                                # só o infravermelho separa o que é da sua cabeça: antes dele, seria erro sem defesa
-		return
 	var forte := s.t < s.guarita.delirio_ate
 	if s.cerco.passo < int(s.cfg.alucinacao) and not forte and not s.efe.tem("delira"):      # sem dormir, vem mesmo com Ela longe
 		prox_aluc = INF
@@ -208,7 +206,9 @@ func _alucina(s: NightSim) -> void:
 	if s.t < prox_aluc or s.evento_em_curso():
 		return
 	prox_aluc = s.t + (s.rnd.randf_range(8.0, 12.0) if forte else s.rnd.randf_range(45.0, 70.0) * s.efe.x("aluc"))
-	var c := candidatas(s, func(d): return not d.has("evidencia") and not d.has("ferramenta") and not d.tipo in ["interferencia", "invasor", "luz", "aparelho"])      # o infravermelho não separa luz de verdade de luz imaginada
+	var c := candidatas(s, func(d): return not d.has("evidencia") and not d.has("ferramenta") and not d.tipo in ["interferencia", "invasor", "luz", "aparelho"])      # a prova é a telinha, que nunca mostra o que é da sua cabeça: tem de ser coisa que se veja nela
+	var feias := c.filter(func(k): return int(k.def.forca) > 1)      # no começo da noite 1 nada feio vale ainda: a cabeça ruim inventa uma cadeira fora do lugar
+	c = feias if not feias.is_empty() else c
 	if not c.is_empty():
 		var k: Dictionary = c[s.rnd.randi_range(0, c.size() - 1)]
 		s.nasce(k.def, k.comodo, {"falsa": true, "fim": s.t + 20.0})

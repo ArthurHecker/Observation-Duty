@@ -473,3 +473,30 @@ olhar: 1
 visual: {"tipo": "sequencia", "dura": 9.0, "espera": 2.0}
 laudo: Rastro lavado até o rodapé. Ele continua do outro lado da parede, onde não há cômodo.
 report: Trail washed down to the skirting board. It goes on behind the wall, where there is no room.
+
+# ── rodada 9: só a câmera fantasma mostra ──
+[sala_fant_caixao]
+titulo: Um caixão no meio da sala, com quatro velas
+tipo: fantasma
+grav: O
+forca: 2
+noites: 1 2 3
+lugar: fant_sala frente_cam
+ferramenta: fant
+agenda: 1
+visual: {"tipo": "fantasma", "sem_arte": true, "fantasma": {"fig": "sala_caixao", "modo": "parado"}}
+historia: 1951 | A Rosa foi velada nesta sala, em 1951.
+laudo: Velas apagadas. O caixão era o da mãe da falecida, e a tampa abre por dentro.
+report: Candles put out. The coffin was the dead woman's mother's, and the lid opens from the inside.
+
+# ── rodada 9: o Lavador de boca aberta ──
+[sala_lad_boca]
+titulo: Um Lavador parado na sala, de boca aberta para a câmera
+tipo: presenca
+grav: O
+forca: 3
+noites: 1 2 3
+lugar: tapete chao_dir
+olhar: 1
+laudo: Equipe contada duas vezes. Os quatro estavam na van quando você viu esse.
+report: Crew counted twice. All four were in the van when you saw this one.

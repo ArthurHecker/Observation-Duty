@@ -1,4 +1,4 @@
-"""CAM 5 · Quarto do Davi: as cinco cenas da história. O que o menino viu e desenhou, a cabana em que ele se escondia, o coelho que aprendeu a vigiar, a casinha com a guarita e quem veio lavar a casa.
+"""CAM 7 · Quarto do Davi: as cinco cenas da história. O que o menino viu e desenhou, a cabana em que ele se escondia, o coelho que aprendeu a vigiar, a casinha com a guarita e quem veio lavar a casa.
 Entram no cômodo por base.historia(), na última linha de comodo_davi.py. As pessoas são de gente5b.py."""
 from comodo_davi import *
 import comodo_davi as C

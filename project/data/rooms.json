@@ -4,12 +4,12 @@
 		"frente",
 		"sala",
 		"cozinha",
+		"jardim",
 		"corredor",
+		"banheiro",
 		"davi",
 		"vo",
 		"porao",
-		"banheiro",
-		"jardim",
 		"sotao"
 	],
 	"comodos": {
@@ -113,7 +113,7 @@
 			]
 		},
 		"corredor": {
-			"cam": 4,
+			"cam": 5,
 			"vizinhos": [
 				"sala",
 				"vo",
@@ -161,7 +161,7 @@
 			]
 		},
 		"davi": {
-			"cam": 5,
+			"cam": 7,
 			"vizinhos": [
 				"corredor"
 			],
@@ -188,7 +188,7 @@
 			]
 		},
 		"vo": {
-			"cam": 6,
+			"cam": 8,
 			"vizinhos": [
 				"corredor",
 				"porao"
@@ -199,7 +199,7 @@
 			"ela_nao": []
 		},
 		"porao": {
-			"cam": 7,
+			"cam": 9,
 			"vizinhos": [
 				"vo"
 			],
@@ -209,7 +209,7 @@
 			"ela_nao": []
 		},
 		"banheiro": {
-			"cam": 8,
+			"cam": 6,
 			"vizinhos": [
 				"corredor"
 			],
@@ -229,7 +229,7 @@
 			]
 		},
 		"jardim": {
-			"cam": 9,
+			"cam": 4,
 			"vizinhos": [
 				"cozinha"
 			],

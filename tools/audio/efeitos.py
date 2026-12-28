@@ -268,11 +268,20 @@ def fant_liga():
     y = zero(2.4); poe(y, clique(), 0, 0.7); f = varre(1.5, [(0, 46), (0.9, 190), (1.5, 214)]); poe(y, env(banda(serra(f, 22, 0.9), 90, 2600), [(0, 0), (0.7, 0.8), (1.1, 1), (1.5, 0)]), 0.04, 0.30); a = banda(ruido(1.2, 50), 700, 5200) * ad(1.2, 0.004, 0.32); poe(y, a[::-1], 0.05, 0.26); poe(y, _ar(1.1, 51, False, True), 1.15, 0.30); poe(y, modos(0.9, [1480, 2217, 3322], [0.4, 0.26, 0.16], [0.5, 0.3, 0.2], 7), 1.1, 0.10); return sala(y, 1.6, 0.35)
 
 
+def caixa_voz(i):
+    """Alguém começa a dizer uma coisa na Escuta, e a estação passa."""
+    r = dado(500 + i); d = r.uniform(0.7, 1.2); y = zero(d + 0.25); q = 0.05; f = (118, 205, 96, 260)[i]
+    while q < d:
+        s = r.uniform(0.07, 0.16); g = norma(garganta(s, [(0, f * r.uniform(0.9, 1.1)), (s, f * r.uniform(0.8, 1.15))], 1, 0.25, VOGAIS["aeiou"[int(r.integers(0, 5))]], 0.03, 510 + int(q * 99))); poe(y, g * np.sin(np.pi * np.arange(len(g)) / len(g)) ** 0.5, q, 0.8); q += s * r.uniform(0.7, 1.1)
+    y = banda(y, 430, 2600) + banda(ruido(len(y) / SR, 520 + i), 700, 5000)[:len(y)] * 0.05; poe(y, banda(ruido(0.06, 530 + i), 900, 6000) * ad(0.06, 0.001, 0.02), d, 1.2); return y
+
+
 SONS = {
     "clique": (clique, 0.42), "papel": (papel, 0.45), "papel_vira": (papel_vira, 0.5), "carimbo": (carimbo, 0.85), "parafuso": (parafuso, 0.5), "segura": (segura, 0.25), "registra": (registra, 0.7), "erro": (erro, 0.5), "foto": (foto, 0.6), "troca_cam": (troca_cam, 0.45), "ferramenta": (ferramenta, 0.5), "chiado": (chiado, 0.4), "impressora": (impressora, 0.4),
     "cadeira": (cadeira, 0.5), "madeira_range": (madeira_range, 0.6), "gaveta": (gaveta, 0.6), "radio_bip": (radio_bip, 0.45), "radio_clique": (radio_clique, 0.5), "telefone_toque": (telefone_toque, 0.75), "telefone_gancho": (telefone_gancho, 0.6), "telefone_fim": (telefone_fim, 0.35), "respiracao": (respiracao, 0.7), "respiracao_perto": (respiracao_perto, 0.85), "interfone_toque": (interfone_toque, 0.7), "interfone_clique": (interfone_clique, 0.5),
     "portao": (portao, 0.75), "porta_van": (porta_van, 0.8), "van_chega": (van_chega, 0.75), "porta_guarita": (porta_guarita, 0.85), "macaneta": (macaneta, 0.75), "batida_vidro": (batida_vidro, 0.9), "luz_cai": (luz_cai, 0.9), "energia_volta": (energia_volta, 0.7), "disjuntor_ok": (disjuntor_ok, 0.75), "disjuntor_erro": (disjuntor_erro, 0.75), "quadro_abre": (quadro_abre, 0.6), "secretaria": (secretaria, 0.5), "monitor_liga": (monitor_liga, 0.65), "lampada": (lampada, 0.7), "chave_cai": (chave_cai, 0.5),
     "porta_casa": (porta_casa, 0.75), "passos_rua": (passos_rua, 0.6), "passo_molhado": (passo_molhado, 0.75), "passos_mato": (passos_mato, 0.6), "passos_criancas": (passos_criancas, 0.6), "correm": (correm, 0.75), "crianca": (crianca, 0.5), "cachorro": (cachorro, 0.5), "grito_longe": (grito_longe, 0.7), "arrasta": (arrasta, 0.8), "porta_arromba": (porta_arromba, 0.9), "casa_acorda": (casa_acorda, 0.8), "onibus": (onibus, 0.7), "sirene": (sirene, 0.6), "sino": (sino, 0.55), "relogio_para": (relogio_para, 0.6), "passarinhos": (passarinhos, 0.35), "sol_nasce": (sol_nasce, 0.6),
+    **{"caixa_voz_%d" % i: ((lambda i=i: caixa_voz(i)), 0.55) for i in range(4)},
     "relance": (relance, 0.5), "tensao_baixa": (tensao_baixa, 0.7), "hora_morta": (hora_morta, 0.85),
     "cai_mesa": (cai_mesa, 0.9), "porta_devagar": (porta_devagar, 0.7), "desmaia": (desmaia, 0.6), "fant_liga": (fant_liga, 0.5),
 }

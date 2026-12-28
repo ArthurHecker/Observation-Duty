@@ -164,6 +164,9 @@ func _faz(s: NightSim, e: Dictionary) -> void:
 			s.avisa("recado", {"fala": e.fala})
 		"fala":
 			s.avisa("fala", {"fala": e.fala})
+		"folha":                                                       # a virada: na folha de pagamento são três
+			s.folha = true
+			s.avisa("folha", {"fala": e.fala})
 		"visita":
 			if s.cfg.get("visitantes", true) or e.visita == "cracha_azul":      # o homem do crachá é da história: fica mesmo com a chave desligada
 				for a in s.na_porta():                              # o lugar é da visita: o que ainda estiver na porta sai

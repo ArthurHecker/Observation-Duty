@@ -21,6 +21,8 @@ func perto(a: float, b: float, tol := 0.15) -> bool:
 func limpo(n: int, sem := 1) -> NightSim:            # sem sorteio nem eventos: mede uma regra só
 	var s := NightSim.new().inicia(D, n, sem, {"regras": false})
 	s.director.prox = INF
+	s.vultos.prox = INF
+	s.avo.em = INF
 	s.director.vivos = []
 	s.director.ondas = []
 	s.roteiro.pend = []
@@ -504,7 +506,7 @@ func _gente_viva() -> void:
 	ok(ate(s, "laudo").certo and not s.fora_do_ar("frente"), "reportada, a câmera volta")
 
 
-## Só percebe quem está à vista: fantasma, com a câmera fantasma; o que é da sua cabeça, sem o infravermelho; coisa parada, nunca.
+## Só percebe quem está à vista: fantasma, com a câmera fantasma; o que é da sua cabeça também percebe; coisa parada, nunca.
 func _quem_percebe() -> void:
 	var olha := func(id: String, op: Dictionary, f: String) -> NightSim:
 		var s := limpo(3)
@@ -521,7 +523,7 @@ func _quem_percebe() -> void:
 		return s
 	ok(olha.call("coz_fant_rosa", {}, "").acabou == "" and olha.call("coz_fant_rosa", {}, "fant").quem_matou == "coz_fant_rosa", "fantasma só percebe quem o vê pela câmera dele")
 	var id: String = _que_percebe("sala", 3).id
-	ok(olha.call(id, {"falsa": true}, "").quem_matou == id and olha.call(id, {"falsa": true}, "ir").acabou == "", "o que é da sua cabeça some no infravermelho, e ali não percebe nada")
+	ok(olha.call(id, {"falsa": true}, "").quem_matou == id, "o que é da sua cabeça também faz mal a quem insiste em olhar")
 	ok(olha.call("sala_radio", {}, "").acabou == "", "um rádio pode ser olhado a noite toda")
 	var tipos := {}
 	for d in D.anomalias:

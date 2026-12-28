@@ -1,4 +1,4 @@
-"""CAM 4 · Corredor. Medidas da maquete aprovada: 1,5 × 7,0 × 3,1 m. A câmera olha para −Y: a direita da imagem é a parede W."""
+"""CAM 5 · Corredor. Medidas da maquete aprovada: 1,5 × 7,0 × 3,1 m. A câmera olha para −Y: a direita da imagem é a parede W."""
 from medo import *
 
 L, P, H = 1.5, 7.0, 3.1

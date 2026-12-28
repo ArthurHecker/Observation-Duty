@@ -48,6 +48,14 @@ def le(so=None):
             elif k == "noites": v = [int(x) for x in v.split()]
             elif k in ("lugar", "comodos"): v = v.split()
             b[k] = v
+    com = None
+    for n, l in enumerate(open(os.path.join(os.path.dirname(D), "sutis.txt"), encoding="utf-8"), 1):                    # rodada 9: as pequenas, uma por linha
+        l = l.strip()
+        if l.startswith("## "): com = l[3:]
+        elif l and l[0] != "#" and not (so and com not in so):
+            c = [x.strip() for x in l.split(" | ")]
+            if len(c) != 7 or c[0] in vistos: sys.exit(f"sutis.txt:{n}: linha torta ou repetida: {l[:80]}")
+            vistos[c[0]] = com; out.append({"id": c[0], "comodo": com, "_onde": f"sutis.txt:{n}", "tipo": c[1], "grav": "S", "forca": 1, "noites": [1, 2, 3], "lugar": c[2].split(), "acao": c[3], "titulo": c[4], "laudo": c[5], "report": c[6]})
     for b in out:
         f = [k for k in OBRIGA if k not in b]
         if f: sys.exit(f"{b['_onde']} [{b['id']}]: falta {', '.join(f)}")

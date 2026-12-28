@@ -1,14 +1,16 @@
 class_name Alfinete
 extends Control
-## Reportar é apontar. Tocou no lugar da imagem que mudou: um anel do tamanho de um móvel se fecha em volta do toque e o chamado sai sozinho.
-## Tocar de novo dentro do anel desiste; tocar em outro lugar leva o alfinete para lá. Os chamados já feitos ficam marcados na câmera até o laudo chegar.
+## Reportar é apontar. O botão Reportar arma o alfinete; o toque seguinte na imagem o finca em cima do que mudou, a cabeça dele se enche em um segundo
+## e o chamado sai sozinho. Tocar no alfinete (ou no botão, de novo) desiste; tocar em outro lugar leva o alfinete para lá.
+## Não há anel nenhum: a área que o chamado cobre nunca aparece. Os chamados já feitos ficam com um alfinete pequeno até o laudo chegar.
 
 signal enviou(c: String, p: Vector2)
-const FECHA := 1.0                         # segundos até o anel fechar e o chamado sair
+const FECHA := 1.0                         # segundos até a cabeça encher e o chamado sair
 const RESPOSTA := 3.0                      # por quanto tempo o resultado fica marcado na imagem
 var sim: NightSim
 var mon: MonitorCam
-var quer := {}                             # o que está se fechando agora: {p, u: de 0 a 1}
+var armado := false                        # o botão Reportar está ligado: o próximo toque na imagem é um chamado
+var quer := {}                             # o que está se enchendo agora: {p, u: de 0 a 1}
 var feitos: Array = []                     # os chamados que já saíram: [{c, p, gente, est: vai | certo | nada, t}]
 var passa := Vector2(-1, -1)               # onde o cursor está na imagem (só com mouse)
 var _t := 0.0
@@ -24,8 +26,25 @@ static func junto(a: Vector2, b: Vector2, vezes := 1.0) -> bool:
 	return Vector2(a.x - b.x, (a.y - b.y) * Mira.ASP).length() < Mira.RAIO * vezes
 
 
+func arma(on: bool) -> void:
+	armado = on
+	quer = {}
+
+
+## O dedo (ou o cursor) bateu no próprio alfinete, e não na imagem em volta dele?
+func _em_cima(p: Vector2) -> bool:
+	if quer.is_empty():
+		return false
+	var k := _escala()
+	var o := _na_tela(quer.p)
+	var d := _na_tela(p)
+	return Rect2(o + Vector2(-34, -78) * k, Vector2(68, 96) * k).has_point(d)
+
+
 func toca(p: Vector2) -> void:
-	if not quer.is_empty() and junto(quer.p, p, 0.7):
+	if not armado:
+		return
+	if _em_cima(p):
 		cancela()
 		Sfx.toca("clique", 0.35, 0.8)
 		return
@@ -35,6 +54,7 @@ func toca(p: Vector2) -> void:
 
 func cancela() -> void:
 	quer = {}
+	armado = false
 
 
 func saiu(c: String, p: Vector2, gente := false) -> void:
@@ -64,6 +84,7 @@ func _process(dt: float) -> void:
 		if quer.u >= 1.0:
 			var p: Vector2 = quer.p
 			quer = {}
+			armado = false
 			enviou.emit(sim.camera, p)
 	feitos = feitos.filter(func(q): return q.est == "vai" or _t - q.t < RESPOSTA)
 	if visible:
@@ -75,45 +96,37 @@ func _na_tela(p: Vector2) -> Vector2:
 	return ((p - mon.centro) * mon.zoom + Vector2(0.5, 0.5)) * size
 
 
+func _escala() -> float:
+	return clampf(size.x / 1500.0, 0.6, 1.4)                       # traço proporcional à tela, para celular e monitor grande
+
+
 func _draw() -> void:
 	if sim == null or size.x < 1.0:
 		return
-	var r := Mira.RAIO * size.x * mon.zoom
-	var k := clampf(size.x / 1500.0, 0.6, 1.4)                     # traço proporcional à tela, para celular e monitor grande
-	if passa.x >= 0.0 and quer.is_empty():
-		draw_arc(_na_tela(passa), r, 0.0, TAU, 56, Color(1, 1, 1, 0.20), 2.0 * k, true)
+	var k := _escala()
+	if armado and quer.is_empty() and passa.x >= 0.0:              # só com mouse: uma cruz pequena no lugar do cursor
+		var o0 := _na_tela(passa)
+		for f in [[5.0, Color(0, 0, 0, 0.6)], [2.4, Color(1, 1, 1, 0.92)]]:
+			for v: Vector2 in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:
+				draw_line(o0 + v * 7.0 * k, o0 + v * 20.0 * k, f[1], f[0] * k, true)
 	for q in feitos:
 		if q.c != sim.camera:
 			continue
 		var o := _na_tela(q.p)
 		if q.est == "vai":
-			var gira := _t * 0.5
-			for i in 12:
-				_arco(o, r, gira + TAU * i / 12.0, gira + TAU * (i + 0.55) / 12.0, Color(1, 1, 1, 0.50), 2.5 * k)
-			_pino(o, 0.8 * k, Color(1, 1, 1, 0.62), q.gente)
+			_pino(o, 0.62 * k, Color(1, 1, 1, 0.55), q.gente)
 		else:
 			var some := 1.0 - smoothstep(RESPOSTA - 0.8, RESPOSTA, _t - q.t)
-			_arco(o, r, 0.0, TAU, Color(1, 1, 1, 0.75 * some), 3.0 * k)
 			var v: Array = [[-15, 1], [-4, 12], [17, -12]] if q.est == "certo" else [[-12, -12], [12, 12], [0, 0], [12, -12], [-12, 12]]
 			var l := PackedVector2Array(v.map(func(x): return o + Vector2(x[0], x[1]) * 1.5 * k))
 			draw_polyline(l, Color(0, 0, 0, 0.7 * some), 13.0 * k, true)
 			draw_polyline(l, Color(1, 1, 1, 0.95 * some), 7.0 * k, true)
 	if not quer.is_empty():
-		var o2 := _na_tela(quer.p)
-		_arco(o2, r, 0.0, TAU, Color(1, 1, 1, 0.30), 3.0 * k)
-		_arco(o2, r, -PI / 2, -PI / 2 + TAU * float(quer.u), Color(1, 1, 1, 0.96), 6.0 * k)
-		_pino(o2, k, Color.WHITE, false)
+		_pino(_na_tela(quer.p), 1.15 * k, Color.WHITE, false, float(quer.u))
 
 
-## Um arco claro com a beira escura: aparece em cima de qualquer coisa.
-func _arco(o: Vector2, r: float, de: float, ate: float, cor: Color, larg: float) -> void:
-	var n := maxi(4, int(64.0 * absf(ate - de) / TAU))
-	draw_arc(o, r, de, ate, n, Color(0, 0, 0, 0.6 * cor.a), larg + 4.0, true)
-	draw_arc(o, r, de, ate, n, cor, larg, true)
-
-
-## O alfinete, com a ponta no lugar marcado. O da polícia tem a cabeça quadrada.
-func _pino(o: Vector2, k: float, cor: Color, quadrado: bool) -> void:
+## O alfinete, com a ponta no lugar marcado. O da polícia tem a cabeça quadrada. cheio: quanto da cabeça já se encheu.
+func _pino(o: Vector2, k: float, cor: Color, quadrado: bool, cheio := -1.0) -> void:
 	for f in [[4.0, Color(0, 0, 0, 0.6 * cor.a)], [0.0, cor]]:
 		var g: float = f[0]
 		var c := o + Vector2(0, -40) * k
@@ -122,4 +135,8 @@ func _pino(o: Vector2, k: float, cor: Color, quadrado: bool) -> void:
 			draw_rect(Rect2(c - Vector2(16, 16) * k - Vector2(g, g), Vector2(32, 32) * k + Vector2(g, g) * 2), f[1])
 		else:
 			draw_circle(c, 17.0 * k + g, f[1], true, -1.0, true)
-	draw_circle(o + Vector2(0, -40) * k, 6.5 * k, Color(0, 0, 0, 0.85 * cor.a), true, -1.0, true)
+	var m := o + Vector2(0, -40) * k
+	if cheio < 0.0:
+		draw_circle(m, 6.5 * k, Color(0, 0, 0, 0.85 * cor.a), true, -1.0, true)
+	else:                                                            # vazia no toque, cheia na hora em que o chamado sai
+		draw_circle(m, 13.0 * k * (1.0 - smoothstep(0.0, 1.0, cheio)), Color(0, 0, 0, 0.9), true, -1.0, true)

@@ -21,7 +21,7 @@ var ferramentas: Array = []
 var camera := "vo"
 var lado := "monitor"                      # monitor | mesa | janela
 var t_cam := 0.0
-var ligadas := {}                          # ferramentas ligadas: ir, mic, term, fant
+var ligadas := {}                          # ferramentas ligadas: mic, caixa, term, fant
 var bateria := 1.0                         # da câmera fantasma
 var ativas: Array = []
 var eventos: Array = []
@@ -44,6 +44,10 @@ var colhidas: Array = []                   # as evidências que este jogador já
 var bloqueio := 0.0
 var erros := 0
 var erros_t: Array = []
+var marcas := 0                            # chamados à toa que a Central ainda lembra. Cheia a conta, a equipe vem buscar você
+var busca_em := INF                        # eles saíram da van atrás de você: a esta hora, chegam
+var folha := false                         # o Ademar já contou que na folha de pagamento da equipe são três
+var _marca_sai := INF                      # quando ela esquece o próximo
 var perdoes := 0                           # regras quebradas que ainda passam sem que Ela ande
 var de_graca := 0                          # chamados à toa que não contam
 var _hora_gratis := -1                     # a última hora em que o primeiro chamado à toa saiu de graça
@@ -54,10 +58,13 @@ var policia_em := INF
 var policia_de := ""
 var evidencias: Array = []                 # registradas nesta noite
 var arquivo: Array = []                    # páginas de gente (Seu Nelson)
+var vultos := Vultos.new()
+var avo := Avo.new()
+var escuta := Escuta.new()
 var limpas: Array = []                     # ids já limpos (fichas do Arquivo)
 var quebrou: Array = []                    # regras quebradas
 var laudos: Array = []                     # {hora, comodo, linha} e, do que foi resolvido: {ficou: segundos até você apontar, visitas: vezes que abriu a câmera antes, lugar, tipo}
-var causa := ""                            # de que você morreu: "" (ela entrou) | encarou
+var causa := ""                            # de que você morreu: "" (ela entrou) | encarou | chamados (a equipe veio buscar você)
 var quem_matou := ""                       # a aparição que você encarou demais
 var tem_doze := false                      # as 12 evidências
 var quinto := false
@@ -102,6 +109,9 @@ func inicia(dados: Dados, n: int, sem: int, op := {}) -> NightSim:
 		regra.inicia(self, op.regras.size(), op.regras)
 	perdoes = int(efe.soma("perdoa_regra"))
 	roteiro.inicia(self)
+	vultos.inicia(self)
+	escuta.inicia(self, op.get("vozes", []))
+	avo.inicia(self, op.get("sonhou", false))
 	if ultima():
 		dura = hora_s("05:59") + float(cfg.minuto_final)
 	return self
@@ -176,9 +186,15 @@ func tick() -> void:
 	if not poderes.parada(self):                                  # o fôlego: a casa inteira prende a respiração
 		ela.passo(self, DT)
 		director.passo(self)
+		vultos.passo(self)
+		avo.passo(self, DT)
+		escuta.passo(self)
 	lavadores.passo(self)
 	if t >= policia_em:
 		_policia()
+	_conta_marcas()
+	if acabou != "":
+		return
 	if not poderes.parada(self):
 		cerco.anda(self, DT)
 		encara.passo(self, DT)
@@ -289,6 +305,15 @@ func na_sala(c: String) -> Array:
 
 func contam() -> int:
 	return ativas.filter(func(a): return a.conta).size()
+
+
+## O quanto chamam Ela. Objeto pequeno fora do lugar pesa meia coisa errada: são muitos, e custam a ser vistos.
+func pesam() -> int:
+	var n := 0.0
+	for a in ativas:
+		if a.conta:
+			n += 0.5 if a.grav == "S" else 1.0
+	return int(n)
 
 
 func na_noite(d: Dictionary) -> bool:
@@ -433,18 +458,13 @@ func liga(f: String, on: bool) -> bool:
 	if not ferramentas.has(f):
 		return false
 	ligadas[f] = on
-	if on and f == "ir":
-		ligadas["term"] = false
-	if on and f == "term":
-		ligadas["ir"] = false
 	if on and f == "fant":
 		if bateria < float(cfg.get("fant_minimo", 0.25)):
 			ligadas["fant"] = false
 			return false
-		ligadas["ir"] = false
-		ligadas["term"] = false
-	elif on and f in ["ir", "term"]:
-		ligadas["fant"] = false
+	if on:                                                         # uma imagem de cada vez, e um ouvido de cada vez
+		for q in {"fant": ["term"], "term": ["fant"], "mic": ["caixa"], "caixa": ["mic"]}.get(f, []):
+			ligadas[q] = false
 	if on:
 		regra.ligou(self, f)
 	avisa("ferramenta", {"f": f, "on": on})
@@ -459,6 +479,13 @@ func fila_max() -> int:
 ## O tamanho do alfinete, na largura da imagem.
 func raio() -> float:
 	return Mira.RAIO * efe.x("raio")
+
+
+## Fantasma, só para quem já tem a câmera que o mostra (ou a escuta que o ouve): a ferramenta desta aparição, se houver, já chegou?
+func tem_com_que_ver(d: Dictionary) -> bool:
+	if d.has("ferramenta"):
+		return ferramentas.has(d.ferramenta)
+	return d.get("tipo", "") != "fantasma" or ferramentas.has("fant")
 
 
 ## Pode mandar? "" = pode; senão, o motivo. "p" é onde o alfinete caiu na imagem, de 0 a 1.
@@ -664,6 +691,8 @@ func _porque_nada(c: String, ch: Dictionary) -> String:
 		return "LAUDO_PORTA_NOS"
 	if ch.get("viu", false):
 		return "LAUDO_NAO_SAI"
+	if vultos.recente(c, ch.t):                                      # quem correu por ali não ficou para esperar
+		return "LAUDO_VULTO"
 	_erra(ch.t)
 	return "LAUDO_NADA_%d" % rnd.randi_range(1, 5)
 
@@ -684,11 +713,41 @@ func _erra(quando: float) -> void:
 		_hora_gratis = int(hora())
 		return
 	erros += int(efe.x("erro_x"))
+	_marca()
 	erros_t.append(quando)
 	if erros_t.size() >= int(cfg.erros_max) and erros_t[-1] - erros_t[-int(cfg.erros_max)] < float(cfg.erros_janela):
 		bloqueio = float(cfg.bloqueio) * efe.x("bloqueio")
 		erros_t.clear()
 		avisa("bloqueio", {"dura": bloqueio})
+
+
+## Quantos chamados à toa a Central aguenta nesta noite.
+func marcas_max() -> int:
+	return int(cfg.marcas) + int(efe.soma("marcas"))
+
+
+## De tempos em tempos ela esquece um. Com a conta cheia, eles descem da van e vêm atrás de você: dá tempo de ver, não dá tempo de fugir.
+func _conta_marcas() -> void:
+	if marcas > 0 and busca_em == INF and t >= _marca_sai:
+		marcas -= 1
+		_marca_sai = t + float(cfg.marca_passa)
+		avisa("marca", {"tem": marcas, "max": marcas_max(), "saiu": true})
+	if busca_em < INF and t >= busca_em and t_escolha == INF:
+		busca_em = INF
+		causa = "chamados"
+		_fim("contaminado")
+
+
+func _marca() -> void:
+	if tutorial > 0 or t_escolha < INF or busca_em < INF:
+		return
+	if marcas == 0:
+		_marca_sai = t + float(cfg.marca_passa)
+	marcas += int(efe.x("erro_x"))
+	avisa("marca", {"tem": mini(marcas, marcas_max()), "max": marcas_max(), "saiu": false})
+	if marcas >= marcas_max():
+		busca_em = t + float(cfg.busca)
+		avisa("vem_buscar", {"dura": float(cfg.busca)})
 
 
 func _policia() -> void:

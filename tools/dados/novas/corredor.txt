@@ -1,4 +1,4 @@
-# CAM 4 · Corredor, rodada 7. Formato no topo de tools/dados/novas.py
+# CAM 5 · Corredor, rodada 7. Formato no topo de tools/dados/novas.py
 
 [cor_chave]
 titulo: A chave do Porão não está no quadro
@@ -462,3 +462,33 @@ lugar: passadeira meio_cor banco
 olhar: 1
 laudo: Homens retirados. Cada um segurava a máscara do outro.
 report: Men removed. Each one was holding the other's mask.
+
+# ── rodada 9: só a câmera fantasma mostra ──
+[cor_fant_relogio]
+titulo: Um relógio de pé parado no meio do corredor
+tipo: fantasma
+grav: M
+forca: 2
+noites: 1 2 3
+lugar: fant_cor passadeira meio_cor
+ferramenta: fant
+agenda: 1
+visual: {"tipo": "fantasma", "sem_arte": true, "fantasma": {"fig": "cor_relogio", "modo": "parado"}}
+historia: 1951 | O relógio parou às 3h33 na noite em que a Rosa morreu, e foi vendido na mesma semana.
+laudo: Relógio retirado. Foi vendido em 1951, e continua marcando 3h33.
+report: Clock removed. It was sold in 1951, and it still reads 3:33.
+
+# ── rodada 9: o Lavador de boca aberta ──
+[cor_lad_boca]
+titulo: Um Lavador de boca aberta, mais perto da câmera a cada olhada
+tipo: presenca
+grav: O
+forca: 3
+noites: 2 3
+lugar: passadeira meio_cor
+quadros: i3
+olhar: 1
+passos: 3
+visual: {"tipo": "passos"}
+laudo: Máscara costurada de novo. Ele jura que não abriu a boca a noite inteira.
+report: Mask stitched back. He swears he never opened his mouth all night.

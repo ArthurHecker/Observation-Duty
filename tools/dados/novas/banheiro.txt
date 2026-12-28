@@ -1,4 +1,4 @@
-# CAM 8 · Banheiro: as aparições da rodada 7
+# CAM 6 · Banheiro: as aparições da rodada 7
 
 [ban_torneira]
 titulo: As torneiras da pia abrem sozinhas e a água transborda
@@ -774,3 +774,32 @@ lugar: porta
 olhar: 1
 laudo: Porta conferida. O crachá ficou no trinco, e a foto dele é a do senhor.
 report: Door checked. The badge was left on the latch, and the photo on it is of you.
+
+# ── rodada 9: só a câmera fantasma mostra ──
+[ban_fant_tina]
+titulo: Uma tina de madeira no meio do banheiro
+tipo: fantasma
+grav: M
+forca: 1
+noites: 2 3
+lugar: fant_ban meio chao
+ferramenta: fant
+agenda: 1
+visual: {"tipo": "fantasma", "sem_arte": true, "fantasma": {"fig": "ban_tina", "modo": "parado"}}
+laudo: Tina esvaziada. A água era de muitos anos atrás e ainda estava morna.
+report: Tub emptied. The water was many years old and still warm.
+
+[ban_fant_rosa]
+titulo: Uma mulher se lava na pia e vira o rosto para você
+tipo: fantasma
+grav: O
+forca: 3
+noites: 2 3
+lugar: fant_ban pia chao_pia
+ferramenta: fant
+agenda: 1
+olhar: 1
+visual: {"tipo": "fantasma", "sem_arte": true, "fantasma": {"fig": "ban_rosa", "modo": "encara"}}
+historia: 1927 | A Rosa lavava as mãos e o rosto toda noite, antes de sentar para vigiar.
+laudo: Mulher retirada do banheiro. É a mãe da falecida, e pediu para terminar de se lavar.
+report: Woman removed from the bathroom. She is the dead woman's mother, and she asked to finish washing.

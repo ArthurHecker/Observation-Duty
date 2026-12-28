@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Imagens do jardim dos fundos (CAM 9): o chão do quintal visto de cima, as tábuas velhas, o céu de lua com nuvem, a folha da couve, a palha do chapéu e a marca da bota.
+"""Imagens do jardim dos fundos (CAM 4): o chão do quintal visto de cima, as tábuas velhas, o céu de lua com nuvem, a folha da couve, a palha do chapéu e a marca da bota.
 Saída: build/tex/r7_jardim_*.png. A planta (onde fica cada coisa) vem da linha PLANTA de tools/blender/comodo_jardim.py: mudou lá, rode de novo.
     python3 tools/arte/r7_jardim.py [chao tabua ceu couve palha cipreste mata moita bota]"""
 import ast, math, os, random, sys

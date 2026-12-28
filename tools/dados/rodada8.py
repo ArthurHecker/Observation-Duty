@@ -44,10 +44,10 @@ VISITAS_POR_NOITE = {"1": [2, 3], "2": [3, 5], "3": [3, 5]}
 COBERTURA = {
     "comum": {"comeca": 3, "calma": [26, 36], "decora": 55, "vazio": 70, "ela_anda": False, "regras": [1, 1], "vivo_de": 0.1,
               "sorteio": {"hora333": [0, 1], "roubo": [0, 1], "visita": [1, 2], "voz": [1, 2], "telefone": [0, 1], "grande": [0, 1], "cena": [1, 1], "natural": [1, 2], "som": [2, 3], "truque": [1, 2], "fantasma": [1, 2], "camera": [0, 1]}},
-    "1": {"noite": 1, "data": "18-12-1998", "ferramentas": ["fant"], "ao_vivo": [2, 3], "ritmo": [0.66, 0.82]},
-    "2": {"noite": 2, "data": "19-12-1998", "regras": [1, 2], "ao_vivo": [3, 4], "ferramentas": ["fant", "ir", "mic"], "ritmo": [0.74, 0.90]},
-    "3": {"noite": 3, "data": "20-12-1998", "regras": [2, 2], "ao_vivo": [5, 6], "ferramentas": ["fant", "ir", "mic", "term"], "ritmo": [0.76, 0.92]},
-    "4": {"noite": 3, "data": "21-12-1998", "regras": [2, 3], "ao_vivo": [5, 6], "ferramentas": ["fant", "ir", "mic", "term"], "alucinacao": 2, "ritmo": [0.74, 0.90], "cerco": {"vidro_seg": 30}}}
+    "1": {"noite": 1, "data": "18-12-1998", "ferramentas": ["fant"], "ao_vivo": [2, 3], "marcas": 7, "ritmo": [0.66, 0.82]},
+    "2": {"noite": 2, "data": "19-12-1998", "regras": [1, 2], "ao_vivo": [3, 4], "marcas": 6, "ferramentas": ["fant", "mic", "caixa"], "ritmo": [0.74, 0.90]},
+    "3": {"noite": 3, "data": "20-12-1998", "regras": [2, 2], "ao_vivo": [5, 6], "marcas": 6, "ferramentas": ["fant", "mic", "caixa", "term"], "ritmo": [0.76, 0.92]},
+    "4": {"noite": 3, "data": "21-12-1998", "regras": [2, 3], "ao_vivo": [5, 6], "marcas": 6, "ferramentas": ["fant", "mic", "caixa", "term"], "alucinacao": 2, "ritmo": [0.74, 0.90], "cerco": {"vidro_seg": 30}}}
 REGRAS_POR_NOITE = {"1": [1, 1], "2": [2, 2], "3": [2, 3]}
 
 # ── vales: quanto se ganha (core/vales.gd) ──
@@ -96,4 +96,4 @@ r("quieta", "mod", "ela", paga=5, efe={"intervalo": 1.3, "vem": 0.5, "vidro": -5
 r("fila", "mod", "visita", D3, paga=4, traz={"visita": [5, 6]}); r("enxergam", "mod", "olho", paga=5, efe={"encara": 0.55, "intervalo": 1.15})
 r("cegos", "radio_off", "radio olho", paga=6, v={}, efe={"encara": 4})
 r("apagao", "mod", "luz", D3, paga=5, marca=[["queda", 2]]); r("fita_velha", "mod", "camera_fora", paga=3, marca=[["fora", 3]])
-r("sal", "mod", "fila", paga=3, efe={"trabalho": 0.5, "fila": -3}); r("sono", "mod", "delirio", D3, paga=4, efe={"delira": 1, "aluc": 0.45}, ferramenta="ir")
+r("sal", "mod", "fila", paga=3, efe={"trabalho": 0.5, "fila": -3}); r("sono", "mod", "delirio", D3, paga=4, efe={"delira": 1, "aluc": 0.45})

@@ -18,6 +18,11 @@ def suave(t): t = max(0.0, min(1.0, t)); return t * t * (3 - 2 * t)
 def trecho(q, a, b): return suave((q - a) / (b - a))
 
 
+def deita_parede(frente, cima):
+    """rx, ry e rz de quem está com a frente e o alto da cabeça nestas direções do cômodo: deitado na parede, em pé nela, atravessado."""
+    f, c = Vector(frente).normalized(), Vector(cima).normalized(); y = -f; x = y.cross(c); e = Matrix((x, y, c)).transposed().to_euler(); return dict(rx=math.degrees(e.x), ry=math.degrees(e.y), rz=math.degrees(e.z))
+
+
 class Cena:
     """As figuras de um cômodo: todas olham para a câmera dele."""
     def __init__(s, cam): s.cam = cam

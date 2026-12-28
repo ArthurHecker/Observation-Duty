@@ -1,4 +1,4 @@
-"""CAM 7 · Porão. Medidas da maquete aprovada: 4,2 × 3,8 × 2,2 m. O alçapão fica bem em cima da boca do poço."""
+"""CAM 9 · Porão. Medidas da maquete aprovada: 4,2 × 3,8 × 2,2 m. O alçapão fica bem em cima da boca do poço."""
 from medo import *
 
 L, P, H = 4.2, 3.8, 2.2

@@ -29,12 +29,18 @@ GENTE = [("ademar", "Seu Ademar", "Seu chefe, no rádio. Uns 60 anos.", "Voz gro
     ("cantores", "As crianças", "Cantores de Natal.", "Animadas e juntas demais. O jogo transforma uma voz em três."),
     ("censo", "O recenseador", "Quer contar as pessoas da casa.", "Voz de gravação: tudo no mesmo tom."),
     ("trouxa", "A mulher da trouxa", "Pede que você segure a criança.", "Cansada e gentil, quase um sussurro."),
+    ("rosa", "Rosa", "A primeira benzedeira da casa. Morreu em 1951.", "Firme e arrependida, bem devagar. O jogo põe o chiado."),
+    ("joaquim", "Joaquim", "Quem construiu a casa, em 1920.", "Homem do campo, seco, sem emoção."),
+    ("menina", "A menina", "Tem seis anos, desde 1927.", "Voz de criança, curiosa, sem medo. Um adulto também pode gravar: o jogo afina."),
+    ("luto", "Quem veio ao velório", "Gente da rua, em novembro.", "Baixo, como se fala perto de um caixão."),
     ("auditor", "A auditoria", "Diz que é do Véu.", "Formal e baixo, como se falasse debaixo d'água.")]
 
 
 def de_quem(k):
     """A chave do texto → a pessoa que fala."""
     if k.startswith("V_"): p = k[2:].split("_"); return "celia_porta" if p[0] == "celia" else p[0]
+    if k.startswith("ESC_L_"): return ("rosa", "olavo", "ela", "joaquim")[list(V.LUGARES).index(k[6:]) % 4]
+    if k.startswith("ESC_"): p = k[4:].split("_")[0].lower(); return {"avo": "ela", "treze": "ela", "doze": "jair"}.get(p, p)
     if k.startswith("SOPRO") or k in ("RADIO_DOZE", "RADIO_DOZE_2", "RADIO_NOMES"): return "jair"
     if k in ("FALA_ELA_FIM", "RADIO_TREZE", "RADIO_REZA", "RADIO_REZA_2"): return "ela"
     return {"REZA_NELSON": "nelson", "RADIO_VINHETA": "locutor", "FALA_BANDIDO": "ladrao", "FALA_CELIA_1": "celia", "FALA_CELIA_2": "celia"}.get(k, "ademar")

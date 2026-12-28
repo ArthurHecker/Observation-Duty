@@ -1,4 +1,4 @@
-"""CAM 9 · Jardim dos fundos: as aparições da rodada 7 (noites 2 e 3). As figuras próprias estão em gente7_jardim.py; as fichas, em tools/dados/novas/jardim.txt."""
+"""CAM 4 · Jardim dos fundos: as aparições da rodada 7 (noites 2 e 3). As figuras próprias estão em gente7_jardim.py; as fichas, em tools/dados/novas/jardim.txt."""
 from comodo_jardim import *
 import comodo_jardim as C
 from medo import escurece

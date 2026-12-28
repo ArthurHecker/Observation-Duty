@@ -693,3 +693,31 @@ olhar: 1
 visual: {"tipo": "passos", "cada": 2.4}
 laudo: Caixa lacrada com fita. O pessoal contou doze rostos e reconheceu quatro.
 report: Box sealed with tape. The team counted twelve faces and recognised four.
+
+# ── rodada 9: só a câmera fantasma mostra ──
+[sot_fant_menina]
+titulo: Uma criança parada ao lado do berço olha para você
+tipo: fantasma
+grav: O
+forca: 3
+noites: 3
+lugar: fant_sot chao_meio
+ferramenta: fant
+agenda: 1
+olhar: 1
+visual: {"tipo": "fantasma", "sem_arte": true, "fantasma": {"fig": "sot_menina", "modo": "encara"}}
+laudo: Criança levada para baixo. Disse que o berço é do irmão, e a Célia é filha única.
+report: Child taken downstairs. She said the cradle is her brother's, and Celia is an only child.
+
+[sot_fant_roca]
+titulo: A roca da sala gira sozinha no sótão
+tipo: fantasma
+grav: M
+forca: 2
+noites: 3
+lugar: fant_sot chao_meio
+ferramenta: fant
+agenda: 1
+visual: {"tipo": "fantasma", "sem_arte": true, "fantasma": {"fig": "sot_roca", "modo": "anda", "quadros": [0, 1, 2], "periodo": 0.9}}
+laudo: Roca parada com a mão. A da sala não saiu do lugar.
+report: Spinning wheel stopped by hand. The one in the living room never moved.

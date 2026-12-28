@@ -17,7 +17,7 @@ run() { # nome, comando...
 quer() { [ "$QUAL" = tudo ] || [ "$QUAL" = rapido ] || [[ "$1" == *"$QUAL"* ]]; }
 [ "${SEM_IMPORT:-0}" = 1 ] || "$G" --headless --path "$P" --import >/dev/null 2>&1
 quer textos && run textos python3 "$ROOT/tools/dados/confere_textos.py"
-for t in parse_check shader_check nucleo_test rodada8_test mira_test regras_test portas_test perfil_test sustos_test telas_test; do
+for t in parse_check shader_check nucleo_test rodada8_test rodada9_test virada_test mira_test regras_test portas_test perfil_test sustos_test telas_test; do
   [ -f "$P/tests/$t.tscn" ] || continue
   quer "$t" && run "$t" "$G" --headless --audio-driver Dummy --path "$P" "res://tests/$t.tscn" -- "$@"
 done

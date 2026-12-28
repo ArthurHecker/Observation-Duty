@@ -46,5 +46,5 @@
 	{"id": "apagao", "tipo": "mod", "grupo": ["luz"], "noites": [2, 3], "paga": 5, "marca": [["queda", 2]]},
 	{"id": "fita_velha", "tipo": "mod", "grupo": ["camera_fora"], "noites": [1, 2, 3], "paga": 3, "marca": [["fora", 3]]},
 	{"id": "sal", "tipo": "mod", "grupo": ["fila"], "noites": [1, 2, 3], "paga": 3, "efe": {"trabalho": 0.5, "fila": -3}},
-	{"id": "sono", "tipo": "mod", "grupo": ["delirio"], "noites": [2, 3], "paga": 4, "efe": {"delira": 1, "aluc": 0.45}, "ferramenta": "ir"}
+	{"id": "sono", "tipo": "mod", "grupo": ["delirio"], "noites": [2, 3], "paga": 4, "efe": {"delira": 1, "aluc": 0.45}}
 ]

@@ -1,4 +1,4 @@
-# CAM 5 · Quarto da Vó: as aparições da rodada 7
+# CAM 8 · Quarto da Vó: as aparições da rodada 7
 
 [vo_biblia]
 titulo: A Bíblia está aberta, e as páginas viram sozinhas
@@ -464,3 +464,18 @@ olhar: 1
 visual: {"tipo": "sequencia", "dura": 7.0, "espera": 3.0}
 laudo: Colchão virado e costurado. O pano estava inteiro antes de a gente abrir.
 report: Mattress turned and stitched. The cloth was whole before we opened it.
+
+# ── rodada 9: só a câmera fantasma mostra ──
+[vo_fant_velas]
+titulo: Sete velas acesas em volta do tapete
+tipo: fantasma
+grav: M
+forca: 2
+noites: 2 3
+lugar: fant_vo tapete
+ferramenta: fant
+agenda: 1
+visual: {"tipo": "fantasma", "sem_arte": true, "fantasma": {"fig": "vo_velas", "modo": "parado"}}
+historia: 1927 | A Rosa acendia sete velas em volta do tapete antes de sentar na cadeira.
+laudo: Velas recolhidas. Não estavam em volta do tapete, e sim do que fica embaixo dele.
+report: Candles gathered. They were not around the rug but around what lies beneath it.

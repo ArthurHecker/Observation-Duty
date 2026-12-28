@@ -1,0 +1,417 @@
+{
+	"vo": [
+		{
+			"fig": "vo_balanca",
+			"q": [
+				4
+			],
+			"pessoa": "avo",
+			"noites": [
+				1,
+				3
+			],
+			"lugar": [
+				"cadeira"
+			],
+			"sempre": true,
+			"livre": true
+		},
+		{
+			"fig": "vo_costas",
+			"q": [
+				4
+			],
+			"pessoa": "avo",
+			"noites": [
+				2
+			],
+			"lugar": [
+				"cadeira"
+			],
+			"sempre": true,
+			"livre": true
+		},
+		{
+			"fig": "vo_olavo",
+			"q": [
+				0
+			],
+			"pessoa": "olavo",
+			"noites": [
+				1,
+				2,
+				3
+			],
+			"lugar": [
+				"fant_vo",
+				"bau",
+				"cama"
+			],
+			"livre": true
+		}
+	],
+	"sala": [
+		{
+			"fig": "sala_poltrona",
+			"q": [
+				0
+			],
+			"pessoa": "olavo",
+			"noites": [
+				1,
+				2,
+				3
+			],
+			"lugar": [
+				"poltrona1",
+				"fant_sala"
+			],
+			"livre": true
+		},
+		{
+			"fig": "sala_poltrona",
+			"q": [
+				2
+			],
+			"pessoa": "olavo",
+			"noites": [
+				1,
+				2,
+				3
+			],
+			"lugar": [
+				"poltrona1",
+				"fant_sala",
+				"tv"
+			],
+			"livre": true
+		},
+		{
+			"fig": "sala_roca",
+			"q": [
+				0
+			],
+			"pessoa": "rosa",
+			"noites": [
+				1,
+				2,
+				3
+			],
+			"lugar": [
+				"roca",
+				"fant_sala"
+			]
+		},
+		{
+			"fig": "sala_familia",
+			"q": [
+				0
+			],
+			"pessoa": "rosa",
+			"noites": [
+				2,
+				3
+			],
+			"lugar": [
+				"meio",
+				"sofa",
+				"tapete",
+				"fant_sala"
+			],
+			"gente": [
+				"rosa",
+				"olavo",
+				"menina",
+				"luto"
+			],
+			"peso": 0.6
+		}
+	],
+	"cozinha": [
+		{
+			"fig": "coz_rosa",
+			"q": [
+				0
+			],
+			"pessoa": "rosa",
+			"noites": [
+				1,
+				2,
+				3
+			],
+			"lugar": [
+				"fant_coz",
+				"meio"
+			],
+			"peso": 1.4
+		},
+		{
+			"fig": "coz_olavo",
+			"q": [
+				0,
+				1
+			],
+			"pessoa": "olavo",
+			"noites": [
+				1,
+				2,
+				3
+			],
+			"lugar": [
+				"mesa",
+				"cadeira",
+				"fant_coz"
+			],
+			"livre": true,
+			"periodo": 7
+		}
+	],
+	"corredor": [
+		{
+			"fig": "cor_doze",
+			"q": [
+				0
+			],
+			"pessoa": "doze",
+			"noites": [
+				2,
+				3
+			],
+			"lugar": [
+				"fant_cor",
+				"fundo",
+				"passadeira"
+			]
+		}
+	],
+	"davi": [
+		{
+			"fig": "davi_menina",
+			"q": [
+				0
+			],
+			"pessoa": "menina",
+			"noites": [
+				1,
+				2,
+				3
+			],
+			"lugar": [
+				"fant_davi",
+				"meio",
+				"guarda_roupa"
+			]
+		},
+		{
+			"fig": "davi_cavalo",
+			"q": [
+				3
+			],
+			"pessoa": "menina",
+			"noites": [
+				1,
+				2,
+				3
+			],
+			"lugar": [
+				"cavalinho"
+			],
+			"livre": true
+		}
+	],
+	"frente": [
+		{
+			"fig": "frente_rosa",
+			"q": [
+				0
+			],
+			"pessoa": "rosa",
+			"noites": [
+				1,
+				2,
+				3
+			],
+			"lugar": [
+				"fant_frente",
+				"caminho"
+			]
+		},
+		{
+			"fig": "frente_pneu",
+			"q": [
+				3
+			],
+			"pessoa": "menina",
+			"noites": [
+				1,
+				2,
+				3
+			],
+			"lugar": [
+				"balanco"
+			],
+			"livre": true
+		},
+		{
+			"fig": "frente_cortejo",
+			"q": [
+				0
+			],
+			"pessoa": "luto",
+			"noites": [
+				2,
+				3
+			],
+			"lugar": [
+				"fant_frente",
+				"caminho"
+			],
+			"peso": 0.5
+		},
+		{
+			"fig": "frente_varre",
+			"q": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				3,
+				2,
+				1
+			],
+			"pessoa": "luto",
+			"noites": [
+				1,
+				2,
+				3
+			],
+			"lugar": [
+				"fant_frente",
+				"caminho"
+			],
+			"periodo": 5
+		}
+	],
+	"jardim": [
+		{
+			"fig": "jar_cava",
+			"q": [
+				0,
+				1,
+				2,
+				3,
+				3,
+				0
+			],
+			"pessoa": "joaquim",
+			"noites": [
+				1,
+				2,
+				3
+			],
+			"lugar": [
+				"fant_jar",
+				"gramado"
+			],
+			"periodo": 9
+		}
+	],
+	"banheiro": [
+		{
+			"fig": "ban_rosa",
+			"q": [
+				0
+			],
+			"pessoa": "rosa",
+			"noites": [
+				1,
+				2,
+				3
+			],
+			"lugar": [
+				"fant_ban",
+				"pia"
+			]
+		}
+	],
+	"sotao": [
+		{
+			"fig": "sot_menina",
+			"q": [
+				0
+			],
+			"pessoa": "menina",
+			"noites": [
+				1,
+				2,
+				3
+			],
+			"lugar": [
+				"fant_sot",
+				"meio"
+			]
+		},
+		{
+			"fig": "sot_rosa",
+			"q": [
+				0
+			],
+			"pessoa": "rosa",
+			"noites": [
+				1,
+				2,
+				3
+			],
+			"lugar": [
+				"fant_sot",
+				"meio"
+			]
+		}
+	],
+	"porao": [
+		{
+			"fig": "por_joaquim",
+			"q": [
+				0,
+				1,
+				2,
+				3,
+				3,
+				0
+			],
+			"pessoa": "joaquim",
+			"noites": [
+				3
+			],
+			"lugar": [
+				"fant_por",
+				"meio"
+			],
+			"periodo": 9
+		}
+	],
+	"guarita": [
+		{
+			"fig": "gua_doze",
+			"q": [
+				0
+			],
+			"pessoa": "doze",
+			"noites": [
+				1,
+				2,
+				3
+			],
+			"lugar": [
+				"janela"
+			],
+			"sempre": true,
+			"desde": {
+				"1": "02:30",
+				"2": "01:45",
+				"3": "01:00"
+			}
+		}
+	]
+}

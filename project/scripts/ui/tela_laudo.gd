@@ -33,6 +33,7 @@ func _ready() -> void:
 	var rol := [["L_TOTAL", "%d" % n.total], ["L_RESOLVIDAS", "%d" % n.resolvidas], ["L_ERROS", "%d" % n.erros], ["L_PERTO", tr("PERTO_%d" % int(n.perto))]]
 	if curto == 0:
 		rol.append(["L_EVID", "%d" % _d.novas.size()])
+		rol.append(["L_DIARIAS", tr("L_DIARIAS_4") if Profile.tem("gente", "LAVADORES_TRES") else "3"])      # a pista está aqui desde a primeira manhã
 	var pior := Demora.pior(_d.laudos)
 	if not pior.is_empty():
 		rol.append(["L_MAIS", "%s (%s)" % [Demora.curto(float(pior.ficou)), tr("COMODO_" + pior.comodo)]])

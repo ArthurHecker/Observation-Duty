@@ -10,12 +10,17 @@ const VIRA := 1.7                             # a câmera que gira sozinha: quan
 const PORTA := {"corredor": Vector2(1.0, 0.35), "davi": Vector2(0.0, 0.1), "vo": Vector2(1.0, 0.1)}      # e para que canto da imagem aponta: é sempre uma porta (sem nada aqui, a do alto, à esquerda)
 const FRIOS := ["vo_ela_", "ela_", "gua_ela_", "cor_vulto", "cor_teto"]       # na térmica, gelados
 const GENTE := ["presenca", "fantasma", "invasor", "corpo"]                    # no mesmo ponto da imagem, valem mais do que coisa
+const NOTURNA := Vector4(0.55, 0.50, 0.45, 0.50)      # quanto sobra da luz da casa (ambiente, lâmpada, rua) e quanto entra do infravermelho da própria câmera
+const LENTO := 15.0                          # quadros por segundo da câmera num aparelho que não dá conta
 const SEM_SINAL := 0.70                       # a câmera que saiu do ar: só chiado
 
 var noite := 1
 var comodo := ""
+var _minha := ""                           # o cômodo desta câmera; "comodo" é o que aparece nela (int_gemeo)
 var placa: Placas
-var fps := 14.0
+var fps := 30.0
+var _cansado := 0.0                          # há quanto tempo o aparelho está desenhando devagar
+var _devagar := false
 var zoom := 1.0
 var centro := Vector2(0.5, 0.5)
 var chiado_extra := 0.0
@@ -38,7 +43,10 @@ var _acc := 0.0
 var _q := 0.0
 var _troca := 0.0
 var _estado := {}
+var calor_agora := []                      # as manchas de calor desta imagem: [x, y, raio x, raio y, quanto]
+var lampada := 1.0                         # quanto a lâmpada do cômodo está acesa
 var _preto: ImageTexture
+var _rosto_de := ""                        # quem está com o rosto na lente
 var _fants := {}                             # quem não está vivo: id → Fantasma, por cima da placa
 var _letras: Texture2D                       # a folha do letreiro, misturada à fita
 
@@ -152,6 +160,11 @@ func _poe_letras() -> void:
 
 
 func mostra(qual: String, com_chiado := true) -> void:
+	_minha = qual
+	_abre(qual, com_chiado)
+
+
+func _abre(qual: String, com_chiado: bool) -> void:
 	comodo = qual
 	_solta_fants()
 	placa = Placas.abre(qual)
@@ -173,8 +186,16 @@ func mostra(qual: String, com_chiado := true) -> void:
 
 
 ## estado: anoms [{id, t, sem, passo, vira, forca, olhada, pos}], sinal, ir, term, atores, luz (Vector4), queda, congela, dia
+## gemeo: o cômodo que aparece no lugar do desta câmera
 func atualiza(estado: Dictionary) -> void:
 	_estado = estado
+	var quer: String = estado.get("gemeo", _minha)
+	if quer != comodo and quer != "":
+		var z := zoom
+		var ce := centro
+		_abre(quer, false)
+		zoom = z
+		centro = ce
 
 
 ## Ainda está no chiado da troca de câmera?
@@ -187,10 +208,24 @@ func redesenha() -> void:
 	_acc = 1.0
 
 
+## Quantas vezes por segundo a imagem é refeita. Aparelho fraco desce sozinho, e só volta a subir quando sobra folga.
+func _ritmo(dt: float) -> float:
+	if mini or fps <= LENTO:
+		return fps
+	var real := Engine.get_frames_per_second()
+	if real > 1.0:
+		_cansado = clampf(_cansado + (dt if real < 27.0 else -dt if real > 45.0 else 0.0), 0.0, 3.0)
+	if _cansado >= 3.0:
+		_devagar = true
+	elif _cansado <= 0.0:
+		_devagar = false
+	return LENTO if _devagar else fps
+
+
 func _process(dt: float) -> void:
 	_t += dt
 	_troca = maxf(0.0, _troca - dt)
-	_acc += dt * fps
+	_acc += dt * _ritmo(dt)
 	if _s != null:
 		_passo_simples()
 	elif mini:
@@ -249,6 +284,8 @@ func _desenha() -> void:
 		bulbo = v.get("bulbo", bulbo)
 		if v.camera != "":
 			cam = v.camera
+	calor_agora = calor
+	lampada = clampf(p.y * 2.0, 0.0, 1.0)
 	var resto := _aperta(grupos, not pose.is_empty())
 	var recs := []
 	var gr := []                                               # recorte → de qual mudança ele é
@@ -258,12 +295,12 @@ func _desenha() -> void:
 			gr.append(pri.size())
 			recs.append(x)
 		pri.append(g.pri)
-	if e.get("ir", false):
+	if e.get("ir", false):                                       # só o infravermelho, sem luz nenhuma da casa
 		p = Vector4(0.22, 0.0, 0.0, 1.0)
 	elif e.get("fant", false):                                    # a casa escurece e esfria: quem está ali é que acende
 		p = Vector4(0.34, 0.05, 0.50, 0.26)
 	else:
-		p.w = 0.0
+		p = Vector4(p.x * NOTURNA.x, p.y * NOTURNA.y, p.z * NOTURNA.z, NOTURNA.w * luz.w)      # a câmera enxerga pelo infravermelho dela; a luz da casa aparece por cima, mais fraca
 		p = p.lerp(Vector4(0.22, 0.0, 0.0, 1.0), float(e.get("ir_sobe", 0.0)))       # o infravermelho acendendo devagar (a derrota)
 	var de_dia: bool = e.get("dia", false) or cam == "dia"
 	if de_dia:
@@ -283,13 +320,14 @@ func _desenha() -> void:
 		var ord := range(imgs.size())
 		ord.sort_custom(func(x, y): return pri[gr[x]] < pri[gr[y]] or (pri[gr[x]] == pri[gr[y]] and x < y))      # gente na frente de coisa
 		_s.pinta({"base": placa.base(noite), "ganho": placa.ganho(), "recs": resto.map(func(x): return [_imagem_de(x), x.m]) + ord.map(func(i): return [imgs[i], recs[i].m, 1.0 if i == 0 and not pose.is_empty() else 0.0]), "pesos": p, "tom": tom, "centro": ce, "zoom": zo,
-			"gente": _atores.textura() if not ats.is_empty() else null, "calor": float(e.get("fig_quente", 1.0)), "term": e.get("term", false), "fant": e.get("fant", false), "vai": pose, "rosto": float(e.get("rosto_lente", 0.0)) if not mini else 0.0})
+			"gente": _atores.textura() if not ats.is_empty() else null, "calor": float(e.get("fig_quente", 1.0)), "term": e.get("term", false), "fant": e.get("fant", false), "vai": pose, "rosto": float(e.get("rosto_lente", 0.0)) if not mini else 0.0, "rosto_qual": e.get("rosto_qual", "lente")})
 		_passo_simples()                                           # a força de cada recorte chega no mesmo quadro que a imagem dele
 		_fantasmas(e.get("fantasmas", []), ce, zo)
 		return
+	var mapa: Texture2D = Termico.textura(comodo) if e.get("term", false) else null      # na térmica, o mapa de calor ocupa o lugar do quinto recorte
 	for i in MAXR:
-		var r: Dictionary = imgs[i] if i < imgs.size() else {}
-		_mat.set_shader_parameter("r%d" % i, r.get("tex", _preto))
+		var r: Dictionary = imgs[i] if i < imgs.size() and (mapa == null or i < MAXR - 1) else {}
+		_mat.set_shader_parameter("r%d" % i, mapa if mapa != null and i == MAXR - 1 else r.get("tex", _preto))
 		if r.is_empty():
 			_mat.set_shader_parameter("inf%d" % i, Vector4.ZERO)
 			continue
@@ -309,20 +347,24 @@ func _desenha() -> void:
 		_mat.set_shader_parameter("quente%d" % i, Vector4(calor[i][0], calor[i][1], calor[i][2], calor[i][3]))
 		graus[i] = float(calor[i][4])
 	_mat.set_shader_parameter("graus", graus)
-	_mat.set_shader_parameter("modos", Vector4(1.0 if e.get("term", false) else 0.0, float(e.get("fig_quente", 1.0)), 0.0, 0.0))
+	_mat.set_shader_parameter("modos", Vector4(1.0 if e.get("term", false) else 0.0, float(e.get("fig_quente", 1.0)), lampada, 0.0))
 	_mat.set_shader_parameter("vista", Vector4(ce.x, ce.y, zo, 0.0 if ats.is_empty() else 1.0))
 	_mat.set_shader_parameter("fig", _atores.textura() if not ats.is_empty() else _preto)
+	_mat.set_shader_parameter("rastro", _atores.rastro if not ats.is_empty() else Vector2.ZERO)
 	_fantasmas(e.get("fantasmas", []), ce, zo)
 	_vp.render_target_update_mode = SubViewport.UPDATE_ONCE
 	if mini:
 		_cc.set_shader_parameter("chiado", _chiado())
 		return
 	_cc.set_shader_parameter("t", _q)
+	_cc.set_shader_parameter("termo_cor", 1.0 if e.get("term", false) else 0.0)
 	_cc.set_shader_parameter("falha", float(e.get("falha", 0.0)))
 	_cc.set_shader_parameter("fant", 1.0 if e.get("fant", false) else 0.0)
 	var lente := float(e.get("rosto_lente", 0.0))
-	if lente > 0.0 and _cc.get_shader_parameter("rosto") == null and ResourceLoader.exists("res://assets/ela/lente.webp"):
-		_cc.set_shader_parameter("rosto", load("res://assets/ela/lente.webp"))
+	var qual := "res://assets/ela/%s.webp" % e.get("rosto_qual", "lente")
+	if lente > 0.0 and _rosto_de != qual and ResourceLoader.exists(qual):
+		_rosto_de = qual
+		_cc.set_shader_parameter("rosto", load(qual))
 	_cc.set_shader_parameter("lente", lente if _cc.get_shader_parameter("rosto") != null else 0.0)
 	_cc.set_shader_parameter("bafo", float(e.get("bafo", 0.0)))
 	_cc.set_shader_parameter("desfoco", float(e.get("desfoco", 0.0)))

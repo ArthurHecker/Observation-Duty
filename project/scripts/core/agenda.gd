@@ -7,7 +7,7 @@ extends RefCounted
 const TENTA := 90
 const ESPALHA := 8                         # de tantas horas livres, fica a mais longe do resto: nem tudo junto, nem hora vazia
 const CURTA := 100.0                       # janela de menos segundos do que isto: qualquer hora dela serve
-const SO_NAS_SUAS := ["libera", "ela_sai", "escolha", "fala", "recado", "saem_cinco"]      # o que é da história não acontece no plantão curto
+const SO_NAS_SUAS := ["libera", "ela_sai", "escolha", "fala", "recado", "saem_cinco", "folha"]      # o que é da história não acontece no plantão curto
 var _r := RandomNumberGenerator.new()
 
 
@@ -34,7 +34,31 @@ func _janela(s: NightSim, e: Dictionary) -> Array:
 			de = maxf(de, s.desde(s.db.por_id[id]))
 	if s.cobertura > 0:                                            # o turno começa no meio da noite: o que era para antes fica para já
 		de = maxf(de, 25.0)
+	if e.acao != "libera":                                         # fantasma só depois que a câmera que o mostra chegou
+		for f in _precisa(s, e):
+			de = maxf(de, _chega(s, f))
 	return [de, s.hora_s(j[1])]
+
+
+## As ferramentas sem as quais este acontecimento não se vê.
+func _precisa(s: NightSim, e: Dictionary) -> Array:
+	var r := [e.ferramenta] if e.has("ferramenta") else []
+	for id in Dados.imagens(e):
+		var d: Dictionary = s.db.por_id[id]
+		var f: String = d.get("ferramenta", "fant" if d.tipo == "fantasma" else "")
+		if f != "" and not r.has(f):
+			r.append(f)
+	return r
+
+
+## A partir de que segundo você tem esta ferramenta. INF: nesta noite, nunca.
+func _chega(s: NightSim, f: String) -> float:
+	if s.ferramentas.has(f):
+		return 0.0
+	for e in s.db.eventos:
+		if e.acao == "libera" and e.get("ferramenta", "") == f and _na_noite(s, e):
+			return s.hora_s(e.get("noite", {}).get(str(s.noite), e.quando)[1]) + 30.0
+	return INF
 
 
 func _largura(s: NightSim, e: Dictionary) -> float:
@@ -49,7 +73,7 @@ func _na_noite(s: NightSim, e: Dictionary) -> bool:
 
 
 func _escolhe(s: NightSim) -> Array:
-	var pode := s.db.eventos.filter(func(e): return _na_noite(s, e) and s.db.pronto(e) and (not e.has("ferramenta") or s.ferramentas.has(e.ferramenta) or e.acao == "libera"))
+	var pode := s.db.eventos.filter(func(e): return _na_noite(s, e) and s.db.pronto(e) and (e.acao == "libera" or _precisa(s, e).all(func(f): return _chega(s, f) < INF)))
 	var certo := func(e): return e.get("sempre", false)
 	var vem := pode.filter(certo)
 	var grupos := {}

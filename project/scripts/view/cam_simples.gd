@@ -70,9 +70,10 @@ func pinta(e: Dictionary) -> void:
 				for k in e.vai:
 					_perto.material.set_shader_parameter(k, e.vai[k])
 	var ro: float = e.get("rosto", 0.0)
-	_rosto.visible = ro > 0.0 and ResourceLoader.exists("res://assets/ela/lente.webp")
+	var qual := "res://assets/ela/%s.webp" % e.get("rosto_qual", "lente")
+	_rosto.visible = ro > 0.0 and ResourceLoader.exists(qual)
 	if _rosto.visible:
-		_rosto.texture = load("res://assets/ela/lente.webp")
+		_rosto.texture = load(qual)
 		_rosto.material.set_shader_parameter("lente", ro)
 	_gente.visible = e.gente != null
 	if e.gente != null:

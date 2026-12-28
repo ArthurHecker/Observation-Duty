@@ -1,6 +1,7 @@
 class_name Legenda
 extends Control
 ## Legenda das falas e dos sons: quem fala em cima, frase embaixo. Fica por cima de tudo e não rouba toque.
+## Durante o turno ela não encosta na imagem da câmera: cada faixa vira uma linha só, no lugar que a tela do jogo reserva para ela (faixa e faixa2).
 ## São duas faixas. Na principal vai quem está falando; som nenhum a interrompe: enquanto alguém fala, o que se ouve em volta sai na outra, menor.
 
 const CABE := 90                          # letras de cada vez: a fala longa entra em partes, no ritmo da voz, e o fim não se lê antes de ser dito
@@ -12,6 +13,8 @@ static var margem := 74.0                  # distância do pé da tela
 static var larg := 0.0                      # largura da frase que está na tela
 static var topo := INF                     # onde começa a frase que está embaixo da tela (INF: não há): as dicas sobem para não ficar atrás dela
 static var fundo := 0.0                    # onde acaba a frase que está no alto (0: não há): os avisos descem para não ficar atrás dela
+static var faixa := Rect2()               # no turno: onde cabe a linha de quem está falando, fora da imagem. Sem tamanho: no pé da tela, como nas cenas
+static var faixa2 := Rect2()              # no turno: a linha dos sons, quando alguém está falando
 static var rodape := false                # com o interfone aberto, a faixa livre é a de baixo: a frase se espalha ali
 
 
@@ -27,10 +30,16 @@ func _ready() -> void:
 		t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		for l in [q, t]:
 			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		p.add_child(Tema.coluna(4, [q, t]))
+		var cx := BoxContainer.new()                                    # em pé nas cenas; deitada (nome e frase na mesma linha) durante o turno
+		cx.vertical = true
+		cx.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cx.add_theme_constant_override("separation", 4)
+		cx.add_child(q)
+		cx.add_child(t)
+		p.add_child(cx)
 		add_child(p)
 		p.visible = false
-		_f.append({"p": p, "q": q, "t": t, "ate": 0.0, "partes": [], "tipo": "", "quem": ""})
+		_f.append({"p": p, "q": q, "t": t, "ate": 0.0, "partes": [], "tipo": "", "cx": cx, "linha": false})
 	Sfx.legenda.connect(_mostra)
 
 
@@ -42,18 +51,37 @@ static func quem(id: String) -> String:
 	return ""
 
 
+## Uma frase maior que a linha se parte no espaço mais perto do meio, de preferência depois de uma vírgula.
+static func _racha(f: String, cabe: int) -> Array:
+	if f.length() <= cabe:
+		return [f]
+	var alvo := float(f.length()) / ceilf(float(f.length()) / cabe)
+	var onde := -1
+	var pior := INF
+	for i in range(int(alvo * 0.55), mini(cabe, f.length() - 1) + 1):
+		if f[i] == " ":
+			var custo := absf(i - alvo) - (16.0 if f[i - 1] in ",;:" else 0.0)
+			if custo < pior:
+				pior = custo
+				onde = i
+	return [f] if onde < 0 else [f.left(onde)] + _racha(f.substr(onde + 1), cabe)
+
+
 ## Divide a fala nas pausas (ponto, interrogação, exclamação), com o tempo de cada parte pelo tamanho dela. "Se... se" não é pausa.
-static func divide(tx: String, dura: float) -> Array:
+## linha = letras que cabem numa linha só (0: a frase quebra em várias linhas e fica inteira).
+static func divide(tx: String, dura: float, linha := 0) -> Array:
+	var cabe := CABE if linha <= 0 else linha
 	var fr := []
 	var ini := 0
 	for i in tx.length():
 		var fim := i + 1 >= tx.length()
 		if fim or (tx[i] in ".?!" and tx[i + 1] == " " and i + 2 < tx.length() and tx[i + 2] != tx[i + 2].to_lower()):
-			fr.append(tx.substr(ini, i + 1 - ini).strip_edges())
+			var f1 := tx.substr(ini, i + 1 - ini).strip_edges()
+			fr.append_array(_racha(f1, cabe) if linha > 0 else [f1])
 			ini = i + 1
 	var r := []
 	for f: String in fr:
-		if r.is_empty() or r[-1][0].length() + 1 + f.length() > CABE:
+		if r.is_empty() or r[-1][0].length() + 1 + f.length() > cabe:
 			r.append([f, 0.0])
 		else:
 			r[-1][0] += " " + f
@@ -95,11 +123,34 @@ func _poe(i: int, tx: String, dura: float, tipo: String, id: String) -> void:
 	f.tipo = tipo
 	f.q.text = tr(k) if k != "" else ""
 	f.q.visible = k != ""
-	f.t.add_theme_font_size_override("font_size", int([30, 37, 46][int(Settings.pega("tam_legenda"))] * (1.0 if i == 0 else 0.76)))
+	f.t.add_theme_font_size_override("font_size", _tamanho(i))
 	f.t.add_theme_color_override("font_color", Color(0.30, 0.30, 0.30) if escuro else (Tema.CLARO if tipo == "fala" else Tema.CINZA))
-	f.partes = divide(tx, dura)
+	f.partes = divide(tx, dura, _letras(i))
 	_proxima(f)
 	f.p.visible = true
+
+
+func _faixa(i: int) -> Rect2:
+	return faixa if i == 0 else faixa2
+
+
+## Quantas letras cabem na linha desta faixa. 0 = não há faixa: a frase pode quebrar.
+func _letras(i: int) -> int:
+	if _faixa(i).size.y <= 0.0:
+		return 0
+	var f: Dictionary = _f[i]
+	var fonte: Font = f.t.get_theme_font("font")
+	var letra := fonte.get_string_size("a", HORIZONTAL_ALIGNMENT_LEFT, -1, _tamanho(i)).x
+	return clampi(int((_faixa(i).size.x - 60.0 - _largura_nome(f)) / letra), 34, 110)
+
+
+func _tamanho(i: int) -> int:
+	var t: float = [30, 37, 46][int(Settings.pega("tam_legenda"))] * (1.0 if i == 0 else 0.76)
+	return int(t) if _faixa(i).size.y <= 0.0 else int(minf(t, (_faixa(i).size.y - 6.0) / 1.36))
+
+
+func _largura_nome(f: Dictionary) -> float:
+	return f.q.get_theme_font("font").get_string_size(f.q.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 23).x + 18.0 if f.q.visible else 0.0
 
 
 func _proxima(f: Dictionary) -> void:
@@ -109,25 +160,56 @@ func _proxima(f: Dictionary) -> void:
 	_quebra(f)
 
 
-## Onde a frase quebra: depende do lugar, que pode mudar com ela na tela (abrir o Manual ou o interfone no meio da fala).
+## Onde a frase quebra: depende do lugar, que pode mudar com ela na tela (abrir o Manual, chegar perto do monitor, virar para a mesa no meio da fala).
 func _quebra(f: Dictionary) -> void:
-	_lugar = [rodape, no_alto, size.x]
+	_lugar = _onde()
+	var i := _f.find(f)
+	var linha := _faixa(i).size.y > 0.0
+	if linha != f.linha:
+		f.linha = linha
+		f.cx.vertical = not linha
+		f.cx.add_theme_constant_override("separation", 18 if linha else 4)
+		var st: StyleBoxFlat = f.p.get_theme_stylebox("panel").duplicate()
+		st.set_content_margin_all(20 if i == 0 else 12)
+		st.set_corner_radius_all(22 if i == 0 else 16)
+		if linha:
+			st.content_margin_top = 3
+			st.content_margin_bottom = 3
+			st.set_corner_radius_all(12)
+		f.p.add_theme_stylebox_override("panel", st)
+	var t := _tamanho(i)
+	f.t.add_theme_font_size_override("font_size", t)
+	var fonte: Font = f.t.get_theme_font("font")
+	var ln: float = fonte.get_string_size(f.t.text, HORIZONTAL_ALIGNMENT_LEFT, -1, t).x
+	if linha:                                                      # uma linha só: se ainda assim não couber, a letra diminui
+		var w := _faixa(i).size.x - 60.0 - _largura_nome(f)
+		if ln > w:
+			f.t.add_theme_font_size_override("font_size", maxi(15, int(t * w / ln)))
+		f.t.autowrap_mode = TextServer.AUTOWRAP_OFF
+		f.t.custom_minimum_size.x = 0.0
+		f.p.reset_size()
+		return
+	f.t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var w := size.x * 0.84 if rodape else minf(size.x * (0.40 if no_alto else 0.52), 1000.0)   # cabe entre a data e a hora do letreiro; no alto, entre os objetos
-	var ln: float = f.t.get_theme_font("font").get_string_size(f.t.text, HORIZONTAL_ALIGNMENT_LEFT, -1, f.t.get_theme_font_size("font_size")).x
 	f.t.custom_minimum_size.x = minf(w, ln + 12.0)
 	f.t.size = Vector2(f.t.custom_minimum_size.x, 0)          # já na largura nova: medida com a antiga, a caixa piscava enorme por um quadro
 	f.t.get_line_count()                                      # quebra as linhas agora, e não no desenho
 	f.p.reset_size()
 
 
+func _onde() -> Array:
+	return [rodape, no_alto, size.x, faixa.size.round(), faixa2.size.round()]
+
+
 func _process(dt: float) -> void:
-	var muda: bool = _lugar != [rodape, no_alto, size.x]
+	var muda: bool = _lugar != _onde()
 	topo = INF
 	fundo = 0.0
 	larg = 0.0
 	var no_fim := rodape or not no_alto
 	var y := size.y - (10.0 if rodape else margem) if no_fim else maxf(26.0, Tema.seguro(self).y)
-	for f in _f:                                                    # a principal fica na ponta; a outra, encostada nela, para dentro da tela
+	for i in _f.size():                                             # a principal fica na ponta; a outra, encostada nela, para dentro da tela
+		var f: Dictionary = _f[i]
 		if not f.p.visible:
 			continue
 		f.ate -= dt
@@ -136,17 +218,31 @@ func _process(dt: float) -> void:
 		if muda:
 			_quebra(f)
 		f.p.size = f.p.get_combined_minimum_size()              # a altura só fica certa depois que a frase quebra em linhas
-		if no_fim:
-			y -= f.p.size.y
-		f.p.position = Vector2((size.x - f.p.size.x) / 2, y)
-		larg = maxf(larg, f.p.size.x)
-		if no_fim:
-			topo = y
-			y -= 10.0
+		var fx := _faixa(i)
+		if fx.size.y > 0.0:
+			f.p.position = fx.position + (fx.size - f.p.size) / 2.0
+			if fx.position.y > size.y / 2.0:
+				topo = minf(topo, f.p.position.y)
+			else:
+				fundo = maxf(fundo, f.p.position.y + f.p.size.y)
 		else:
-			y += f.p.size.y + 10.0
-			fundo = y - 10.0
+			if no_fim:
+				y -= f.p.size.y
+			f.p.position = Vector2((size.x - f.p.size.x) / 2, y)
+			if no_fim:
+				topo = y
+				y -= 10.0
+			else:
+				y += f.p.size.y + 10.0
+				fundo = y - 10.0
+		larg = maxf(larg, f.p.size.x)
 		f.p.modulate.a = clampf(f.ate / 0.35 + 1.0, 0.0, 1.0)
 		if f.ate < -0.35:
 			f.p.visible = false
 			f.tipo = ""
+
+
+## Fora do turno não há faixa: a frase volta para o pé da tela.
+static func solta() -> void:
+	faixa = Rect2()
+	faixa2 = Rect2()

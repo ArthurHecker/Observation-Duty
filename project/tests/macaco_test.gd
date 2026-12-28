@@ -14,6 +14,7 @@ var acoes := {}
 
 
 func _ready() -> void:
+	get_window().size = Vector2i(1280, 720)
 	r.seed = 1
 	for x in OS.get_cmdline_user_args():
 		if x.begins_with("seg="):

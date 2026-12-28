@@ -753,3 +753,32 @@ lugar: chao trilha
 olhar: 1
 laudo: Imagens retiradas com o guincho. São do cemitério, e lá os pedestais continuam ocupados.
 report: Statues removed with the winch. They belong to the cemetery, where the pedestals are still occupied.
+
+# ── rodada 9: só a câmera fantasma mostra ──
+[jar_fant_cruzes]
+titulo: Treze cruzes de tábua na horta
+tipo: fantasma
+grav: O
+forca: 3
+noites: 2 3
+lugar: fant_jar horta
+ferramenta: fant
+agenda: 1
+visual: {"tipo": "fantasma", "sem_arte": true, "fantasma": {"fig": "jar_cruzes", "modo": "parado"}}
+laudo: Cruzes arrancadas. Doze têm nome de vigia, e a última ainda está em branco.
+report: Crosses pulled out. Twelve bear watchmen's names, and the last one is still blank.
+
+[jar_fant_joaquim]
+titulo: Um homem parou de cavar e olha para a câmera
+tipo: fantasma
+grav: O
+forca: 2
+noites: 2 3
+lugar: fant_jar chao
+ferramenta: fant
+agenda: 1
+olhar: 1
+visual: {"tipo": "fantasma", "sem_arte": true, "fantasma": {"fig": "jar_cava", "modo": "encara", "quadros": [0, 4]}}
+historia: 1920 | O Joaquim, dono da chácara, cavou sozinho o poço que ficou embaixo da casa.
+laudo: Homem afastado do buraco. Disse que falta pouco, e cava desde 1920.
+report: Man led away from the hole. He said it won't be long now, and he has been digging since 1920.

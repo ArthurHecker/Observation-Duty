@@ -6,18 +6,20 @@ import novas
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); D = os.path.join(R, "tools", "dados"); T = {}
 
 
-def le(arq, pre=""):
+def le(arq, pre="", troca=False):
+    aqui = set()
     for n, l in enumerate(open(os.path.join(D, arq), encoding="utf-8"), 1):
         l = l.rstrip("\n")
         if not l.strip() or l.startswith("#"): continue
         p = [x.strip() for x in l.split(" | ")]
         if len(p) != 3 or not all(p): sys.exit(f"{arq}:{n}: linha torta: {l}")
         k = pre + p[0]
-        if k in T: sys.exit(f"{arq}:{n}: chave repetida: {k}")
+        if k in (aqui if troca else T): sys.exit(f"{arq}:{n}: chave repetida: {k}")
+        aqui.add(k)
         T[k] = [x.replace("\\n", "\n") for x in p[1:]]
 
 
-le("textos.txt"); le("textos_r8.txt"); le("laudos.txt", "LAUDO_")
+le("textos.txt"); le("textos_r8.txt"); le("laudos.txt", "LAUDO_"); le("textos_r9.txt", troca=True)      # a rodada 9 troca o texto de chaves antigas
 for b in novas.le():                                                                      # o laudo das aparições novas vem na ficha de cada uma
     if "LAUDO_" + b["id"] in T: sys.exit("laudo repetido: " + b["id"])
     T["LAUDO_" + b["id"]] = [b["laudo"], b["report"]]

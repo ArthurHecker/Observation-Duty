@@ -483,3 +483,17 @@ lugar: arvore balanco
 olhar: 1
 laudo: Galho podado. Eles ficaram olhando para a janela dele até a serra ligar.
 report: Branch cut. They kept looking at his window until the saw started.
+
+# ── rodada 9: só a câmera fantasma mostra ──
+[frente_fant_carroca]
+titulo: Uma carroça parada na frente da casa
+tipo: fantasma
+grav: O
+forca: 2
+noites: 1 2 3
+lugar: fant_frente gramado caminho
+ferramenta: fant
+agenda: 1
+visual: {"tipo": "fantasma", "sem_arte": true, "fantasma": {"fig": "frente_carroca", "modo": "parado"}}
+laudo: Carroça empurrada para a rua. É a que vinha buscar os mortos, e desta vez veio vazia.
+report: Cart pushed out to the street. It is the one that came for the dead, and this time it came empty.

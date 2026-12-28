@@ -1,4 +1,4 @@
-"""CAM 6 · Quarto da Vó: as vinte aparições da rodada 8. Cama com a cabeceira do lado da câmera (y pequeno). Peças comuns em r8.py; fichas em tools/dados/novas/vo.txt."""
+"""CAM 8 · Quarto da Vó: as vinte aparições da rodada 8. Cama com a cabeceira do lado da câmera (y pequeno). Peças comuns em r8.py; fichas em tools/dados/novas/vo.txt."""
 from comodo_vo import *
 from r8 import *
 C = Cena(CAM)
@@ -11,7 +11,8 @@ def _cad(N, m, x=CX, y=CY, rz=0.0, z=0.0):
     return c["base"]
 
 
-def _teto(N, m, q=0): C.g(m, "vo_comprida", 1.50, P - 0.17, rz=0, ry=90, z=1.62, luz=0.16, alto=0.0)
+def _teto(N, m, q=0):                                                                     # a figura já vem deitada: as costas na parede, a cabeça para o lado da porta. A luz bate no meio do corpo, não nos pés
+    f = C.g(m, "vo_comprida", L - 0.03, 4.42, **deita_parede((0, 1, 0), (-1, 0, 0)), z=1.34, luz=0); clareia(m, f, CAM, 0.34, 1.0, alvo=(4.40, 3.25, 1.34)); return f
 
 
 def _bracos(N, m, q=0): m.mover(N["alcapao"], giro=(-104, 0, 0)); C.g(m, "bracos_poco", 2.75, 2.80, z=-1.05 + 1.22 * suave(q), luz=0.18, alto=0.8, e=1.05)

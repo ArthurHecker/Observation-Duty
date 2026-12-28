@@ -16,7 +16,8 @@ uniform vec4 limb = vec4(0.0, 0.0, 0.5, 0.5);              // até onde ler cada
 uniform vec4 esc = vec4(1.0);
 uniform vec4 pesos = vec4(1.0, 1.0, 1.0, 0.0);
 uniform vec4 vista = vec4(0.5, 0.5, 1.0, 0.0);             // centro, zoom, há figuras andando (0 ou 1)
-uniform vec4 modos = vec4(0.0, 1.0, 0.0, 0.0);             // térmica, calor das figuras
+uniform vec2 rastro = vec2(0.0);                           // quem passa correndo sai borrado nesta direção
+uniform vec4 modos = vec4(0.0, 1.0, 0.0, 0.0);             // térmica, calor das figuras, lâmpada acesa
 uniform vec4 bulbo = vec4(0.0);                            // a lâmpada que balança: centro e raios (raio 0 = nenhuma)
 // cada recorte: retângulo na tela, escala das luzes, limites de leitura e [quanto, junto com o anterior?, prioridade, frio/quente]
 uniform vec4 ret0 = vec4(0.0); uniform vec4 esc0 = vec4(1.0); uniform vec4 lim0 = vec4(0.0, 0.0, 0.5, 0.5); uniform vec4 inf0 = vec4(0.0);
@@ -108,9 +109,16 @@ float cena(vec2 onde, out float gente) {
 		l = max(l, aceso * (max(esc.y * pesos.y, esc.z * pesos.z) + esc.w * 0.5 * pesos.w));
 	}
 	float fa = 0.0;
+	float pele = 0.0;                                          // rosto e mão são mais quentes que roupa
 	if (vista.w > 0.5) {
 		vec4 f = texture(fig, uv);
+		if (dot(rastro, rastro) > 0.0) {
+			f = vec4(0.0);
+			for (int i = 0; i < 9; i++) f += texture(fig, uv + rastro * (float(i) / 8.0 - 0.5));
+			f /= 9.0;
+		}
 		fa = f.a;
+		pele = sqrt(clamp(crua(f.r / max(f.a, 0.01)) * 5.0, 0.0, 1.0));
 		gente = max(gente, fa);
 		vec2 gu = clamp(uv, vec2(0.003), vec2(0.997)) * vec2(0.5, 1.0);
 		float gl = texture(gmapa, gu + vec2(pesos.w > 0.5 ? 0.5 : 0.0, 0.0)).r * 3.2;
@@ -120,16 +128,17 @@ float cena(vec2 onde, out float gente) {
 	}
 	l *= 1.0 - fora;
 	float s = revela(l);
-	if (modos.x > 0.0) {                                       // térmica: o frio é escuro, o quente é claro, sem textura
-		float la = luz.y + luz.z;
-		float t = 0.17 + 0.17 * sqrt(clamp(luz.x * 6.0, 0.0, 1.0)) + 0.18 * smoothstep(0.012, 0.55, la) + 0.43 * smoothstep(0.35, 2.2, la);
+	if (modos.x > 0.0) {                                       // térmica: o mapa de calor do cômodo, com o contorno do que está nele agora. 0 = 8 graus, 1 = 36
+		vec4 m = texture(r4, uv);                                // na térmica, o quinto recorte dá lugar ao mapa (tools/arte/termico.py: r = a temperatura do que não sai do lugar, g = o que a lâmpada esquenta, 4 a 40 graus): celular simples só aceita oito imagens por desenho
+		float t = 4.0 + 36.0 * (m.r + m.g * modos.z) + 9.0 * (0.30 * sqrt(clamp(luz.x * 6.0, 0.0, 1.0)) + 0.70 * s - 0.36);
+		t = (t - 8.0) / 28.0;
 		float base_l = dot(abs(b), vec4(0.25)) + 0.010;
 		t = gela(t, q0 + dela, inf0.w, base_l); t = gela(t, q1, inf1.w, base_l); t = gela(t, q2, inf2.w, base_l); t = gela(t, q3, inf3.w, base_l); t = gela(t, q4, inf4.w, base_l);
 		t = esquenta(t, uv, quente0, graus.x); t = esquenta(t, uv, quente1, graus.y); t = esquenta(t, uv, quente2, graus.z); t = esquenta(t, uv, quente3, graus.w);
-		t = mix(t, 0.95, aceso);
-		if (modos.y < 0.0) t = 0.17 + 0.90 * t;                  // tem um corpo gelado em cena: a câmera se ajusta, o resto clareia e ele fica um buraco preto
-		t = mix(t, 0.5 + (modos.y < 0.0 ? 0.48 : 0.42) * modos.y, fa);
-		s = mix(s, clamp(t, 0.05, 0.95), modos.x);
+		t = mix(t, 0.98, aceso);
+		if (modos.y < 0.0) t = 0.07 + 0.95 * t;                  // tem um corpo gelado em cena: a câmera se ajusta, o resto clareia e ele fica um buraco escuro
+		t = mix(t, modos.y < 0.0 ? 0.02 + 0.09 * pele : mix(0.45, 0.60 + 0.35 * pele, modos.y), fa);
+		s = mix(s, clamp(t, 0.01, 0.985) * clamp(tom.w * 4.0, 0.0, 1.0) * (1.0 - fora), modos.x);
 	}
 	return s;
 }

@@ -1,4 +1,4 @@
-"""Quem aparece no Banheiro (CAM 8). Cada função é uma figura (build/figuras/<nome>.blend): só a pose; corpo, pele e roupa vêm de carne.py, trajes.py, gente3.py e gente4.py.
+"""Quem aparece no Banheiro (CAM 6). Cada função é uma figura (build/figuras/<nome>.blend): só a pose; corpo, pele e roupa vêm de carne.py, trajes.py, gente3.py e gente4.py.
 No esqueleto a frente é +X e a esquerda +Y; na cena a frente é −Y e os pés ficam em z = 0. As que saem de dentro da água são feitas só do quadril para cima, com a origem no quadril."""
 from gente import *
 from gente import _braco_len, _camisola, _alonga_ela, _gola, _malha_grupo, _vestido_sentado

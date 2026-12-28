@@ -23,6 +23,7 @@ var vazia := {}                            # a cadeira vazia: {ini, dura, visto}
 var chapeu_em := INF                       # quando o chapéu dele aparece na grade
 var recebidas: Array = []                  # quem você deixou entrar nesta noite
 var marcados: Array = []                   # o que uma visita ainda vai fazer: [{em, faz, id}]
+var mexidos := {}                          # em que cômodos cada visita errada já mexeu: id → [cômodos]
 var nelson := ""                           # "" | dentro | fora
 var escuro_passos := 0                     # no escuro ela anda: um passo a cada tanto
 

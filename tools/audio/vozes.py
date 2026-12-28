@@ -128,6 +128,27 @@ VISITAS_R8 = {
     "auditor": ("kokoro", {"voz": {"pm_alex": 0.55, "am_onyx": 0.45}, "veloc": 0.88}, _i(lambda x, s: molhado(sem_folego(tom(x, 0.85)), s), 0.012))}
 
 
+def escuta(x, sem=1, corte=0.30):
+    """A voz pega entre uma estação e outra: a faixa estreita do rádio, um estalo a cada passo da varredura e um resto do que tocava ao lado. A frase continua inteira."""
+    r = dado(sem); x = np.concatenate([zero(0.22), norma(x), zero(0.30)]); y = satura(banda(x, 430, 2700, 4), 3.6) * 0.62; g = np.ones(len(y)); passo = 0.0; ch = banda(r.normal(0, 1, len(y)), 700, 5200)
+    while passo < len(y) / SR:
+        i = n(passo) if passo > 0 else 0; k = n(r.uniform(0.012, 0.030)); g[i:i + k] *= corte; poe(y, banda(ruido(0.030, sem + int(passo * 91)), 900, 6000) * ad(0.030, 0.0006, 0.007), passo, 0.55); passo += r.uniform(0.13, 0.24)
+    y = y * np.convolve(g, np.hanning(n(0.006)) / np.hanning(n(0.006)).sum(), "same") + ch * 0.030 * (1.4 - g); t = np.arange(len(y)) / SR; return y + 0.010 * np.sin(PI2 * (1180 + 90 * np.sin(PI2 * 0.7 * t)) * t) * (1.2 - g)
+
+
+# quem a Escuta pega: a mesma pessoa, a mesma voz. Ninguém ali respira
+MORTOS = {
+    "avo": ("kokoro", {"voz": "pf_dora", "veloc": 0.80}, lambda x, s: escuta(sem_folego(sussurra(tom(x, 0.84), 0.28, 41)), s)),
+    "rosa": ("kokoro", {"voz": {"pf_dora": 0.55, "if_sara": 0.45}, "veloc": 0.86}, lambda x, s: escuta(sem_folego(tom(x, 0.93)), s)),
+    "olavo": ("piper", {"voz": "jeff", "veloc": 0.80, "ruido": 0.7}, lambda x, s: escuta(sem_folego(tom(x, 0.80)), s)),
+    "joaquim": ("piper", {"voz": "jeff", "veloc": 0.92, "ruido": 0.8}, lambda x, s: escuta(sem_folego(satura(tom(norma(x), 0.92), 2.0)), s)),
+    "menina": ("kokoro", {"voz": "pf_dora", "veloc": 0.88}, lambda x, s: escuta(sem_folego(tom(x, 1.30)), s)),
+    "doze": ("piper", {"voz": "cadu", "veloc": 0.84, "ruido": 0.8}, lambda x, s: escuta(sem_folego(tom(x, 0.93)), s)),
+    "luto": ("kokoro", {"voz": {"pm_santa": 0.6, "im_nicola": 0.4}, "veloc": 0.84}, lambda x, s: escuta(coro(sem_folego(tom(x, 0.92)), s), s)),
+    "treze": ("kokoro", {"voz": "pf_dora", "veloc": 0.76}, lambda x, s: escuta(coro(sem_folego(sussurra(tom(x, 0.80), 0.40, 43)), s), s, 0.5))}
+LUGARES = {"guarita": "guarita", "frente": "frente da casa", "sala": "sala", "cozinha": "cozinha", "corredor": "corredor", "davi": "quarto do menino", "vo": "quarto dela", "porao": "porão", "banheiro": "banheiro", "jardim": "fundos", "sotao": "sótão"}
+
+
 def diz(k):
     """A linha tem fala? As que são só um gesto, entre parênteses, não têm voz."""
     import re
@@ -165,6 +186,11 @@ def pedidos():
         if not k.startswith("V_") or v not in VISITAS_R8 or not diz(k): continue
         motor, d, trata = VISITAS_R8[v]; P["v_" + k[2:].lower()] = (motor, d, (lambda x, f=trata, k=k: f(x, se(k))), k)
     for c in range(11): LE[f"SOPRO_{c}"] = f"Câmera {NUM[c]}. ... Na {NUM[c]}."; P[f"v_sopro_{c}"] = ("piper", {"voz": "cadu", "veloc": 0.82, "ruido": 0.8}, lambda x: sala(sussurra(tom(x, 0.95), 0.72, 31), 0.35, 0.22, 120, 5200), f"SOPRO_{c}")
+    for k in TX:                                                                        # a Escuta: as frases de cada um, e o nome dos cômodos, cada um na voz de alguém
+        v = k[4:].split("_")[0].lower()
+        if k.startswith("ESC_") and v in MORTOS and k[-1].isdigit(): motor, d, trata = MORTOS[v]; P["v_" + k.lower()] = (motor, d, (lambda x, f=trata, k=k: f(x, se(k))), k)
+    for i in range(1, 10): P[f"v_sonho_{i}"] = ("kokoro", {"voz": "pf_dora", "veloc": 0.80}, lambda x, i=i: sala(humano(tom(x, 0.86), 700 + i, 0.7), 1.6, 0.22, 140, 5200), f"SONHO_{i}")      # a avó no sonho: a voz dela de perto, sem rádio
+    for i, (c, nome) in enumerate(LUGARES.items()): LE[f"ESC_L_{c}"] = f"{nome}. ... {nome}."; motor, d, trata = MORTOS[("rosa", "olavo", "avo", "joaquim")[i % 4]]; P[f"v_esc_l_{c}"] = (motor, d, (lambda x, f=trata, i=i: f(x, 300 + i)), f"ESC_L_{c}")
     P["v_reza_nelson"] = ("kokoro", {"voz": "pm_santa", "veloc": 1.16, "pausa": 0.12}, reza_perto, "REZA_NELSON")      # vira laço em gera.py
     P["v_vinheta"] = ("piper", {"voz": "jeff", "veloc": 0.90, "ruido": 0.6}, lambda x: x, "RADIO_VINHETA")
     return P

@@ -39,6 +39,7 @@ func _album() -> void:
 	var base := a.duplicate()
 	var limpo: Dictionary = Profile._novo()
 	for x in JSON.parse_string(FileAccess.get_file_as_string(a.album)):
+		Engine.time_scale = 1.0
 		a = base.duplicate()
 		a.erase("album")
 		a.merge(x, true)
@@ -238,12 +239,15 @@ func _atalho(p: PackedStringArray) -> void:
 				if p[0] == "!aponta":
 					sim.reportar(q.comodo, Robo.onde(sim, q))
 				else:
+					Router.atual.pin.armado = true
 					Router.atual.pin.set_process(false)
 					Router.atual.pin.quer = {"p": Robo.onde(sim, q), "u": float(p[2])}
 					Router.atual.pin.queue_redraw()
 		"!ev":
 			sim.roteiro._faz(sim, Agenda.new()._pronto(sim, sim.db.eventos.filter(func(q): return q.id == p[1])[0], sim.t))
 			await _espera(float(a.get("entre", 0.5)))
+		"!lento":                                                  # tudo em câmera lenta: para fotografar o meio de uma virada
+			Engine.time_scale = float(p[1])
 		"!hora":
 			sim.t = sim.hora_s(p[1] + ":" + p[2])
 			sim.roteiro.pend = sim.roteiro.pend.filter(func(q): return q.t > sim.t)
@@ -255,10 +259,19 @@ func _atalho(p: PackedStringArray) -> void:
 				if sim.roteiro.band.get("fase", "") == p[1]:
 					break
 				sim.tick()
-		"!lav":                                                    # !lav:sala:0.7 anda até o primeiro Lavador passar de 70% do cômodo e congela a noite
+		"!avo":                                                           # a avó na frente da lente, agora
+			sim.avo.em = 0.0
+			sim.avo.ate = sim.t + 60.0
+			sim.avo.visto = -99.0
+		"!sonho":                                                         # !sonho:3 o sonho parado na quarta cena; sem número, inteiro
+			Sonho.so = int(p[1]) if p.size() > 1 else -1
+			Router.atual.sonha()
+		"!folha":                                                         # a virada já aconteceu: a câmera mostra o quarto Lavador como ele é
+			sim.folha = true
+		"!lav":                                                    # !lav:sala:0.7[:3] anda até o primeiro Lavador (ou o de número 3) passar de 70% do cômodo e congela a noite
 			for i in 900:
 				sim.tick()
-				var ali: Array = sim.lavadores.posicoes(sim).filter(func(q): return q.comodo == p[1] and q.f >= 0.0)
+				var ali: Array = sim.lavadores.posicoes(sim).filter(func(q): return q.comodo == p[1] and q.f >= 0.0 and (p.size() < 4 or q.n == int(p[3])))
 				if not ali.is_empty() and ali[0].f >= float(p[2]):
 					break
 			Router.atual.veloc = 0.0
@@ -272,6 +285,35 @@ func _atalho(p: PackedStringArray) -> void:
 				if Router.atual.get_indexed(NodePath(p[1].replace(".", ":"))):
 					break
 				await _espera(0.1)
+		"!vulto":                                                  # !vulto:corredor:0.5 alguém corre pela casa, e a noite para com ele no meio desse cômodo
+			sim.camera = p[1]
+			for i in 200:
+				sim.vultos.trechos = []
+				sim.vultos._corre(sim)
+				if sim.vultos.trechos.any(func(q): return q.c == p[1]):
+					break
+			for q in sim.vultos.trechos:
+				if q.c == p[1]:
+					sim.t = lerpf(q.ini, q.fim, float(p[2]))
+			Router.atual.veloc = 0.0
+			await _espera(0.5)
+		"!busca":                                                  # !busca:0.6 a equipe a caminho da guarita, com 60% do tempo gasto
+			for i in 12:
+				if sim.busca_em == INF:
+					sim._marca()
+			while sim.t < sim.busca_em - float(sim.cfg.busca) * (1.0 - float(p[1])):
+				sim.tick()
+			Router.atual.veloc = 0.0
+			await _espera(0.5)
+		"!mora":                                                   # !mora:sala:2 põe no cômodo, nesta vez, o terceiro da lista de moradores
+			var kk := floori(sim.t / Moradores.VEZ) + 1
+			sim.t = (kk + 0.5) * Moradores.VEZ
+			Moradores._vezes[[sim.semente, sim.noite, kk]] = {p[1]: sim.db.moradores[p[1]][int(p[2])]}
+			await _espera(0.4)
+		"!menu":                                                   # guarda o turno e volta ao menu, como quem fecha o jogo no meio da noite
+			Router.atual.guarda()
+			Router.vai("menu", {}, 0.05)
+			await _espera(1.5)
 		"!calma":                                                  # ela não vem: a cena que demora não vira derrota
 			sim.cerco._prox = INF
 		"!espera":

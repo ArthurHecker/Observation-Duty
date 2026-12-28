@@ -43,7 +43,6 @@ func _uma(a: Dictionary) -> void:
 		an.merge({"fase": f, "topo": f, "pressa": 1.0, "em": 1000.0 - 6.0 * f, "olho": lerpf(float(tab[f - 1]), float(tab[f]), float(a.get("u", 0.5)))}, true)
 		s.encara.olhando = {"n": an.n, "id": an.id, "fase": f, "olho": an.olho, "u": float(a.get("u", 0.5)), "quebra": true}
 	var cc := CenaCam.new()
-	cc.ir = a.has("ir")
 	cc.term = a.has("term")
 	var m := MonitorCam.new()
 	m.noite = n

@@ -16,6 +16,7 @@ uniform vec4 jeito = vec4(1.0, 0.0, 0.0, 0.0);             // quanto aparece, s√
 uniform vec4 cor = vec4(1.0);
 uniform float fura = 0.0;                                  // 1 = quem estava aqui saiu do lugar: o recorte fica sem ela
 uniform float t = 0.0;
+#include "res://shaders/termico.gdshaderinc"
 varying vec4 tinta;                                        // a cor do n√≥ (modulate)
 
 void vertex() { tinta = COLOR; }
@@ -30,7 +31,7 @@ void fragment() {
 	float muda = clamp(abs(l - l2) / (l2 + 0.03) * 7.0 - 0.35, 0.0, 1.0);
 	float r = l / (l + 1.85);
 	float s = tom.x + tom.y * clamp(2.259 * sqrt(r) - 0.902 * r - 0.533 * r * r, 0.0, 1.0);
-	s = mix(s, 0.16 + 0.42 * s, tom.w);
+	s = mix(s, 0.22 + 0.46 * s, tom.w);
 	vec2 q = mix(onde.xy, onde.zw, UV);
 	float n = fract(sin(dot(floor(q * vec2(960.0, 540.0)) + mod(floor(t * 12.0), 89.0) * vec2(1.7, 3.1), vec2(12.9898, 78.233))) * 43758.5453);
 	s = mix(s + (n - 0.5) * 0.054, 0.10 + 0.40 * n, jeito.z);
@@ -42,5 +43,5 @@ void fragment() {
 	c *= c;
 	float m = jeito.x * mix(1.0, muda, jeito.y) * (1.0 - jeito.w * smoothstep(0.86, 1.0, c.x + c.y));
 	m *= tinta.a * (1.0 - fura * texture(img, p).g);
-	COLOR = vec4(cor.rgb * tinta.rgb * s * tom.z * m, m * cor.a);
+	COLOR = vec4(cor.rgb * tinta.rgb * mix(vec3(s), ferro(s), tom.w) * tom.z * m, m * cor.a);
 }

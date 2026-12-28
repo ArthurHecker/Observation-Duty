@@ -1,4 +1,4 @@
-"""CAM 8 · Banheiro: as aparições da rodada 7. Cada função muda o cômodo parado (`comodo_banheiro.monta`) e desfaz sozinha no fim.
+"""CAM 6 · Banheiro: as aparições da rodada 7. Cada função muda o cômodo parado (`comodo_banheiro.monta`) e desfaz sozinha no fim.
 q de 0 a 1 nas que acontecem uma vez; número do quadro nas que se repetem."""
 from comodo_banheiro import *
 from roupas import largada

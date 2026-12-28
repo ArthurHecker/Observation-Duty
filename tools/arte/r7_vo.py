@@ -1,4 +1,4 @@
-"""Imagens do Quarto da Vó (CAM 6), rodada 7: os três santinhos da parede, os olhos do papel, as páginas da Bíblia e o ponto do cachecol.
+"""Imagens do Quarto da Vó (CAM 8), rodada 7: os três santinhos da parede, os olhos do papel, as páginas da Bíblia e o ponto do cachecol.
     python3 tools/arte/r7_vo.py   → build/tex/r7_vo_*.png"""
 import math, os, random
 import numpy as np

@@ -1,4 +1,4 @@
-"""CAM 4 · Corredor: as aparições da rodada 7, e as três peças novas da casa parada que elas usam (cabideiro de chapéus, quadro de chaves e relógio cuco, montadas por comodo_corredor.monta).
+"""CAM 5 · Corredor: as aparições da rodada 7, e as três peças novas da casa parada que elas usam (cabideiro de chapéus, quadro de chaves e relógio cuco, montadas por comodo_corredor.monta).
 Cada função muda o cômodo parado e desfaz sozinha no fim. q de 0 a 1 nas que acontecem uma vez; número do quadro nas que se repetem.
 Na parede da esquerda da imagem (x = L) o grupo leva rz −90 e o x dele corre para o fundo; na da direita (x = 0), rz 90 e o x dele corre para a câmera. Nos dois, a frente é −Y."""
 from comodo_corredor import *

@@ -15,6 +15,14 @@ var _late := 0.0                           # e por quanto tempo ainda late
 var _fareja := true                        # desta vez ele late logo antes de alguma coisa mudar
 var _pego := false
 var _bate := 0.0                           # segundos até ela bater de novo no vidro
+const LEMBRA := ["_tel", "_int", "_falou", "_tut", "_tut_t", "_tut_c", "_cao", "_late", "_fareja", "_pego", "_bate"]      # o que vai junto com o turno guardado
+
+
+func lembra() -> Dictionary:
+	var d := {}
+	for k in LEMBRA:
+		d[k] = get(k)
+	return d
 
 
 func _init(tela) -> void:
@@ -70,12 +78,62 @@ func trata(e: Dictionary) -> void:
 		"fala":
 			Sfx.toca("radio_bip", 0.45)
 			j.depois(0.5, func(): Sfx.fala(e.fala))
+		"sonho":
+			j.sonha()
+		"folha":
+			Sfx.toca("radio_bip", 0.45)
+			j.depois(0.5, func(): Sfx.fala(e.fala))
+			Profile.junta("gente", "LAVADORES_TRES")
 		"libera":
 			Sfx.toca("ferramenta", 0.8)
 			j.avisos.poe(tr_("J_FERRAMENTA") % tr_("F_" + String(e.ferramenta).to_upper()), "novo", 5.0)
 			j.monta_ferramentas()
 			if e.ferramenta == "fant":
 				j.depois(9.0, func(): j.dica("T_FANT"))
+			elif e.ferramenta == "caixa":
+				j.depois(12.0, func(): j.dica("T_CAIXA"))
+		"marca":                                                       # um chamado à toa entrou na conta (ou saiu dela)
+			if e.saiu:
+				if int(e.tem) * 2 >= int(e.max):                        # só vale avisar quando a conta andava alta
+					j.avisos.poe(tr_("J_MARCA_SAIU"), "central", 2.6)
+			else:
+				j.avisos.poe(tr_("J_MARCA") % [int(e.tem), int(e.max)], "vermelho" if e.max - e.tem <= 1 else "central", 3.2)
+				if int(e.tem) == int(e.max) - 1:
+					j._quando_calar(1.6, func(): Sfx.fala("ADEMAR_MARCAS"))
+		"vem_buscar":                                                  # a conta fechou: eles desceram da van, e o monitor mostra para onde vão
+			j.buscam(float(e.dura))
+		"vulto":                                                       # alguém atravessa a casa correndo
+			Sfx.toca("correm", 0.45 if j.gua.visible else 0.6)
+			Sfx.legenda_som("S_CORRE_CASA", 2.4)
+			j.depois(4.5, func():
+				j.dica("T_VULTO")
+				_uma("ADEMAR_VULTO"))
+		"escuta":                                                      # alguém que morreu na casa disse uma frase inteira
+			Sfx.corta("v_esc_")
+			Sfx.toca("v_" + String(e.id).to_lower(), 1.0)
+			Sfx.legenda.emit(tr_(e.id), 4.6, "voz")
+			if Profile.junta("vozes", e.id):
+				j.depois(4.0, func(): j.avisos.poe(tr_("J_VOZ_NOVA"), "novo", 3.0))
+		"escuta_lugar":                                                # o nome de um cômodo: tem coisa errada lá
+			Sfx.toca("v_esc_l_" + String(e.c), 1.0)
+			Sfx.legenda.emit(tr_("ESC_LUGAR") % tr_("COMODO_" + String(e.c)).to_lower(), 3.4, "voz")
+		"escuta_nada":
+			Sfx.toca("caixa_voz_%d" % int(e.i), 0.8)
+			if not _falou.has("caixa_nada"):
+				_falou["caixa_nada"] = true
+				Sfx.legenda_som("S_CAIXA_NADA", 2.4)
+		"escutam":                                                     # escutou demais
+			Sfx.corta("v_esc_")
+			Sfx.toca("v_esc_treze_%d" % int(e.i), 1.0)
+			Sfx.legenda.emit(tr_("ESC_TREZE_%d" % int(e.i)), 4.4, "voz")
+			Settings.vibra(300)
+			j.depois(3.6, func(): j.avisos.poe(tr_("J_ESCUTAM"), "vermelho", 4.0))
+		"casa_mexe":                                                   # quem entrou não era gente
+			Sfx.toca("casa_acorda" if int(e.i) == 0 else "madeira_range", 0.9 if int(e.i) == 0 else 0.6)
+			if int(e.i) == 0:
+				j.avisos.poe(tr_("J_CASA_MEXE"), "vermelho", 4.0)
+				Sfx.legenda_som("S_CASA_GEME")
+				Settings.vibra(200)
 		"voz":
 			_voz = e.voz
 			Sfx.laco("musica_radio", 0.0, 0.8)
@@ -332,7 +390,7 @@ func _laudo(e: Dictionary) -> void:
 			Sfx.toca("tensao_baixa", 0.5)
 	else:
 		Sfx.toca("erro", 0.45)
-		if e.linha.begins_with("LAUDO_NADA"):
+		if e.linha.begins_with("LAUDO_NADA") and j.sim.marcas < j.sim.marcas_max() - 1:
 			_uma("ADEMAR_ERRO")
 		elif e.linha == "LAUDO_E_GENTE":
 			_uma("ADEMAR_GENTE")
@@ -461,6 +519,10 @@ func _ensina(dt: float) -> void:
 		_falou["fant_2"] = true                                       # o primeiro fantasma que você vê
 		Profile.junta("dias", "fant_2")
 		j.dica("T_FANT_2")
+	if s.lado == "monitor" and not Profile.tem("dias", "telinha") and s.ativas.any(func(a): return a.falsa and a.comodo == s.camera and s.t - a.nasceu > 3.0):
+		Profile.junta("dias", "telinha")                              # a primeira vez que a sua cabeça inventa: a telinha não mente
+		_uma("ADEMAR_TELINHA")
+		j.dica("T_TELINHA")
 	if s.lado == "monitor" and s.fora_do_ar(s.camera) and not Profile.tem("dias", "fora"):
 		Profile.junta("dias", "fora")                                 # a primeira câmera que cai: ninguém avisou que era para reportar
 		j.dica("T_FORA")

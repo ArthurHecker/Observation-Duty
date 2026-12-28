@@ -1,4 +1,4 @@
-# CAM 7 · Porão: as aparições da rodada 7 (só na Noite 3)
+# CAM 9 · Porão: as aparições da rodada 7 (só na Noite 3)
 
 [por_sem_tabuas]
 titulo: As tábuas do poço sumiram
@@ -460,3 +460,18 @@ lugar: poco
 olhar: 1
 laudo: Tábuas trocadas. As antigas estavam gastas no mesmo lugar, como degrau de igreja.
 report: Boards replaced. The old ones were worn in the same spot, like a church step.
+
+# ── rodada 9: só a câmera fantasma mostra ──
+[por_fant_ferramentas]
+titulo: Pá, picareta e um lampião aceso ao lado do poço
+tipo: fantasma
+grav: M
+forca: 1
+noites: 3
+lugar: fant_por chao
+ferramenta: fant
+agenda: 1
+visual: {"tipo": "fantasma", "sem_arte": true, "fantasma": {"fig": "por_ferramentas", "modo": "parado"}}
+historia: 1920 | Quem cavou o poço largou tudo aqui embaixo e subiu correndo.
+laudo: Ferramentas recolhidas. São de 1920, e o lampião ainda estava aceso.
+report: Tools collected. They are from 1920, and the lantern was still lit.

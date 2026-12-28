@@ -322,15 +322,25 @@ def _capuz_solto(H, vira, capa=None):
     s = o.modifiers.new("lis", "SMOOTH"); s.factor = 0.5; s.iterations = 4; return o
 
 
-def lavador_banco():
+def lavador_fila():
+    """Os que vão lado a lado no banco da van: os joelhos e os pés juntos, as solas no piso (z = 0), para quatro caberem sem uma perna atravessar a outra."""
+    return lavador_banco("lavador_fila", True)
+
+
+def lavador_banco(nome="lavador_banco", fila=False):
     """Um Lavador esperando no banco da van, para ver de perto pela janela da guarita: a capa aberta na frente e o capuz caíram de verdade por cima dele, a máscara é um pano esticado no rosto, e por baixo ainda está a farda de vigia.
     v0 virou só a cabeça para a guarita; v1 olha para a frente, a cabeça baixa. Origem no chão da van, embaixo do quadril."""
-    g = vazio(nome="lavador_banco"); solo = plano(5, 5, 0, 0, 0.0, liso("solo_tmp", (0.5, 0.5, 0.5), 1.0), 0); banco = [caixa(2.0, 0.44, 0.10, 0, 0.20, 0.34, liso("solo_tmp", (0.5, 0.5, 0.5), 1.0), 0)]
+    g = vazio(nome=nome); solo = plano(5, 5, 0, 0, 0.0, liso("solo_tmp", (0.5, 0.5, 0.5), 1.0), 0); banco = [caixa(2.0, 0.44, 0.10, 0, 0.20, 0.34, liso("solo_tmp", (0.5, 0.5, 0.5), 1.0), 0)]
     import time; t0 = time.time(); mt = camisola_mat("lona_lavador", (0.225, 0.225, 0.215), 0.85); ms = camisola_mat("mascara_lav", (0.50, 0.485, 0.44), 0.45); lu = liso("luva_l", (0.028, 0.028, 0.028), 0.42, brilho=0.5); peca = "male_casualsuit05"; pl = pele_mat("pele_defunto", (0.60, 0.57, 0.54), 0.55, 0.45)
     for i, (sp, alt, olhar, cai, vira) in enumerate(((dict(age=45, male=1.0, muscle=0.45, weight=0.45, height=0.6), 1.80, (0.46, -0.888, 0.02), 7, -62), (dict(age=52, male=1.0, muscle=0.35, weight=0.65, height=0.5), 1.72, (0.93, 0.05, -0.37), -4, 3))):
-        H = Corpo(sp, alt); senta(H, 83, 81, 8 + 3 * i); H.gira("spine05", (0, 1, 0), 5); H.gira("spine02", (0, 1, 0), 9)
+        H = Corpo(sp, alt); senta(H, 86 if fila else 83, 86 if fila else 81, 1 if fila else 8 + 3 * i); H.gira("spine05", (0, 1, 0), 5); H.gira("spine02", (0, 1, 0), 9)
         if not i: H.gira("spine03", (0, 0, 1), -12)
         assento(H, 0.45)
+        if fila:                                                                       # joelhos juntos, a sola do tênis no piso; o banco de apoio do pano sobe para o quadril de cada um
+            for l, s in (("L", 1), ("R", -1)):
+                q, k = H.joint("upperleg01." + l), H.joint("lowerleg01." + l); H.gira("upperleg01." + l, (0, 0, 1), math.degrees(math.atan2(s * (0.105 + 0.015 * i) - q[1], k[0] - q[0]) - math.atan2(k[1] - q[1], k[0] - q[0])))
+                k, t = H.joint("lowerleg01." + l), H.joint("foot." + l); d_ = math.degrees(math.atan2(s * (0.085 + 0.02 * i) - k[1], k[2] - t[2]) - math.atan2(t[1] - k[1], k[2] - t[2])); H.gira("lowerleg01." + l, (1, 0, 0), d_); H.gira("foot." + l, (1, 0, 0), -d_)
+            zq = np.quantile(H.skin()[MH.B_body_idx()][:, 2], 0.002); H.assenta(0.030); banco[0].location.z += 0.030 - float(zq) - (banco[0].get("dz", 0.0)); banco[0]["dz"] = 0.030 - float(zq); print("FILA", i, "sobe %.3f" % (0.030 - float(zq)), flush=True)
         for l, s in (("L", 1), ("R", -1)): q = H.joint("lowerleg01." + l); H.braco(l, np.array([q[0] - 0.085, q[1] - s * 0.005, q[2] + 0.082]), (-0.55, s * 0.95, -0.35)); H.dedos(l, 0.55 + 0.1 * i)
         mira(H, olhar, cai); v = vazio(nome=f"v{i}", pai=g); c = corpo_malha(H, pl, v, sem=T_.por_baixo(peca)); fd = T_.traje(H, peca, v, cima=(0.060, 0.062, 0.068), baixo=(0.050, 0.052, 0.060), suja=0.6); tenis(H, v, liso("couro_p", (0.014, 0.011, 0.009), 0.32, brilho=0.6), liso("sola_p", (0.010, 0.009, 0.008), 0.6))
         roupa(H, "mascara", ("head", "neck"), ms, 0.007, 0.0015, 0.06, v, None, 1); roupa(H, "luva", ("hand",), lu, 0.005, 0, 0.1, v, None, 1)

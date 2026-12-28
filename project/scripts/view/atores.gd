@@ -7,6 +7,7 @@ extends Node
 const PASTA := "res://assets/figuras/"
 const CEU := 0.16                            # quanto do dia, na Frente, vem do céu e quanto vem do sol
 const SOL := 0.62
+const OBTURA := 0.075                        # quem passa correndo sai borrado: o tempo que a câmera fica aberta (s)
 const FACHO := 9.0                          # a força da lanterna, na mesma medida das lâmpadas do cômodo
 const SOL_FORA: Array[Vector4] = [Vector4(-30.0, 40.0, -14.0, 2696.0), Vector4.ZERO, Vector4.ZERO]      # longe: a luz chega paralela (força = distância ao quadrado)
 var tam := MonitorCam.TAM
@@ -18,6 +19,7 @@ var _mats: Array[ShaderMaterial] = []
 var _malhas := {}
 var _fachos: Array[MeshInstance3D] = []      # a lanterna de cada ladrão: um quadro do tamanho da imagem, que só soma luz
 var _noite := 1
+var rastro := Vector2.ZERO                   # quanto quem corre anda na imagem enquanto a câmera está aberta (0 a 1 da largura e da altura)
 static var _cenas := {}                      # as figuras já abertas: trocar de câmera não lê o arquivo de novo
 
 
@@ -113,6 +115,7 @@ func mostra(lista: Array, pesos: Vector4, dia: bool) -> void:
 		fundo.z = k[1]
 	var vivos := {}
 	var fachos := []
+	rastro = Vector2.ZERO
 	for i in lista.size():
 		var a: Dictionary = lista[i]
 		var k: String = "%s#%s" % [a.fig, a.get("n", i)]
@@ -148,6 +151,7 @@ func mostra(lista: Array, pesos: Vector4, dia: bool) -> void:
 		n.visible = true
 		n.position = Placas.gd([a.x, a.y, a.get("z", 0.0)])
 		n.rotation.y = deg_to_rad(a.get("rz", 0.0))
+		n.scale = a.get("esc", Vector3.ONE)
 		var mm: ShaderMaterial = n.get_meta("m")
 		mm.set_shader_parameter("pesos", pesos)
 		if fora:
@@ -157,8 +161,14 @@ func mostra(lista: Array, pesos: Vector4, dia: bool) -> void:
 		mm.set_shader_parameter("fase", a.get("fase", 0.0))
 		mm.set_shader_parameter("passo", a.get("passo", 0.0))
 		mm.set_shader_parameter("claro", a.get("claro", 1.0))
+		mm.set_shader_parameter("alma", a.get("alma", 0.0))
 		mm.set_shader_parameter("cabeca", _cabeca(n, float(a.get("olha", 0.0))))
 		n.get_node("sombra").visible = a.get("sombra", true)
+		if a.has("vel"):
+			var meio := n.position + Vector3(0.0, 0.95, 0.0)
+			var anda := Placas.gd([a.vel.x, a.vel.y, 0.0]) * OBTURA * 0.5
+			if not _cam.is_position_behind(meio + anda) and not _cam.is_position_behind(meio - anda):
+				rastro = ((_cam.unproject_position(meio + anda) - _cam.unproject_position(meio - anda)) / Vector2(tam)).limit_length(0.16)
 		if a.has("pose"):
 			var luz := float(a.get("luz", 1.0))
 			mm.set_shader_parameter("osso", a.pose.osso)

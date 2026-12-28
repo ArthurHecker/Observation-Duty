@@ -14,7 +14,7 @@ var _bom := false                          # o arquivo em disco foi lido sem err
 func _novo() -> Dictionary:
 	return {"versao": VERSAO, "noite": 1, "jogadas": 0, "melhor": {}, "evidencias": [], "fichas": [], "gente": [], "finais": [], "prologo": false,
 		"tutorial": false, "aviso": false, "pesadelo": {}, "dias": [], "opcoes": {}, "manual": 0, "vistas": {}, "lidos": [], "perdeu": {},
-		"vales": 0, "ganhou": 0, "melhorias": {}, "cobriu": {}}
+		"vales": 0, "ganhou": 0, "melhorias": {}, "cobriu": {}, "vozes": []}
 
 
 func _init() -> void:

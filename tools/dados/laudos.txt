@@ -299,3 +299,6 @@ por_olavo | Acharam o marido dela assim, em 1975. Escreveram: queda. As tábuas 
 por_panela | Corda recolhida. Ela cozinhou para ele por quarenta e sete anos. A panela voltou lavada. | Rope pulled up. She cooked for it for forty-seven years. The pot came back washed.
 por_caixao | É o da dona Albertina. A tampa foi aberta por dentro. Ele está usando o corpo dela. | It's Dona Albertina's. The lid was opened from the inside. It is wearing her body.
 por_capa | Capa recolhida. Nunca foi usada. É do seu tamanho. | Robe collected. It's never been worn. It's your size.
+int_data | Relógio da câmera acertado. Não existe fita desse dia. | Camera clock set. There is no tape for that date.
+int_hora | Relógio da câmera acertado. Ela estava adiantada, esperando. | Camera clock set. It was running ahead, waiting.
+int_gemeo | Câmera religada no cômodo certo. O outro continuou lá. | Camera rewired to the right room. The other one is still there.

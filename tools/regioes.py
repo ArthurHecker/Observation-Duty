@@ -147,6 +147,13 @@ def mede(c):
     return out
 
 
+def letras(tudo):
+    """A data e a hora escritas na imagem: o mesmo lugar em todas as câmeras (ui/jogo/letreiro.gd); na da frente a hora fica mais para dentro."""
+    for c, q in tudo.items():
+        dx = 0.075 if c == "frente" else 0.0
+        for a, r in (("int_data", [0.04, 0.83, 0.33, 0.96]), ("int_hora", [0.74 - dx, 0.04, 0.96 - dx, 0.20])): g = caixa(r); x, y = centro(None, g); q[a] = {"*": [round(x, 4), round(y, 4), texto(g)]}
+
+
 def ver(c, sai, noite, so):
     from PIL import Image, ImageDraw
     h, I = cruza.abre(c); b = next(im for i, im in I if i["id"] == "base"); w = np.array([h["pesos"][g] for g in G])[:, None, None] * h["expo"]; e = np.clip(1 - np.exp(-(b * w).sum(0)), 0, 1) ** (1 / 2.4) * 200; D = json.load(open(SAI))[c]; ids = [a for a in sorted(D) if not so or a in so]; F = []
@@ -163,6 +170,7 @@ if __name__ == "__main__":
     a = sys.argv[1:]; kv = dict(x.split("=", 1) for x in a if "=" in x); a = [x for x in a if "=" not in x]
     if a and a[0] == "ver": ver(a[1], a[2], int(kv.get("noite", 1)), kv.get("so", "").split(",") if "so" in kv else None); sys.exit()
     tudo = json.load(open(SAI)) if os.path.isfile(SAI) else {}
-    for c in a or sorted(json.load(open(os.path.join(PL, "indice.json")))):
+    for c in [] if a == ["letras"] else a or sorted(json.load(open(os.path.join(PL, "indice.json")))):
         tudo[c] = mede(c); print(c, len(tudo[c]), "aparições com lugar certo")
+    letras(tudo)
     open(SAI + ".novo", "w", encoding="utf-8").write("{\n" + ",\n".join(' "%s": {\n%s}' % (c, ",\n".join("  %s: %s" % (json.dumps(k), json.dumps(v, separators=(",", ":"))) for k, v in sorted(q.items()))) for c, q in sorted(tudo.items())) + "\n}\n"); os.replace(SAI + ".novo", SAI)

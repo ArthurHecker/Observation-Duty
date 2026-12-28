@@ -209,10 +209,9 @@ def van(N, gr, x0=-5.05, y0=9.62):
     for x, s, d in ((px0, -1, 158), (px1, 1, 22)):                                      # as duas folhas abertas contra a lataria
         p = vazio(x, -0.01, 0.36, d, "porta_van", g); w = (px1 - px0) / 2 - 0.01; caixa(w, 0.045, 0.72, w / 2, 0, 0, br, 0.015, pai=p); caixa(w, 0.045, 0.12, w / 2, 0, 1.34, br, 0.015, pai=p); [caixa(0.09, 0.045, 0.66, q, 0, 0.70, br, 0.01, pai=p) for q in (0.045, w - 0.045)]; caixa(w - 0.16, 0.012, 0.62, w / 2, 0, 0.72, vi, 0, pai=p)
     papel_plano("veu_van.png", 0.62, -0.006, 0.73, 1.02, 0.30, 90, 0, g) if os.path.isfile(os.path.join(TEX, "veu_van.png")) else None
-    caixa(px1 - px0 + 0.3, 0.40, 0.10, (px0 + px1) / 2, 0.72, 0.62, es, 0.02, pai=g); caixa(px1 - px0 + 0.3, 0.06, 0.6, (px0 + px1) / 2, 0.98, 0.70, es, 0.02, pai=g); N["l_van"] = ponto(x0 + 2.15, y0 + 0.30, 1.72, 3.2, gr["van"], 0.05, (0.95, 0.97, 1.0)); N["ocup"] = []; ys = 0.52
-    quem = "lavador_banco" if os.path.isfile(os.path.join(RAIZ, "build", "figuras", "lavador_banco.blend")) else "lavador_van"
+    caixa(px1 - px0 + 0.3, 0.42, 0.10, (px0 + px1) / 2, 0.77, 0.74, es, 0.02, pai=g); caixa(px1 - px0 + 0.3, 0.06, 0.6, (px0 + px1) / 2, 1.04, 0.86, es, 0.02, pai=g); caixa(px1 - px0 + 0.3, 0.34, 0.31, (px0 + px1) / 2, 0.80, 0.42, es, 0.01, pai=g); N["l_van"] = ponto(x0 + 2.15, y0 + 0.30, 1.72, 3.2, gr["van"], 0.05, (0.95, 0.97, 1.0)); N["ocup"] = []; ys = 0.80
     # da janela da guarita só se vê o terceiro do banco: é esse que virou a cabeça para você (v0)
-    for k in range(4): f = figura(quem, x0 + px0 + 0.24 + k * 0.43, y0 + ys + (0, 0.03, -0.01, 0.02)[k], 0.27, (3, -2, 2, -5)[k], int(k != 2 and quem != "lavador_van")); f.scale = ((0.93, 0.93, 0.93), (0.90, 0.90, 0.89), (0.95, 0.95, 0.955), (0.91, 0.91, 0.90))[k]; N["ocup"].append(f)
+    for k in range(4): f = figura("lavador_fila", x0 + (px0 + px1) / 2 + (k - 1.5) * 0.47, y0 + ys + (0, 0.02, -0.01, 0.015)[k], 0.42, (2, -2, 1, -3)[k], int(k != 2)); f.scale = ((0.88, 0.88, 0.88), (0.86, 0.86, 0.855), (0.885, 0.885, 0.885), (0.87, 0.87, 0.862))[k]; N["ocup"].append(f)      # os pés no assoalho, os joelhos juntos: cabem os quatro
     N["van_x"] = (x0 + px0, x0 + px1, y0); return g
 
 

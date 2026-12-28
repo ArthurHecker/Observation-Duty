@@ -1,4 +1,4 @@
-"""CAM 4 · Corredor: as cinco cenas da história. O pano de luto no espelho, as promessas de quem a Rosa curava, a ligação da Célia, o Doze de olhos tapados e a fila das fotos do porão.
+"""CAM 5 · Corredor: as cinco cenas da história. O pano de luto no espelho, as promessas de quem a Rosa curava, a ligação da Célia, o Doze de olhos tapados e a fila das fotos do porão.
 Entram no cômodo por base.historia(), na última linha de comodo_corredor.py. As pessoas são de gente5b.py."""
 from comodo_corredor import *
 import comodo_corredor as C

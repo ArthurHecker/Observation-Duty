@@ -67,18 +67,20 @@ V = {
  # Interferência
  "int_repete": {"tipo": "camera", "modo": "repete", "sem_arte": True}, "int_gira": {"tipo": "camera", "modo": "gira", "sem_arte": True},
  "int_rosto_lente": {"tipo": "camera", "modo": "rosto", "sem_arte": True}, "int_dia": {"tipo": "camera", "modo": "dia", "sem_arte": True},
+ "int_data": {"tipo": "camera", "modo": "letras", "sem_arte": True}, "int_hora": {"tipo": "camera", "modo": "letras", "sem_arte": True}, "int_gemeo": {"tipo": "camera", "modo": "gemeo", "sem_arte": True},
  "cam_fora": {"tipo": "camera", "modo": "fora", "sem_arte": True},                      # sem vídeo, até alguém reportar
  "ela_anda": {"tipo": "ela_anda", "sem_arte": True}, "lav_quarto": {"tipo": "ator", "sem_arte": True},
 }
 # ── câmera fantasma ──
-# "fantasma": a figura de data/fantasmas.json que está ali. modo: encara (parada, de frente para a câmera) | passos (mais perto a cada visita) | parado (no primeiro quadro) | balanca (junto com o móvel)
-# livre: senta no móvel, então nada do cômodo a esconde. Quem não tem "tipo: fantasma" existe na imagem comum, e a câmera mostra quem está mexendo.
+# "fantasma": a figura de data/fantasmas.json que está ali. modo: encara (parada, de frente para a câmera) | passos (mais perto a cada visita) | parado (no primeiro quadro) | anda (um quadro atrás do outro, em "periodo" segundos) | balanca (junto com o móvel)
+# livre: senta no móvel, então nada do cômodo a esconde. Quem não tem "tipo: fantasma" existe na imagem comum, e a câmera mostra quem está mexendo: esse nunca olha para você (quadros[0]).
+# Só quem é ocorrência da câmera fantasma encara (quadros[1]): é por isso que se sabe quem reportar. Os da casa que não são ocorrência estão em data/moradores.json.
 F = lambda fig, modo="encara", **k: {"fig": fig, "modo": modo, **k}
-SO = {"vo_fant_olavo": F("vo_olavo", livre=True), "sala_fant_olavo": F("sala_poltrona", quadros=[0, 1], livre=True), "coz_fant_rosa": F("coz_rosa"), "frente_fant_rosa": F("frente_rosa"), "frente_fant_cortejo": F("frente_cortejo", "parado"),
+SO = {"vo_fant_olavo": F("vo_olavo", livre=True), "sala_fant_olavo": F("sala_poltrona", quadros=[0, 1], livre=True), "coz_fant_rosa": F("coz_rosa"), "frente_fant_rosa": F("frente_rosa"), "frente_fant_cortejo": F("frente_cortejo", quadros=[0, 2]),
       "sala_fant_familia": F("sala_familia"), "cor_fant_doze": F("cor_doze", "passos"), "davi_fant_vo": F("davi_vo", livre=True), "davi_fant_menina": F("davi_menina"), "por_fant_vigias": F("por_vigias")}
 # noites: a cadeira da Vó fica virada para a parede na Noite 2, e quem senta nela também. Na mesma noite ela volta ao lugar de 1979 (evidência E6): a Vó junto.
 QUEM = {"vo_cadeira_balanca": F("vo_balanca", "balanca", livre=True, noites={"2": "vo_costas"}), "vo_cadeira_volta": F("vo_balanca", quadros=[4, 13], livre=True), "davi_cavalinho": F("davi_cavalo", "balanca", livre=True), "frente_balanco": F("frente_pneu", "balanca", livre=True), "vo_cadeira_camera": F("vo_camera", "parado", livre=True),
-        "sala_roca": F("sala_roca"), "cor_cadeira_rodas": F("cor_rodas", "passos", livre=True), "sala_tv": F("sala_poltrona", quadros=[2, 1], livre=True), "sala_tv_rosto": F("sala_poltrona", quadros=[2, 1], livre=True), "coz_fogao": F("coz_rosa"), "coz_bule": F("coz_rosa"),
+        "sala_roca": F("sala_roca"), "cor_cadeira_rodas": F("cor_rodas", "passos", quadros=[0, 3, 4], livre=True), "sala_tv": F("sala_poltrona", quadros=[2, 1], livre=True), "sala_tv_rosto": F("sala_poltrona", quadros=[2, 1], livre=True), "coz_fogao": F("coz_rosa"), "coz_bule": F("coz_rosa"),
         "sala_natal": F("sala_celia79", livre=True), "coz_sal_cadeira": F("coz_voce", livre=True), "vo_pratos": F("vo_braco", livre=True), "frente_porta_fundos": F("frente_ademar", livre=True),      # quatro cenas da história com alguém que só a câmera fantasma mostra
         "vo_1979": F("vo_dois", livre=True)}                                                 # a noite da foto: na imagem comum só ela; na câmera fantasma, os dois que ninguém convidou, como em assets/foto/dois.webp
 for b in novas.le():                                                                      # as fichas novas dizem elas mesmas como se mexem

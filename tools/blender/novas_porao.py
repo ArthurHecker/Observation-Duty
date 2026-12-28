@@ -1,4 +1,4 @@
-"""CAM 7 · Porão: as aparições da rodada 7, todas da terceira noite, e as peças novas da casa parada (pecas_novas, chamada por comodo_porao.monta).
+"""CAM 9 · Porão: as aparições da rodada 7, todas da terceira noite, e as peças novas da casa parada (pecas_novas, chamada por comodo_porao.monta).
 Cada função muda o cômodo parado e desfaz sozinha no fim. q de 0 a 1 nas que acontecem uma vez; número do quadro nas que se repetem. As pessoas e o sapo são de gente7_porao.py."""
 from comodo_porao import *
 import comodo_porao as C

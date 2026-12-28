@@ -72,7 +72,7 @@ def _canto(N, m, q=0): g = C.g(m, "no_canto", 2.72, 4.55, rz=180, luz=0.18, alto
 def _olavo(N, m, q=0): C.g(m, "olavo_poco", AX - 0.02, 3.02, rz=olha_camera(CAM, AX, 3.02) + 6, z=0.028, luz=0.14, alto=0.7)
 
 
-def _desce(N, m, q=0): k = int(q); x, y, z = [(2.62, 4.02, 2.58), (2.52, 3.05, 2.36), (2.60, 2.30, 2.12)][k]; C.g(m, "inquilino", x, y, z=z, v=k, luz=(0.18, 0.13, 0.08)[k], alto=-0.8)
+def _desce(N, m, q=0): k = int(q); x, y, z = [(2.62, 4.02, 2.58), (2.52, 3.05, 2.36), (2.60, 2.30, 2.12)][k]; C.g(m, "inquilina", x, y, z=z, v=k, luz=(0.18, 0.13, 0.08)[k], alto=-0.8)
 
 
 def _maos_telha(N, m, q=0):
@@ -83,7 +83,7 @@ def _maos_telha(N, m, q=0):
 
 
 def _costura(N, m, q=0):
-    x, y = 2.42, 2.62; a = olha_camera(CAM, x, y) - 8; b = N["bau"]["g"]; c, s = math.cos(rad(a)), math.sin(rad(a)); m.mover(b, (x + 0.06 * -s, y + 0.06 * c, 0), abs_=True); b.rotation_euler[2] = rad(a); b.scale = (1, 1, 1); C.g(m, "costura", x, y, rz=a, z=-0.03, luz=0.10, alto=1.2)
+    x, y = 2.42, 2.62; a = olha_camera(CAM, x, y) - 8; b = N["bau"]["g"]; c, s = math.cos(rad(a)), math.sin(rad(a)); m.mover(b, (x + 0.06 * -s, y + 0.06 * c, 0), abs_=True); b.rotation_euler[2] = rad(a); b.scale = (1, 1, 1); escurece(C.g(m, "costura", x, y, rz=a, z=-0.03, luz=0.05, alto=1.2), 0.55)
 
 
 def _bolas(N, m, q=0):

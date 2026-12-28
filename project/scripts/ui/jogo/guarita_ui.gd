@@ -36,6 +36,10 @@ var _pisca := 1.0
 var _tela_viva: TextureRect                  # a tela grande, vista da mesa
 var _telinhas := {}                          # e as oito pequenas: cômodo → TextureRect
 var _entra := 1.0                            # afastar-se do monitor: 0 = ainda na frente da tela, 1 = a mesa inteira
+var _gira := 1.0                             # girar a cadeira: 0 = ainda de frente para o outro lado, 1 = virou
+var _giro := 0.0                             # para que lado: 1 = para a janela, que fica à direita da mesa; -1 = de volta
+var _sai: Control                            # cópia do lado que ficou para trás, saindo pela beira da tela
+var _quina: TextureRect                      # a quina escura da parede entre a mesa e a janela
 var _vultos: Array[TextureRect] = []         # ela na janela; a segunda é a boca se abrindo
 var _inclina := 0.0                          # ela no vidro: quanto você já chegou o rosto para perto
 var _suave := 0.0                            # há quanto tempo ela está neste lugar
@@ -54,6 +58,9 @@ var fixas := {}                              # camadas ligadas pelos eventos mes
 
 func _exit_tree() -> void:
 	Legenda.no_alto = false
+
+
+const PE := 58.0                           # no pé da tela, a linha da legenda: nenhum botão encosta nela
 
 
 func _ready() -> void:
@@ -107,6 +114,18 @@ func _ready() -> void:
 	cm.shader = preload("res://shaders/chuva_vidro.gdshader")
 	_chuva.material = cm
 	add_child(_chuva)
+	var gr := Gradient.new()
+	gr.offsets = PackedFloat32Array([0.0, 0.42, 0.58, 1.0])
+	gr.colors = PackedColorArray([Color(0, 0, 0, 0), Color(0, 0, 0, 0.94), Color(0, 0, 0, 0.94), Color(0, 0, 0, 0)])
+	var gt := GradientTexture1D.new()
+	gt.gradient = gr
+	gt.width = 128
+	_quina = TextureRect.new()
+	_quina.texture = gt
+	_quina.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_quina.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_quina.visible = false
+	add_child(_quina)
 	_voltar = Tema.botao(tr("J_MONITOR"), func(): voltou.emit())
 	_voltar.custom_minimum_size = Vector2(420, 120)
 	add_child(_voltar)
@@ -130,6 +149,13 @@ func _ready() -> void:
 
 
 func abre(s: NightSim, l: String) -> void:
+	var de := lado
+	var manso: bool = Settings.pega("sem_piscar")
+	_larga()
+	if l != de and not manso and (de != "" or l == "janela") and size.x > 8.0:      # do monitor para a mesa é outra coisa: você só se afasta da tela
+		_giro = 1.0 if l == "janela" else -1.0
+		_gira = 0.0
+		_sai = _copia() if de != "" else _so_a_mesa()
 	sim = s
 	quadro.sim = s
 	lado = l
@@ -174,11 +200,91 @@ func abre(s: NightSim, l: String) -> void:
 		move_child(v, _img.get_index() + 1)
 	for k in a.get("pontos", {}):
 		_ponto(k, a.pontos[k])
-	_entra = 0.0 if l == "mesa" and posto != null and not Settings.pega("sem_piscar") else 1.0
+	_entra = 0.0 if l == "mesa" and de == "" and posto != null and not manso else 1.0
+	if _sai != null:
+		add_child(_sai)
+		move_child(_sai, 0)
+	move_child(_quina, _chuva.get_index() + 1)
 	_ao_abrir()
 	move_child(quadro, -1)
 	move_child(interfone, -1)
 	_arruma()
+
+
+## O que está à vista agora, parado, para sair de cena enquanto o outro lado entra.
+func _copia() -> Control:
+	var c := Control.new()
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.size = size
+	for n in get_children():
+		if n is TextureRect and n.visible and n != _quina:
+			var d: TextureRect = n.duplicate(0)
+			d.material = n.material.duplicate()
+			c.add_child(d)
+	return c
+
+
+## Do monitor direto para a janela: a mesa nunca chegou a aparecer, mas é ela que passa.
+func _so_a_mesa() -> Control:
+	var c := Control.new()
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.size = size
+	var d: TextureRect = _img.duplicate(0)
+	d.texture = _tex("mesa")
+	d.material = _mat.duplicate()
+	d.material.set_shader_parameter("escuro", _tex("mesa_escuro"))
+	var k := maxf(size.x / VISTA.x, size.y / VISTA.y)
+	d.size = VISTA * k
+	d.position = (size - VISTA * k) / 2
+	c.add_child(d)
+	return c
+
+
+func _larga() -> void:
+	if _sai != null:
+		_sai.queue_free()
+		_sai = null
+	_gira = 1.0
+	_giro = 0.0
+	_quina.visible = false
+
+
+## Quanto a vista ainda tem de correr para o lado, em pontos da tela. O que sai e o que entra andam juntos, encostados um no outro.
+func _corre() -> float:
+	return (size.x + maxf(size.x, size.y * VISTA.x / VISTA.y)) / 2.0
+
+
+## Onde a vista está neste instante, com a cadeira ainda girando.
+func _ret_vivo() -> Rect2:
+	var r := _ret_img()
+	r.position.x += _giro * _corre() * (1.0 - smoothstep(0.0, 1.0, _gira)) if _gira < 1.0 else 0.0
+	return r
+
+
+## De volta ao monitor: a mesa cresce até a tela grande ficar onde o posto a põe; da janela, a vista corre de volta. É só um desenho por cima, as câmeras já estão valendo.
+func despede(pai: Control) -> void:
+	if not visible or size.x <= 8.0 or posto == null or Settings.pega("sem_piscar"):
+		return
+	_larga()
+	var c := _copia()
+	pai.add_child(c)
+	pai.move_child(c, get_index())
+	var tw := c.create_tween()
+	if lado == "mesa" and _tela_viva.visible:
+		var cr := posto.ret(posto.tela)
+		var a := _tela_viva.get_rect()
+		var k0 := cr.size.x / maxf(1.0, a.size.x)
+		tw.tween_method(func(g: float):
+			var k := exp(lerpf(0.0, log(k0), g))
+			var u: float = (k - 1.0) / (k0 - 1.0) if absf(k0 - 1.0) > 0.001 else g
+			c.scale = Vector2(k, k)
+			c.position = a.get_center().lerp(cr.get_center(), u) - a.get_center() * k
+			c.modulate.a = 1.0 - smoothstep(0.55, 1.0, g), 0.0, 1.0, 0.30).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	else:
+		tw.tween_method(func(g: float):
+			c.position.x = _corre() * g
+			c.modulate.a = 1.0 - smoothstep(0.35, 1.0, g), 0.0, 1.0, 0.30).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_callback(c.queue_free)
 
 
 ## O que já está lá quando você olha.
@@ -249,7 +355,7 @@ func _desenha_ela(dt: float) -> void:
 	if lado != "janela" or p == 0:
 		return
 	_suave += dt
-	var r := _ret_img()
+	var r := _ret_vivo()
 	var tempo: float = clampf(sim.cerco.tempo / sim.cerco.limite, 0.0, 1.0) if p == Cerco.VIDRO else 0.0
 	var abre_ := maxf(smoothstep(1.5, 11.0, _boca), smoothstep(0.42, 0.62, tempo)) if p == Cerco.VIDRO else 0.0
 	var tapa: float = _cam.bandido.no.modulate.a if _cam.has("bandido") and p < Cerco.VIDRO else 0.0           # o bandido está colado no vidro: ela fica atrás dele
@@ -293,6 +399,7 @@ func leva(k: String) -> void:
 func fecha() -> void:
 	visible = false
 	lado = ""
+	_larga()
 	_fecha_painel()
 	quadro.visible = false
 	interfone.fecha()
@@ -352,7 +459,17 @@ func _ret_img() -> Rect2:
 
 
 func _arruma() -> void:
-	var r := _ret_img()
+	var rp := _ret_img()                                           # os botões não correm com a vista: aparecem no lugar
+	var r := _ret_vivo()
+	if _gira < 1.0:
+		var f := smoothstep(0.0, 1.0, _gira)
+		if _sai != null:
+			_sai.position.x = -_giro * _corre() * f
+		var qx := r.position.x if _giro > 0.0 else r.end.x          # onde um lado encosta no outro
+		_quina.visible = true
+		_quina.size = Vector2(size.x * 0.34, size.y)
+		_quina.position = Vector2(qx - _quina.size.x / 2.0, 0.0)
+		_quina.modulate.a = smoothstep(0.0, 0.18, f) * (1.0 - smoothstep(0.82, 1.0, f))
 	_img.position = r.position
 	_img.size = r.size
 	_chuva.position = r.position
@@ -365,20 +482,20 @@ func _arruma() -> void:
 		var b: Button = _pts[k].no
 		if k == "monitor":
 			var u := _posto_na_mesa()
-			b.position = r.position + u.position * r.size
-			b.size = u.size * r.size
+			b.position = rp.position + u.position * rp.size
+			b.size = u.size * rp.size
 			continue
 		b.size = b.custom_minimum_size
 		_pts[k].cx.reset_size()
-		var p := r.position + Vector2(_pts[k].uv[0], _pts[k].uv[1]) * r.size
-		b.position = (p - b.size / 2).clamp(Vector2(24, 24), size - b.size - Vector2(24, 24))
+		var p := rp.position + Vector2(_pts[k].uv[0], _pts[k].uv[1]) * rp.size
+		b.position = (p - b.size / 2).clamp(Vector2(24, 50), size - b.size - Vector2(24, 24 + PE))
 		var cx: Control = _pts[k].cx
 		cx.position = (b.size - cx.size) / 2
 		cx.position.x = clampf(cx.position.x, 16.0 - b.position.x, size.x - 16.0 - cx.size.x - b.position.x)      # etiqueta mais larga que o alvo, na beira da tela
 	var s := Tema.seguro(self)
-	_voltar.position = Vector2((size.x - _voltar.size.x) / 2 if lado != "janela" else size.x - s.z - _voltar.size.x, size.y - 150)      # na janela, ela fica inteira à vista
-	_lado_bt.position = Vector2(size.x - s.z - 200 if lado != "janela" else s.x, size.y - 190)
-	_grava.position = Vector2((size.x - 620) / 2, size.y - 300)
+	_voltar.position = Vector2((size.x - _voltar.size.x) / 2 if lado != "janela" else size.x - s.z - _voltar.size.x, size.y - 136 - PE)      # na janela, ela fica inteira à vista
+	_lado_bt.position = Vector2(size.x - s.z - 200 if lado != "janela" else s.x, size.y - 172 - PE)
+	_grava.position = Vector2((size.x - 620) / 2, size.y - 286 - PE)
 	var pf: Array = dados.get("mesa", {}).get("tela", [])
 	_tela_viva.visible = lado == "mesa" and pf.size() == 4
 	if _tela_viva.visible:
@@ -517,8 +634,14 @@ func _process(dt: float) -> void:
 	if not visible or sim == null:
 		return
 	_t += dt
+	var passo := minf(dt, 0.034)                                     # um quadro atrasado não faz a vista pular
 	if _entra < 1.0:
-		_entra = minf(1.0, _entra + dt / 0.36)
+		_entra = minf(1.0, _entra + passo / 0.36)
+		_arruma()
+	if _gira < 1.0:
+		_gira = minf(1.0, _gira + passo / 0.44)
+		if _gira >= 1.0:
+			_larga()
 		_arruma()
 	var g: float = sim.cerco.valor() / 100.0
 	_pisca = move_toward(_pisca, 0.0 if sim.t_escolha < INF and lado == "janela" else lampada(sim, sem_lampada, _t, g), dt * 9.0)
@@ -550,7 +673,7 @@ func _process(dt: float) -> void:
 		var liga: bool = (k == "telefone" and not sim.guarita.toque.is_empty()) or (k == "interfone" and not sim.guarita.visita.is_empty()) or (k == "quadro" and (sim.guarita.queda or (sim.t_escolha < INF and sim.tem_doze))) or (k == "radio" and sim.guarita.voz_ativa())
 		var p := 0.5 + 0.5 * sin(_t * 7.0)
 		_pts[k].cx.modulate = Color(1, 1, 1, 0.82) if not liga else Color(1, 1, 1).lerp(Color(1.7, 1.7, 1.7), p)
-		_pts[k].cx.modulate.a *= smoothstep(0.55, 1.0, _entra)
+		_pts[k].cx.modulate.a *= smoothstep(0.55, 1.0, minf(_entra, _gira))
 		if k == "radio":
 			_pts[k].et.text = tr("RADIO_LIGADO") if sim.guarita.radio else tr("RADIO_DESLIGADO")
 	_grava.visible = lado == "mesa" and sim.guarita.voz_ativa() and sim.guarita.voz.get("evidencia", "") != "" and not Profile.tem("evidencias", sim.guarita.voz.evidencia)

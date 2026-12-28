@@ -1,4 +1,4 @@
-"""CAM 9 · Jardim dos fundos. Em cima da porta da cozinha, a 3 m, olhando para fora: a casa fica atrás da câmera, e a porta não aparece.
+"""CAM 4 · Jardim dos fundos. Em cima da porta da cozinha, a 3 m, olhando para fora: a casa fica atrás da câmera, e a porta não aparece.
 A horta com o espantalho no meio; à esquerda, o tanque, as três cruzes dos bichos, a árvore pelada e o banco; à direita, os vasos, o carrinho de mão, a casinha de cachorro e o galinheiro;
 no fundo, a casinha de porta de coração, a cerca de tábuas com o portãozinho e os ciprestes. X = largura, Y = da casa para o mato."""
 from exterior import *

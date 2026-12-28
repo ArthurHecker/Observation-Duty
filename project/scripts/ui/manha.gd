@@ -4,6 +4,7 @@ extends Control
 ## Cada câmera entra torta e fora de foco, com um Lavador na frente da lente. Depois do corte, o cômodo do jeito que deve ficar. Um toque passa adiante.
 
 signal acabou
+const PE := 106.0                          # faixa livre embaixo da imagem: as falas saem ali, fora da câmera
 const QUAIS := ["frente", "sala", "cozinha", "banheiro", "corredor", "vo"]
 const FALAS := {"frente": ["MANHA_1", "MANHA_2"], "sala": ["MANHA_3"], "cozinha": ["MANHA_4"], "banheiro": ["MANHA_9"], "corredor": ["MANHA_5"], "vo": ["MANHA_6", "MANHA_7"]}
 const HORAS := {"frente": 8.62, "sala": 8.81, "cozinha": 8.98, "banheiro": 9.08, "corredor": 9.21, "vo": 9.55}
@@ -66,9 +67,12 @@ func _ready() -> void:
 	b.pressed.connect(_tocou)
 	add_child(b)
 	var arr := func():
-		var w := minf(size.x, size.y * 16 / 9)
-		janela.size = Vector2(w, w * 9 / 16)
-		janela.position = (size - janela.size) / 2
+		var h := minf(size.y - PE, size.x * 9 / 16)
+		janela.size = Vector2(h * 16 / 9, h)
+		janela.position = Vector2((size.x - janela.size.x) / 2, (size.y - PE - h) / 2)
+		if _mon.visible:
+			Legenda.faixa = Rect2(0, janela.position.y + h + 2.0, size.x, 58.0)
+			Legenda.faixa2 = Rect2(0, janela.position.y + h + 61.0, size.x, 44.0)
 		_mon.size = janela.size
 		_mon.pivot_offset = janela.size / 2
 		_let.size = janela.size
@@ -77,6 +81,7 @@ func _ready() -> void:
 		_dica.position = (size - _dica.size) / 2
 		_avisa.position = Vector2((size.x - _avisa.size.x) / 2, size.y - _avisa.size.y - 40)
 	resized.connect(arr)
+	tree_exiting.connect(Legenda.solta)
 	_teste.resized.connect(arr)
 	_dica.resized.connect(arr)
 	_avisa.resized.connect(arr)
@@ -142,6 +147,7 @@ func _roda() -> void:
 	_mon.visible = false
 	_let.visible = false
 	_teste.visible = false
+	Legenda.solta()
 	Sfx.toca("troca_cam", 0.5)
 	Sfx.laco("dia", 0.0, 1.6)
 	_adiante = false

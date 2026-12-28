@@ -37,10 +37,18 @@ func _ready() -> void:
 	esp.custom_minimum_size.y = 26
 	c.add_child(esp)
 	var n := clampi(int(Profile.d.noite), 1, 3)
-	var tx: String = tr("M_COMECAR") if not Profile.d.prologo else "%s · %s" % [tr("M_CONTINUAR"), tr("NOITE") % n]
-	var ini := Tema.botao(tx, func(): Router.vai("jogo" if Profile.d.prologo else "prologo", {"noite": n}, 0.8), true, 42)
+	var guardado := Guarda.le() if Profile.d.prologo else {}           # saiu no meio da noite: ela continua de onde estava
+	if not guardado.is_empty():
+		var qual: String = tr("M_CURTO") if int(guardado.cobertura) > 0 else tr("NOITE") % int(guardado.noite)
+		var vo := Tema.botao("%s · %s · %s" % [tr("M_VOLTAR"), qual, Letreiro.so_hora(guardado.hora)], func(): Router.vai("jogo", {"guardado": guardado}, 0.8), true, 40)
+		vo.custom_minimum_size = Vector2(LARG, 112)
+		vo.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		c.add_child(vo)
+		c.add_child(Tema.texto(tr("M_VOLTAR_NOTA"), LARG, 28, Tema.CINZA))
+	var tx: String = tr("M_COMECAR") if not Profile.d.prologo else "%s · %s" % [tr("M_CONTINUAR") if guardado.is_empty() else tr("M_DO_COMECO"), tr("NOITE") % n]
+	var ini := Tema.botao(tx, func(): Router.vai("jogo" if Profile.d.prologo else "prologo", {"noite": n}, 0.8), guardado.is_empty(), 42 if guardado.is_empty() else 33)
 	c.add_child(ini)
-	ini.custom_minimum_size = Vector2(LARG, 122)
+	ini.custom_minimum_size = Vector2(LARG, 122 if guardado.is_empty() else 104)
 	ini.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN              # o título em inglês é mais largo que a coluna
 	var vales := int(Profile.d.vales)
 	for l in [[["M_NOITES", "noites", ""], ["M_CURTO", "cobertura", ""]], [["M_ALMOX", "almoxarifado", "  · %d" % vales if vales > 0 else ""], ["M_ARQUIVO", "arquivo", "  · " + tr("A_NOVO") if not Historia.novos().is_empty() else ""]], [["M_OPCOES", "opcoes", ""]]]:

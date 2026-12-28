@@ -1,4 +1,4 @@
-"""CAM 9 · Jardim dos fundos: as vinte aparições da rodada 8 (noites 2 e 3). Peças comuns em r8.py; fichas em tools/dados/novas/jardim.txt."""
+"""CAM 4 · Jardim dos fundos: as vinte aparições da rodada 8 (noites 2 e 3). Peças comuns em r8.py; fichas em tools/dados/novas/jardim.txt."""
 from comodo_jardim import *
 from r8 import *
 C = Cena(CAM)
@@ -52,7 +52,11 @@ def _olhos(N, m, q=0): R = random.Random(3); olhos(m, [(R.uniform(-9, 9), R.unif
 
 
 def _cabelo(N, m, q=0):
-    for k, (x, y, z0, z1, l) in enumerate(((-5.10, 9.7, 2.75, 0.30, 0.30), (-4.35, 9.5, 2.9, 0.12, 0.36), (-3.70, 9.7, 2.7, 0.35, 0.28), (-5.65, 9.8, 2.9, 0.55, 0.26))): cabeleira(m, x, y, z0, z1, l, 760, 0.16 * q * (1 - 0.15 * k), sem=k + 2)
+    """Mechas soltas, cada uma no seu galho e do seu comprimento: entre uma e outra se vê a cerca."""
+    r = random.Random(11)
+    for k in range(11):
+        x = -5.95 + k * 0.245 + r.uniform(-0.05, 0.05); z0 = 2.95 - 0.30 * abs(k - 5) / 5; z1 = (0.55, 1.35, 0.30, 0.95, 0.18, 1.20, 0.42, 0.80, 0.25, 1.30, 0.70)[k]
+        cabeleira(m, x, 9.62 + r.uniform(-0.14, 0.14), z0, z1, 0.052 + 0.02 * (k % 3), 170, 0.20 * q * (0.7 + 0.06 * k), sem=k + 2, fundo=0.6, onda=0.035)
 
 
 def _doze(N, m, q=0):

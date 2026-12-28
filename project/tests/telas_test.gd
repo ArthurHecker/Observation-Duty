@@ -74,10 +74,10 @@ func _paineis(onde: String, rx: RegEx, tela: Rect2) -> void:
 	var g: Guarita = j.sim.guarita
 	var passos := {
 		"mapa": func(): j._abre_mapa(true),
-		"alfinete": func(): j._abre_mapa(false); j.pin.toca(Vector2(0.3, 0.6)); j.pin.saiu(j.sim.camera, Vector2(0.7, 0.4)); j.pin.saiu(j.sim.camera, Vector2(0.5, 0.2), true),
+		"alfinete": func(): j._abre_mapa(false); j.arma(true); j.pin.toca(Vector2(0.3, 0.6)); j.pin.saiu(j.sim.camera, Vector2(0.7, 0.4)); j.pin.saiu(j.sim.camera, Vector2(0.5, 0.2), true),
 		"legenda nas duas linhas": func(): Sfx.legenda.emit(tr("RADIO_DOZE"), 6.0, "voz"); Sfx.legenda_som("S_LUZ"),
 		"perto da tela": func(): j.pin.cancela(); j.chega(true); j.posto.perto = 1.0; j._arruma(),
-		"alfinete de perto": func(): j.pin.toca(Vector2(0.5, 0.9)),
+		"alfinete de perto": func(): j.arma(true); j.pin.toca(Vector2(0.5, 0.9)),
 		"mesa": func(): j.pin.cancela(); j.chega(false); j.posto.perto = 0.0; j.vira("mesa"),
 		"manual": func(): j.gua.toca("manual"),
 		"manual, como reportar": func():

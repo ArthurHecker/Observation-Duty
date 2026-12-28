@@ -706,6 +706,56 @@
    "k": "_lente",
    "seed": 39,
    "p": "man in a long black raincoat with a deep black hood, his face lost in shadow, wearing black rubber gloves, holding a paper folder, water dripping, uncanny, horror"
+  },
+  {
+   "id": "avo_lente_a",
+   "p": "extreme close-up of the face of a very old woman, 77 years old, short curly white hair, standing right in front of a security camera, looking straight into the lens, wide open pale eyes, sad calm expression, closed mouth, infrared night vision footage, black and white photograph, harsh frontal light, dark bedroom behind",
+   "w": 640,
+   "h": 384,
+   "s": 7,
+   "passos": 6,
+   "semente": 7,
+   "seed": 7
+  },
+  {
+   "id": "avo_lente_b",
+   "p": "infrared night vision security camera still, the wrinkled face of an elderly grandmother with short curly white hair fills the frame, very close to the lens, staring into the camera with big glassy eyes, mouth closed, black and white, flash light, dark room behind her",
+   "w": 640,
+   "h": 384,
+   "s": 21,
+   "passos": 6,
+   "semente": 21,
+   "seed": 21
+  },
+  {
+   "id": "avo_lente_c",
+   "p": "black and white photograph, face of an 80 year old woman very close to the camera, curly short white hair, deep wrinkles, round frightened eyes reflecting the light, thin closed lips, nightgown collar, lit only by the camera, black background, film grain",
+   "w": 640,
+   "h": 384,
+   "s": 33,
+   "passos": 6,
+   "semente": 33,
+   "seed": 33
+  },
+  {
+   "id": "avo_lente_d",
+   "p": "extreme close-up of the face of a very old woman, 77 years old, short curly white hair, standing right in front of a security camera, looking straight into the lens, wide open pale eyes, sad calm expression, closed mouth, infrared night vision footage, black and white photograph, harsh frontal light, dark bedroom behind",
+   "w": 640,
+   "h": 384,
+   "s": 52,
+   "passos": 6,
+   "semente": 52,
+   "seed": 52
+  },
+  {
+   "id": "avo_lente_e",
+   "p": "black and white photograph, face of an 80 year old woman very close to the camera, curly short white hair, deep wrinkles, round frightened eyes reflecting the light, thin closed lips, nightgown collar, lit only by the camera, black background, film grain",
+   "w": 640,
+   "h": 384,
+   "s": 64,
+   "passos": 6,
+   "semente": 64,
+   "seed": 64
   }
  ],
  "_medo": ", extreme close-up portrait, face lit from below by a weak lamp, pitch black background, black and white photograph, realistic, sharp focus, 35mm",

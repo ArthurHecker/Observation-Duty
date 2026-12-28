@@ -14,6 +14,7 @@ func ok(c: bool, o_que: String) -> void:
 
 
 func _ready() -> void:
+	get_window().size = Vector2i(1560, 720)                       # um celular deitado: a janela de teste nasce quadrada, e nela as telinhas ficam para fora
 	r.seed = 5
 	Profile.d = Profile._novo()
 	raiz = Control.new()
@@ -96,6 +97,9 @@ func _camera(j, c: String) -> void:
 	while _viva(j) and j.sim.camera != c and n < 9:
 		if j.posto.perto < 0.5 and j.posto.minis.has(c):
 			await toca_em(j.posto.ret(j.posto._lugar[c]).get_center())
+			if _viva(j) and j.sim.camera != c:
+				var pt: Vector2 = j.posto.ret(j.posto._lugar[c]).get_center()
+				print("    a telinha de %s não abriu: toque em %s de %s · ali: %s · está em %s · por cima: %s" % [c, pt, get_viewport().get_visible_rect().size, j.posto.em(pt), j.sim.camera, get_viewport().gui_get_hovered_control()])
 		else:
 			await toca(j._bt.dir)
 		n += 1
@@ -162,15 +166,26 @@ func _manda(j, c: String, p: Vector2) -> bool:
 	if j.gua.visible:
 		j.vai_monitor()
 	await _camera(j, c)
-	if not _viva(j) or j.sim.camera != c:
-		return false
 	await _q(0.4)                                                   # dois toques seguidos seriam zoom
 	if not _viva(j) or j.sim.camera != c:
+		if _viva(j):
+			print("    não chegou à câmera %s: está em %s · perto=%.2f · guarita aberta=%s · trocando=%s · painel=%s" % [c, j.sim.camera, j.posto.perto, j.gua.visible, j._troca, j._bt.dir.is_visible_in_tree()])
 		return false
 	var antes: int = j.sim.chamados
+	await _aperta_reportar(j)
 	await toca_em(_na_tela(j, p))
+	var pos: bool = _viva(j) and not j.pin.quer.is_empty()
+	var ali: Array = [p, _na_tela(j, p), j._cr, get_viewport().gui_get_hovered_control(), j._mapa.visible, j._arrasta] if _viva(j) and not pos else []
 	await _ate(func(): return not _viva(j) or j.pin.quer.is_empty(), 6.0)
+	if _viva(j) and j.sim.chamados <= antes:                        # por que não saiu
+		print("    não saiu: pôs o alfinete=%s · armado=%s · quer=%s · aula=%s · câmera=%s · equipe=%s, fila %d · guarita aberta=%s · toque %s" % [pos, j.pin.armado, j.pin.quer, j.sim.tutorial, j.sim.camera, j.sim.lavadores.estado, j.sim.lavadores.fila.size(), j.gua.visible, ali])
 	return _viva(j) and j.sim.chamados > antes
+
+
+## O botão Reportar: sem ele, tocar na imagem não chama ninguém.
+func _aperta_reportar(j) -> void:
+	if _viva(j) and not j.pin.armado:
+		await toca_em(j._bt.reporta.get_global_rect().get_center())
 
 
 ## Da imagem (0 a 1) para a tela. Se o zoom deixou o lugar de fora, volta a imagem inteira.
@@ -201,12 +216,18 @@ func _primeiro_chamado() -> void:
 	await _camera(j, a.comodo)
 	await _q(0.4)
 	var p := Robo.onde(j.sim, a)
-	await toca_em(_na_tela(j, p))                                   # tocou no lugar errado? Tocar de novo ali desiste
+	await toca_em(_na_tela(j, p))
+	await _q(0.2)
+	ok(j.pin.quer.is_empty() and j.sim.chamados == 0, "sem apertar Reportar, tocar na imagem não chama ninguém")
+	await _q(0.4)
+	await _aperta_reportar(j)
+	ok(j.pin.armado, "o botão Reportar deixa o alfinete pronto")
+	await toca_em(_na_tela(j, p))                                   # tocou no lugar errado? Tocar no próprio alfinete desiste
 	ok(not j.pin.quer.is_empty(), "um toque na imagem põe o alfinete (%s, em %s)" % [a.id, a.comodo])
 	await _ate(func(): return j.pin.quer.get("u", 1.0) > 0.4, 3.0)
 	await toca_em(_na_tela(j, p))
 	await _q(0.2)
-	ok(j.pin.quer.is_empty() and j.sim.chamados == 0, "tocar de novo dentro do anel desiste")
+	ok(j.pin.quer.is_empty() and j.sim.chamados == 0, "tocar no próprio alfinete desiste")
 	ok(await _manda(j, a.comodo, p), "reportar pela tela: tocar no que mudou e esperar o anel se fechar")
 	ok(await _ate(func(): return j.pin.feitos.size() == 1, 5.0), "o alfinete fica marcado na câmera (%s)" % [j.pin.feitos])      # o aviso do chamado chega à tela no quadro seguinte
 	ok(await _ate(func(): return j.sim.lavadores.estado != "van", 8.0), "os Lavadores saem da van (%s, fila %d)" % [j.sim.lavadores.estado, j.sim.lavadores.fila.size()])
@@ -250,7 +271,7 @@ func _joga(j, limite: float) -> void:                              # joga bem, p
 		elif j.sim.ela.visivel_em(j.sim) != "" and j.sim.ela.solta and j.sim.lavadores.fila.size() < 2 and r.randf() < 0.3:
 			await _manda(j, j.sim.ela.visivel_em(j.sim), Robo.onde_ela(j.sim))
 		else:
-			var alvo := _alvos(j)
+			var alvo := _alvos(j).filter(func(a): return Robo.onde(j.sim, a).x >= 0.0)      # o ladrão fora do quadro não se aponta
 			if not alvo.is_empty() and j.sim.lavadores.fila.size() < 3:
 				await _manda(j, alvo[0].comodo, Robo.onde(j.sim, alvo[0]))
 			elif j.gua.visible:

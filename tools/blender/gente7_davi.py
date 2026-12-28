@@ -1,4 +1,4 @@
-"""Quem aparece no Quarto do Davi (CAM 5) na rodada 7. Cada função é uma figura (build/figuras/<nome>.blend): só a pose; corpo, pele e roupa vêm de carne.py, trajes.py, gente3.py e gente4.py.
+"""Quem aparece no Quarto do Davi (CAM 7) na rodada 7. Cada função é uma figura (build/figuras/<nome>.blend): só a pose; corpo, pele e roupa vêm de carne.py, trajes.py, gente3.py e gente4.py.
 No esqueleto a frente é +X e a esquerda +Y; na cena a frente é −Y e os pés ficam em z = 0."""
 from gente import *
 from gente import _braco_len, _camisola

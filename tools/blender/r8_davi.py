@@ -1,4 +1,4 @@
-"""CAM 5 · Quarto do Davi: as vinte aparições da rodada 8 (noites 2 e 3). Peças comuns em r8.py; fichas em tools/dados/novas/davi.txt."""
+"""CAM 7 · Quarto do Davi: as vinte aparições da rodada 8 (noites 2 e 3). Peças comuns em r8.py; fichas em tools/dados/novas/davi.txt."""
 from comodo_davi import *
 from r8 import *
 C = Cena(CAM)

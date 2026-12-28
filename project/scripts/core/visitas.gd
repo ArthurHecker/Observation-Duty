@@ -27,6 +27,11 @@ static func entrou(s: NightSim, id: String) -> void:
 	for q in r.get("repete", []):
 		for i in maxi(1, roundi(int(q[2]) * estica)):
 			s.guarita.marcados.append({"em": s.t + float(q[3]) + i * float(q[1]), "faz": q[0], "id": id})
+	if not bom:                                                    # a casa inteira sente quem entrou: uma coisa atrás da outra, em cômodos diferentes
+		var quando := s.t + 5.0
+		for i in int(s.cfg.mudancas):
+			s.guarita.marcados.append({"em": quando, "faz": "mudanca", "id": id, "i": i})
+			quando += s.rnd.randf_range(4.0, 9.0)
 	if ["efeito", "calma", "gratis", "ocupa", "cancela", "repete"].any(func(k): return r.has(k)) or r.get("avisa", false):
 		s.avisa("efeito", {"id": id, "bom": bom, "dura": float(r.get("efeito", {}).get("dura", 0.0)) * estica})
 
@@ -56,6 +61,16 @@ static func faz(s: NightSim, q: Dictionary) -> void:
 			if not l.is_empty():
 				var k: Dictionary = l[s.rnd.randi_range(0, l.size() - 1)]
 				s.nasce(k.def, k.comodo)
+		"mudanca":
+			var l := s.director.candidatas(s, func(d): return not d.has("ferramenta") and not d.has("evidencia") and d.comodo != "*")
+			var onde: Array = s.guarita.mexidos.get(q.id, [])
+			var novos := l.filter(func(k): return not onde.has(k.comodo))      # espalhado: um cômodo de cada vez
+			l = novos if not novos.is_empty() else l
+			if not l.is_empty():
+				var k: Dictionary = l[s.rnd.randi_range(0, l.size() - 1)]
+				s.nasce(k.def, k.comodo)
+				s.guarita.mexidos[q.id] = onde + [k.comodo]
+				s.avisa("casa_mexe", {"i": int(q.get("i", 0)), "de": int(s.cfg.mudancas), "id": q.id})
 		"telefone":
 			if s.guarita.toque.is_empty():
 				s.guarita.toque = {"ini": s.t, "vezes": 8, "falso": true}

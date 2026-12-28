@@ -613,16 +613,16 @@ def corredor_atras(x0, lado, dy, ya, yb, forca, direta=True):
     l.parent = g; return g
 
 
-def fora_mat(noite, cor, grupo, corte):
-    """O que se vê pela janela: céu de lua, galhos, o telhado do vizinho. O brilho médio é o mesmo do vidro liso. corte = (u0, v0, du, dv) na imagem."""
-    nome = f"fora_{noite}_{grupo}_{corte}"
+def fora_mat(noite, cor, grupo, corte, vista="fora_noite.png"):
+    """O que se vê pela janela: céu de lua, galhos, o telhado do vizinho (ou a vista própria do cômodo). O brilho médio é o mesmo do vidro liso. corte = (u0, v0, du, dv) na imagem."""
+    nome = f"fora_{noite}_{grupo}_{corte}_{vista}"
     if nome in _mats: return _mats[nome]
-    im = imagem(os.path.join(RAIZ, "build", "tex", "fora_noite.png")); lum = sum(_media(im)) / 3; m = bpy.data.materials.new("fora"); m.use_nodes = True; nt = m.node_tree; N = nt.nodes; N.clear(); o = N.new("ShaderNodeOutputMaterial"); e = N.new("ShaderNodeEmission")
+    im = imagem(os.path.join(RAIZ, "build", "tex", vista)); lum = sum(_media(im)) / 3; m = bpy.data.materials.new("fora"); m.use_nodes = True; nt = m.node_tree; N = nt.nodes; N.clear(); o = N.new("ShaderNodeOutputMaterial"); e = N.new("ShaderNodeEmission")
     t = N.new("ShaderNodeTexImage"); t.image = im; t.extension = "EXTEND"; nt.links.new(coord(nt, "UV", (corte[2], corte[3], 1), (0, 0, 0), (corte[0], corte[1], 0)), t.inputs["Vector"]); nt.links.new(mistura(nt, t.outputs["Color"], tuple(c / lum for c in cor), 1.0), e.inputs["Color"])
     e.inputs["Strength"].default_value = noite; nt.links.new(e.outputs[0], o.inputs["Surface"]); _mats[nome] = m; return m
 
 
-def janela(lado, pos, L, P, larg=1.0, alt=1.45, z=0.9, noite=0.02, cor_noite=(0.45, 0.52, 0.66), vidros=(2, 3), mat=None, grupo="out", fora=None):
+def janela(lado, pos, L, P, larg=1.0, alt=1.45, z=0.9, noite=0.02, cor_noite=(0.45, 0.52, 0.66), vidros=(2, 3), mat=None, grupo="out", fora=None, vista="fora_noite.png"):
     """Janela de guilhotina num vão já aberto na casca. noite = brilho do vidro (céu/poste lá fora). fora = pedaço de fora_noite.png que aparece no vidro."""
     mat = mat or madeira("esquadria", (0.17, 0.1, 0.06), (0.09, 0.05, 0.03), rugos=0.6)
     r = {"S": 180, "N": 0, "W": 90, "E": -90}[lado]
@@ -634,7 +634,7 @@ def janela(lado, pos, L, P, larg=1.0, alt=1.45, z=0.9, noite=0.02, cor_noite=(0.
     for i in range(1, nx): caixa(0.028, 0.035, alt, -larg / 2 + larg * i / nx, 0.07, 0, mat, 0.003, pai=g)
     for k in range(1, nz): caixa(larg, 0.035, 0.045 if k == nz // 2 + nz % 2 else 0.028, 0, 0.07, alt * k / nz - 0.014, mat, 0.003, pai=g)
     pl = plano(larg, alt, 0, 0.1, alt / 2, luz_mat(f"ceu_{noite}_{grupo}", noite, cor_noite), 90, 0, g, "vidraca"); pl.lightgroup = grupo
-    if fora: pl.data.materials[0] = fora_mat(noite, cor_noite, grupo, fora)
+    if fora: pl.data.materials[0] = fora_mat(noite, cor_noite, grupo, fora, vista)
     pl.visible_shadow = False
     return g
 
@@ -755,7 +755,9 @@ class Muda:
         s.novas = True
         for g in objs:
             def tira(g=g):
-                for o in filhos(g) + [g]: bpy.data.objects.remove(o, do_unlink=True)
+                try: l = filhos(g) + [g]
+                except ReferenceError: return                                            # já saiu junto com outra peça
+                for o in l: bpy.data.objects.remove(o, do_unlink=True)
             s._g(tira)
         return objs[0] if len(objs) == 1 else objs
 
@@ -776,12 +778,13 @@ def mostra(*objs):
 
 
 def historia(G):
-    """Cenas em arquivo próprio: lore_<comodo>.py (a história da casa), novas_<comodo>.py (rodada 7) e r8_<comodo>.py (rodada 8), cada um com ANOM, NOITES, QUADROS, PODE, SO_LUZ.
+    """Cenas em arquivo próprio: lore_<comodo>.py (a história da casa), novas_<comodo>.py (rodada 7), r8_<comodo>.py (rodada 8) e r9_<comodo>.py (rodada 9), cada um com ANOM, NOITES, QUADROS, PODE, SO_LUZ.
     O cômodo chama historia(globals()) na última linha, e elas entram junto com as dele."""
     import importlib
     com = G["__name__"].replace("comodo_", "")
-    for nome in ("lore_" + com, "novas_" + com, "r8_" + com):
+    for nome in ("lore_" + com, "novas_" + com, "r8_" + com, "r9_" + com):
         if not os.path.isfile(os.path.join(os.path.dirname(os.path.abspath(__file__)), nome + ".py")): continue
         m = importlib.import_module(nome)
         for d in ("ANOM", "NOITES", "QUADROS", "SO_LUZ"): G.setdefault(d, {}).update(getattr(m, d, {}))
         G["PODE"] = [*G.get("PODE", []), *getattr(m, "PODE", [])]
+    if os.path.isfile(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sutis.py")): importlib.import_module("sutis").registra(G, com)

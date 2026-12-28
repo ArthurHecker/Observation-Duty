@@ -1,4 +1,4 @@
-"""CAM 5 · Quarto do Davi: as vinte aparições da rodada 7 e as peças novas da casa parada (a prateleira com quatro carrinhos de lata e a régua de altura).
+"""CAM 7 · Quarto do Davi: as vinte aparições da rodada 7 e as peças novas da casa parada (a prateleira com quatro carrinhos de lata e a régua de altura).
 As cenas entram por base.historia(), na última linha de comodo_davi.py; pecas_novas(N) é chamada no fim de monta(). As pessoas são de gente7_davi.py; as imagens, de tools/arte/r7_davi.py."""
 from comodo_davi import *
 import numpy as np

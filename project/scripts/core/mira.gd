@@ -67,6 +67,21 @@ static func toca(db: Dados, c: String, img: String, noite: int, p: Vector2, pert
 	return false
 
 
+## Que parte deste retângulo da imagem [x0, y0, x1, y1] ela toma (0 a 1). A imagem inteira (a luz do cômodo, um som) não toma nada.
+static func toma(db: Dados, c: String, img: String, noite: int, ret: Array) -> float:
+	var r := onde(db, c, img, noite)
+	if r.is_empty():
+		return 0.0
+	var l := _linhas(r[2])
+	var dentro := 0
+	var tem := 0
+	for y in range(clampi(int(ret[1] * LIN), 0, LIN - 1), clampi(ceili(ret[3] * LIN), 1, LIN)):
+		for x in range(clampi(int(ret[0] * COL), 0, COL - 1), clampi(ceili(ret[2] * COL), 1, COL)):
+			dentro += 1
+			tem += l[y] >> (COL - 1 - x) & 1
+	return float(tem) / maxi(1, dentro)
+
+
 ## Tudo o que o alfinete toca agora nesta câmera: {n: [números das aparições], ela, gente (ladrão), porta (só o lado de cá de uma porta mexida pelo vizinho),
 ## visita (quem tocou o interfone e não é gente)}.
 static func em(s: NightSim, c: String, p: Vector2) -> Dictionary:

@@ -1,4 +1,4 @@
-"""CAM 7 · Porão: as vinte aparições da rodada 8 (só na noite 3). Peças comuns em r8.py; fichas em tools/dados/novas/porao.txt."""
+"""CAM 9 · Porão: as vinte aparições da rodada 8 (só na noite 3). Peças comuns em r8.py; fichas em tools/dados/novas/porao.txt."""
 from comodo_porao import *
 from r8 import *
 C = Cena(CAM)

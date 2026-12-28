@@ -175,7 +175,6 @@ func _estado(d: Dictionary, c: String, n: int, fer: String, t: float) -> Diction
 	s.ativas.clear()
 	s.tira_eventos()
 	var cena := CenaCam.new()
-	cena.ir = fer == "ir"
 	cena.term = fer == "term"
 	cena.fant = fer == "fant"
 	if t >= 0.0:

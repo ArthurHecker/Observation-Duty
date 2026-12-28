@@ -41,6 +41,36 @@
 "guarita": 0,
 "laco": 0
 },
+"caixa_varre": {
+"dur": 9.0,
+"grupo": "efeitos",
+"guarita": 1,
+"laco": 1
+},
+"caixa_voz_0": {
+"dur": 1.2334,
+"grupo": "efeitos",
+"guarita": 0,
+"laco": 0
+},
+"caixa_voz_1": {
+"dur": 1.4482,
+"grupo": "efeitos",
+"guarita": 0,
+"laco": 0
+},
+"caixa_voz_2": {
+"dur": 1.0198,
+"grupo": "efeitos",
+"guarita": 0,
+"laco": 0
+},
+"caixa_voz_3": {
+"dur": 1.1558,
+"grupo": "efeitos",
+"guarita": 0,
+"laco": 0
+},
 "carimbo": {
 "dur": 0.5056,
 "grupo": "efeitos",
@@ -527,6 +557,12 @@
 "guarita": 0,
 "laco": 0
 },
+"sonho": {
+"dur": 11.6,
+"grupo": "efeitos",
+"guarita": 0,
+"laco": 1
+},
 "telefone_fim": {
 "dur": 1.2659,
 "grupo": "efeitos",
@@ -599,6 +635,18 @@
 "guarita": 0,
 "laco": 0
 },
+"v_ademar_busca": {
+"dur": 5.706,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_ademar_caixa": {
+"dur": 14.963,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
 "v_ademar_dia2": {
 "dur": 6.9799,
 "grupo": "voz",
@@ -641,6 +689,12 @@
 "guarita": 0,
 "laco": 0
 },
+"v_ademar_folha": {
+"dur": 11.7862,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
 "v_ademar_gente": {
 "dur": 4.0393,
 "grupo": "voz",
@@ -661,6 +715,12 @@
 },
 "v_ademar_luz": {
 "dur": 6.4738,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_ademar_marcas": {
+"dur": 7.6724,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
@@ -727,6 +787,24 @@
 },
 "v_ademar_sensor": {
 "dur": 3.9758,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_ademar_sonho": {
+"dur": 7.1142,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_ademar_telinha": {
+"dur": 11.2407,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_ademar_vulto": {
+"dur": 8.1666,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
@@ -1061,6 +1139,252 @@
 "guarita": 0,
 "laco": 0
 },
+"v_esc_avo_1": {
+"dur": 2.8581,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_esc_avo_2": {
+"dur": 3.7331,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_esc_avo_3": {
+"dur": 3.7927,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_esc_avo_4": {
+"dur": 5.4074,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_esc_avo_5": {
+"dur": 5.1909,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_esc_avo_6": {
+"dur": 4.2778,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_esc_doze_1": {
+"dur": 4.1588,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_esc_doze_2": {
+"dur": 2.5224,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_esc_doze_3": {
+"dur": 3.8137,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_esc_joaquim_1": {
+"dur": 3.7535,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_esc_joaquim_2": {
+"dur": 2.992,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_esc_joaquim_3": {
+"dur": 3.2349,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_esc_l_banheiro": {
+"dur": 2.0925,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_esc_l_corredor": {
+"dur": 2.1875,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_esc_l_cozinha": {
+"dur": 1.9786,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_esc_l_davi": {
+"dur": 2.9838,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_esc_l_frente": {
+"dur": 3.1968,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_esc_l_guarita": {
+"dur": 2.4621,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_esc_l_jardim": {
+"dur": 1.8029,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_esc_l_porao": {
+"dur": 1.312,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_esc_l_sala": {
+"dur": 1.8789,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_esc_l_sotao": {
+"dur": 1.8622,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_esc_l_vo": {
+"dur": 2.9901,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_esc_luto_1": {
+"dur": 4.0035,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_esc_luto_2": {
+"dur": 3.3469,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_esc_menina_1": {
+"dur": 2.6529,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_esc_menina_2": {
+"dur": 2.2933,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_esc_menina_3": {
+"dur": 2.6313,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_esc_menina_4": {
+"dur": 2.6107,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_esc_olavo_1": {
+"dur": 2.511,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_esc_olavo_2": {
+"dur": 3.8112,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_esc_olavo_3": {
+"dur": 3.1714,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_esc_olavo_4": {
+"dur": 4.1754,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_esc_rosa_1": {
+"dur": 2.6473,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_esc_rosa_2": {
+"dur": 3.3807,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_esc_rosa_3": {
+"dur": 3.1747,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_esc_rosa_4": {
+"dur": 3.202,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_esc_rosa_5": {
+"dur": 2.7313,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_esc_treze_1": {
+"dur": 4.8308,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_esc_treze_2": {
+"dur": 4.3363,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_esc_treze_3": {
+"dur": 4.6951,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
 "v_hist_47": {
 "dur": 8.6468,
 "grupo": "voz",
@@ -1338,7 +1662,7 @@
 "laco": 0
 },
 "v_motorista_medo": {
-"dur": 4.353,
+"dur": 3.7038,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
@@ -1663,6 +1987,60 @@
 },
 "v_radio_treze": {
 "dur": 4.2487,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_sonho_1": {
+"dur": 10.8447,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_sonho_2": {
+"dur": 7.9185,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_sonho_3": {
+"dur": 9.5228,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_sonho_4": {
+"dur": 7.1848,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_sonho_5": {
+"dur": 5.7126,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_sonho_6": {
+"dur": 7.5127,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_sonho_7": {
+"dur": 10.8155,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_sonho_8": {
+"dur": 8.5019,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_sonho_9": {
+"dur": 4.3613,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0

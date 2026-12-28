@@ -16,6 +16,8 @@ func ok(c: bool, o_que: String) -> void:
 func limpo(n: int, sem := 1) -> NightSim:            # sem sorteio nem eventos: mede uma regra só
 	var s := NightSim.new().inicia(D, n, sem, {"regras": false})
 	s.director.prox = INF
+	s.vultos.prox = INF
+	s.avo.em = INF
 	s.director.vivos = []
 	s.director.ondas = []
 	s.roteiro.pend = []
@@ -47,11 +49,10 @@ func mudada(e: Dictionary, p: String, c: String) -> bool:
 	return e.anoms.any(func(a): return a.id == D.portas[p][c][1] or (D.por_id.get(a.id, {}).get("porta", "") == p and D.por_id[a.id].comodo == c))
 
 
-func ve(s: NightSim, p: String, ir := false) -> Array:            # [em cada câmera que a mostra nesta noite]
+func ve(s: NightSim, p: String, mini := false) -> Array:            # [em cada câmera que a mostra nesta noite]
 	return D.portas[p].keys().filter(func(c): return s.cameras.has(c)).map(func(c):
 		var cena := CenaCam.new()
-		cena.ir = ir
-		return mudada(cena.estado(s, c), p, c))
+		return mudada(cena.estado(s, c, mini), p, c))
 
 
 ## As câmeras discordam de alguma porta? A que está sem sinal não conta. "cenas": uma por câmera; a que está aberta mostra a troca por baixo da falha da fita.
@@ -59,7 +60,7 @@ func discorda(s: NightSim, cenas := {}) -> String:
 	for p in D.portas:
 		var q := {}
 		for c in D.portas[p]:
-			if not s.cameras.has(c) or not s.sinal(c):
+			if not s.cameras.has(c) or not s.sinal(c) or s.na_sala(c).any(func(a): return a.id == "int_gemeo"):      # com a imagem de outro cômodo, a porta deste não aparece
 				continue
 			if not cenas.has(c):
 				cenas[c] = CenaCam.new()
@@ -121,7 +122,7 @@ func _anomalias() -> void:
 func _so_na_cabeca() -> void:
 	var s := limpo(2)
 	s.nasce(D.por_id["cor_porta_vo"], "corredor", {"falsa": true, "fim": s.t + 5.0})
-	ok(ve(s, "vo") == [true, true] and ve(s, "vo", true) == [false, false], "porta imaginada: as duas câmeras mostram, e no infravermelho nenhuma")
+	ok(ve(s, "vo") == [true, true] and ve(s, "vo", true) == [false, false], "porta imaginada: as duas câmeras mostram, e nas telinhas nenhuma")
 	s.camera = "vo"
 	s.t_cam = s.t
 	corre(s, 8.0)
