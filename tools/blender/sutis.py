@@ -49,7 +49,7 @@ def em_cima(g):
 def aplica(m, objs, T):
     bpy.context.view_layer.update()
     for o in objs:
-        l, r, e, q = o.location.copy(), o.rotation_euler.copy(), o.scale.copy(), o.rotation_quaternion.copy()
+        l, r, e, q = o.location.copy(), o.rotation_euler.copy(), o.scale.copy(), o.rotation_quaternion.copy(); m.nomes |= {x.name for x in [o] + filhos(o)}
         m._g(lambda o=o, l=l, r=r, e=e, q=q: (setattr(o, "location", l), setattr(o, "rotation_euler", r), setattr(o, "scale", e), setattr(o, "rotation_quaternion", q)))
         pai = o.parent.matrix_world @ o.matrix_parent_inverse if o.parent else Matrix()
         o.matrix_basis = pai.inverted() @ T @ o.matrix_world

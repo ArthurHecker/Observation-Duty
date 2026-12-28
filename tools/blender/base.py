@@ -722,27 +722,31 @@ def faxina():
 
 class Muda:
     """Guarda o que mudou para desfazer exatamente."""
-    def __init__(s): s.lista = []; s.novas = False; _segura()
+    def __init__(s): s.lista = []; s.novas = False; s.nomes = set(); s.criou = []; _segura()
+
+    def tocados(s):
+        """Os nomes de tudo o que foi escondido, movido ou criado desde a última vez que se desfez."""
+        return s.nomes | {o.name for g in s.criou for o in [g] + filhos(g)}
 
     def _g(s, f): s.lista.append(f)
 
     def mover(s, o, d=(0, 0, 0), giro=(0, 0, 0), abs_=False):
-        l, r = o.location.copy(), o.rotation_euler.copy(); s._g(lambda: (setattr(o, "location", l), setattr(o, "rotation_euler", r)))
+        s.nomes |= {x.name for x in [o] + filhos(o)}; l, r = o.location.copy(), o.rotation_euler.copy(); s._g(lambda: (setattr(o, "location", l), setattr(o, "rotation_euler", r)))
         o.location = Vector(d) if abs_ else o.location + Vector(d)
         o.rotation_euler = Euler([r[i] + rad(giro[i]) for i in range(3)])
 
     def escala(s, o, e):
-        a = o.scale.copy(); s._g(lambda: setattr(o, "scale", a)); o.scale = e
+        s.nomes |= {x.name for x in [o] + filhos(o)}; a = o.scale.copy(); s._g(lambda: setattr(o, "scale", a)); o.scale = e
 
     def esconder(s, *objs):
         for g in objs:
             for o in [g] + filhos(g):
-                a = o.hide_render; s._g(lambda o=o, a=a: setattr(o, "hide_render", a)); o.hide_render = True
+                a = o.hide_render; s._g(lambda o=o, a=a: setattr(o, "hide_render", a)); o.hide_render = True; s.nomes.add(o.name)
 
     def mostrar(s, *objs):
         for g in objs:
             for o in [g] + filhos(g):
-                a = o.hide_render; s._g(lambda o=o, a=a: setattr(o, "hide_render", a)); o.hide_render = False
+                a = o.hide_render; s._g(lambda o=o, a=a: setattr(o, "hide_render", a)); o.hide_render = False; s.nomes.add(o.name)
 
     def luz(s, o, energia):
         a = o.data.energy; s._g(lambda: setattr(o.data, "energy", a)); o.data.energy = energia
@@ -752,7 +756,7 @@ class Muda:
 
     def novo(s, *objs):
         """Peças criadas só para esta anomalia: somem no fim."""
-        s.novas = True
+        s.novas = True; s.criou += objs
         for g in objs:
             def tira(g=g):
                 try: l = filhos(g) + [g]
@@ -763,7 +767,7 @@ class Muda:
 
     def desfazer(s):
         for f in reversed(s.lista): f()
-        s.lista = []
+        s.lista = []; s.nomes = set(); s.criou = []
         if s.novas: s.novas = False; faxina()
 
 

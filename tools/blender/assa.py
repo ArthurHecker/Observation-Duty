@@ -6,7 +6,7 @@ Nas noites 2 e 3 o recorte de uma anomalia aproveita o da noite anterior e só a
 Dentro do retângulo de uma anomalia só se assa onde ela mudou alguma coisa; o resto é a própria placa da noite (cheio=1 desliga os dois atalhos)."""
 import sys, os, time, json, importlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import numpy as np, bpy, base, render
+import numpy as np, bpy, base, render, alcance
 from tom import revela, GRUPOS
 A = sys.argv[sys.argv.index("--") + 1:]; kv = dict(a.split("=", 1) for a in A if "=" in a); nome = [a for a in A if "=" not in a][0]
 AM = int(kv.get("am", 32)); so = kv["so"].split(",") if "so" in kv else None; NOITES = [int(x) for x in kv.get("noites", "1,2,3").split(",")]; refaz = "refaz" in kv
@@ -116,6 +116,7 @@ def onde_muda(a, b, r, lim=0.012, t=8):
 
 
 VISTA = {}                                                                             # (anomalia, noite) → as imagens pequenas dela, por quadro
+VIS = {}                                                                               # (anomalia, noite, quadro) → onde se vê, da câmera, o que a cena mexeu
 LAMP = {}                                                                              # (anomalia, noite, quadro) → quantas lâmpadas a cena acende a mais que a casa
 
 
@@ -137,7 +138,18 @@ def casa(noite, k):
 
 def olha(aid, func, m, q, noite):
     """A imagem pequena da cena num quadro, e quantas lâmpadas ela tem a mais que a casa."""
-    func(R, m, q); render.prepara(AM, W, H); v = rapida(); LAMP[(aid, noite, q)] = lampadas() - LAMPS; m.desfazer(); return v
+    func(R, m, q); render.prepara(AM, W, H); v = rapida(); LAMP[(aid, noite, q)] = lampadas() - LAMPS; alcanca(aid, m, noite, q); return v
+
+
+def alcanca(aid, m, noite, q):
+    """Desfaz a cena, e guarda em VIS onde se vê, da câmera, o que ela mexeu (antes e depois). Se a conta falhar, vale só a comparação das imagens."""
+    vs = []
+    try: nomes = m.tocados(); vs.append(alcance.depois(m, W, H))
+    except Exception as e: nomes = set(); log("alcance:", aid, repr(e)[:120])
+    m.desfazer()
+    try: vs.append(alcance.antes(nomes, W, H))
+    except Exception as e: log("alcance:", aid, repr(e)[:120])
+    VIS[(aid, noite, q)] = [alcance.folga(v, W, H) for v in vs if v]
 
 
 def pedacos(aid, n, noite, c):
@@ -277,6 +289,13 @@ for noite in range(1, max(NOITES) + 1):
         if noite not in nn or (so and aid not in so): continue
         qs = getattr(mod, "QUADROS", {}).get(aid, [0]); m = base.Muda(); info = os.path.join(SAI, f"{aid}_n{noite}.json")
         tres = sorted(set((qs[0], qs[len(qs) // 2], qs[-1])), key=qs.index)
+        if "alcance" in kv:                                                            # alcance=1: só confere se o recorte que já existe cobre o objeto inteiro
+            if noite != min(nn) or not os.path.isfile(info): continue
+            for q in tres: func(R, m, q); alcanca(aid, m, noite, q)
+            jo = json.load(open(info)); vs = [v for q in tres for v in VIS.get((aid, noite, q), [])]
+            if vs and "rect" in jo:
+                u, r = uniao(vs), jo["rect"]; falta = max(r[0] - u[0], r[1] - u[1], u[2] - r[2], u[3] - r[3]) - alcance.FOLGA; log("CURTO" if falta > 6 else "inteiro", aid, r, u, falta)
+            continue
         if os.path.isfile(info) and not refaz:
             if "igual" not in json.load(open(info)) and any(k > noite and k in NOITES and not os.path.isfile(os.path.join(SAI, f"{aid}_n{k}.json")) for k in nn):      # falta uma noite seguinte: ela vai querer comparar com esta
                 for q in tres: VISTA.setdefault((aid, noite), {})[q] = olha(aid, func, m, q, noite).astype(np.float16)
@@ -284,6 +303,7 @@ for noite in range(1, max(NOITES) + 1):
         # recorte: união do que mudou no primeiro, no meio e no último quadro
         cs = []
         for q in tres: ultimo = olha(aid, func, m, q, noite); VISTA.setdefault((aid, noite), {})[q] = ultimo.astype(np.float16); cs += caixas(casa(noite, LAMP[(aid, noite, q)]), ultimo)
+        cs += [v for q in tres for v in VIS.get((aid, noite, q), [])]
         if not cs: log("NADA MUDOU em", aid, noite); continue
         c = uniao(cs); f = W // w
         ant = [n for n in nn if n < noite and os.path.isfile(os.path.join(SAI, f"{aid}_n{n}.json"))]; igual = None            # a base não mudou ali? aproveita o recorte da noite anterior
