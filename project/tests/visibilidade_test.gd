@@ -81,10 +81,9 @@ func _percebe(f: MonitorCam, a: Dictionary, t: float, parado: Image, pares: Arra
 	if a.id in Chega.PARADAS or v.recs.is_empty() or f.placa.gente(v.recs[0].id, f.noite, v.recs[0].q).is_empty():
 		print("ok %s percebe o olhar: espera o recorte de quem se mexe" % a.id)
 		return
-	var vem := float(f.placa.gente(v.recs[0].id, f.noite, v.recs[0].q).get("vem", Chega.PERTO)) / Chega.PERTO      # com um móvel na frente do peito, vem menos
 	var l := []
 	var passou := true
-	for q in [[Encara.MEXE, 0.95, META.S], [Encara.PERTO, 0.95, META.M], [Encara.LENTE, 0.04, META.O * 0.75 * vem]]:      # na lente a imagem inteira já se fechou em volta: isto é só o corpo
+	for q in [[Encara.MEXE, 0.95, META.S], [Encara.PERTO, 0.95, META.S], [Encara.LENTE, 0.04, META.S]]:      # na lente a imagem inteira já se fechou em volta: isto é só o corpo
 		var com := await _tira(f, {"anoms": [{"id": a.id, "t": t, "sem": 0, "passo": 1, "encara": [q[0], q[1]], "eu": true}]})
 		l.append(_muda(parado, com))
 		passou = passou and l[-1] >= q[2]

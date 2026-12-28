@@ -6,9 +6,6 @@ J_CAIXA | Escuta | Listen
 J_GUARDA | Sair guarda este turno. Morrer apaga. | Quitting saves this shift. Dying erases it.
 J_VOLTOU | De volta ao posto. São %s. | Back at your post. It's %s.
 J_VOLTOU_FILA | A equipe continua de onde estava. | The crew carries on where it was.
-J_MARCA | Chamado à toa: %d de %d. | Wasted call: %d of %d.
-J_MARCA_SAIU | A Central esqueceu um chamado à toa. | Dispatch forgot one wasted call.
-J_BUSCA | OS LAVADORES SAÍRAM DA VAN | THE WASHERS LEFT THE VAN
 J_TECLAS | Setas: câmeras e mesa · R ou Espaço: reportar · Z: perto da tela · M: planta · F: câmera fantasma · C: microfone · E: escuta | Arrows: cameras and desk · R or Space: report · Z: lean in · M: floor plan · F: ghost camera · C: microphone · E: spirit listener
 F_CAIXA | Escuta | Listener
 T_ACHOU | Achou? Toque em Reportar e depois em cima do que mudou. | Found it? Tap Report, then tap right on what changed.
@@ -30,14 +27,10 @@ W_olho_4_D | O chamado cobre uma área 12% maior. | Each call covers an area 12%
 # ── vozes novas ──
 FALA_ADEMAR_CAIXA | Treze, na gaveta tem uma caixa que era do Doze. Liga ela e escuta. Quem morreu nessa casa ainda conversa. Só não fica ouvindo muito. Quem escuta, também é escutado. | Thirteen, there's a box in the drawer that used to be Twelve's. Turn it on and listen. The ones who died in that house still talk. Just don't listen too long. When you listen, something listens back.
 FALA_ADEMAR_TELINHA | Outra coisa. Se a tela grande mostrar e a telinha não, não tá lá, Treze. É a tua cabeça. Não reporta. | One more thing. If the big screen shows it and the small one doesn't, it isn't there, Thirteen. It's your head. Don't report it.
-FALA_ADEMAR_MARCAS | Treze, chega de chamado à toa. Mais um, e eles vêm ver o que é que você tem. Eu não consigo segurar. | Thirteen, no more wasted calls. One more, and they'll come and see what's wrong with you. I can't hold them back.
-FALA_ADEMAR_BUSCA | Treze. ...Eles saíram da van. E não é pra casa que eles tão indo. | Thirteen. ...They're out of the van. And it's not the house they're heading for.
 # ── voltar ao turno, e a equipe que vem buscar ──
 M_VOLTAR | Voltar ao posto | Back to your post
 M_VOLTAR_NOTA | Começar outro turno apaga este. | Starting another shift erases this one.
 M_DO_COMECO | Do começo | From the start
-FIM_CHAM_TIT | Levado pela equipe | Taken by the crew
-FIM_CHAM | Você chamou à toa vezes demais. Eles vieram buscar quem chama. | You called for nothing too many times. They came for the one who calls.
 # ── quem corre pela casa, a visita errada e as câmeras que mentem ──
 LAUDO_VULTO | Quem correu por aqui não fica para esperar. | Whoever ran through here doesn't stay and wait.
 J_CASA_MEXE | Entrou. A casa inteira se mexeu. | It got in. The whole house stirred.

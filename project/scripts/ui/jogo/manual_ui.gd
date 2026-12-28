@@ -101,10 +101,11 @@ static func _como_reportar(noite: int) -> Control:
 	var itens := [["alfinete", "PONTO"], ["presenca", "ENCARA"], ["invasor", "GENTE"], ["interferencia", "FORA"], ["nada", "NADA"]]
 	if noite > 1:
 		itens.insert(3, ["fantasma", "FANT"])
+		itens.insert(4, ["term", "FRIO"])
 	for q in 2:
 		var c := Tema.coluna(24)
 		c.custom_minimum_size.x = 690
-		for t in (itens.slice(0, 3) if q == 0 else itens.slice(3)):
+		for t in (itens.slice(0, (itens.size() + 1) / 2) if q == 0 else itens.slice((itens.size() + 1) / 2)):
 			var tx := Tema.coluna(2, [Tema.rotulo(tr_s("COMO_" + t[1]), 32, Tema.TINTA, "maqb"), Tema.texto(tr_s("COMO_EXP_" + t[1]), 600, 27, Color(0.30, 0.26, 0.21), "maq")])
 			c.add_child(Tema.linha(22, [Icone.novo(t[0], 60, Tema.TINTA), tx]))
 		if q == 1:                                                    # de quem sentou aqui antes

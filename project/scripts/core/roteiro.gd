@@ -302,13 +302,13 @@ func _janela(s: NightSim, j: Dictionary) -> void:
 
 ## A equipe terminou um cômodo: é aqui que a conta pode falhar.
 func ao_sair(s: NightSim, comodo: String) -> void:
-	if not sai_tres.is_empty() and not sai_tres.has("n") and s.t <= sai_tres.ate and s.lavadores.quantos == 4 and s.db.caminhos.get(comodo, {}).has("canto"):
+	if not sai_tres.is_empty() and not sai_tres.has("n") and s.t <= sai_tres.ate and s.lavadores.quantos == 4 and s.lavadores.fora.is_empty() and s.db.caminhos.get(comodo, {}).has("canto"):
 		var a := s.nasce(s.db.por_id["lav_quarto"], comodo)
 		sai_tres["n"] = a.n
 		s.lavadores.quantos = 3
 	elif not sai_tres.is_empty() and not sai_tres.has("n") and s.t > sai_tres.ate:
 		sai_tres = {}
-	if not sai_cinco.is_empty() and s.lavadores.fila.is_empty() and not s.quinto and s.lavadores.quantos == 4:
+	if not sai_cinco.is_empty() and s.lavadores.fila.is_empty() and not s.quinto and s.lavadores.quantos == 4 and s.lavadores.fora.is_empty():
 		s.lavadores.quantos = 5
 		sai_cinco = {}
 		s.avisa("saem_cinco")

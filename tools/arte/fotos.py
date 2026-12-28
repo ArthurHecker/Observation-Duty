@@ -214,8 +214,8 @@ def gente8():
         a = cera(cinza(p), 0.55)
         for x, y in ((187, 208), (325, 210)): a = lupa(a, x, y, 1.12, 1.62, 22)
         g(de_noite(a, (252, 248, 118, 212), [(0, 512), (0, 390), (92, 366), (170, 348), (340, 348), (430, 384), (512, 440), (512, 512)], 0.12, 6), "jair", gama=1.25)
-    p = tem("v8_voce_a")                                                               # a farda é a sua. Embaixo do boné não tem ninguém
-    if p: h_ = cinza(p); m = pinta(h_, [(204, 190), (330, 190), (328, 250), (306, 300), (284, 316), (250, 316), (226, 300), (206, 250)], 0.05, beira=7); g(de_noite(m, (264, 150, 100, 160), [(90, 512), (104, 380), (150, 330), (215, 300), (315, 300), (380, 330), (428, 380), (440, 512)], 0.42)[40:480, 44:484], "voce", branco=0.80)
+    p = tem("r10_voce_0")                                                # o corpo do 13, de pé: a farda, o crachá, o pescoço dobrado para trás. O rosto não aparece (tools/blender/interfone13.py)
+    if p: g(cinza(p)[64:500, 26:462], "voce", 0.5, 0.42, gama=1.0)
     p = tem("v8_olavo_b", "v8_olavo_a")
     if p: g(cera(cinza(p), 0.3)[18:494, 24:500], "olavo", gama=1.3)
     p = tem("v8_cantores_a")

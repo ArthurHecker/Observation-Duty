@@ -6,7 +6,7 @@ const A := Vector2(2400, 1080)                 # celular deitado
 const B := Vector2(1920, 1080)                 # monitor comum
 const PE := Vector2(1920, 4266)                # o mesmo celular em pé
 const CASOS := [["menu", {}], ["noites", {}], ["opcoes", {}], ["arquivo", {}], ["almoxarifado", {}], ["cobertura", {}], ["prologo", {}], ["dia", {"dia": 1}], ["laudo", {}], ["gameover", {"noite": 2, "hora": "03:41"}],
-	["gameover", {"noite": 2, "hora": "03:41", "causa": "chamados"}], ["jogo", {"noite": 2, "semente": 5}]]
+	["jogo", {"noite": 2, "semente": 5}]]
 const LAUDO := {"noite": 2, "pesadelo": false, "cobertura": 0, "nota": {"letra": "B", "valor": 71, "total": 14, "resolvidas": 11, "erros": 2, "perto": 4}, "novas": [], "hora": "06:00", "faltam": 1, "onde": ["corredor"], "regras": 1, "guardadas": 1,
 	"vales": {"turno": 42, "nota": 10, "regras": 6, "extra": 14, "total": 72}, "camera": "corredor", "laudos": [{"hora": "01:20", "comodo": "sala", "linha": "LAUDO_sala_tv", "ficou": 372.0, "visitas": 2, "lugar": "cortina", "tipo": "presenca"}]}
 var ruins := 0

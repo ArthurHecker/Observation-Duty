@@ -54,6 +54,9 @@ float gela(float t, vec4 q, float frio, float base_l) {
 	return frio == 0.0 ? t : mix(t, 0.5 + 0.44 * frio, smoothstep(0.35, 1.1, dot(abs(q), vec4(0.25)) / base_l));
 }
 
+// De quem a imagem traz a silhueta, vale a silhueta inteira (frio com 2 a mais, para um lado ou para o outro, avisa que ela existe).
+float vulto(float t, float sil, float frio) { return mix(t, 0.5 + 0.44 * (frio - 2.0 * sign(frio)), smoothstep(0.15, 0.75, sil)); }
+
 float esquenta(float t, vec2 uv, vec4 m, float g) {
 	vec2 d = (uv - m.xy) / max(m.zw, vec2(0.001));
 	return mix(t, 0.5 + 0.5 * g, abs(g) * exp(-dot(d, d) * 1.6));
@@ -102,6 +105,7 @@ float cena(vec2 onde, out float gente) {
 		olhar = olhos_acesos(p) * m;
 		gente = m;
 	}
+	if (vai_s.x < 0.5 && vai_b.x > 0.0) olhar = olhos_acesos(uv);      // parado, mas de olho na câmera: o infravermelho volta
 	float l = max(dot(max(luz, vec4(0.0)), pesos), 0.0) + olhar / max(tom.x, 0.01);
 	float aceso = 0.0;
 	if (bulbo.z > 0.0) {
@@ -133,7 +137,15 @@ float cena(vec2 onde, out float gente) {
 		float t = 4.0 + 36.0 * (m.r + m.g * modos.z) + 9.0 * (0.30 * sqrt(clamp(luz.x * 6.0, 0.0, 1.0)) + 0.70 * s - 0.36);
 		t = (t - 8.0) / 28.0;
 		float base_l = dot(abs(b), vec4(0.25)) + 0.010;
-		t = gela(t, q0 + dela, inf0.w, base_l); t = gela(t, q1, inf1.w, base_l); t = gela(t, q2, inf2.w, base_l); t = gela(t, q3, inf3.w, base_l); t = gela(t, q4, inf4.w, base_l);
+		if (abs(inf0.w) < 1.5) t = gela(t, q0 + dela, inf0.w, base_l);
+		else if (vai_s.x > 0.5) t = vulto(t, gente, inf0.w);
+		else t = vulto(t, texture(r0, no_recorte(uv, ret0, lim0)).g * dentro(uv, ret0) * inf0.x, inf0.w);
+		if (abs(inf1.w) < 1.5) t = gela(t, q1, inf1.w, base_l);
+		else t = vulto(t, texture(r1, no_recorte(uv, ret1, lim1)).g * dentro(uv, ret1) * inf1.x, inf1.w);
+		if (abs(inf2.w) < 1.5) t = gela(t, q2, inf2.w, base_l);
+		else t = vulto(t, texture(r2, no_recorte(uv, ret2, lim2)).g * dentro(uv, ret2) * inf2.x, inf2.w);
+		if (abs(inf3.w) < 1.5) t = gela(t, q3, inf3.w, base_l);
+		else t = vulto(t, texture(r3, no_recorte(uv, ret3, lim3)).g * dentro(uv, ret3) * inf3.x, inf3.w);
 		t = esquenta(t, uv, quente0, graus.x); t = esquenta(t, uv, quente1, graus.y); t = esquenta(t, uv, quente2, graus.z); t = esquenta(t, uv, quente3, graus.w);
 		t = mix(t, 0.98, aceso);
 		if (modos.y < 0.0) t = 0.07 + 0.95 * t;                  // tem um corpo gelado em cena: a câmera se ajusta, o resto clareia e ele fica um buraco escuro

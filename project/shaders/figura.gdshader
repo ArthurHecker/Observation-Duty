@@ -6,6 +6,7 @@ render_mode unshaded, cull_disabled, shadows_disabled, fog_disabled;
 uniform float fase = 0.0;                    // andar
 uniform float passo = 0.0;                   // 0 parado, 1 andando
 uniform float balanco = 1.0;
+uniform float cai = 0.0;                     // caiu: o joelho dobra, o corpo se enrosca e a barra se espalha, para não ficar duro como uma tábua
 uniform vec3 cabeca = vec3(0.0, 0.0, 9.0);   // para onde olha: giro, subida (radianos) e a altura do topo da cabeça
 
 vec3 vira(vec3 q, float g, float a) {
@@ -27,6 +28,13 @@ void vertex() {
 	v.z += passo * baixo * 0.085 * sin(fase + v.x * 7.0) * cima;                 // a barra acompanha a perna
 	v.x += passo * 0.012 * sin(fase) * smoothstep(0.2, 1.7, v.y);
 	v.y += passo * 0.012 * abs(sin(fase));
+	if (cai > 0.0) {
+		float perna = 1.0 - smoothstep(0.10, 0.95, v.y);
+		v.z += cai * (0.26 * sin(clamp(v.y / 0.98, 0.0, 1.0) * 3.14159) + 0.13 * smoothstep(1.15, 1.75, v.y));
+		v.x += cai * (0.12 * sin(v.y * 2.6) - 0.20 * perna * step(0.0, v.x));
+		v.y += cai * 0.22 * perna;
+		v.x *= 1.0 + cai * 0.16 * perna;
+	}
 	v.x += balanco * 0.004 * sin(TIME * 0.7 + float(INSTANCE_ID)) * smoothstep(0.5, 1.8, v.y);
 	VERTEX = v;
 	wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;

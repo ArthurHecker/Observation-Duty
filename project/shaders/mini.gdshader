@@ -22,5 +22,5 @@ void fragment() {
 	s *= 1.0 - 0.20 * dot(c, c);
 	vec2 a = abs(c);
 	float m = (1.0 - smoothstep(0.82, 1.0, pow(a.x, 9.0) + pow(a.y, 9.0))) * liga;
-	COLOR = vec4(vec3(0.95, 0.99, 1.0) * max(s, 0.0) * brilho * m, m * 0.55);
+	COLOR = vec4(vec3(0.84, 1.0, 0.90) * max(s, 0.0) * brilho * m, m * 0.55);
 }

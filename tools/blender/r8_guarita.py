@@ -93,6 +93,11 @@ def _visita(nome, forca=0.5, **k):
     return f
 
 
+def _vis_voce(N, m, q=0):
+    """O corpo do 13, de pé na porta, de costas para a câmera do poste, sem ninguém que o segure. A cabeça caiu para trás: o rosto dele olha para a lente, de ponta-cabeça."""
+    C.g(m, "voce_morto", *PORTA, luz=0.55, z=GZ + 0.03, v=1, giro=168, alto=1.45)
+
+
 def _vis_olavo(N, m, q=0): g = C.g(m, "olavo_martelo", *PORTA, z=GZ + 0.33, luz=0.40, alto=1.5); tomba(g, 34); dobra(g, 9, 1.0)
 
 
@@ -122,5 +127,5 @@ ANOM = {"gua_atras": _atras, "gua_teto": _teto, "gua_embaixo": _embaixo, "gua_la
         "gua_menino": _menino, "gua_pescoco": _pescoco, "gua_vazio": _vazio, "gua_dois": _dois, "gua_testa": _testa, "gua_pernas": _pernas, "gua_atravessa": _atravessa, "gua_caixao": _caixao, "gua_tabuas": _tabuas, "gua_van_rosto": _van_rosto}
 NOITES, QUADROS = fichas("guarita", ANOM)
 VIS = {"coveiro": _visita("vis_coveiro", 0.45), "medico": _visita("vis_medico", 0.45), "eletricista": _visita("vis_eletricista", 0.45), "padre": _visita("vis_padre", 0.55), "motorista": _visita("vis_motorista", 0.50), "carteiro": _visita("vis_carteiro", 0.42),
-       "jair": _visita("vis_jair", 0.45), "voce": _visita("voce_porta", 0.45, giro=180), "olavo": _vis_olavo, "cantores": _vis_cantores, "censo": _visita("sem_rosto", 0.45, alto=1.7), "flores": _vis_flores, "trouxa": _visita("rosa_embala", 0.40), "auditor": _visita("por_guardado", 0.42, v=0, alto=1.6)}
+       "jair": _visita("vis_jair", 0.45), "voce": _vis_voce, "olavo": _vis_olavo, "cantores": _vis_cantores, "censo": _visita("sem_rosto", 0.45, alto=1.7), "flores": _vis_flores, "trouxa": _visita("rosa_embala", 0.40), "auditor": _visita("por_guardado", 0.42, v=0, alto=1.6)}
 ANOM.update({"gua_visita_" + k: f for k, f in VIS.items()}); NOITES.update({"gua_visita_" + k: [1, 2, 3] for k in VIS})

@@ -297,14 +297,27 @@ func _atalho(p: PackedStringArray) -> void:
 					sim.t = lerpf(q.ini, q.fim, float(p[2]))
 			Router.atual.veloc = 0.0
 			await _espera(0.5)
-		"!busca":                                                  # !busca:0.6 a equipe a caminho da guarita, com 60% do tempo gasto
-			for i in 12:
-				if sim.busca_em == INF:
-					sim._marca()
-			while sim.t < sim.busca_em - float(sim.cfg.busca) * (1.0 - float(p[1])):
+		"!cai":                                                    # !cai:sala:2 um Lavador caído ali (o terceiro), no caminho para o cômodo de dentro
+			var l2: Lavadores = sim.lavadores
+			l2.fora.append(int(p[2]) if p.size() > 2 else 2)
+			l2.caidos.append({"n": l2.fora[-1], "comodo": p[1], "de": sim.db.comodos[p[1]].pai, "para": "", "f": 0.46 if p.size() < 4 else float(p[3]), "seg": 6.0, "por": 0, "t": sim.t - 5.0})
+			await _espera(0.4)
+		"!aba":                                                     # !aba:2 a terceira aba do Manual aberto
+			Router.atual.gua.painel.find_children("*", "Button", true, false).filter(func(b): return b.is_visible_in_tree() and b.text != "")[int(p[1])].pressed.emit()
+			await _espera(0.4)
+		"!larga":                                                   # !larga:sala:1.6 o próximo que passar por ali desiste; congela tantos segundos depois
+			sim.lavadores.larga_em = 0.0
+			for i in 2400:
 				sim.tick()
+				if not sim.lavadores.larga.is_empty() and sim.t > float(sim.lavadores.larga.t0) - Lavadores.PENSA + float(p[2]):
+					break
+			for q in sim.lavadores.posicoes(sim):
+				if q.n == sim.lavadores.larga.get("quem", [-1])[0]:
+					Router.atual.vai(q.comodo)
 			Router.atual.veloc = 0.0
-			await _espera(0.5)
+			await _espera(0.8)
+		"!visita":                                                  # !visita:padeiro alguém toca o interfone agora
+			sim.guarita.chama_interfone(sim, p[1])
 		"!mora":                                                   # !mora:sala:2 põe no cômodo, nesta vez, o terceiro da lista de moradores
 			var kk := floori(sim.t / Moradores.VEZ) + 1
 			sim.t = (kk + 0.5) * Moradores.VEZ

@@ -96,6 +96,12 @@ def _luz_van(N, m): m.luz(N["l_van"], 46)                                       
 def _van_vazia(N, m, q=0): m.esconder(*N["ocup"]); _luz_van(N, m)
 
 
+def _lugar(k):
+    """O lugar de quem ficou caído na casa, ou foi embora: a van com um a menos no banco."""
+    def f(N, m, q=0): m.esconder(N["ocup"][k])
+    return f
+
+
 def _quinto_fig(N, m):
     x0, x1, y = N["van_x"]; f = figura("lavador_banco", x0 + 0.94, y + 0.10, 0.02, 4, 1); f.scale = (0.96, 0.96, 0.96); m.novo(f); c = plano(0.095, 0.135, x0 + 0.97, y - 0.155, 0.86, foto_mat("cracha12", os.path.join(TEX, "cracha12.png"), None, "UV", "FLAT", 1.5, 0.5), 90, 4); m.novo(c); return f
 
@@ -269,12 +275,12 @@ def _sombra(N, m, q=0): sombra(m, "sombra_pe.png", 1.62, 4.15, 0.09, 2.20, 2.90,
 
 
 ESTADOS = {2: estado2, 3: estado3}
-ANOM = {"frente_portao": _portao, "frente_vulto_rua": _vulto, "frente_pegadas": _pegadas, "frente_janela_acesa": _janela, "frente_balanco": _balanco, "frente_van_vazia": _van_vazia, "frente_quinto": _quinto, "frente_so_quinto": _so_quinto, "frente_bandidos": _bandidos, "frente_visita": _visita, "frente_chapeu": _chapeu, "ela_frente": _ela, "frente_familia": _familia,
+ANOM = {"frente_portao": _portao, "frente_vulto_rua": _vulto, "frente_pegadas": _pegadas, "frente_janela_acesa": _janela, "frente_balanco": _balanco, "frente_van_vazia": _van_vazia, **{"frente_lugar_%d" % k: _lugar(k) for k in range(3)}, "frente_quinto": _quinto, "frente_so_quinto": _so_quinto, "frente_bandidos": _bandidos, "frente_visita": _visita, "frente_chapeu": _chapeu, "ela_frente": _ela, "frente_familia": _familia,
         "frente_porta": _abre, "frente_anao": _anao, "frente_sangue": _sangue, "frente_cruzes": _cruzes, "frente_cova": _cova, "frente_velas": _velas, "frente_pneu": _pneu, "frente_banco_alguem": _alguem_banco, "frente_escrito": _escrito, "frente_arvore": _arvore, "frente_varal": _varal, "frente_farol": _farol,
         "frente_banco_voa": _banco_voa, "frente_botas": _botas, "frente_gatos": _gatos, "frente_machado": _machado,
         "frente_comprida": _comprida, "frente_encapuzados": _encapuzados, "frente_maos_terra": _maos_terra, "frente_ladrao_morto": _ladrao_morto, "frente_varal_sumiu": _varal_sumiu, "frente_sombra": _sombra}
 QUADROS = {"frente_portao": [34, 42, 50], "frente_janela_acesa": [0, 1, 2], "frente_balanco": [-26, -18, -9, 9, 18, 26], "ela_frente": [0, 1], "frente_porta": [round((k + 1) / 7, 3) for k in range(7)], "frente_anao": [0, 1, 2], "frente_banco_voa": [0, 1, 2], "frente_visita": [0, 1, 2]}
-NOITES = {"frente_van_vazia": [1, 2, 3], "frente_quinto": [3], "frente_so_quinto": [3], "frente_visita": [1, 2, 3], "frente_chapeu": [3], "ela_frente": [3], "frente_familia": [3], "frente_porta": [1, 2, 3], "frente_bandidos": [1, 2, 3],
+NOITES = {"frente_van_vazia": [1, 2, 3], **{"frente_lugar_%d" % k: [1, 2, 3] for k in range(3)}, "frente_quinto": [3], "frente_so_quinto": [3], "frente_visita": [1, 2, 3], "frente_chapeu": [3], "ela_frente": [3], "frente_familia": [3], "frente_porta": [1, 2, 3], "frente_bandidos": [1, 2, 3],
           "frente_comprida": [2, 3], "frente_encapuzados": [2, 3], "frente_maos_terra": [2, 3], "frente_ladrao_morto": [2, 3], "frente_varal_sumiu": [1, 2], "frente_sombra": [1, 2, 3]}
 PODE = [("banco_alp", "ela_sentada"), ("machado", "toco"), ("machado", "porta"), ("bandido_muro", "grade"), ("bandido_muro", "caixa"), ("agachado", "arvore"), ("agachado", "barbas"), ("balanco", "arvore"), ("arvore", "barbas")]
 historia(globals())

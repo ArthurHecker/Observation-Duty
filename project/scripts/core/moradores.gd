@@ -1,12 +1,14 @@
 class_name Moradores
 extends RefCounted
-## Quem é da casa, visto pela câmera fantasma: cada um na sua rotina, sem olhar para você (data/moradores.json). Não é ocorrência nem dá pista de quantas há:
-## para reportar é só quem encara a câmera. Uns nunca saem do lugar (a Vó na cadeira, o Doze às suas costas). Os outros mudam de cômodo de tempos em tempos,
+## Quem é da casa, visto pela câmera fantasma: cada um na sua rotina, sem olhar para você (data/moradores.json). Não é ocorrência nem dá pista de quantas há,
+## mas quem aponta alguém que viu nunca aponta para nada: a equipe vai, e a pessoa fica um bom tempo sem voltar. Uns nunca saem do lugar (a Vó na cadeira, o Doze às suas costas). Os outros mudam de cômodo de tempos em tempos,
 ## cada pessoa num lugar só, e às vezes não há ninguém.
 
 const VEZ := 75.0                          # de quanto em quanto tempo eles mudam de lugar (s)
 const SOME := 3.0                          # surgem e somem neste tempo, nas pontas da vez
 const NINGUEM := 0.7                       # o peso de não haver ninguém
+const FICA_FORA := 540.0                   # por quanto tempo não volta quem a equipe tirou (s)
+const LEMBRA := 25.0                       # e por quanto tempo vale apontar quem você viu, mesmo com a câmera fantasma já desligada (s)
 const CABE := 0.22                         # se uma coisa toma mais do que isto do lugar dele na imagem, ele não está
 static var _vezes := {}
 static var _cabem := {}                    # contas já feitas: [figura, imagem, noite] → cabe?
@@ -16,13 +18,37 @@ static var _cabem := {}                    # contas já feitas: [figura, imagem,
 static func em(s: NightSim, c: String) -> Array:
 	var out := []
 	for m in s.db.moradores.get(c, []):
-		if m.get("sempre", false) and da_noite(s, m) and cabe(s, c, m):
+		if m.get("sempre", false) and da_noite(s, m) and not foi(s, m) and cabe(s, c, m):
 			out.append(_ficha(m, 1.0))
 	var k := floori(s.t / VEZ)
 	var m: Dictionary = _da_vez(s, k).get(c, {})
-	if not m.is_empty() and cabe(s, c, m):
+	if not m.is_empty() and not foi(s, m) and cabe(s, c, m):
 		var u := s.t - k * VEZ
 		out.append(_ficha(m, smoothstep(0.0, SOME, u) * smoothstep(0.0, SOME, VEZ - u)))
+	return out
+
+
+## A equipe tirou esta pessoa dali há pouco?
+static func foi(s: NightSim, m: Dictionary) -> bool:
+	return m.get("gente", [m.pessoa]).any(func(p): return float(s.idos.get(p, 0.0)) > s.t)
+
+
+## Quem a câmera fantasma está mostrando agora. Vale por um tempo: ninguém perde o chamado porque a pessoa mudou de cômodo enquanto a bolinha fechava.
+static func anota(s: NightSim) -> void:
+	if not s.vendo(s.camera) or s.fora_do_ar(s.camera):
+		return
+	for f in em(s, s.camera):
+		if f.quanto > 0.2:
+			s.vistos[f.pessoa] = [s.camera, f, s.t]
+
+
+## As pessoas da casa que o alfinete em p pega.
+static func toca(s: NightSim, c: String, p: Vector2, raio: float) -> Array:
+	var out := []
+	for v in s.vistos.values():
+		var q: Array = s.db.fantasmas.get(v[1].fig, {}).get("q", [])
+		if v[0] == c and s.t - float(v[2]) <= LEMBRA and float(s.idos.get(v[1].pessoa, 0.0)) <= s.t and v[1].qs.any(func(i): return Mira.no_ret(p, q[mini(int(i), q.size() - 1)], raio)):
+			out.append(v[1])
 	return out
 
 

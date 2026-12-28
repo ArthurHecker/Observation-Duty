@@ -12,10 +12,6 @@ const CAM0 := 2.4                                      # a CAM 0 aparece na tela
 ## quando · câmera (é sempre a CAM 0, que vai chegando perto sozinha) · o que está lá · quanto dela já é gente
 const CENAS := [[CAM0, "guarita", "", 0.0], [4.7, "guarita", "fim_vidro", 0.86], [6.9, "guarita", "fim_porta", 1.0], [8.9, "fim", "fim_entra", 1.0], [11.0, "fim", "fim_atras", 1.0], [13.3, "fim", "fim_maos", 1.0], [15.6, "fim_perto", "", 0.0]]
 ## Chamados à toa demais: quem vem é a equipe. Um atrás da van, dois na sua janela, e a sua cadeira vazia.
-const LEVAM := [[CAM0, "guarita", "", 0.0], [5.0, "guarita", "gua_van", 1.0], [8.2, "guarita", "gua_guardas", 1.0], [12.0, "guarita", "guarita_vazia", 1.0]]
-const LEVOU := 15.6                                    # e a tela apaga
-const SONS_LEVAM := [[0.0, "chiado", 0.9], [0.1, "luz_cai", 0.5], [CAM0, "troca_cam", 0.8], [LEVAM[1][0], "relance", 0.5], [6.4, "passo_molhado", 0.5], [LEVAM[2][0], "relance", 0.55], [9.6, "macaneta", 0.8], [10.8, "porta_devagar", 1.0],
-	[11.6, "luz_cai", 0.8], [LEVAM[3][0], "relance", 0.5], [13.6, "porta_van", 0.9], [LEVOU, "luz_cai", 0.8]]
 const VOZ := 16.4                                      # "olha pra mim, meu filho"
 const VIRA := [18.7, 20.1]                             # o rosto dela se vira para a câmera
 const OLHO := [19.4, 21.8]                             # e o infravermelho acende devagar
@@ -52,16 +48,12 @@ var _cena := -1
 var _reflexo: Array[TextureRect] = []
 var _abrir: Array[Callable] = []                       # as imagens das câmeras de perto, abertas uma por quadro enquanto as telinhas morrem
 var _cenas := CENAS
-var _levou := false                                    # a equipe veio buscar você
 var _olhou := false                                    # você encarou alguém por tempo demais: o rosto dele ainda está na lente
 
 
 func recebe(d: Dictionary) -> void:
 	_d = d
 	_olhou = d.get("causa", "") == "encarou"
-	_levou = d.get("causa", "") == "chamados"
-	if _levou:
-		_cenas = LEVAM
 
 
 func _ready() -> void:
@@ -87,7 +79,7 @@ func _ready() -> void:
 	for c in ["guarita", "fim", "fim_perto"]:
 		if Placas.existe(c):
 			_abrir.append(func(): Placas.abre(c).base(_noite_de(c)))
-	for q in _cenas + ([] if _levou else [[0, "fim_perto", "fim_vira"]]):
+	for q in _cenas + [[0, "fim_perto", "fim_vira"]]:
 		if q[2] != "" and Placas.existe(q[1]):
 			_abrir.append(func(): Placas.abre(q[1]).recorte(q[2], _noite_de(q[1])))
 	_quadro()
@@ -185,7 +177,7 @@ func _process(dt: float) -> void:
 	_t += dt
 	if not _abrir.is_empty() and _t > 0.25:
 		(_abrir.pop_front() as Callable).call()
-	for s in SONS_LEVAM if _levou else SONS:
+	for s in SONS:
 		if _t >= s[0] and not _feitos.has(s):
 			_feitos[s] = true
 			if _curto and s[0] > BATE + 0.6:
@@ -202,7 +194,7 @@ func _process(dt: float) -> void:
 	if (_t >= ABRE or _pronto) and not _feitos.has("tema"):
 		_feitos["tema"] = true
 		Sfx.laco("tema_menu", 0.42, 5.0, 0.5)                       # a caixinha, uma oitava abaixo
-	if (_t >= FIM or (_curto and _t >= BATE + 1.6) or (_levou and _t >= LEVOU + 1.2)) and not _pronto:
+	if (_t >= FIM or (_curto and _t >= BATE + 1.6)) and not _pronto:
 		_pronto = true
 		_botoes()
 	_quadro()
@@ -211,13 +203,10 @@ func _process(dt: float) -> void:
 ## A cena inteira neste instante.
 func _quadro() -> void:
 	var t := _t
-	_posto.visible = _levou or t < BATE
-	_mesa.visible = t >= BATE and not _curto and not _levou
+	_posto.visible = t < BATE
+	_mesa.visible = t >= BATE and not _curto
 	_preto.color.a = 0.0
-	if _levou:
-		_no_posto(minf(t, LEVOU))
-		_preto.color.a = smoothstep(LEVOU - 0.15, LEVOU, t) * (1.0 - 0.45 * smoothstep(LEVOU + 1.3, LEVOU + 3.2, t))      # a cadeira vazia volta, apagada, atrás do texto
-	elif t < BATE:
+	if t < BATE:
 		_no_posto(t)
 	elif not _curto:
 		_na_mesa(t)
@@ -320,28 +309,25 @@ func _na_mesa(t: float) -> void:
 
 
 func _input(e: InputEvent) -> void:
-	if _pronto or _t < 1.5 or (_primeira and _t < (LEVOU if _levou else CAI - 0.4)) or not (e is InputEventScreenTouch or e is InputEventMouseButton or e is InputEventKey) or not e.pressed:
+	if _pronto or _t < 1.5 or (_primeira and _t < CAI - 0.4) or not (e is InputEventScreenTouch or e is InputEventMouseButton or e is InputEventKey) or not e.pressed:
 		return
 	if e is InputEventMouseButton and (e.button_index != MOUSE_BUTTON_LEFT or e.device == InputEvent.DEVICE_ID_EMULATION):
 		return
 	get_viewport().set_input_as_handled()
 	Sfx.para_fala()
-	if _levou:
-		_t = maxf(_t, LEVOU)
-		return
 	_t = CAI - 0.4 if _t < CAI - 0.4 else (DOIS[0] - 0.6 if _t < DOIS[0] - 0.6 and _t > ABRE else (FIM - 0.2 if _t > DOIS[0] else _t))      # um toque pula para a próxima parte
 
 
 func _botoes() -> void:
-	var tx := Tema.rotulo(tr("FIM_OLHOU_TIT" if _olhou else ("FIM_CHAM_TIT" if _levou else "FIM_CONT_TIT")), 62, Tema.CLARO, "cam")
+	var tx := Tema.rotulo(tr("FIM_OLHOU_TIT" if _olhou else "FIM_CONT_TIT"), 62, Tema.CLARO, "cam")
 	var falta := int(_d.get("faltam", 0))
 	var h := Tema.rotulo(tr("FIM_CONT_HORA") % Letreiro.so_hora(String(_d.get("hora", ""))) + ("  " + (tr("FIM_CONT_FALTA_N") % falta if falta > 1 else tr("FIM_CONT_FALTA_1")) if falta > 0 else ""), 34, Tema.CLARO, "maq")
 	var onde := _onde()                                          # em que câmeras ainda havia coisa errada. O quê, não: isso é olhar de novo
 	var pagou: Dictionary = _d.get("vales", {})
 	var vl := Tema.rotulo(tr("L_CONSOLO") % int(pagou.total), 30, Tema.CLARO) if int(pagou.get("total", 0)) > 0 else null
 	var dois := Tema.texto(tr("FIM_CONT_DOIS"), 1300, 34, Tema.CLARO, "maq")          # quem são os dois a mais na foto
-	var olhou := Tema.texto(tr("FIM_OLHOU") % int(DB.dados.comodos.get(_d.get("camera", "sala"), {"cam": 0}).cam), 1300, 34, Tema.CLARO, "maq") if _olhou else (Tema.texto(tr("FIM_CHAM"), 1300, 34, Tema.CLARO, "maq") if _levou else null)      # por que acabou assim
-	if _curto or _levou:                                                      # a foto e quem está nela são da história: o plantão curto não passa por ali
+	var olhou := Tema.texto(tr("FIM_OLHOU") % int(DB.dados.comodos.get(_d.get("camera", "sala"), {"cam": 0}).cam), 1300, 34, Tema.CLARO, "maq") if _olhou else null      # por que acabou assim
+	if _curto:                                                      # a foto e quem está nela são da história: o plantão curto não passa por ali
 		dois = null
 	for l in [tx, olhou, dois, h, onde, vl]:
 		if l != null:

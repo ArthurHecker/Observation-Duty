@@ -526,11 +526,15 @@ static func _viu(s: NightSim, c: String, l: Array, fase: int, u: float, t: float
 	else:
 		var ate := rota(s.db, c, p, _embaixo(s.db, c))
 		var tot := _anda(ate)
-		var d := tot * (smoothstep(0.02, 0.94, u) if fase == Encara.PERTO else 1.0)
+		var d := 0.0
 		if ate.size() > 1 and tot > 0.05:
 			var ac := PackedFloat32Array([0.0])
 			for i in ate.size() - 1:
 				ac.append(ac[-1] + ate[i].distance_to(ate[i + 1]))
+			var fim := Encara.para_em(p.distance_to(cam))                  # ele vem, mas não até embaixo da câmera: de lá, ficava enorme e cortado
+			while d < tot and _no_caminho(ate, ac, d + 0.1).distance_to(cam) >= fim:
+				d += 0.1
+			d = minf(d, tot) * (smoothstep(0.02, 0.94, u) if fase == Encara.PERTO else 1.0)
 			p = _no_caminho(ate, ac, d)
 		var gesto := "carrega" if eu.fig == "ladrao_tv" else "anda"
 		eu.clipe = gesto

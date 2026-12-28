@@ -41,17 +41,17 @@ var sem_ajuste := false
 var pesadelo := false
 var tutorial := 0                          # 0 = não; 1 a 4 = passo
 var colhidas: Array = []                   # as evidências que este jogador já tem, de outras partidas
-var bloqueio := 0.0
+var bloqueio := 0.0                        # a linha presa por uma visita (s)
 var erros := 0
-var erros_t: Array = []
-var marcas := 0                            # chamados à toa que a Central ainda lembra. Cheia a conta, a equipe vem buscar você
-var busca_em := INF                        # eles saíram da van atrás de você: a esta hora, chegam
+var so_ele := false                        # já saiu o laudo de quando só o quarto trabalhou
 var folha := false                         # o Ademar já contou que na folha de pagamento da equipe são três
-var _marca_sai := INF                      # quando ela esquece o próximo
 var perdoes := 0                           # regras quebradas que ainda passam sem que Ela ande
 var de_graca := 0                          # chamados à toa que não contam
 var _hora_gratis := -1                     # a última hora em que o primeiro chamado à toa saiu de graça
 var chamados := 0
+var vistos := {}                           # quem é da casa e a câmera fantasma mostrou: pessoa → [cômodo, ficha, quando]
+var idos := {}                             # quem a equipe já tirou de lá: pessoa → até quando não volta
+var conhecidos: Array = []                 # quantas pessoas da casa você já reportou nesta noite
 var resolvidas := 0
 var total := 0
 var policia_em := INF
@@ -171,6 +171,8 @@ func tick() -> void:
 	bloqueio = maxf(0.0, bloqueio - DT)
 	if ligadas.get("fant", false) and lado == "monitor":
 		bateria -= 0.0 if efe.tem("sem_gasto") else DT / (float(cfg.fant_dura) * efe.x("bateria"))
+		if floori(t * 2.0) != floori((t - DT) * 2.0):
+			Moradores.anota(self)
 		if bateria <= 0.0:
 			bateria = 0.0
 			liga("fant", false)
@@ -192,7 +194,6 @@ func tick() -> void:
 	lavadores.passo(self)
 	if t >= policia_em:
 		_policia()
-	_conta_marcas()
 	if acabou != "":
 		return
 	if not poderes.parada(self):
@@ -521,12 +522,14 @@ func reportar(c: String, p := Vector2(0.5, 0.5)) -> String:
 		policia_em = t + 30.0
 		policia_de = c
 		avisa("policia_chamada", {"comodo": c, "p": p})
-		if toca.n.is_empty() and not toca.ela:
+		if toca.n.is_empty() and not toca.ela and toca.mora.is_empty():
 			return ""
 	var ch := lavadores.chama(self, c, p)
 	ch["n"] = toca.n                                               # o que o alfinete tocou na hora: se mudar de lugar até a equipe chegar, vale do mesmo jeito
 	ch["ela"] = toca.ela
 	ch["visita"] = toca.visita
+	ch["caido"] = toca.caido                                       # um dos nossos, no chão
+	ch["mora"] = toca.mora                                         # quem é da casa, visto pela câmera fantasma
 	ch["viu"] = _se_ve(c)
 	ch["gente"] = Ladroes.aqui(self, c)      # os dois homens mudam de cômodo enquanto a equipe não chega
 	ch["porta"] = toca.porta                                       # era por uma porta: quando chegarem, um chamado do outro lado pode já ter resolvido
@@ -654,6 +657,23 @@ func termina_limpeza(chs: Array) -> void:
 				resolvidas += 1
 				total += 1
 			certo = true
+		for f in ch.get("mora", []):                               # não é ocorrência, mas você viu alguém e apontou: a equipe pede licença, e a pessoa sai dali
+			certo = true
+			if float(idos.get(f.pessoa, 0.0)) > t:
+				continue
+			for q in f.gente:
+				idos[q] = t + Moradores.FICA_FORA
+			_laudo(c, "LAUDO_MORA_" + f.pessoa)
+			if not conhecidos.has(f.pessoa):                          # a primeira vez de cada um conta na nota
+				conhecidos.append(f.pessoa)
+				resolvidas += 1
+				total += 1
+		if not certo and linha == "" and not ch.get("caido", []).is_empty():
+			if lavadores.caidos.any(func(q): return q.comodo == c and lavadores.preso(self, q)):
+				linha = "LAUDO_CAIDO"                                  # o que o derrubou ainda está ali
+			else:
+				certo = true
+				_laudo(c, "LAUDO_LEVANTOU")
 		pontos.append([ch.p, certo])
 		if certo:
 			acertos += 1
@@ -665,10 +685,19 @@ func termina_limpeza(chs: Array) -> void:
 	for a in ativas.duplicate():                                   # eles veem que ali não tinha nada
 		if a.falsa and (a.comodo == c or not Portas.lado(a.def, c).is_empty()):
 			ativas.erase(a)
+	if acertos > 0 and lavadores.so_ele() and not so_ele:           # os três estão fora, e mesmo assim alguém limpou
+		so_ele = true
+		_laudo(c, "LAUDO_SO_ELE")
+	lavadores.recolhe(self, c)
 	avisa("laudo", {"comodo": c, "certo": acertos > 0, "ids": ids, "linha": linhas[0] if not linhas.is_empty() else "", "pontos": pontos})
 	roteiro.ao_sair(self, c)
 	if tutorial > 0:
 		_passo_tutorial(c, acertos > 0)
+
+
+## A equipe foi lá à toa? (com o Amigo na Central, ela percebe logo e sai mais cedo)
+func a_toa(chs: Array) -> bool:
+	return chs.all(func(ch): return ch.get("n", []).is_empty() and not ch.get("ela", false) and ch.get("visita", "") == "" and ch.get("mora", []).is_empty() and ch.get("caido", []).is_empty() and not ch.get("viu", false) and not ch.get("outro", false))
 
 
 ## O alfinete não achou nada. Por quê? O laudo diz o que houve; só o chamado à toa conta erro.
@@ -683,7 +712,7 @@ func _porque_nada(c: String, ch: Dictionary) -> String:
 		return "LAUDO_PORTA_JA"                                    # resolvida enquanto eles vinham: pela câmera do outro lado, ou por outro alfinete
 	if _aqui(c).any(func(a): return a.conta and a.tipo != "invasor") or (ela.fora_do_quarto() and ela.comodo == c):
 		if noite > 1:                                              # tem coisa errada ali, mas não onde você apontou. Na primeira noite, não vale como erro
-			_erra(ch.t)
+			_erra()
 		return "LAUDO_LUGAR_ERRADO"
 	if ch.get("gente", false) or _aqui(c).any(func(a): return a.tipo == "invasor"):
 		return "LAUDO_E_GENTE"                                     # os bandidos: a equipe avisa quem é que resolve, e não conta erro
@@ -693,7 +722,7 @@ func _porque_nada(c: String, ch: Dictionary) -> String:
 		return "LAUDO_NAO_SAI"
 	if vultos.recente(c, ch.t):                                      # quem correu por ali não ficou para esperar
 		return "LAUDO_VULTO"
-	_erra(ch.t)
+	_erra()
 	return "LAUDO_NADA_%d" % rnd.randi_range(1, 5)
 
 
@@ -705,7 +734,8 @@ func _laudo(c: String, linha: String, a := {}) -> void:
 	laudos.append(l)
 
 
-func _erra(quando: float) -> void:
+## Um chamado à toa. Não há limite nem trava: o preço é o tempo que a equipe gastou, e meia aparição na nota.
+func _erra() -> void:
 	if de_graca > 0:                                               # quem abriu a cova três vezes já sabe esperar
 		de_graca -= 1
 		return
@@ -713,41 +743,6 @@ func _erra(quando: float) -> void:
 		_hora_gratis = int(hora())
 		return
 	erros += int(efe.x("erro_x"))
-	_marca()
-	erros_t.append(quando)
-	if erros_t.size() >= int(cfg.erros_max) and erros_t[-1] - erros_t[-int(cfg.erros_max)] < float(cfg.erros_janela):
-		bloqueio = float(cfg.bloqueio) * efe.x("bloqueio")
-		erros_t.clear()
-		avisa("bloqueio", {"dura": bloqueio})
-
-
-## Quantos chamados à toa a Central aguenta nesta noite.
-func marcas_max() -> int:
-	return int(cfg.marcas) + int(efe.soma("marcas"))
-
-
-## De tempos em tempos ela esquece um. Com a conta cheia, eles descem da van e vêm atrás de você: dá tempo de ver, não dá tempo de fugir.
-func _conta_marcas() -> void:
-	if marcas > 0 and busca_em == INF and t >= _marca_sai:
-		marcas -= 1
-		_marca_sai = t + float(cfg.marca_passa)
-		avisa("marca", {"tem": marcas, "max": marcas_max(), "saiu": true})
-	if busca_em < INF and t >= busca_em and t_escolha == INF:
-		busca_em = INF
-		causa = "chamados"
-		_fim("contaminado")
-
-
-func _marca() -> void:
-	if tutorial > 0 or t_escolha < INF or busca_em < INF:
-		return
-	if marcas == 0:
-		_marca_sai = t + float(cfg.marca_passa)
-	marcas += int(efe.x("erro_x"))
-	avisa("marca", {"tem": mini(marcas, marcas_max()), "max": marcas_max(), "saiu": false})
-	if marcas >= marcas_max():
-		busca_em = t + float(cfg.busca)
-		avisa("vem_buscar", {"dura": float(cfg.busca)})
 
 
 func _policia() -> void:

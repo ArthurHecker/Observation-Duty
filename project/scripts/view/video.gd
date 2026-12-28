@@ -7,7 +7,11 @@ extends Node
 const CLARO := 0.05                          # média e contraste mínimos de uma câmera de verdade; a que não saiu é um preto ou um cinza só
 const CONTRASTE := 0.07
 const PARECIDO := 0.40                       # na tela: o quanto o que aparece tem de acompanhar o desenho da câmera (1 = igual)
-const FORA := ["int_rosto_lente", "vo_calor", "cor_frio"]      # aparições que o jeito simples não sabe mostrar: não entram no sorteio
+## Aparições que o jeito simples não sabe mostrar: não entram no sorteio.
+static func nao_mostra() -> Array:
+	return ["int_rosto_lente"] + DB.dados.por_id.keys().filter(func(k): return DB.dados.por_id[k].get("ferramenta", "") == "term")
+
+
 static var modo := ""                        # "" ainda não se sabe | "sub" (normal) | "simples"
 static var relatorio := {}
 static var falhou := false                   # nem o jeito simples apareceu

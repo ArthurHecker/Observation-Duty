@@ -302,3 +302,14 @@ por_capa | Capa recolhida. Nunca foi usada. É do seu tamanho. | Robe collected.
 int_data | Relógio da câmera acertado. Não existe fita desse dia. | Camera clock set. There is no tape for that date.
 int_hora | Relógio da câmera acertado. Ela estava adiantada, esperando. | Camera clock set. It was running ahead, waiting.
 int_gemeo | Câmera religada no cômodo certo. O outro continuou lá. | Camera rewired to the right room. The other one is still there.
+gua_calor_parede | Duas mãos e uma testa, quentes, na parede de fora. Alguém ficou escutando você. | Two hands and a forehead, still warm, on the outside wall. Someone stood there listening to you.
+fre_calor_pneu | O balanço está quente. Há pegadas descalças dele até a porta. | The swing is warm. Bare footprints lead from it to the door.
+sala_calor_sofa | Três lugares quentes no sofá. Ninguém se levantou. | Three warm seats on the couch. Nobody got up.
+coz_calor_mesa | Cadeira quente, e a mesa também, no lugar dos cotovelos. O prato estava limpo. | Warm chair, warm table where the elbows rest. The plate was clean.
+jar_calor_terra | Terra quente, no comprimento de uma pessoa. Ninguém cavou aqui. | Warm soil, the length of a person. No one has dug here.
+cor_calor_pes | Pegadas quentes, de quem anda descalço. A última estava embaixo da câmera, virada para ela. | Warm footprints, bare feet. The last one was right under the camera, facing it.
+ban_calor_banheira | Banheira seca. No fundo, trinta e seis graus. | Dry bathtub. At the bottom, ninety-seven degrees.
+davi_calor_embaixo | Embaixo da cama, trinta e seis graus. A poeira não foi mexida. | Under the bed, ninety-seven degrees. The dust is undisturbed.
+vo_calor_cama | Cama feita, quente dos dois lados. Ela dorme sozinha desde 1975. | Bed made, warm on both sides. She has slept alone since 1975.
+por_calor_tijolo | Atrás do tijolo, alguém em pé. A parede é de 1920 e nunca teve porta. | Behind the bricks, someone standing. The wall is from 1920 and never had a door.
+sot_calor_bau | Baú trancado por fora. Por dentro, estava quente. | Trunk locked from the outside. Inside, it was warm.

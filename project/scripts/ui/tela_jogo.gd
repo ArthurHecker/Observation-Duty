@@ -71,7 +71,7 @@ func recebe(d: Dictionary) -> void:
 func _opcao(k: String) -> void:
 	if k != "video_compativel":
 		return
-	DB.dados.sem_ver = Video.FORA if Video.simples() else []
+	DB.dados.sem_ver = Video.nao_mostra() if Video.simples() else []
 	for a in sim.ativas.duplicate():
 		if DB.dados.sem_ver.has(a.id):
 			sim.tira(a.n)
@@ -85,7 +85,7 @@ func _ready() -> void:
 	var curto := int(_op.get("cobertura", 0))                       # o plantão curto: qual dos quatro turnos
 	var noite := int(DB.dados.noites.cobertura.get(str(curto), {}).get("noite", _op.get("noite", Profile.d.noite)))
 	var sem: int = _op.get("semente", randi())
-	DB.dados.sem_ver = Video.FORA if Video.simples() else []
+	DB.dados.sem_ver = Video.nao_mostra() if Video.simples() else []
 	_com = _op.get("com", {"tutorial": noite == 1 and curto == 0 and not Profile.d.tutorial and not _op.get("pesadelo", false), "doze": Profile.evidencias_todas(), "vozes": Profile.d.vozes.duplicate(), "sonhou": Profile.tem("dias", "sonho"), "pesadelo": _op.get("pesadelo", false), "pesos": Profile.pesos(), "evid": Profile.d.evidencias.duplicate(), "perdeu": Profile.d.perdeu.get(str(noite), 0) if curto == 0 else 0, "cobertura": curto, "melhorias": Profile.d.melhorias.duplicate(), "regras": _op.get("regras", true)})
 	_op["noite"] = noite
 	_op["semente"] = sem
@@ -185,7 +185,7 @@ func _retoma() -> void:
 
 ## Guarda o turno como está. Só o que ainda pode continuar: noite que já acabou não se guarda.
 func guarda() -> void:
-	if sim == null or _acabou or sim.acabou != "" or carga.trabalhando() or sim.t < 5.0 or sim.busca_em < INF or sim.t_escolha < INF:
+	if sim == null or _acabou or sim.acabou != "" or carga.trabalhando() or sim.t < 5.0 or sim.t_escolha < INF:
 		return
 	_salvo = _rt
 	var feitos := pin.feitos.filter(func(q): return q.est == "vai")
@@ -599,28 +599,6 @@ func _abre_manual() -> void:
 		gua.toca("manual")
 
 
-## Chamados à toa demais: a equipe sai da van atrás de você. O monitor vai sozinho para a CAM 0 e mostra eles chegando; não há o que fazer.
-func buscam(seg: float) -> void:
-	pin.cancela()
-	Guarda.apaga()
-	if gua.visible:
-		vai_monitor()
-	sim.mostra_sozinha("guarita")
-	trocou_sozinha()
-	Sfx.para_lacos(1.0)
-	Sfx.toca("porta_van", 0.9)
-	Sfx.legenda_som("S_VAN")
-	avisos.poe(tr("J_BUSCA"), "vermelho", seg)
-	depois(1.0, func(): Sfx.fala("ADEMAR_BUSCA"))
-	depois(seg * 0.45, func():
-		Sfx.toca("passo_molhado", 0.5)
-		Sfx.legenda_som("S_CHEGA_PERTO"))
-	depois(seg * 0.80, func():
-		apaga_lampada(3.0)
-		Sfx.toca("tensao_baixa", 0.9)
-		Settings.vibra(300))
-
-
 func regra_quebrou() -> void:
 	_bilhete.quebrou()
 
@@ -652,10 +630,9 @@ func _abre_mapa(on: bool) -> void:
 
 ## O botão Reportar: o próximo toque na imagem é o lugar que mudou. De novo, desiste.
 func arma(on: bool) -> void:
-	if on and sim.busca_em < INF:
-		Sfx.toca("erro", 0.4)
-		return
 	pin.arma(on)
+	if on and toque_na_tela():
+		pin.passa = Vector2(-1, -1)
 	if on:
 		_dica_some("T_ACHOU")
 		dica("T_ONDE_TOCA" if toque_na_tela() else "T_ONDE_CLICA", null, 4.0)
@@ -919,6 +896,7 @@ func _gesto(e: InputEvent) -> void:
 				_d0 = v[0].distance_to(v[1])
 				_z0 = mon.zoom
 				_arrasta = true
+				pin.passa = Vector2(-1, -1)
 		else:
 			var sozinho := _toques.size() == 1
 			_toques.erase(e.index)
@@ -928,7 +906,7 @@ func _gesto(e: InputEvent) -> void:
 		_toques[e.index] = e.position
 		if _toques.size() >= 2:
 			var v := _toques.values()
-			_zoom(_z0 * v[0].distance_to(v[1]) / maxf(_d0, 30.0), mon.centro if mon.zoom > 1.05 else _na_imagem((v[0] + v[1]) / 2))
+			_zoom(_z0 * v[0].distance_to(v[1]) / maxf(_d0, 30.0), mon.centro - e.relative * 0.5 / (_cr.size * mon.zoom) if mon.zoom > 1.05 else _na_imagem((v[0] + v[1]) / 2))
 		else:
 			_move(e.position, e.relative)
 	elif e is InputEventMouseButton and e.device != InputEvent.DEVICE_ID_EMULATION:
@@ -957,6 +935,8 @@ func _comeca(p: Vector2) -> void:
 	_arrasta = false
 	if _mapa.visible:
 		_abre_mapa(false)
+	if pin.armado:
+		pin.passa = _na_imagem(p) if _cr.has_point(p) else Vector2(-1, -1)
 	if _rt - _toque_ant < 0.32 and _cr.has_point(p) and not pin.armado:      # dois toques: chega perto
 		if posto.quer < 0.5:
 			chega(true)
@@ -969,13 +949,22 @@ func _comeca(p: Vector2) -> void:
 
 
 func _move(p: Vector2, rel: Vector2) -> void:
+	if pin.armado and _cr.has_point(_t0):                             # com o Reportar ligado, um dedo leva a bolinha; a imagem se arrasta com dois
+		pin.passa = _na_imagem(p) if _cr.has_point(p) else Vector2(-1, -1)
+		return
 	if mon.zoom > 1.05:
 		_zoom(mon.zoom, mon.centro - rel / (_cr.size * mon.zoom))
 		_arrasta = true
 
 
 func _solta(p: Vector2) -> void:
+	if pin.armado and toque_na_tela():
+		pin.passa = Vector2(-1, -1)
 	if _arrasta:
+		return
+	if pin.armado and _cr.has_point(_t0):                             # solta fora da imagem: não era ali
+		if _cr.has_point(p):
+			aponta(_na_imagem(p))
 		return
 	var d := p - _t0
 	if absf(d.x) > 110 and absf(d.x) > absf(d.y) * 1.3:
@@ -1134,7 +1123,9 @@ func _desenha(dt: float) -> void:
 	_let.data = letras[0] if not e.anoms.any(func(a): return a.id == "vo_1979") else "24-12-1979"
 	_let.hora = letras[1]
 	_let.play = e.get("congela", false)
-	_let.extra = tr("J_FORA") if e.get("fora", false) else (tr("F_TERM").to_upper() if cena.term else ("%s  %d%%" % [tr("F_FANT").to_upper(), int(ceilf(sim.bateria * 100.0))] if cena.fant else ""))
+	_let.extra = tr("J_FORA") if e.get("fora", false) else (tr("F_TERM").to_upper() if cena.term else ("%s  %d%%" % [tr("F_FANT").to_upper(), int(ceilf(sim.bateria * 100.0))] if cena.fant else "IR"))
+	if sim.ferramentas.has("term") and not e.get("fora", false) and not e.get("sinal", false) and not e.get("dia", false):      # veio junto com a térmica: a câmera mede o cômodo
+		_let.extra += "  %d °C" % roundi(Termico.ambiente(sim, c))
 	_let.rec = not sim.guarita.queda
 	_graus_em -= get_process_delta_time()
 	if not cena.term or e.get("fora", false) or e.get("sinal", false) or sim.guarita.queda:
@@ -1178,6 +1169,8 @@ func _hud_estado(e: Dictionary) -> void:
 			"voltando": tx = tr("J_LAV_VOLTA")
 		if not l.fila.is_empty():
 			tx += "  +%d" % l.fila.size()
+		if l.quantos == 4 and not l.fora.is_empty():
+			tx += "  ·  " + tr("J_LAV_SO") % l.quem().size()
 	if sim.poderes.sirene:
 		tx += "  ·  " + tr("PD_sirene")
 	if sim.poderes.parada(sim):
@@ -1210,7 +1203,6 @@ func _hud_estado(e: Dictionary) -> void:
 			_ferr[f].aceso = sim.ligadas.get(f, false)
 	_bt.reporta.aceso = pin.armado
 	_bt.reporta.texto(tr("J_DESISTIR") if pin.armado else tr("J_REPORTAR"))
-	_bt.reporta.conta(sim.marcas, sim.marcas_max())
 	if _ferr.has("fant"):
 		_ferr.fant.carga(sim.bateria, float(sim.cfg.fant_minimo))
 	if _ferr.has("caixa"):

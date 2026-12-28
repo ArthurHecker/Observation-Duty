@@ -15,6 +15,7 @@
 	{"id": "olha", "noites": [3], "acao": "fala", "quando": ["05:50", "05:50"], "grupo": "", "fala": "ADEMAR_OLHA", "sempre": true},
 	{"id": "escolha", "noites": [3], "acao": "escolha", "quando": ["05:59", "05:59"], "grupo": "", "sempre": true},
 	{"id": "folha", "noites": [3], "acao": "folha", "quando": ["04:41", "04:50"], "grupo": "", "fala": "ADEMAR_FOLHA", "sempre": true},
+	{"id": "term", "noites": [2], "acao": "libera", "quando": ["00:48", "01:02"], "grupo": "", "ferramenta": "term", "fala": "ADEMAR_TERM", "sempre": true},
 	{"id": "telinha", "noites": [2], "acao": "fala", "quando": ["00:22", "00:34"], "grupo": "", "fala": "ADEMAR_TELINHA", "sempre": true},
 	{"id": "camera_1", "noites": [1, 2, 3], "acao": "camera_fora", "quando": ["00:55", "05:25"], "grupo": "camera"},
 	{"id": "camera_2", "noites": [2, 3], "acao": "camera_fora", "quando": ["00:40", "05:35"], "grupo": "camera"},

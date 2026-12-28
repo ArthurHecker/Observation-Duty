@@ -233,23 +233,14 @@ func _relatorio() -> void:
 	_erros()
 
 
-## Três erros em 90 segundos trancam a linha por 30.
+## Errar não tem limite: a linha nunca tranca e ninguém vem buscar você. Só custa tempo da equipe, e nota.
 func _erros() -> void:
 	var s := limpo(1)
-	var ev := _erra(s) + _erra(s)
-	ok(s.erros == 2 and s.bloqueio == 0.0 and not ev.any(func(e): return e.e == "bloqueio"), "dois erros ainda não trancam a linha")
-	ev = _erra(s)
-	ok(s.erros == 3 and ev.any(func(e): return e.e == "bloqueio" and e.dura == 30.0) and s.reportar("sala") == "ocupada", "o terceiro, em %.0f s, tranca" % s.t)
-	corre(s, 29.0)
-	var ainda := s.reportar("sala")
-	corre(s, 1.5)
-	ok(ainda == "ocupada" and s.reportar("sala") == "", "por 30 segundos")
-	s = limpo(1)
-	ev = []
-	for i in 4:
-		ev += _erra(s)
-		corre(s, 40.0)
-	ok(s.erros == 4 and not ev.any(func(e): return e.e == "bloqueio"), "erros espalhados não trancam")
+	var travou := false
+	for i in 12:
+		_erra(s)
+		travou = travou or s.bloqueio > 0.0
+	ok(s.erros == 12 and not travou and s.acabou == "" and s.reportar("sala") == "", "doze chamados à toa seguidos: nada trava e a noite segue (%d)" % s.erros)
 
 
 ## Um chamado à toa, até a equipe dizer que ali não havia nada.
@@ -302,7 +293,7 @@ func _vozes_e_visitas() -> void:
 ## O sorteio da noite: o que a noite não dispensa vem sempre, tudo dentro da hora permitida, sem amontoar, e cada noite sai diferente.
 func _agenda() -> void:
 	const Q := 200
-	const OBRIGA := {1: ["caixa", "fant"], 2: ["telinha"], 3: ["acorda", "ela_sai", "escolha", "folha", "olha"]}      # as ferramentas chegarem, Ela sair do quarto, a escolha das 05:59: o resto todo é sorteio
+	const OBRIGA := {1: ["caixa", "fant"], 2: ["telinha", "term"], 3: ["acorda", "ela_sai", "escolha", "folha", "olha"]}      # as ferramentas chegarem, Ela sair do quarto, a escolha das 05:59: o resto todo é sorteio
 	for n in [1, 2, 3]:
 		var certos := D.eventos.filter(func(e): return e.get("sempre", false) and e.noites.any(func(k): return int(k) == n)).map(func(e): return e.id)
 		certos.sort()
@@ -522,7 +513,7 @@ func _robos() -> void:
 						nasc[h] += 1
 						ids.append(e.id)
 			listas.append(ids)
-			if s.causa != "" and s.causa != "chamados":
+			if s.causa != "":
 				mortes.append(s.quem_matou)
 		print("medida: noite %d, por hora: ao mesmo tempo %s, nascem %s; três num cômodo %s" % [n, ha.map(func(x): return snappedf(x, 0.1)), nasc.map(func(x): return snappedf(float(x) / Q, 0.1)), cheio.map(func(x): return snappedf(x * NightSim.DT / Q, 0.1))])
 		ok(mortes.is_empty(), "noite %d: quem não insiste em olhar não morre por isso %s" % [n, mortes])

@@ -30,7 +30,7 @@ func _marca(s: NightSim, desde: float) -> void:
 func passo(s: NightSim) -> void:
 	if trechos.is_empty():
 		if s.t >= prox:
-			if s.tutorial == 0 and s.t_escolha == INF and s.busca_em == INF and not s.guarita.queda and s.roteiro.band.is_empty() and s.lavadores.estado != "limpando":
+			if s.tutorial == 0 and s.t_escolha == INF and not s.guarita.queda and s.roteiro.band.is_empty() and s.lavadores.estado != "limpando":
 				_corre(s)
 			if trechos.is_empty():
 				prox = s.t + 8.0

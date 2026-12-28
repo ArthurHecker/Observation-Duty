@@ -1,0 +1,39 @@
+# Rodada 10. Chave | português | inglês. Troca o texto de chaves antigas.
+T_ACHOU | Achou? Toque em Reportar e arraste a bolinha até o que mudou. | Found it? Tap Report and drag the circle onto what changed.
+T_ACHOU_PC | Achou? Clique em Reportar e ponha a bolinha no que mudou. | Found it? Click Report and place the circle on what changed.
+T_ONDE_TOCA | Arraste a bolinha até o que mudou e solte. | Drag the circle onto what changed and let go.
+T_ONDE_CLICA | Ponha a bolinha no que mudou e clique. | Place the circle on what changed and click.
+COMO_EXP_PONTO | mudou de lugar, sumiu, apareceu, abriu ou acendeu: toque em Reportar e solte a bolinha em cima. vale qualquer parte. | moved, missing, new, open or lit: tap Report and drop the circle on it. any part will do.
+COMO_EXP_NADA | errar não tem limite. mas a equipe perde tempo indo até lá, e cada chamado à toa tira um pouco da sua nota. | there's no limit to mistakes. but the crew wastes time going there, and every needless call lowers your grade a little.
+T_FANT_2 | Quem olha para você é perigo: reporte primeiro. Quem é da casa não olha, mas também sai se você reportar. | Whoever looks at you is a threat: report them first. The ones who live here don't look, but they'll leave too if you report them.
+COMO_EXP_FANT | imagem engasgando: ligue a câmera fantasma. quem olha para você é perigo, e móvel que só existe nela também. quem é da casa não olha, mas sai por um tempo se você reportar. | picture stuttering: turn on the ghost camera. whoever looks at you is a threat, and so is furniture that only exists there. the ones who live here don't look, but leave for a while if reported.
+W_nervo_4_D | Num chamado à toa, a equipe percebe logo e sai na metade do tempo. | On a needless call, the crew notices right away and leaves in half the time.
+J_LAV_SO | só %d na equipe | only %d in the crew
+J_CAIU | Um Lavador caiu: %s. Reporte o que o derrubou. | A Washer went down: %s. Report what did it.
+J_LEVANTOU | Ele levantou. Voltou para a equipe. | He got up. He's back with the crew.
+J_DESISTIU | Um Lavador largou a equipe e foi embora. | A Washer quit and walked away.
+FALA_ADEMAR_CAIU | Treze, um dos homens caiu aí dentro. Tem coisa nesse cômodo. Aponta o que é, que ele levanta. | Thirteen, one of the men went down in there. There's something in that room. Point it out and he'll get up.
+FALA_ADEMAR_DESISTE | Tem um voltando sozinho. Diz que não vale o que pagam. Eu não vou chamar de volta. | One of them is walking back alone. Says it's not worth the pay. I won't call him back.
+LAUDO_CAIDO | É um dos nossos, no chão. Respira. O que fez isso ainda está neste cômodo. | It's one of ours, on the floor. He's breathing. Whatever did it is still in this room.
+LAUDO_LEVANTOU | Ele levantou sozinho. Não lembra o próprio nome, mas lembra o caminho. | He got up on his own. He doesn't remember his name, but he remembers the way.
+LAUDO_SO_ELE | Limpo. Os três homens estão fora. Ninguém sabe quem assinou este laudo. | Clean. All three men are out. Nobody knows who signed this report.
+LAUDO_MORA_avo | A cadeira parou. Quem estava nela pediu só mais um minuto. | The chair stopped. Whoever was in it asked for one more minute.
+LAUDO_MORA_olavo | Homem nenhum. Só um par de botas molhadas, de 1975. | No man here. Just a pair of wet boots, from 1975.
+LAUDO_MORA_rosa | Não havia ninguém. O cheiro de café saiu junto com a gente. | There was no one. The smell of coffee left with us.
+LAUDO_MORA_doze | Seu colega já foi. Deixou o crachá no chão: Vigia 12. | Your colleague is gone. He left his badge on the floor: Watchman 12.
+LAUDO_MORA_menina | Criança nenhuma. Alguém riu quando apagamos a lanterna. | No child. Someone laughed when we turned off the flashlight.
+LAUDO_MORA_luto | Ninguém de preto por aqui. O chão estava varrido. | No one in black here. The floor had been swept.
+LAUDO_MORA_joaquim | Ninguém cavando. O cabo da pá ainda estava quente. | No one digging. The shovel's handle was still warm.
+T_TERM | Agora cada câmera mostra a temperatura do cômodo. Se ela mudar, ligue a térmica: azul está morto, laranja está vivo. | Every camera now shows the room's temperature. If it changes, turn on the thermal: blue is dead, orange is alive.
+T_FRIO | A temperatura deste cômodo caiu. Ligue a câmera térmica para achar quem está nele. | The temperature in this room dropped. Turn on the thermal camera to find who is in it.
+COMO_FRIO | Leia a temperatura | Read the temperature
+COMO_EXP_FRIO | o cômodo esfriou, ou esquentou sem motivo: ligue a térmica. azul está morto, laranja está vivo. quem é da casa não esfria nada. vale também na porta da guarita. | the room got colder, or warmer for no reason: turn on the thermal. blue is dead, orange is alive. those who belong to the house change nothing. it works at the booth's door too.
+FALA_ADEMAR_TERM | A térmica está no ar, Treze. O que é gente aparece quente. O que já morreu aparece frio. Se alguém tocar na sua porta, confere antes de abrir. | Thermal's on, Thirteen. People show up warm. The dead show up cold. If anyone rings at your door, check before you open.
+FALA_ADEMAR_N3 | Última noite, Treze. Tem câmera no porão e no sótão agora. Os dois são mais frios que o resto da casa. O sótão não era para ser. | Last night, Thirteen. There's a camera in the basement and one in the attic now. Both run colder than the rest of the house. The attic isn't supposed to.
+V_voce | Abre. Sou eu. Faz frio aqui fora. | Open up. It's me. It's cold out here.
+V_voce_QUEM | Treze. Não olha para o corpo. Escuta a voz. | Thirteen. Don't look at the body. Listen to the voice.
+V_voce_CRACHA | (crachá 13, sujo de terra. O seu está preso na sua camisa) | (badge 13, caked in dirt. Yours is pinned to your shirt)
+V_voce_QUER | Sentar na minha cadeira. Só até clarear. | To sit in my chair. Just until sunrise.
+V_voce_DENTRO | Você. Faz tempo que eu saí. | You. I left a long time ago.
+V_voce_ABRIU | (o corpo não anda. Mesmo assim, agora ele está do lado de dentro) | (the body doesn't walk. Even so, now it's inside)
+V_voce_NAO | Tá. Eu espero aqui no chão. Igual da outra vez. | Fine. I'll wait here on the ground. Same as last time.

@@ -29,11 +29,10 @@ cerco={"vidro_seg":32,"vem":6,"volta":4,"sem_radio":1.4,"nelson":0.6}
 # ritmo: cada noite sorteia o seu. ondas: a partir de "de", tantas vezes por noite, por tantos segundos, tudo muda bem mais depressa (x vezes o intervalo).
 # alivio: quem perde a mesma noite seguida ganha tantos segundos a mais com ela no vidro, por derrota, até tantas derrotas (no Pesadelo, não).
 # vivo_de: a partir de que parte da noite uma coisa pode mudar na sua frente. ela_quarto/ela_comodo: quanto ela fica no quarto e em cada cômodo, na última noite.
-# marcas: quantos chamados à toa a Central aguenta (esquece um a cada marca_passa segundos); no limite, a equipe vem buscar você em "busca" segundos.
 # escuta: com quantos segundos de escuta seguida ela ouve, quantos de silêncio para esquecer, e o tempo entre um nome de cômodo e outro.
 # vultos: a partir de que hora alguém atravessa a casa correndo, de quanto em quanto tempo, e quantas vezes o último cômodo amanhece mexido. mudancas: quantas coisas mudam quando entra quem não era gente.
 # encara (cada noite): segundos olhando para a mesma aparição até ela se mexer, chegar perto, encostar na lente e matar. esquece: quanto cada segundo sem olhar desconta.
-comum={"cerco":cerco,"folga":{"grande":26,"qualquer":14,"igual":70},"marcas":8,"marca_passa":120,"busca":9,"escuta":{"demais":26,"passa":45,"dica":75},"erros_max":3,"erros_janela":90,"bloqueio":30,"fila_max":4,"por_comodo":[["00:00",2],["03:00",3]],"respiro":[24,38],"calma":[42,58],"decora":130,"vazio":80,"vivo_de":0.14,"ritmo":[0.88,1.14],"ela_quarto":[110,165],"ela_comodo":[50,75],"ajuste":0.15,"alivio":{"seg":6,"max":3},"segurar_registro":3.0,"zoom_evidencia":2.5,"ferramenta_seg":1.5,"passo_volta":1.5,"fant_dura":16,"fant_recarga":24,"fant_minimo":0.25}
+comum={"cerco":cerco,"folga":{"grande":26,"qualquer":14,"igual":70},"escuta":{"demais":26,"passa":45,"dica":75},"fila_max":4,"por_comodo":[["00:00",2],["03:00",3]],"respiro":[24,38],"calma":[42,58],"decora":130,"vazio":80,"vivo_de":0.14,"ritmo":[0.88,1.14],"ela_quarto":[110,165],"ela_comodo":[50,75],"ajuste":0.15,"alivio":{"seg":6,"max":3},"segurar_registro":3.0,"zoom_evidencia":2.5,"ferramenta_seg":1.5,"passo_volta":1.5,"fant_dura":16,"fant_recarga":24,"fant_minimo":0.25}
 HORA=300                                    # segundos por hora do jogo: cada noite dura 30 minutos
 encara=lambda *f:{"fases":list(f),"esquece":0.5}
 ondas=lambda q,x=0.4,de="03:10":{"quantas":q,"de":de,"dura":[60,90],"x":x}
@@ -42,15 +41,15 @@ ondas=lambda q,x=0.4,de="03:10":{"quantas":q,"de":de,"dura":[60,90],"x":x}
 # teto (cerco): até onde ela chega, por hora. Na Noite 1, até as 3h, ela não passa do poste.
 # sorteio: de cada grupo de acontecimentos, entre tantos e tantos por noite (a lista está mais abaixo)
 NOITES={"comum":comum,
- "1":{"data":"22-12-1998","segundos_por_hora":HORA,"vultos":{"de":"03:05","cada":[150,260],"muda":0.4},"mudancas":3,"intervalo":[["00:00",92,124],["03:00",72,96],["05:00",48,66]],"forca":[["00:00",1,0,0],["03:00",0.50,0.32,0.18],["03:33",0.42,0.30,0.28],["05:00",0.35,0.28,0.37]],"mistura":[0.35,0.40,0.25],"ritmo_lavadores":0.9,"trabalho":[8,12],"marcas":10,
+ "1":{"data":"22-12-1998","segundos_por_hora":HORA,"vultos":{"de":"03:05","cada":[150,260],"muda":0.4},"mudancas":3,"intervalo":[["00:00",92,124],["03:00",72,96],["05:00",48,66]],"forca":[["00:00",1,0,0],["03:00",0.50,0.32,0.18],["03:33",0.42,0.30,0.28],["05:00",0.35,0.28,0.37]],"mistura":[0.35,0.40,0.25],"ritmo_lavadores":0.9,"trabalho":[8,12],
   "max_ativas":[["00:00",4],["03:00",6],["05:00",8]],"cerco":{**cerco,"vidro_seg":30,"passos":[["00:00",1,2,3,4,5],["03:00",2,3,4,5,6],["05:00",2,3,4,6,7]],"teto":[["00:00",2],["03:00",5]]},"encara":encara(11,19,27,35),"ondas":ondas([1,2],0.45),
   "cameras":["guarita","frente","sala","cozinha","corredor","banheiro","vo"],"ferramentas":["registrar"],"alucinacao":99,"ao_vivo":[2,4],"vivo_de":0.2,"ela_anda":False,"visitantes":True,"evidencias":["E1","E2","E3","E4","E12"],
   "sorteio":{"hora333":[1,1],"evidencia":[2,3],"roubo":[0,1],"visita":[1,2],"voz":[1,3],"telefone":[0,1],"grande":[1,2],"cena":[1,2],"natural":[4,6],"som":[4,6],"truque":[3,4],"recado":[0,1],"conversa":[4,4],"fantasma":[1,2],"historia":[1,2],"camera":[0,1]}},
- "2":{"data":"23-12-1998","segundos_por_hora":HORA,"vultos":{"de":"00:40","cada":[130,230],"muda":0.5},"mudancas":4,"intervalo":[["00:00",70,92],["03:00",54,72],["05:00",36,50]],"forca":[["00:00",0.65,0.25,0.10],["02:00",0.52,0.28,0.20],["03:00",0.42,0.26,0.32]],"mistura":[0.50,0.33,0.17],"ritmo_lavadores":0.95,"trabalho":[8,12],"marcas":9,
+ "2":{"data":"23-12-1998","segundos_por_hora":HORA,"vultos":{"de":"00:40","cada":[130,230],"muda":0.5},"mudancas":4,"intervalo":[["00:00",70,92],["03:00",54,72],["05:00",36,50]],"forca":[["00:00",0.65,0.25,0.10],["02:00",0.52,0.28,0.20],["03:00",0.42,0.26,0.32]],"mistura":[0.50,0.33,0.17],"ritmo_lavadores":0.95,"trabalho":[8,12],
   "max_ativas":[["00:00",7],["03:00",9],["05:00",12]],"cerco":{**cerco,"vidro_seg":29,"passos":[["00:00",1,2,3,4,5],["03:00",2,3,4,5,6],["05:00",2,3,4,6,8]]},"encara":encara(9,16,23,30),"ondas":ondas([2,3]),
   "cameras":["guarita","frente","sala","cozinha","jardim","corredor","banheiro","davi","vo"],"ferramentas":["registrar","fant","mic","caixa"],"alucinacao":4,"ao_vivo":[6,8],"ela_anda":False,"visitantes":True,"evidencias":["E5","E6","E7","E8","E12"],
   "sorteio":{"hora333":[1,1],"evidencia":[2,3],"roubo":[1,2],"visita":[2,4],"voz":[2,3],"telefone":[0,1],"grande":[2,3],"cena":[2,3],"natural":[3,4],"som":[5,7],"truque":[3,4],"recado":[0,1],"conversa":[4,4],"fantasma":[3,5],"historia":[4,5],"camera":[1,2]}},
- "3":{"data":"24-12-1998","segundos_por_hora":HORA,"vultos":{"de":"00:20","cada":[100,190],"muda":0.5},"mudancas":5,"intervalo":[["00:00",70,94],["01:30",59,79],["03:00",50,68],["05:00",32,45]],"forca":[["00:00",0.58,0.26,0.16],["02:00",0.48,0.28,0.24],["03:00",0.40,0.25,0.35]],"mistura":[0.50,0.33,0.17],"ritmo_lavadores":0.95,"trabalho":[8,12],"marcas":8,
+ "3":{"data":"24-12-1998","segundos_por_hora":HORA,"vultos":{"de":"00:20","cada":[100,190],"muda":0.5},"mudancas":5,"intervalo":[["00:00",70,94],["01:30",59,79],["03:00",50,68],["05:00",32,45]],"forca":[["00:00",0.58,0.26,0.16],["02:00",0.48,0.28,0.24],["03:00",0.40,0.25,0.35]],"mistura":[0.50,0.33,0.17],"ritmo_lavadores":0.95,"trabalho":[8,12],
   "max_ativas":[["00:00",8],["03:00",12],["05:00",15]],"cerco":{**cerco,"vidro_seg":37,"passos":[["00:00",2,3,4,5,6],["03:00",2,3,5,7,8],["05:00",3,4,6,8,10]]},"encara":encara(8,14,20,26),"ondas":ondas([3,4]),
   "cameras":["guarita","frente","sala","cozinha","jardim","corredor","banheiro","davi","vo","porao","sotao"],"ferramentas":["registrar","fant","mic","caixa","term"],"alucinacao":3,"ao_vivo":[7,10],"ela_anda":True,"visitantes":True,"evidencias":["E9","E10","E11","E12"],"minuto_final":25,
   "sorteio":{"hora333":[1,1],"evidencia":[1,2],"roubo":[1,2],"visita":[1,3],"voz":[2,3],"telefone":[0,1],"grande":[3,4],"cena":[2,3],"natural":[2,3],"som":[5,7],"truque":[2,4],"recado":[0,1],"conversa":[4,4],"fantasma":[3,4],"historia":[5,6],"camera":[1,2]}},
@@ -143,7 +142,9 @@ a("cor_lampada","corredor","movimento","M",(2,3),["lampada","teto"],vivo=True)
 a("cor_passadeira","corredor","movimento","S",(2,3),"passadeira")
 a("cor_passos","corredor","som","S",(2,3),"som_corredor",ferr="mic")
 a("cor_teto","corredor","presenca","O",(3,),["teto","fundo"])
-a("cor_frio","corredor","presenca","S",(3,),"frio",ferr="term")
+a("cor_frio","corredor","presenca","S",(2,3),"frio",ferr="term")
+# Só a térmica mostra: o calor que alguém deixou, onde não há ninguém. Um por cômodo
+for i,c in (('gua_calor_parede', 'guarita'), ('fre_calor_pneu', 'frente'), ('sala_calor_sofa', 'sala'), ('coz_calor_mesa', 'cozinha'), ('jar_calor_terra', 'jardim'), ('cor_calor_pes', 'corredor'), ('ban_calor_banheira', 'banheiro'), ('davi_calor_embaixo', 'davi'), ('vo_calor_cama', 'vo'), ('por_calor_tijolo', 'porao'), ('sot_calor_bau', 'sotao')): a(i,c,"marca","S",(2,3),"calor",ferr="term")
 a("cor_sangue_porta","corredor","sangue","M",(2,3),["porta_vo","passadeira"])
 a("cor_arrasto","corredor","sangue","O",(2,3),["passadeira","fundo"])
 a("cor_cadeira_rodas","corredor","aparicao","O",T,["passadeira","fundo"],passos=3)
@@ -369,6 +370,7 @@ e("caixa",(1,),"libera",("03:52","04:25"),ferramenta="caixa",fala="ADEMAR_CAIXA"
 e("ela_sai",(3,),"ela_sai",("00:40","03:10"),anomalia="vo_cadeira_camera",sempre=True)
 e("acorda",(3,),"casa_acorda",("04:55","05:30"),ate="05:58",sempre=True); e("olha",(3,),"fala",("05:50","05:50"),fala="ADEMAR_OLHA",sempre=True); e("escolha",(3,),"escolha",("05:59","05:59"),sempre=True)
 e("folha",(3,),"folha",("04:41","04:50"),fala="ADEMAR_FOLHA",sempre=True)                     # a virada: o quarto Lavador nunca esteve vivo
+e("term",(2,),"libera",("00:48","01:02"),ferramenta="term",fala="ADEMAR_TERM",sempre=True)
 e("telinha",(2,),"fala",("00:22","00:34"),fala="ADEMAR_TELINHA",sempre=True)                    # a prova do que é da sua cabeça: a telinha não mostra
 # ── uma câmera sai do ar, e só volta se alguém reportar ──
 e("camera_1",(1,2,3),"camera_fora",("00:55","05:25"),"camera"); e("camera_2",(2,3),"camera_fora",("00:40","05:35"),"camera")

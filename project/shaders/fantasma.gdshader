@@ -5,6 +5,8 @@ uniform sampler2D mascara : filter_linear, repeat_disable, hint_default_white;  
 uniform vec4 onde = vec4(0.0, 0.0, 1.0, 1.0);    // o retângulo da figura dentro da máscara
 uniform float dist = 0.0;                        // nas câmeras: a que distância ela está (m). A máscara passa a ser a profundidade do cômodo, e os móveis da frente a escondem
 uniform float zmax = 1.0;
+uniform sampler2D anda : filter_linear, repeat_disable;       // nas câmeras: quem anda pelo cômodo, e se passa entre ela e a lente
+uniform float anda_perto = 0.0;
 uniform float espelho = 0.0;
 uniform float t = 0.0;
 uniform float semente = 0.0;
@@ -45,6 +47,7 @@ void fragment() {
 	float m = texture(mascara, mix(onde.xy, onde.zw, UV)).r;
 	if (dist > 0.0) m = smoothstep(dist - 0.30, dist - 0.12, m * zmax);
 	else if (dist < 0.0) m = 1.0;                                     // sentada no móvel: nada a esconde
+	if (anda_perto > 0.0) m *= 1.0 - anda_perto * texture(anda, mix(onde.xy, onde.zw, UV)).a;
 	float a = c.a * some * forca * m;
 	vec2 e = vec2(0.045, 0.024);
 	float v = 0.25 * (texture(TEXTURE, clamp(q + e, 0.002, 0.998)).a + texture(TEXTURE, clamp(q - e, 0.002, 0.998)).a + texture(TEXTURE, clamp(q + vec2(e.x, -e.y), 0.002, 0.998)).a + texture(TEXTURE, clamp(q + vec2(-e.x, e.y), 0.002, 0.998)).a);

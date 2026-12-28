@@ -10,7 +10,7 @@ const VIRA := 1.7                             # a câmera que gira sozinha: quan
 const PORTA := {"corredor": Vector2(1.0, 0.35), "davi": Vector2(0.0, 0.1), "vo": Vector2(1.0, 0.1)}      # e para que canto da imagem aponta: é sempre uma porta (sem nada aqui, a do alto, à esquerda)
 const FRIOS := ["vo_ela_", "ela_", "gua_ela_", "cor_vulto", "cor_teto"]       # na térmica, gelados
 const GENTE := ["presenca", "fantasma", "invasor", "corpo"]                    # no mesmo ponto da imagem, valem mais do que coisa
-const NOTURNA := Vector4(0.55, 0.50, 0.45, 0.50)      # quanto sobra da luz da casa (ambiente, lâmpada, rua) e quanto entra do infravermelho da própria câmera
+const NOTURNA := Vector4(0.30, 0.26, 0.24, 0.90)      # quanto sobra da luz da casa (ambiente, lâmpada, rua) e quanto entra do infravermelho da própria câmera
 const LENTO := 15.0                          # quadros por segundo da câmera num aparelho que não dá conta
 const SEM_SINAL := 0.70                       # a câmera que saiu do ar: só chiado
 
@@ -274,7 +274,7 @@ func _desenha() -> void:
 		p *= v.pesos
 		if i == 0 and vai >= 0 and not v.recs.is_empty():
 			var r: Dictionary = _maior(v.recs)
-			pose = Chega.pose(placa, placa.gente(r.id, noite, r.q), int(a.encara[0]), float(a.encara[1]), _q, int(a.get("sem", hash(a.id) % 97)), e.get("ir", false), a.id)
+			pose = Chega.pose(placa, placa.gente(r.id, noite, r.q), int(a.encara[0]), float(a.encara[1]), _q, int(a.get("sem", hash(a.id) % 97)), not e.get("dia", false) and not e.get("fant", false), a.id)
 			if not pose.is_empty():
 				v.recs = [{"id": r.id, "q": r.q, "m": 1.0}]
 		if not v.recs.is_empty():
@@ -284,6 +284,8 @@ func _desenha() -> void:
 		bulbo = v.get("bulbo", bulbo)
 		if v.camera != "":
 			cam = v.camera
+	if e.has("voce"):
+		calor.append([0.449, 0.425, 0.036, 0.078, float(e.voce)])
 	calor_agora = calor
 	lampada = clampf(p.y * 2.0, 0.0, 1.0)
 	var resto := _aperta(grupos, not pose.is_empty())
@@ -314,16 +316,18 @@ func _desenha() -> void:
 		ce = (centro - Vector2(0.5, 0.5)) / zg + m + (Vector2.ONE - 2.0 * m) * PORTA.get(comodo, Vector2.ZERO)      # nunca sai da imagem: não aparece borda preta
 		zo = zoom * zg
 	var ats: Array = e.get("atores", []) if Video.tem_imagem() else []
-	_atores.mostra(ats, p, de_dia)
 	var imgs := recs.map(_imagem_de)
+	_atores.mostra(ats, p, de_dia, _tampas(recs, imgs, pose) if not ats.is_empty() else [], pose)
 	if _s != null:
 		var ord := range(imgs.size())
 		ord.sort_custom(func(x, y): return pri[gr[x]] < pri[gr[y]] or (pri[gr[x]] == pri[gr[y]] and x < y))      # gente na frente de coisa
 		_s.pinta({"base": placa.base(noite), "ganho": placa.ganho(), "recs": resto.map(func(x): return [_imagem_de(x), x.m]) + ord.map(func(i): return [imgs[i], recs[i].m, 1.0 if i == 0 and not pose.is_empty() else 0.0]), "pesos": p, "tom": tom, "centro": ce, "zoom": zo,
 			"gente": _atores.textura() if not ats.is_empty() else null, "calor": float(e.get("fig_quente", 1.0)), "term": e.get("term", false), "fant": e.get("fant", false), "vai": pose, "rosto": float(e.get("rosto_lente", 0.0)) if not mini else 0.0, "rosto_qual": e.get("rosto_qual", "lente")})
+		_s.modulate = Color.WHITE if de_dia or e.get("fant", false) or e.get("term", false) else Color(0.84, 1.0, 0.90)      # o tom do infravermelho
 		_passo_simples()                                           # a força de cada recorte chega no mesmo quadro que a imagem dele
 		_fantasmas(e.get("fantasmas", []), ce, zo)
 		return
+	var infra: bool = not de_dia and not e.get("fant", false) and not e.get("term", false)
 	var mapa: Texture2D = Termico.textura(comodo) if e.get("term", false) else null      # na térmica, o mapa de calor ocupa o lugar do quinto recorte
 	for i in MAXR:
 		var r: Dictionary = imgs[i] if i < imgs.size() and (mapa == null or i < MAXR - 1) else {}
@@ -334,8 +338,9 @@ func _desenha() -> void:
 		_mat.set_shader_parameter("ret%d" % i, r.ret)
 		_mat.set_shader_parameter("esc%d" % i, r.esc)
 		_mat.set_shader_parameter("lim%d" % i, r.lim)
-		_mat.set_shader_parameter("inf%d" % i, Vector4(recs[i].m, 1.0 if i > 0 and gr[i] == gr[i - 1] else 0.0, pri[gr[i]], -1.0 if FRIOS.any(func(k): return String(recs[i].id).begins_with(k)) else 0.0))
+		_mat.set_shader_parameter("inf%d" % i, Vector4(recs[i].m, 1.0 if i > 0 and gr[i] == gr[i - 1] else 0.0, pri[gr[i]], _calor(recs[i]) if mapa != null else 0.0))
 	_mat.set_shader_parameter("vai_s", Vector4.ZERO)
+	_olhos_no_escuro(grupos if infra and pose.is_empty() else [])
 	for k in pose:
 		_mat.set_shader_parameter(k, pose[k])
 	_poe_extras(resto.map(func(x): return [_imagem_de(x), x.m]) if not e.get("term", false) else [], p, tom, ce, zo)      # na térmica, coisa parada não aparece
@@ -358,6 +363,7 @@ func _desenha() -> void:
 		return
 	_cc.set_shader_parameter("t", _q)
 	_cc.set_shader_parameter("termo_cor", 1.0 if e.get("term", false) else 0.0)
+	_cc.set_shader_parameter("infra", 1.0 if infra else 0.0)
 	_cc.set_shader_parameter("falha", float(e.get("falha", 0.0)))
 	_cc.set_shader_parameter("fant", 1.0 if e.get("fant", false) else 0.0)
 	var lente := float(e.get("rosto_lente", 0.0))
@@ -371,6 +377,22 @@ func _desenha() -> void:
 	_cc.set_shader_parameter("grao", 0.017 * grao_x)
 	_cc.set_shader_parameter("zoom", zoom)
 	_cc.set_shader_parameter("chiado", _chiado())
+
+
+## Quem está parado no cômodo e pode tampar quem anda: o recorte da pessoa, e a que distância ela está, da cabeça aos pés.
+func _tampas(recs: Array, imgs: Array, pose: Dictionary) -> Array:
+	var l := []
+	for i in recs.size():
+		var g: Dictionary = placa.gente(recs[i].id, noite, recs[i].q) if not imgs[i].is_empty() and recs[i].m > 0.5 else {}
+		if g.is_empty():
+			continue
+		var vai := i == 0 and not pose.is_empty()
+		var k: float = pose.vai_s.y if vai else 1.0
+		var a := Vector2(pose.vai_h.w / Chega.ASP if vai else float(g.cab[1]), placa.longe(g.c3) / k)
+		var b := Vector2(pose.vai_f.w / Chega.ASP if vai else float(g.fim[1]), placa.longe(g.pe) / k if g.has("pe") else a.y)
+		l.append({"tex": imgs[i].tex, "ret": imgs[i].ret, "lim": imgs[i].lim, "z": Vector4(a.x, a.y, b.x, b.y) if b.x >= a.x else Vector4(b.x, b.y, a.x, a.y), "vai": vai})
+	l.sort_custom(func(x, y): return x.vai or (not y.vai and x.z.y < y.z.y))      # a que saiu do lugar vai na primeira: é a única que o shader sabe seguir
+	return l.slice(0, 3)
 
 
 func _imagem_de(x: Dictionary) -> Dictionary:
@@ -421,7 +443,7 @@ func _poe_extras(l: Array, p: Vector4, tom: Vector4, ce: Vector2, zo: float) -> 
 		var r: Vector4 = d.ret
 		_extras[i].position = ((Vector2(r.x, r.y) - ce) * zo + Vector2(0.5, 0.5)) * Vector2(tam)
 		_extras[i].size = Vector2(r.z - r.x, r.w - r.y) * zo * Vector2(tam)
-		var par := {"img": d.tex, "lim": d.lim, "luz": d.esc * p, "chao": b.tex, "lim2": b.lim, "luz2": b.esc * p, "ret": r, "tom": tom, "quanto": l[i][1]}
+		var par := {"gente": _atores.textura(), "tem_gente": 0.0 if _estado.get("atores", []).is_empty() else 1.0, "img": d.tex, "lim": d.lim, "luz": d.esc * p, "chao": b.tex, "lim2": b.lim, "luz2": b.esc * p, "ret": r, "tom": tom, "quanto": l[i][1]}
 		for k in par:
 			_extras[i].material.set_shader_parameter(k, par[k])
 
@@ -464,6 +486,13 @@ func _fantasmas(lista: Array, ce: Vector2, zo: float) -> void:
 		f.pivot_offset = f.size * Vector2(g.get("eixo", [0.5, 1.0])[0], g.get("eixo", [0.5, 1.0])[1])
 		f.rotation = float(g.get("gira", 0.0))
 		var termica: bool = _estado.get("term", false)
+		var perto := 0.0                                                # alguém passa entre ela e a câmera?
+		var longe_ := dist if g.has("dist") else (placa.longe(g.p) if g.has("p") else 0.0)
+		for a in _estado.get("atores", []):
+			var x := placa.na_tela([a.x, a.y, float(a.get("z", 0.0)) + 1.0]).x
+			if placa.longe([a.x, a.y, float(a.get("z", 0.0)) + 1.0]) < longe_ and x > r.position.x - 0.08 and x < r.end.x + 0.08:
+				perto = 1.0
+		f.p({"anda": _atores.textura(), "anda_perto": perto})
 		f.p({"onde": Vector4(r.position.x, r.position.y, r.end.x, r.end.y), "dist": -1.0 if g.get("livre", false) else (dist if g.has("dist") else placa.longe(g.p)), "t": _q, "pesc": Vector4(g.get("pesc", [0.5, 0.17, 0.16])[0], g.get("pesc", [0.5, 0.17, 0.16])[1], g.get("pesc", [0.5, 0.17, 0.16])[2], giro), "asp": r.size.y * 0.5625 / maxf(r.size.x, 0.001), "forca": some * float(g.get("forca", 1.0)) * (1.0 - _chiado() if _s != null else 1.0) * (0.0 if _estado.get("queda", false) else clampf(float(_estado.get("ganho", 1.0)), 0.0, 1.0)),
 			"luz": 0.05 if termica else float(g.get("luz", 1.0)), "corpo": 0.8 if termica else float(g.get("corpo", 0.95)), "desfaz": float(g.get("desfaz", 0.30)),
 			"ondula": float(g.get("ondula", 1.0)), "halo": 0.0 if termica else float(g.get("halo", 0.18)), "espelho": 1.0 if g.get("espelho", false) else 0.0})
@@ -471,6 +500,33 @@ func _fantasmas(lista: Array, ce: Vector2, zo: float) -> void:
 		if not vivos.has(k):
 			_fants[k].queue_free()
 			_fants.erase(k)
+
+
+## O calor de um recorte na térmica: gelado, quente ou nada; com 2 a mais se a imagem traz a silhueta de quem está nele.
+func _calor(r: Dictionary) -> float:
+	var id := String(r.id)
+	var v := -1.0 if FRIOS.any(func(k): return id.begins_with(k)) else 0.85 * Termico.vida(DB.dados, id)
+	if v != 0.0 and not placa.gente(id, noite, r.q).is_empty():
+		return v + 2.0 * signf(v)
+	return 0.0 if v > 0.0 and not id.begins_with("gua_visita_") else v      # a porta que o ladrão arrombou não está quente
+
+
+## No infravermelho, o fundo do olho devolve a luz da câmera: dois pontos acesos em quem está de frente, mesmo parado. De vez em quando, piscam.
+func _olhos_no_escuro(grupos: Array) -> void:
+	for g in grupos:
+		if g.pri < 2.0:
+			continue
+		for r in g.recs:
+			var q: Dictionary = placa.gente(r.id, noite, r.q) if r.m > 0.5 else {}
+			var ol: Array = q.get("olhos", [])
+			if ol.is_empty():
+				continue
+			var sem := float(hash(r.id) % 97)
+			var abre := 0.0 if fposmod(_q + sem, 5.0 + fposmod(sem, 3.0)) < 0.18 else 1.0
+			_mat.set_shader_parameter("vai_o", Vector4(ol[0][0], ol[0][1] * Chega.ASP, ol[-1][0], ol[-1][1] * Chega.ASP))
+			_mat.set_shader_parameter("vai_b", Vector4(0.30 * abre * float(r.m), float(q.cab[2]) * 0.09, 0.0, 1.0))
+			return
+	_mat.set_shader_parameter("vai_b", Vector4.ZERO)
 
 
 func _solta_fants() -> void:

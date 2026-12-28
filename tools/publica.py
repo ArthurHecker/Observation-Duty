@@ -11,7 +11,7 @@ from fecha import ESPERA, GODOT, R, godot_aberto
 
 # dois de cada vez, os demorados em partes que não dependem uma da outra (nucleo: os grupos do teste; telas: os três formatos)
 TESTES = [("nucleo_test", "so=cerco,lavadores,relatorio,semente,agenda"), ("nucleo_test", "so=vozes_e_visitas,ja_vividos,aula,depois_da_aula,noites,robos,finais,paradas"), ("regras_test",), ("sustos_test",), ("telas_test", "so=0"), ("telas_test", "so=1"), ("telas_test", "so=2"),
-          ("rodada8_test",), ("rodada9_test", "so=guarda,marcas,so_com_ela,moradores,nao_olham,vultos"), ("rodada9_test", "so=errada,letras,escuta,termica,quarto,avo"), ("virada_test", "so=menu,noites,opcoes,arquivo,almoxarifado,cobertura,gire"), ("virada_test", "so=prologo,dia,laudo,gameover,jogo"), ("mira_test",), ("portas_test",), ("perfil_test",), ("shader_check",), ("parse_check",), ("textos",)]
+          ("rodada8_test",), ("rodada10_test", "so=bolinha,erros,queda,mora,fantasmas"), ("rodada10_test", "so=quarto,larga,guardado,tamanho,termica"), ("rodada9_test", "so=guarda,so_com_ela,moradores,nao_olham,vultos"), ("rodada9_test", "so=errada,letras,escuta,termica,quarto,avo"), ("virada_test", "so=menu,noites,opcoes,arquivo,almoxarifado,cobertura,gire"), ("virada_test", "so=prologo,dia,laudo,gameover,jogo"), ("mira_test",), ("portas_test",), ("perfil_test",), ("shader_check",), ("parse_check",), ("textos",)]
 B = os.path.join(R, "build"); DIARIO = os.path.join(B, "publica.txt")
 
 

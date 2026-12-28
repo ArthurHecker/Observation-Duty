@@ -76,7 +76,7 @@ por_balde_borda | movimento | balde | foi('balde', d=(0.47, 0.32, 0.6)) | O bald
 por_foto_falta | sumico | fotos | some('foto_vigia.001') | Falta uma foto dos vigias | Foto pendurada de volta. O vigia dela continua na folha de pagamento. | Photo hung back. The watchman in it is still on the payroll.
 por_fotos_troca | movimento | fotos | troca('foto_vigia', 'foto_vigia.003', parede=1) | As fotos dos vigias trocaram de ordem | Fotos na ordem. Estavam arrumadas por quem sumiu primeiro. | Photos back in order. They'd been arranged by who went missing first.
 por_tabua_falta | sumico | tabuas | some('tabua.005') | Falta uma tábua na tampa do poço | Tábua pregada de volta. Os pregos estavam tortos para fora. | Board nailed back. The nails were bent outward.
-por_lampiao_falta | sumico | lampioes | some('Lantern_01.005') | Falta um lampião na parede do porão | Lampião pendurado. Voltou aceso. | Lantern hung back. It came back lit.
+por_lampiao_falta | sumico | lampioes | some('Lantern_01.004') | Falta um lampião na parede do porão | Lampião pendurado. Voltou aceso. | Lantern hung back. It came back lit.
 por_pa_some | sumico | pa | some('rusted_spade_01') | A pá sumiu do porão | Pá devolvida. A terra presa nela ainda estava úmida. | Shovel returned. The dirt stuck to it was still damp.
 ## banheiro
 ban_banquinho | movimento | banquinho dobradas | foi('wooden_stool_01', 'dobrada', 'dobrada.001', 'dobrada.002', d=(-1.05, 0.35)) | O banquinho das toalhas está ao lado da banheira | Banquinho devolvido. Alguém se sentou ali para lavar as costas de outra pessoa. | Stool put back. Someone sat there to wash someone else's back.
@@ -122,6 +122,7 @@ sot_espelho_parede | movimento | espelho | foi('espelho', giro=180) | O espelho 
 sot_boneca_falta | sumico | bonecas | some('boneca.001') | Falta uma boneca na prateleira | Boneca devolvida. As outras estavam viradas para o vão. | Doll returned. The others were facing the gap.
 sot_bau_some | sumico | bau | some('bau') | Um baú sumiu do sótão | Baú devolvido. Estava no porão, com a mesma poeira em cima. | Trunk returned. It was in the basement, with the same dust still on top.
 ## guarita
-gua_vaso_some | sumico | vaso_g | some('@vaso_g') | O vasinho sumiu da janela da guarita | Vasinho devolvido. Estava do lado de dentro, na sua mesa. | Little pot put back. It was inside, on your desk.
+gua_vaso_some | sumico | vaso_g | some('@vaso_g') | O vaso de planta da entrada da guarita sumiu | Vaso devolvido. Estava do lado de dentro, na sua mesa. | Plant pot put back. It was inside, on your desk.
 gua_sino_some | sumico | sino | some('@sino') | O sino da porta sumiu | Sino pendurado de volta. Enquanto esteve sumido, ele tocou duas vezes. | Bell hung back. While it was missing, it rang twice.
-gua_mural_some | sumico | mural | some('@quadro') | O quadro de avisos atrás de você sumiu | Quadro de avisos no lugar. Você não ouviu ninguém entrar. | Notice board back in place. You didn't hear anyone come in.
+gua_placa_some | sumico | placa13 | some('@placa13') | A placa com o número 13 sumiu da guarita | Placa pregada de volta. Enquanto ela esteve sumida, ninguém respondia por você. | Number plate nailed back. While it was missing, nobody answered for you.
+gua_leite_some | sumico | leite | some('@leite') | A garrafa de leite sumiu da janela da guarita | Garrafa devolvida, cheia. Ninguém entrega leite aqui desde 1991. | Milk bottle returned, full. Nobody has delivered milk here since 1991.

@@ -26,7 +26,7 @@ VISITAS = {
     "moca": v(False, "moca", "moca", "QUEM CARRO QUER", {"passos": 1, "batidas": 3, "ocupa": 25}),
     "celia_porta": v(False, "celia_porta", "celia", "QUEM DAVI QUER", {"passos": 1, "anomalia": "sala_porta_frente", "fala": "ADEMAR_PORTAO", "repete": [["porta", 9, 2, 12]]}, cobre=False),
     "jair": v(False, "jair", "jair", "QUEM CRACHA ADEMAR QUER", {"passos": 1, "efeito": por(240, engana=0.17)}),
-    "voce": v(False, "voce", "voce", "QUEM CRACHA QUER DENTRO", {"passos": 1, "repete": [["chama", 55, 3, 15]]}, cobre=False),
+    "voce": v(False, "voce", "voce", "QUEM CRACHA QUER DENTRO", {"passos": 1, "repete": [["chama", 55, 3, 15], ["corpo", 1, 1, 20]]}, cobre=False),
     "olavo": v(False, "olavo", "olavo", "QUEM QUER ALCAPAO QUANDO", {"repete": [["fora", 90, 3, 12]]}),
     "cantores": v(False, "cantores", "cantores", "QUEM QUER MAE CANTA", {"passos": 1, "seg": 180, "avisa": True}),
     "censo": v(False, "censo", "censo", "QUEM QUER QUANTOS ROSTO", {"efeito": por(180, intervalo=0.62)}),
@@ -44,10 +44,10 @@ VISITAS_POR_NOITE = {"1": [2, 3], "2": [3, 5], "3": [3, 5]}
 COBERTURA = {
     "comum": {"comeca": 3, "calma": [26, 36], "decora": 55, "vazio": 70, "ela_anda": False, "regras": [1, 1], "vivo_de": 0.1,
               "sorteio": {"hora333": [0, 1], "roubo": [0, 1], "visita": [1, 2], "voz": [1, 2], "telefone": [0, 1], "grande": [0, 1], "cena": [1, 1], "natural": [1, 2], "som": [2, 3], "truque": [1, 2], "fantasma": [1, 2], "camera": [0, 1]}},
-    "1": {"noite": 1, "data": "18-12-1998", "ferramentas": ["fant"], "ao_vivo": [2, 3], "marcas": 7, "ritmo": [0.66, 0.82]},
-    "2": {"noite": 2, "data": "19-12-1998", "regras": [1, 2], "ao_vivo": [3, 4], "marcas": 6, "ferramentas": ["fant", "mic", "caixa"], "ritmo": [0.74, 0.90]},
-    "3": {"noite": 3, "data": "20-12-1998", "regras": [2, 2], "ao_vivo": [5, 6], "marcas": 6, "ferramentas": ["fant", "mic", "caixa", "term"], "ritmo": [0.76, 0.92]},
-    "4": {"noite": 3, "data": "21-12-1998", "regras": [2, 3], "ao_vivo": [5, 6], "marcas": 6, "ferramentas": ["fant", "mic", "caixa", "term"], "alucinacao": 2, "ritmo": [0.74, 0.90], "cerco": {"vidro_seg": 30}}}
+    "1": {"noite": 1, "data": "18-12-1998", "ferramentas": ["fant"], "ao_vivo": [2, 3], "ritmo": [0.66, 0.82]},
+    "2": {"noite": 2, "data": "19-12-1998", "regras": [1, 2], "ao_vivo": [3, 4], "ferramentas": ["fant", "mic", "caixa", "term"], "ritmo": [0.74, 0.90]},
+    "3": {"noite": 3, "data": "20-12-1998", "regras": [2, 2], "ao_vivo": [5, 6], "ferramentas": ["fant", "mic", "caixa", "term"], "ritmo": [0.76, 0.92]},
+    "4": {"noite": 3, "data": "21-12-1998", "regras": [2, 3], "ao_vivo": [5, 6], "ferramentas": ["fant", "mic", "caixa", "term"], "alucinacao": 2, "ritmo": [0.74, 0.90], "cerco": {"vidro_seg": 30}}}
 REGRAS_POR_NOITE = {"1": [1, 1], "2": [2, 2], "3": [2, 3]}
 
 # ── vales: quanto se ganha (core/vales.gd) ──
@@ -59,7 +59,7 @@ MELHORIAS = {"custo": [8, 14, 22, 32, 50], "vales": VALES, "linhas": [
     {"id": "olho", "icone": "olho", "niveis": [{"encara": 1.08}, {"bateria": 1.25}, {"encara": 1.10}, {"raio": 1.12}, {"poder": "varredura"}]},
     {"id": "equipe", "icone": "presenca", "niveis": [{"ritmo": 0.94}, {"trabalho": 0.90}, {"fila": 1}, {"ritmo": 0.92}, {"poder": "sirene"}]},
     {"id": "porta", "icone": "guarita", "niveis": [{"vidro": 2}, {"volta": 0.7}, {"vidro": 3}, {"perdoa_regra": 1}, {"poder": "tranca"}]},
-    {"id": "nervo", "icone": "luz", "niveis": [{"perdoa_hora": 1}, {"disjuntor": 1}, {"aluc": 1.6}, {"bloqueio": 0.5}, {"poder": "folego"}]},
+    {"id": "nervo", "icone": "luz", "niveis": [{"perdoa_hora": 1}, {"disjuntor": 1}, {"aluc": 1.6}, {"toa": 0.5}, {"poder": "folego"}]},
     {"id": "escuta", "icone": "mic", "niveis": [{"interfone": 10, "perguntas": 1}, {"bom": 1.25}, {"mau": 0.5}, {"ouve": 1}, {"poder": "doze"}]}],
     "poderes": {"varredura": {"recarga": 240, "dura": 7}, "sirene": {"recarga": 300}, "folego": {"recarga": 420, "dura": 20}, "tranca": {"dura": 40}, "doze": {"cada": 150, "velha": 40}}}
 

@@ -54,10 +54,13 @@ def longe(cam, p): return -float((np.array(p, float) - np.array(cam["pos"])) @ n
 
 def lugar(cam, g, vem):
     """Onde a cabeça e os pés estão quando ela já fez "vem" (0 a 1) do caminho: (cabeça antes, agora, pés antes, agora, vezes maior na cabeça, nos pés)."""
-    h0, f0, c, C = np.array(g["cab"][:2]), np.array(g["fim"]), np.array(g["c3"], float), np.array(cam["pos"], float); anda = g.get("ate", 0.0) * suave(0, 1, min(vem / 0.55, 1.0)); est = g.get("vem", 0.72) * suave(0.42 if anda > 0 else 0.0, 1.0, vem)
-    ida = np.array([C[0] - c[0], C[1] - c[1], 0.0]) * anda; s = min(longe(cam, c) / max(longe(cam, c + ida) * (1 - est), 0.05), 3.4); h1 = na_tela(cam, c + ida) + h0 - na_tela(cam, c); h1 = h1 + (np.array([0.5, 0.42]) - h1) * (0.05 * (1 - est) + 0.60 * est); f1, p = f0, 1.0
-    if anda > 0: a = np.array(g["pe"], float); b = a + ida; p = min(max(longe(cam, a) / max(longe(cam, b), 0.3), 1.0), 2.6); f1 = f0 + na_tela(cam, b) - na_tela(cam, a) if longe(cam, b) > 0.3 else f0 + np.array([0, 0.6])
-    return h0, h1, f0, f1, s, p
+    h0, f0, c, C = np.array(g["cab"][:2]), np.array(g["fim"]), np.array(g["c3"], float), np.array(cam["pos"], float); ida = np.array([C[0] - c[0], C[1] - c[1], 0.0]) * g.get("ate", 0.0) * suave(0, 0.78, vem)
+    z0, z1 = longe(cam, c), longe(cam, c + ida)
+    if z0 / max(z1, 0.05) > 1.30: ida = ida * (z0 - z0 / 1.30) / max(z0 - z1, 0.001); z1 = z0 / 1.30
+    anda = suave(0.02, 0.30, float(np.hypot(*ida[:2]))); s = max(z0 / max(z1, 0.05), 1.0); h1 = h0 + na_tela(cam, c + ida) - na_tela(cam, c); f1 = f0
+    if anda > 0: a = np.array(g["pe"], float); f1 = f0 + na_tela(cam, a + ida) - na_tela(cam, a)
+    k = np.array([1.0, ASP]); d = np.array([0.5, 0.42]) - h1; h1 = h1 + d / max(np.hypot(*d), 1e-6) * float(np.hypot(*((h0 - f0) * k))) * (0.07 + 0.09 * suave(0.2, 0.78, vem) * (1 - anda)) / k
+    return h0, h1, f0, f1, s, s
 
 
 def de_onde(uv, h0, h1, f0, f1, sh, sf):
@@ -75,7 +78,7 @@ def perto(cam, i, sil):
 
 
 def paira(r, vem):
-    v = 0.72 * suave(0, 1, vem); s = min(1 / (1 - v), 3.4); c = np.array([(r[0] + r[2]) / 2, r[1] + 0.10 * (r[3] - r[1])]); h = c + (np.array([0.5, 0.40]) - c) * 0.75 * v; return [h[0] + (r[0] - c[0]) * s, h[1] + (r[1] - c[1]) * s, h[0] + (r[2] - c[0]) * s, h[1] + (r[3] - c[1]) * s]
+    v = suave(0, 0.9, vem); s = 1 + 0.20 * v; p = np.array([(r[0] + r[2]) / 2, r[3]]); q = p + np.array([(0.5 - p[0]) * 0.16, 0.03]) * v; return [q[0] + (r[0] - p[0]) * s, q[1] + (r[1] - p[1]) * s, q[0] + (r[2] - p[0]) * s, q[1] + (r[3] - p[1]) * s]
 
 
 def caixa(r, folga=0.0):
@@ -132,6 +135,7 @@ def mede(c):
     for a in A:                                                                          # o que não tem imagem própria: calor, quem já morreu, gente de verdade
         v = V.get(a["id"], {}); img = v.get("imagem", a["id"])
         if img != a["id"] and img in out: out[a["id"]] = out[img]
+        if "calor" in v: poe(a["id"], "*", np.any([caixa([x - w, y - al, x + w, y + al]) for x, y, w, al, _ in v["calor"]], 0))
         if a["id"] in h.get("calor", {}): poe(a["id"], "*", np.any([caixa([x - w, y - al, x + w, y + al]) for x, y, w, al, _ in h["calor"][a["id"]]], 0))
         f = v.get("fantasma")
         if f and f["fig"] in F:
@@ -170,6 +174,11 @@ if __name__ == "__main__":
     a = sys.argv[1:]; kv = dict(x.split("=", 1) for x in a if "=" in x); a = [x for x in a if "=" not in x]
     if a and a[0] == "ver": ver(a[1], a[2], int(kv.get("noite", 1)), kv.get("so", "").split(",") if "so" in kv else None); sys.exit()
     tudo = json.load(open(SAI)) if os.path.isfile(SAI) else {}
+    if a == ["calor"]:                                                                   # só as manchas de calor que estão nos dados: não precisa abrir a arte
+        V = json.load(open(os.path.join(os.path.dirname(SAI), "visuais.json"))); D = json.load(open(os.path.join(os.path.dirname(SAI), "anomalies.json"))); D = D if isinstance(D, list) else D["anomalias"]
+        for d in D:
+            if "calor" in V.get(d["id"], {}): g = np.any([caixa([x - w, y - al, x + w, y + al]) for x, y, w, al, _ in V[d["id"]]["calor"]], 0); x, y = centro(None, g); tudo.setdefault(d["comodo"], {})[d["id"]] = {"*": [round(x, 4), round(y, 4), texto(g)]}
+        json.dump(tudo, open(SAI, "w"), separators=(",", ":")); print("calor gravado"); sys.exit()
     for c in [] if a == ["letras"] else a or sorted(json.load(open(os.path.join(PL, "indice.json")))):
         tudo[c] = mede(c); print(c, len(tudo[c]), "aparições com lugar certo")
     letras(tudo)

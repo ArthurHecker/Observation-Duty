@@ -26,7 +26,7 @@ func aqui(s: NightSim, c: String) -> bool:
 
 
 func passo(s: NightSim, dt: float) -> void:
-	if s.t < em or s.acabou != "" or s.busca_em < INF or s.t_escolha < INF:
+	if s.t < em or s.acabou != "" or s.t_escolha < INF:
 		return
 	if ate < 0.0:                                                  # chega com a câmera do quarto fechada, e com o quarto sem mais ninguém
 		if not s.vendo("vo") and s.ela.visivel_em(s) != "vo" and s.lavadores.na_van(s) and not s.lavadores.limpando("vo"):

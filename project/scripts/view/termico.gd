@@ -20,6 +20,46 @@ static func textura(c: String) -> Texture2D:
 	return _tx[c]
 
 
+## A temperatura que a própria câmera mede e escreve na imagem depois que a térmica chega. Quem está morto esfria o cômodo; calor sem dono esquenta.
+## Quem mora na casa não muda nada: é assim que se sabe quem é dela e quem não é. E o que a sua cabeça inventa também não.
+const COMODO := {"guarita": 16.0, "frente": 15.0, "sala": 21.0, "cozinha": 21.0, "jardim": 14.0, "corredor": 19.0, "banheiro": 18.0, "davi": 20.0, "vo": 20.0, "porao": 13.0, "sotao": 16.0}
+static var _de := {}                       # cam0 do visitante → é gente?
+
+
+## −1 = gelado (não está vivo), 1 = quente (gente, ou o calor que alguém deixou), 0 = coisa.
+static func vida(db: Dados, id: String) -> float:
+	if id.begins_with("gua_visita_"):
+		if _de.is_empty():
+			for k in db.visitantes:
+				if db.visitantes[k] is Dictionary and db.visitantes[k].has("gente"):
+					_de[db.visitantes[k].get("cam0", "")] = 1.0 if db.visitantes[k].gente else -1.0
+		return _de.get(id, 0.0)
+	var d: Dictionary = db.por_id.get(id, {})
+	var v: Dictionary = db.visuais.get(id, {})
+	if v.get("tipo", "") == "calor" and id != "cor_frio" or d.get("tipo", "") == "invasor":
+		return 1.0
+	return -1.0 if id == "cor_frio" or v.has("fantasma") or not d.is_empty() and Encara.percebe(d) == 1 else 0.0
+
+
+static func ambiente(s: NightSim, c: String) -> float:
+	var gelo := 0.0
+	var brasa := 0.0
+	for a in s.ativas:
+		if a.comodo == c and not a.falsa:
+			var v := vida(s.db, a.id)
+			var u := smoothstep(3.0, 26.0, s.t - float(a.nasceu))
+			gelo = maxf(gelo, -v * u)
+			brasa = maxf(brasa, v * u if a.def.get("ferramenta", "") == "term" else 0.0)
+	if s.ela.visivel_em(s) == c:
+		gelo = maxf(gelo, smoothstep(0.0, 18.0, s.t - float(s.ela.desde)) if c != "vo" else 0.85)
+	if c == "guarita":                                              # quem está na porta, e quem vem pela rua
+		var q: Dictionary = s.guarita.visita
+		if not q.is_empty() and not s.db.visitantes.get(q.get("id", ""), {}).get("gente", true):
+			gelo = maxf(gelo, smoothstep(1.0, 9.0, s.t - float(q.ini)))
+		gelo = maxf(gelo, clampf((float(s.cerco.passo) - 2.0) / 4.0, 0.0, 1.0) * 0.9)
+	return lerpf(float(COMODO.get(c, 20.0)) + 5.0 * brasa, 5.0 + float(hash(c) % 4), gelo)
+
+
 ## Os graus do cômodo num ponto da imagem (0 a 1), com a lâmpada acesa (1) ou apagada (0).
 static func graus(c: String, p: Vector2, lamp: float) -> float:
 	if not _im.has(c):

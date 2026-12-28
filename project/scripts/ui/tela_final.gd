@@ -107,7 +107,7 @@ func _lavado() -> void:
 	var fila := []
 	var rota: Array = DB.dados.caminhos.frente.rota.values()[0]
 	for i in 6:
-		var q := CenaCam._na_rota(rota, 0.13 + i * 0.125, false)
+		var q := Lavadores.na_rota(rota, 0.13 + i * 0.125, false)
 		q["fig"] = "lavador%d" % [0, 1, 2, 3, 4, 1][i]
 		q["n"] = i
 		q["passo"] = 1.0
@@ -117,7 +117,7 @@ func _lavado() -> void:
 	for k in 60:
 		await _espera(0.1)
 		for i in 6:
-			var q := CenaCam._na_rota(rota, maxf(0.0, 0.13 + i * 0.125 - k * 0.0016), false)
+			var q := Lavadores.na_rota(rota, maxf(0.0, 0.13 + i * 0.125 - k * 0.0016), false)
 			fila[i].x = q.x
 			fila[i].y = q.y
 			fila[i].z = q.z

@@ -75,7 +75,7 @@ static func de(id: String, t: float, sem: int, placa: Placas, noite: int, extra 
 			if v.has("imagem"):
 				r.recs.append({"id": img, "q": 0, "m": 1.0})
 		"calor":
-			r.calor = placa.cab.get("calor", {}).get(id, [])
+			r.calor = DB.dados.visuais.get(id, {}).get("calor", placa.cab.get("calor", {}).get(id, []))
 	return r
 
 

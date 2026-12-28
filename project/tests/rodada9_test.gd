@@ -1,6 +1,6 @@
 extends Node
 ## Rodada 9: o turno guardado, os chamados à toa que matam, a câmera fantasma (só depois de entregue; quem é da casa não olha), os vultos e a visita errada. Sem janela.
-## so=guarda,marcas roda só esses grupos.
+## so=guarda,vultos roda só esses grupos.
 
 var ruins := 0
 var D: Dados
@@ -41,7 +41,7 @@ func _ready() -> void:
 	for x in OS.get_cmdline_user_args():
 		if x.begins_with("so="):
 			so = Array(x.trim_prefix("so=").split(","))
-	for f in [_guarda, _marcas, _so_com_ela, _moradores, _nao_olham, _vultos, _errada, _letras, _escuta, _termica, _quarto, _avo]:
+	for f in [_guarda, _so_com_ela, _moradores, _nao_olham, _vultos, _errada, _letras, _escuta, _termica, _quarto, _avo]:
 		if so.is_empty() or so.has(f.get_method().trim_prefix("_")):
 			var ini := Time.get_ticks_msec()
 			f.call()
@@ -84,7 +84,7 @@ func _guarda() -> void:
 		ok(not g.is_empty() and int(g.noite) == q[0] and g.hora == a.relogio() and g.tela.x == 1, "noite %d: e o arquivo abre (%s)" % [q[0], g.get("hora", "?")])
 		var b := NightSim.new().inicia(D, q[0], 41, g.op.duplicate(true))
 		ok(Guarda.desempacota(b, g.sim), "noite %d: a noite volta inteira" % q[0])
-		ok(b.t == a.t and b.camera == a.camera and b.ativas.size() == a.ativas.size() and b.erros == a.erros and b.marcas == a.marcas, "noite %d: mesma hora, mesma câmera, as mesmas coisas na casa" % q[0])
+		ok(b.t == a.t and b.camera == a.camera and b.ativas.size() == a.ativas.size() and b.erros == a.erros, "noite %d: mesma hora, mesma câmera, as mesmas coisas na casa" % q[0])
 		var ea := _joga(a, 240.0)
 		var eb := _joga(b, 240.0)
 		var dif := -1
@@ -100,46 +100,6 @@ func _guarda() -> void:
 	f.close()
 	ok(Guarda.le().is_empty(), "arquivo estragado é como não haver nenhum")
 	Guarda.apaga()
-
-
-## Chamar à toa demais mata: a equipe vem buscar. Com aviso a cada vez, um perdão por hora, e nunca depois da escolha final.
-func _marcas() -> void:
-	for n in [1, 2, 3]:
-		var s := calma(n)
-		var max_ := s.marcas_max()
-		var avisos := 0
-		var veio := false
-		for i in max_:
-			s.erros = 0
-			s.bloqueio = 0.0
-			s._marca()
-			for e in s.tira_eventos():
-				avisos += int(e.e == "marca")
-				veio = veio or e.e == "vem_buscar"
-			if i < max_ - 1:
-				ok(not veio and s.acabou == "", "noite %d: %d de %d ainda não é o fim" % [n, i + 1, max_]) if i == max_ - 2 else null
-		ok(avisos == max_ and veio, "noite %d: cada chamado à toa avisa a conta, e no %dº eles saem da van" % [n, max_])
-		corre(s, float(s.cfg.busca) - 1.0)
-		ok(s.acabou == "", "noite %d: dá tempo de ver chegando" % n)
-		corre(s, 2.0)
-		ok(s.acabou == "contaminado" and s.causa == "chamados", "noite %d: e levam você (%s, %s)" % [n, s.acabou, s.causa])
-	var s := calma(2)
-	s._marca()
-	s._marca()
-	s.tira_eventos()
-	var ev := corre(s, float(s.cfg.marca_passa) + 1.0)
-	ok(s.marcas == 1 and ev.any(func(e): return e.e == "marca" and e.saiu), "de tempos em tempos, um é esquecido (%d)" % s.marcas)
-	s = calma(1)
-	s.reportar("sala", Vector2(0.5, 0.5))
-	corre(s, 90.0)
-	ok(s.marcas == 1, "um chamado onde não há nada conta um (%d)" % s.marcas)
-	s = calma(1)
-	for i in 30:
-		s.reportar(s.cameras[1 + i % 5], Vector2(0.5, 0.5))
-		corre(s, 20.0)
-		if s.acabou != "":
-			break
-	ok(s.acabou == "contaminado" and s.causa == "chamados", "quem reporta sem olhar perde a noite (%s, %s, às %s)" % [s.acabou, s.causa, s.relogio()])
 
 
 ## Nenhum fantasma, nem barulho de microfone, nem gelado de térmica, antes de você ter com que ver ou ouvir.
@@ -285,10 +245,9 @@ func _vultos() -> void:
 	corre(s, 6.0)
 	s.ativas = []
 	s.olhar(c)
-	var antes := s.marcas
 	s.reportar(c, Vector2(0.5, 0.5))
 	corre(s, 60.0)
-	ok(s.marcas == antes and s.erros == 0, "chamar por causa de quem correu não conta como engano (%s)" % c)
+	ok(s.erros == 0, "chamar por causa de quem correu não conta como engano (%s)" % c)
 	for n in [1, 2, 3]:
 		var q := calma(n)
 		q.vultos.inicia(q)
@@ -333,13 +292,6 @@ func _letras() -> void:
 	ok(s.ocupado("vo", "cama") and CenaCam.gemeo(s, "sala") == "", "nada mais muda ali enquanto isso, e as outras não trocam")
 	s.ativas = []
 	ok(not c.estado(s, "vo").has("gemeo"), "e volta sozinha para o cômodo certo")
-	var m := calma(1)
-	for i in m.marcas_max():
-		m._marca()
-	var b := c.estado(m, "guarita")
-	corre(m, 5.0)
-	b = c.estado(m, "guarita")
-	ok(m.busca_em < INF and b.atores.size() >= 2, "a equipe vem andando na câmera da guarita (%d)" % b.atores.size())
 
 
 ## A Escuta: frase nova de quem está no cômodo, nome de cômodo com coisa errada, e quem escuta demais é escutado.

@@ -3,6 +3,13 @@
 // Nunca escreva ALPHA aqui: a figura viraria transparente, deixaria de gravar profundidade e o pano de trás apareceria na frente.
 uniform sampler2D prof : filter_nearest, repeat_disable;
 uniform float zmax = 10.0;
+// quem está parado no cômodo (o recorte da pessoa, no canal verde) cobre quem passa atrás. ocz: altura da cabeça na imagem e a distância dela; altura dos pés e a deles
+#include "res://shaders/chega.gdshaderinc"
+uniform sampler2D oc0 : filter_linear, repeat_disable; uniform sampler2D oc1 : filter_linear, repeat_disable; uniform sampler2D oc2 : filter_linear, repeat_disable;
+uniform vec4 ocr0 = vec4(0.0); uniform vec4 ocl0 = vec4(0.0, 0.0, 0.5, 0.5); uniform vec4 ocz0 = vec4(0.0);
+uniform vec4 ocr1 = vec4(0.0); uniform vec4 ocl1 = vec4(0.0, 0.0, 0.5, 0.5); uniform vec4 ocz1 = vec4(0.0);
+uniform vec4 ocr2 = vec4(0.0); uniform vec4 ocl2 = vec4(0.0, 0.0, 0.5, 0.5); uniform vec4 ocz2 = vec4(0.0);
+#define TAMPA(T, RR, LL, ZZ, QQ) (RR.z > RR.x && QQ.x > RR.x && QQ.y > RR.y && QQ.x < RR.z && QQ.y < RR.w && z > mix(ZZ.y, ZZ.w, clamp((SCREEN_UV.y - ZZ.x) / max(ZZ.z - ZZ.x, 0.001), 0.0, 1.0)) + 0.05 && texture(T, clamp((QQ - RR.xy) / max(RR.zw - RR.xy, vec2(0.0001)) * 0.5, LL.xy, LL.zw)).g > 0.5)
 uniform vec4 lam0 = vec4(0.0); uniform vec4 lam1 = vec4(0.0); uniform vec4 lam2 = vec4(0.0); uniform vec4 lam3 = vec4(0.0);   // xyz posição, w força (grupo da lâmpada principal)
 uniform vec4 out0 = vec4(0.0); uniform vec4 out1 = vec4(0.0); uniform vec4 out2 = vec4(0.0);                                  // as outras
 uniform vec4 fundo = vec4(0.05, 0.05, 0.02, 0.0);   // luz de ambiente por grupo (amb, lamp, out)
@@ -36,6 +43,8 @@ void fragment() {
 	float z = -VERTEX.z;
 	float d = texture(prof, SCREEN_UV).r * zmax;
 	if (z > d + 0.12 + z * 0.012) discard;
+	vec2 q0 = vai_s.x > 0.5 ? de_onde(SCREEN_UV) : SCREEN_UV;
+	if (TAMPA(oc0, ocr0, ocl0, ocz0, q0) || TAMPA(oc1, ocr1, ocl1, ocz1, SCREEN_UV) || TAMPA(oc2, ocr2, ocl2, ocz2, SCREEN_UV)) discard;
 	if (alma > 0.0) {
 		float y = floor(FRAGCOORD.y);
 		if (0.5 * fract(sin(dot(vec2(y, floor(TIME * 11.0)), vec2(12.9898, 78.233))) * 43758.5453) + 0.5 * mod(y, 2.0) < alma) discard;

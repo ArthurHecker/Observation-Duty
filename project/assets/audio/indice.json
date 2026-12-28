@@ -635,14 +635,20 @@
 "guarita": 0,
 "laco": 0
 },
-"v_ademar_busca": {
-"dur": 5.706,
+"v_ademar_caiu": {
+"dur": 7.5385,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_ademar_caixa": {
 "dur": 14.963,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_ademar_desiste": {
+"dur": 6.7201,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
@@ -719,12 +725,6 @@
 "guarita": 0,
 "laco": 0
 },
-"v_ademar_marcas": {
-"dur": 7.6724,
-"grupo": "voz",
-"guarita": 0,
-"laco": 0
-},
 "v_ademar_n2": {
 "dur": 11.2475,
 "grupo": "voz",
@@ -732,7 +732,7 @@
 "laco": 0
 },
 "v_ademar_n3": {
-"dur": 7.7412,
+"dur": 10.5416,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
@@ -799,6 +799,12 @@
 },
 "v_ademar_telinha": {
 "dur": 11.2407,
+"grupo": "voz",
+"guarita": 0,
+"laco": 0
+},
+"v_ademar_term": {
+"dur": 10.986,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
@@ -2184,31 +2190,31 @@
 "laco": 0
 },
 "v_voce": {
-"dur": 1.3314,
+"dur": 2.3707,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_voce_dentro": {
-"dur": 1.5446,
+"dur": 1.7506,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_voce_nao": {
-"dur": 2.6967,
+"dur": 2.7957,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_voce_quem": {
-"dur": 2.1363,
+"dur": 2.776,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0
 },
 "v_voce_quer": {
-"dur": 3.143,
+"dur": 2.3231,
 "grupo": "voz",
 "guarita": 0,
 "laco": 0

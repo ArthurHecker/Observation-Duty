@@ -12,17 +12,11 @@
 			"qualquer": 14,
 			"igual": 70
 		},
-		"marcas": 8,
-		"marca_passa": 120,
-		"busca": 9,
 		"escuta": {
 			"demais": 26,
 			"passa": 45,
 			"dica": 75
 		},
-		"erros_max": 3,
-		"erros_janela": 90,
-		"bloqueio": 30,
 		"fila_max": 4,
 		"por_comodo": [
 			[
@@ -135,7 +129,6 @@
 			8,
 			12
 		],
-		"marcas": 10,
 		"max_ativas": [
 			[
 				"00:00",
@@ -371,7 +364,6 @@
 			8,
 			12
 		],
-		"marcas": 9,
 		"max_ativas": [
 			[
 				"00:00",
@@ -606,7 +598,6 @@
 			8,
 			12
 		],
-		"marcas": 8,
 		"max_ativas": [
 			[
 				"00:00",
@@ -861,7 +852,6 @@
 				2,
 				3
 			],
-			"marcas": 7,
 			"ritmo": [
 				0.66,
 				0.82
@@ -878,11 +868,11 @@
 				3,
 				4
 			],
-			"marcas": 6,
 			"ferramentas": [
 				"fant",
 				"mic",
-				"caixa"
+				"caixa",
+				"term"
 			],
 			"ritmo": [
 				0.74,
@@ -900,7 +890,6 @@
 				5,
 				6
 			],
-			"marcas": 6,
 			"ferramentas": [
 				"fant",
 				"mic",
@@ -923,7 +912,6 @@
 				5,
 				6
 			],
-			"marcas": 6,
 			"ferramentas": [
 				"fant",
 				"mic",

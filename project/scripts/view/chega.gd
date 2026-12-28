@@ -1,12 +1,12 @@
 class_name Chega
 extends RefCounted
-## Quem percebe você se mexe de verdade na imagem. Ela entorta o pescoço, se inclina, vem andando aos trancos e estica o corpo até a lente. Não há quadro
+## Quem percebe você se mexe de verdade na imagem. Ela entorta o pescoço, se inclina e, se houver chão livre, vem andando aos trancos.
+## O tamanho é sempre o de uma pessoa naquele lugar: só o rosto chega à lente, e aí a imagem do cômodo já não a mostra. Não há quadro
 ## novo nenhum: é o recorte exato da pessoa (tools/blender/recorte.py) entortado entre duas pontas, a cabeça e os pés, por shaders/chega.gdshaderinc.
 
 const ASP := 0.5625
-const PERTO := 0.72                        # quanto do caminho até a lente o corpo faz; o resto é o rosto, já no vidro
-const MAIOR := 3.4                         # a cabeça cresce no máximo este tanto: além disso a imagem vira borrão
-const MIUDO := 0.13                       # da cabeça aos pés, menos do que isto da largura da imagem é pequeno demais para só esticar
+const MAIOR := 1.30                        # quem vem andando pelo chão cresce no máximo este tanto, da cabeça aos pés
+const PAIRA := 1.20                        # e quem só a câmera fantasma mostra, este
 const SO_CABECA := 0.063                  # menos do que isto da cabeça ao fim do corpo: é uma cabeça solta
 const PARADAS := ["davi_olho", "davi_janela", "jar_maos_canteiro", "coz_rosto_janela", "cor_buraco", "davi_mao", "davi_maos_cama", "davi_roupas_pes", "davi_boca_cama", "sot_berco_mao", "sot_marimbondo", "sot_poltrona", "por_emparedado", "por_panela", "por_empurra", "frente_lavadores", "frente_espiam", "frente_mula"]      # presas à janela, à terra, à cama, à parede, ao móvel ou ao buraco: não saem do lugar, só o resto da imagem se fecha
 const INTEIRAS := ["frente_comprida", "frente_no_poste", "frente_moca_pneu", "frente_roda", "gua_van", "sala_pendente", "sala_jornal", "sala_boi", "coz_padeiro", "coz_gemeas", "coz_mesa_levanta", "vo_mosquiteiro", "vo_cama_cheia", "vo_comprida", "vo_costas_papel", "vo_rosa_morta", "vo_pano_respira", "vo_olavo_desce", "cor_teto", "cor_ponte", "cor_meninas", "cor_noiva", "davi_debaixo", "davi_mascaras", "davi_reza", "davi_montado", "por_sapo", "por_pesca", "por_guardados"]      # atrás de grade ou de vidro, de cabeça para baixo ou sem corpo: torcido, viraria um retalho
@@ -59,24 +59,23 @@ static func pose(placa: Placas, g: Dictionary, fase: int, u: float, t: float, se
 	var f0 := Vector2(g.fim[0], g.fim[1])
 	var c := Vector3(g.c3[0], g.c3[1], g.c3[2])
 	var cam := Vector3(placa.cab.cam.pos[0], placa.cab.cam.pos[1], placa.cab.cam.pos[2])
-	var anda: float = float(g.get("ate", 0.0)) * smoothstep(0.0, 1.0, clampf(m[1] / 0.55, 0.0, 1.0))      # primeiro vem pelo chão
-	var estica: float = float(g.get("vem", PERTO)) * smoothstep(0.42 if anda > 0.0 else 0.0, 1.0, m[1])      # e depois o corpo se estica até a lente
-	var ida := Vector3(cam.x - c.x, cam.y - c.y, 0.0) * anda
-	var perto := c + ida
+	var ida := Vector3(cam.x - c.x, cam.y - c.y, 0.0) * float(g.get("ate", 0.0)) * smoothstep(0.0, 0.78, m[1])      # vem pelo chão, se houver chão
 	var z0 := placa.longe([c.x, c.y, c.z])
-	var pouco := clampf(MIUDO / maxf(((h0 - f0) * Vector2(1.0, ASP)).length(), 0.02), 1.0, 2.7) - 1.0      # cabeça sem corpo (na gaiola, na caixa) não tem o que esticar: incha
-	var cresce := minf(z0 / maxf(placa.longe([perto.x, perto.y, perto.z]) * (1.0 - estica), 0.05) + pouco * (0.30 * smoothstep(0.0, 0.14, m[0]) + 1.5 * smoothstep(0.0, 0.8, m[1])), MAIOR * (1.0 + 0.15 * pouco))
-	var h1 := placa.na_tela([perto.x, perto.y, perto.z]) + (h0 - placa.na_tela([c.x, c.y, c.z]))
-	h1 += (Vector2(0.5, 0.42) - h1) * (0.05 * m[0] * (1.0 - estica) + 0.60 * estica)                      # se inclina para o meio da imagem
+	var z1 := placa.longe([c.x + ida.x, c.y + ida.y, c.z])
+	if z0 / maxf(z1, 0.05) > MAIOR:                                # até aqui, e não mais
+		ida *= (z0 - z0 / MAIOR) / maxf(z0 - z1, 0.001)
+		z1 = z0 / MAIOR
+	var anda := smoothstep(0.02, 0.30, ida.length())
+	var cresce := maxf(z0 / maxf(z1, 0.05), 1.0)                     # a cabeça e os pés crescem o mesmo tanto: é a perspectiva, e não um esticão
+	var pes := cresce
+	var h1 := h0 + placa.na_tela([c.x + ida.x, c.y + ida.y, c.z]) - placa.na_tela([c.x, c.y, c.z])
 	var f1 := f0
-	var pes := 1.0
 	if anda > 0.0:
-		var p0 := [g.pe[0], g.pe[1], g.pe[2]]
-		var p1 := [g.pe[0] + ida.x, g.pe[1] + ida.y, g.pe[2]]
-		pes = clampf(placa.longe(p0) / maxf(placa.longe(p1), 0.3), 1.0, 2.6)
-		f1 = f0 + placa.na_tela(p1) - placa.na_tela(p0) if placa.longe(p1) > 0.3 else f0 + Vector2(0.0, 0.6)
+		f1 = f0 + placa.na_tela([g.pe[0] + ida.x, g.pe[1] + ida.y, g.pe[2]]) - placa.na_tela([g.pe[0], g.pe[1], g.pe[2]])
+	var corpo := ((h0 - f0) * Vector2(1.0, ASP)).length()
+	h1 += ((Vector2(0.5, 0.42) - h1).normalized() * corpo * (0.07 * m[0] + 0.09 * smoothstep(0.2, 0.78, m[1]) * (1.0 - anda))) / Vector2(1.0, ASP)      # se inclina para o meio da imagem
 	var treme := 0.05 * sin(t * 31.0) * smoothstep(0.80, 0.95, sin(t * 1.9 + acaso * 6.0)) if fase >= 1 else 0.0      # um espasmo curto, de vez em quando
-	var giro: float = lado * lerpf(GIRO[0], GIRO[1], acaso) * float(m[0]) * (1.0 - 0.45 * estica) + treme
+	var giro: float = lado * lerpf(GIRO[0], GIRO[1], acaso) * float(m[0]) + treme
 	var k := Vector2(1.0, ASP)
 	var pesc := Vector2(g.pesc[0], g.pesc[1]) if g.has("pesc") else Vector2.ZERO
 	var tam := ((h0 - pesc) * k).length() if g.has("pesc") else 0.0
@@ -90,19 +89,17 @@ static func pose(placa: Placas, g: Dictionary, fase: int, u: float, t: float, se
 	var o := Vector4(ol[0][0], ol[0][1] * ASP, ol[-1][0], ol[-1][1] * ASP) if not ol.is_empty() else Vector4(-9, -9, -9, -9)
 	return {"vai_h": Vector4(h0.x, h0.y * ASP, h1.x, h1.y * ASP), "vai_f": Vector4(f0.x, f0.y * ASP, f1.x, f1.y * ASP), "vai_s": Vector4(1.0, cresce, pes, m[2]),
 		"vai_p": Vector4(pesc.x, pesc.y * ASP, tam, giro), "vai_o": o,
-		"vai_b": Vector4(0.0 if ol.is_empty() else smoothstep(0.25, 0.9, m[1]) * (0.9 if ir else 0.35), float(g.cab[2]) * 0.10, 0.42 * smoothstep(0.0, 0.25, anda), clampf(sqrt(cresce), 1.0, 1.5) if ir else 1.0)}
+		"vai_b": Vector4(0.0 if ol.is_empty() else maxf(0.45 * smoothstep(0.1, 0.8, m[0]), smoothstep(0.25, 0.9, m[1])) * (0.9 if ir else 0.35), float(g.cab[2]) * 0.10, 0.42 * anda, clampf(sqrt(cresce), 1.0, 1.5) if ir else 1.0)}
 
 
 ## O mesmo caminho para quem só a câmera fantasma mostra: não pisa no chão, então vem inteira. r = retângulo na imagem, dist = a que distância está.
 ## Devolve [retângulo, distância, giro da cabeça, quanto aparece].
 static func paira(r: Array, dist: float, fase: int, u: float, t: float, sem: int) -> Array:
 	var m := momento(fase, u)
-	var vem: float = PERTO * smoothstep(0.0, 1.0, m[1])
-	var s := minf(1.0 / (1.0 - vem), MAIOR)
-	var alvo := Vector2(0.5, 0.40)
-	var cab := Vector2((r[0] + r[2]) * 0.5, lerpf(r[1], r[3], 0.10))
-	var h1 := cab.lerp(alvo, 0.75 * vem)
+	var s := 1.0 + (PAIRA - 1.0) * smoothstep(0.0, 0.9, m[1])
+	var pe := Vector2((r[0] + r[2]) * 0.5, r[3])
+	var p1 := pe + Vector2((0.5 - pe.x) * 0.16, 0.03) * (s - 1.0) / (PAIRA - 1.0)      # os pés descem um pouco: chegou mais perto, no mesmo chão
 	var acaso := float(posmod(sem * 37 + 11, 101)) / 100.0
 	var treme := 0.05 * sin(t * 31.0) * smoothstep(0.80, 0.95, sin(t * 1.9 + acaso * 6.0)) if fase >= 1 else 0.0
-	return [[h1.x + (r[0] - cab.x) * s, h1.y + (r[1] - cab.y) * s, h1.x + (r[2] - cab.x) * s, h1.y + (r[3] - cab.y) * s], dist * (1.0 - vem) if vem > 0.0 else dist,
+	return [[p1.x + (r[0] - pe.x) * s, p1.y + (r[1] - pe.y) * s, p1.x + (r[2] - pe.x) * s, p1.y + (r[3] - pe.y) * s], dist / s,
 		(1.0 if posmod(sem, 2) == 0 else -1.0) * lerpf(GIRO[0], GIRO[1], acaso) * float(m[0]) * 0.9 + treme, m[2]]

@@ -24,6 +24,7 @@ var chapeu_em := INF                       # quando o chapéu dele aparece na gr
 var recebidas: Array = []                  # quem você deixou entrar nesta noite
 var marcados: Array = []                   # o que uma visita ainda vai fazer: [{em, faz, id}]
 var mexidos := {}                          # em que cômodos cada visita errada já mexeu: id → [cômodos]
+var morto := false                         # o próprio 13, sem vida, foi posto para dentro: daí em diante a térmica não acha mais ninguém quente na sua cadeira
 var nelson := ""                           # "" | dentro | fora
 var escuro_passos := 0                     # no escuro ela anda: um passo a cada tanto
 
@@ -186,6 +187,8 @@ func decide(s: NightSim, oque: String) -> void:
 	if id == "nelson_2":
 		nelson = "dentro" if abriu else "fora"
 		chapeu_em = s.t + float(v.nao_abrir.get("chapeu", 35))
+	if abriu and id == "voce":
+		morto = true
 	if abriu and not v.gente:
 		s.quebrou.append(3)
 	if abriu:

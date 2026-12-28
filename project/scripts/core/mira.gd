@@ -1,9 +1,9 @@
 class_name Mira
 extends RefCounted
-## Reportar é apontar: um alfinete na imagem, com um raio em volta que cobre um móvel. Aqui se sabe o que ele toca. Onde cada coisa aparece em
+## Reportar é apontar: um alfinete na imagem, com uma bolinha em volta. Aqui se sabe o que ele toca. Onde cada coisa aparece em
 ## cada câmera está em data/regioes.json, medido na própria arte (tools/regioes.py): uma grade de 32 × 18 quadradinhos por imagem.
 
-const RAIO := 0.080                        # do alfinete, na largura da imagem
+const RAIO := 0.048                        # do alfinete, na largura da imagem
 const COL := 32
 const LIN := 18
 const ASP := 9.0 / 16.0
@@ -51,7 +51,27 @@ static func toca(db: Dados, c: String, img: String, noite: int, p: Vector2, pert
 	var r := onde(db, c, img, noite)
 	if r.is_empty():
 		return true
-	var l := _linhas(r[3] if perto and r.size() > 3 else r[2])
+	return _pega(_linhas(r[2]), p, raio) or (perto and r.size() > 3 and _pega(_linhas(r[3]), p, raio))      # quem já saiu do lugar vale nos dois: onde estava e onde está
+
+
+## O alfinete em p pega este retângulo da imagem [x0, y0, x1, y1]?
+static func no_ret(p: Vector2, ret: Array, raio := RAIO) -> bool:
+	return Vector2(maxf(maxf(ret[0] - p.x, p.x - ret[2]), 0.0), maxf(maxf(ret[1] - p.y, p.y - ret[3]), 0.0) * ASP).length() <= raio
+
+
+## E a figura que a câmera fantasma desenha nesta ocorrência agora? Ela pode estar longe do que se mexe na imagem comum (a cadeira balança; quem balança está sentado nela).
+static func _na_figura(s: NightSim, a: Dictionary, p: Vector2, raio: float) -> bool:
+	if s.db.visuais.get(a.id, {}).get("fantasma", {}).is_empty() or not s.ferramentas.has("fant"):
+		return false
+	var e := {}
+	CenaCam.quem_esta(e, s.db, a.id, s.noite, float(a.get("em", s.t)) - a.nasceu, int(a.passo), 1.0, 1.0)
+	for f in e.get("fantasmas", []):
+		if no_ret(p, Chega.paira(f.ret, f.dist, int(a.get("fase", 0)), s.encara.quanto(a), 0.0, int(a.get("sem", 0)))[0], raio):
+			return true
+	return false
+
+
+static func _pega(l: Array, p: Vector2, raio: float) -> bool:
 	var y0 := clampi(int((p.y - raio / ASP) * LIN), 0, LIN - 1)
 	var y1 := clampi(int((p.y + raio / ASP) * LIN), 0, LIN - 1)
 	for y in range(y0, y1 + 1):
@@ -83,9 +103,9 @@ static func toma(db: Dados, c: String, img: String, noite: int, ret: Array) -> f
 
 
 ## Tudo o que o alfinete toca agora nesta câmera: {n: [números das aparições], ela, gente (ladrão), porta (só o lado de cá de uma porta mexida pelo vizinho),
-## visita (quem tocou o interfone e não é gente)}.
+## visita (quem tocou o interfone e não é gente), mora (quem é da casa e a câmera fantasma mostrou), caido (os Lavadores no chão)}.
 static func em(s: NightSim, c: String, p: Vector2) -> Dictionary:
-	var r := {"n": [], "ela": false, "gente": false, "porta": false, "visita": ""}
+	var r := {"n": [], "ela": false, "gente": false, "porta": false, "visita": "", "mora": [], "caido": []}
 	var raio := s.raio()
 	for a in s.ativas:                                             # câmera sem imagem: o alfinete só pega ela mesma
 		if a.id == NightSim.FORA and a.comodo == c:
@@ -96,7 +116,7 @@ static func em(s: NightSim, c: String, p: Vector2) -> Dictionary:
 		if a.falsa or a.n == ladrao:                                 # quem anda pela casa não tem lugar fixo na imagem
 			continue
 		if a.comodo == c:
-			if toca(s.db, c, a.id, s.noite, p, Encara.chegou(a), raio):
+			if toca(s.db, c, a.id, s.noite, p, Encara.chegou(a), raio) or _na_figura(s, a, p, raio):
 				if a.tipo == "invasor":
 					r.gente = true
 				else:
@@ -116,6 +136,8 @@ static func em(s: NightSim, c: String, p: Vector2) -> Dictionary:
 		var img: String = s.db.visitantes[v].get("cam0", "")          # quem não aparece na câmera não se aponta
 		if img != "" and not onde(s.db, c, img, s.noite).is_empty() and toca(s.db, c, img, s.noite, p, false, raio):
 			r.visita = v
+	r.mora = Moradores.toca(s, c, p, raio)
+	r.caido = s.lavadores.caidos.filter(func(q): return q.comodo == c and Lavadores.no_corpo(s, q, p, raio)).map(func(q): return q.n)
 	if s.ela.visivel_em(s) == c:
 		r.ela = toca(s.db, c, Ela.POSES[s.ela.pose] if c == "vo" else "ela_" + c, s.noite, p, Encara.chegou(s.encara.dela()), raio)
 	return r

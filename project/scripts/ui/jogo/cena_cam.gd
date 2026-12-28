@@ -26,7 +26,7 @@ var _antes := {}                           # o que estava parado nesta câmera n
 var _velho: Array = []                     # e o que estava antes da última troca
 var _troca := -1.0                         # quando alguma coisa entrou ou saiu com a câmera aberta
 var engasgou := false                      # acabou de acontecer: a tela toca o som da fita e apaga este aviso
-const SOLTOS := ["guarita_inclina", "frente_van_vazia"]      # isto muda o tempo todo e não assusta ninguém
+const SOLTOS := ["guarita_inclina", "frente_van_vazia", "frente_lugar_0", "frente_lugar_1", "frente_lugar_2"]      # isto muda o tempo todo e não assusta ninguém
 var _t := 0.0
 var _rnd := RandomNumberGenerator.new()
 
@@ -73,7 +73,7 @@ func estado(s: NightSim, c: String, mini := false) -> Dictionary:
 			if u < 0.5:
 				continue
 		var quem: Dictionary = s.db.visuais.get(a.id, {}).get("fantasma", {})
-		if not quem.is_empty() and ve_fant and not a.falsa:
+		if not quem.is_empty() and (ve_fant or ve_term) and not a.falsa:      # na térmica, um vulto gelado; quem mora na casa não aparece nela
 			_quem(s, a, e)
 		if s.db.visuais.get(a.id, {}).get("tipo", "") == "fantasma":
 			if not mini and not ve_fant and fposmod(s.t - a.nasceu, 6.0) > 5.4:      # a câmera comum não mostra ninguém: só engasga, e é essa a pista
@@ -184,7 +184,7 @@ static func _vem(s: NightSim, c: String, a: Dictionary, quem: Dictionary, e: Dic
 			return
 		var ida := Vector2(p.cab.cam.pos[0] - q.x, p.cab.cam.pos[1] - q.y)
 		var l := ida.length()
-		var anda := maxf(0.0, l - 1.15) * smoothstep(0.0, 0.78, m[1])
+		var anda := (l - Encara.para_em(l)) * smoothstep(0.0, 0.78, m[1])
 		q.x += ida.x / maxf(l, 0.01) * anda
 		q.y += ida.y / maxf(l, 0.01) * anda
 		q["fase"] = anda * PASSADA
@@ -270,8 +270,8 @@ func _moradores(s: NightSim, dt: float) -> void:
 ## reportar; quem só mexe no que a imagem comum também mostra (a cadeira que balança, a televisão) está ocupado com aquilo, e não olha.
 func _quem(s: NightSim, a: Dictionary, e: Dictionary) -> void:
 	var ja: int = e.get("fantasmas", []).size()
-	if quem_esta(e, s.db, a.id, s.noite, float(a.get("em", s.t)) - a.nasceu, int(a.passo), forca, smoothstep(0.1, 1.5, _fant_t)):
-		if s.db.visuais[a.id].get("tipo", "") == "fantasma":
+	if quem_esta(e, s.db, a.id, s.noite, float(a.get("em", s.t)) - a.nasceu, int(a.passo), forca, 1.0 if e.term else smoothstep(0.1, 1.5, _fant_t)):
+		if s.db.visuais[a.id].get("tipo", "") == "fantasma" and not e.term:
 			viu_fant = a.id
 		for f in e.fantasmas.slice(ja):
 			f["sem"] = a.sem
@@ -325,24 +325,12 @@ static func _poe_quem(e: Dictionary, f: Dictionary, qs: Array, quais: Array, for
 				"pesc": r[5] if r.size() > 5 else [0.5, 0.17, 0.16], "forca": float(q[1]) * forte, "luz": 1.18, "corpo": 0.72, "desfaz": 0.03, "ondula": 0.10, "halo": 0.05})
 
 
-## Chamados à toa demais: os quatro passam por baixo da câmera, de costas, e vão até a guarita. Devagar, um de cada vez.
 const ALMA := 3                            # o quarto da fila (contado do zero)
-const VEM := [[7.62, 0.00], [8.95, 0.10], [8.22, 0.21], [9.42, 0.30]]      # onde cada um anda (y), e quando sai (parte do tempo)
-static func _buscam(s: NightSim, e: Dictionary) -> void:
-	var f: float = 1.0 - clampf((s.busca_em - s.t) / float(s.cfg.busca), 0.0, 1.0)
-	for i in VEM.size():
-		var k := clampf((f - VEM[i][1]) / 0.70, 0.0, 1.0)
-		if k <= 0.0:
-			continue
-		var q := {"fig": "lavador%d" % i, "n": i, "x": lerpf(-1.7, -4.95 + 0.16 * (i % 2), k), "y": VEM[i][0], "z": 0.0, "rz": -90.0, "passo": 1.0 if k < 1.0 else 0.0, "fase": k * 3.25 * PASSADA,
-			"olha": smoothstep(0.80, 0.95, f) if i == 3 else 0.0}
-		if i != ALMA or _alma(s, e, q, 0.36):
-			e.atores.append(q)
 
 
 func _guarita(s: NightSim, e: Dictionary) -> void:
-	if s.busca_em < INF:
-		_buscam(s, e)
+	if e.term and s.guarita.vazia.is_empty():                       # você, na cadeira. Quem deixou o corpo do 13 entrar passa a se ver frio
+		e["voce"] = -0.90 if s.guarita.morto or not s.guarita.outro.is_empty() or s.t_escolha < INF else 0.80
 	var quem: String = s.db.visitantes.get(s.guarita.visita.get("id", ""), {}).get("cam0", "")      # quem tocou o interfone espera na porta: aqui dá para ver se é gente
 	if quem != "":
 		e.anoms.append({"id": quem, "t": s.t})
@@ -376,6 +364,9 @@ func _van(s: NightSim, e: Dictionary) -> void:
 		e.anoms.append({"id": "frente_so_quinto" if fora or ja else "frente_quinto", "t": s.t})
 	elif fora and not ja:
 		e.anoms.append({"id": "frente_van_vazia", "t": s.t})
+	elif not fora and not ja:
+		for n in s.lavadores.fora:                                     # e o lugar de quem ficou caído, ou foi embora
+			e.anoms.append({"id": "frente_lugar_%d" % n, "t": s.t})
 
 
 ## O último da fila vira a máscara para a câmera por um instante, sem parar de andar. Na primeira fila da primeira noite, sempre;
@@ -425,40 +416,50 @@ func _equipe(s: NightSim, c: String, e: Dictionary) -> void:
 		var g := Lavadores.passagem(s, p) if p.comodo == c else {}
 		if g.is_empty():
 			continue
-		var q := _na_rota(g.rota, g.f, g.indo)
+		var q := Lavadores.na_rota(g.rota, g.f, g.indo)
 		q["fig"] = "lavador%d" % (4 if p.n == 4 else p.n)
 		q["n"] = p.n
 		q["passo"] = 1.0 if g.f > 0.0 and g.f < 1.0 else 0.0
 		q["fase"] = q.dist * PASSADA
 		if p.n == ALMA and not _alma(s, e, q, g.f):
 			continue
+		_desvia(s, c, q)
+		if p.has("f0") and s.lavadores.larga.quem == [p.n]:               # o que desistiu: para, e só depois vira as costas
+			q["passo"] = 1.0 if p.f > 0.0 else 0.0
+			q.rz += 180.0 * (1.0 - smoothstep(Lavadores.PENSA - 0.9, Lavadores.PENSA, s.t - float(s.lavadores.larga.t0)))
 		if p.ult and mascara >= 0.0:
 			q["olha"] = smoothstep(0.0, 0.38, mascara) * (1.0 - smoothstep(MASCARA - 0.5, MASCARA, mascara))
 		e.atores.append(q)
+	for k in s.lavadores.caidos:                                    # quem passou por uma assombração e ficou no chão
+		var q := Lavadores.caido(s, k) if k.comodo == c else {}
+		if q.is_empty():
+			continue
+		var u: float = s.t - k.t
+		q.merge({"fig": "lavador%d" % k.n, "n": "no_chao%d" % k.n, "passo": 0.0, "fase": 0.0, "cai": pow(clampf((u - 0.08) / 0.50, 0.0, 1.0), 1.7)})
+		e.atores.append(q)
+		if u < 0.45:
+			e["falha"] = maxf(e.get("falha", 0.0), 0.7 * (1.0 - u / 0.45))
 
 
-## Ponto da rota em metros percorridos, com a direção: {x, y, z, rz, dist}. A altura (degraus, calçada) é o 3º número do ponto.
-static func _na_rota(r: Array, f: float, indo: bool) -> Dictionary:
-	var tot := 0.0
-	for i in r.size() - 1:
-		tot += Vector2(r[i][0], r[i][1]).distance_to(Vector2(r[i + 1][0], r[i + 1][1]))
-	var d := clampf(f, 0.0, 1.0) * tot
-	var ac := 0.0
-	for i in r.size() - 1:
-		var a := Vector2(r[i][0], r[i][1])
-		var b := Vector2(r[i + 1][0], r[i + 1][1])
-		var l := a.distance_to(b)
-		if d <= ac + l or i == r.size() - 2:
-			var p := a.lerp(b, clampf((d - ac) / maxf(l, 0.01), 0.0, 1.0))
-			var v := (b - a) if indo else (a - b)
-			if i < r.size() - 2:                                    # vira o corpo antes da curva
-				var prox := Vector2(r[i + 2][0], r[i + 2][1]) - b
-				v = v.normalized().lerp((prox if indo else -prox).normalized(), smoothstep(0.7, 1.0, (d - ac) / maxf(l, 0.01)))
-			var za: float = r[i][2] if r[i].size() > 2 else 0.0
-			var zb: float = r[i + 1][2] if r[i + 1].size() > 2 else 0.0
-			return {"x": p.x, "y": p.y, "z": lerpf(za, zb, clampf((d - ac) / maxf(l, 0.01), 0.0, 1.0)), "rz": rad_to_deg(atan2(v.x, -v.y)), "dist": d}
-		ac += l
-	return {"x": 0.0, "y": 0.0, "z": 0.0, "rz": 0.0, "dist": 0.0}
+## Ninguém anda por dentro de uma assombração: quem ia passar em cima dela passa ao lado.
+static func _desvia(s: NightSim, c: String, q: Dictionary) -> void:
+	var p := Placas.abre(c)
+	if p == null:
+		return
+	var rumo := Vector2(sin(deg_to_rad(q.rz)), -cos(deg_to_rad(q.rz)))
+	var lado := Vector2(-rumo.y, rumo.x)
+	for a in s.ativas:
+		if a.comodo != c or Encara.percebe(a.def) != 1:
+			continue
+		var g := p.gente(a.id, s.noite, 0)
+		if not g.has("pe"):
+			continue
+		var d := Vector2(q.x - g.pe[0], q.y - g.pe[1])
+		var x := d.dot(lado)
+		if absf(x) < 0.55:
+			var vai := (1.0 if x >= 0.0 else -1.0) * (0.55 - absf(x)) * exp(-pow(d.dot(rumo), 2.0) / 0.40)
+			q.x += lado.x * vai
+			q.y += lado.y * vai
 
 
 ## O quarto Lavador que ficou para trás: num canto, de frente para a câmera.

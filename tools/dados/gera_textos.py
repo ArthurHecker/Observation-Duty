@@ -19,7 +19,7 @@ def le(arq, pre="", troca=False):
         T[k] = [x.replace("\\n", "\n") for x in p[1:]]
 
 
-le("textos.txt"); le("textos_r8.txt"); le("laudos.txt", "LAUDO_"); le("textos_r9.txt", troca=True)      # a rodada 9 troca o texto de chaves antigas
+le("textos.txt"); le("textos_r8.txt"); le("laudos.txt", "LAUDO_"); le("textos_r9.txt", troca=True); le("textos_r10.txt", troca=True)      # a rodada 9 troca o texto de chaves antigas
 for b in novas.le():                                                                      # o laudo das aparições novas vem na ficha de cada uma
     if "LAUDO_" + b["id"] in T: sys.exit("laudo repetido: " + b["id"])
     T["LAUDO_" + b["id"]] = [b["laudo"], b["report"]]

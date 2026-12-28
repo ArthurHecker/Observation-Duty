@@ -133,8 +133,8 @@ CURTO_vo,Vó,Grandma
 CURTO_jardim,Jardim,Garden
 T_CAMERAS,Toque numa telinha para abrir aquela câmera.,Tap a small screen to open that camera.
 T_CAMERAS_PC,"Clique numa telinha, ou use as setas, para trocar de câmera.","Click a small screen, or use the arrow keys, to change cameras."
-T_ACHOU,Achou? Toque em Reportar e depois em cima do que mudou.,"Found it? Tap Report, then tap right on what changed."
-T_ACHOU_PC,Achou? Clique em Reportar e depois em cima do que mudou.,"Found it? Click Report, then click right on what changed."
+T_ACHOU,Achou? Toque em Reportar e arraste a bolinha até o que mudou.,Found it? Tap Report and drag the circle onto what changed.
+T_ACHOU_PC,Achou? Clique em Reportar e ponha a bolinha no que mudou.,Found it? Click Report and place the circle on what changed.
 T_ONDE,Olhe a CAM %d. Pode tocar em qualquer parte do que mudou.,Look at CAM %d. Any part of what changed will do.
 T_ENCARA,Não fique olhando para essas coisas. Elas percebem.,Don't keep staring at those things. They notice.
 T_FORA,Essa câmera caiu e não volta sozinha. Reporte para chamar a equipe.,That camera is down and won't come back on its own. Report it to call the crew.
@@ -148,7 +148,7 @@ T_DECORA_2,Mexeram na casa durante o dia. Decore tudo de novo.,They moved things
 T_JANELA,"Olhe pela janela da guarita. Quanto mais perto ela está, mais coisa errada tem na casa.","Look out the booth window. The closer she is, the more is wrong in the house."
 T_SOZINHO,Tem mais uma coisa fora do lugar. Essa é com você.,There's one more thing out of place. This one's yours.
 T_FANT,"Coisa se mexendo sozinha, ou a imagem engasgando? Ligue a câmera FANTASMA e veja quem é.","Something moving on its own, or the picture stuttering? Turn on the GHOST camera and see who it is."
-T_FANT_2,"Quem é da casa não olha para você. Reporte quem olha, e coisa que só existe aqui.","The ones who live here don't look at you. Report whoever does, and things that only exist here."
+T_FANT_2,"Quem olha para você é perigo: reporte primeiro. Quem é da casa não olha, mas também sai se você reportar.","Whoever looks at you is a threat: report them first. The ones who live here don't look, but they'll leave too if you report them."
 T_FANT_3,A bateria da câmera fantasma acabou. Espere ela carregar.,The ghost camera is out of battery. Let it recharge.
 FALA_MANHA_1,"Treze? Ademar, no rádio. Vê se tá chegando imagem aí na guarita.","Thirteen? Ademar, on the radio. Check if you're getting a picture in the booth."
 FALA_MANHA_2,"Agente da Véu não tem nome, tem número. Eu fui o Quatro. Você é o Treze.","Véu agents don't have names, they have numbers. I was Four. You're Thirteen."
@@ -184,7 +184,7 @@ FALA_ADEMAR_PORTA,Treze. Não olha pra trás. Limpa essa casa.,Thirteen. Don't l
 FALA_ADEMAR_FIM_1,Primeira noite fechada. Não sai da guarita antes de clarear de vez.,First night's done. Don't leave the booth until it's full daylight.
 FALA_ADEMAR_FIM_2,Tá certo. Descansa.,All right. Get some rest.
 FALA_ADEMAR_N2,"Hoje tem câmera no quarto do menino e no jardim dos fundos. E microfone. Usa com cuidado: ouvindo a casa, você não ouve o que tá perto de você.","There's a camera in the boy's room and one in the back garden tonight. And a microphone. Careful with it: when you listen to the house, you can't hear what's near you."
-FALA_ADEMAR_N3,"Última noite, Treze. Tem câmera no porão e no sótão agora. E a térmica, pro que o olho não pega.","Last night, Thirteen. There's a camera in the basement and one in the attic now. And the thermal one, for what the eye misses."
+FALA_ADEMAR_N3,"Última noite, Treze. Tem câmera no porão e no sótão agora. Os dois são mais frios que o resto da casa. O sótão não era para ser.","Last night, Thirteen. There's a camera in the basement and one in the attic now. Both run colder than the rest of the house. The attic isn't supposed to."
 FALA_ADEMAR_PORTAO,Quem foi que abriu o portão?,Who opened the gate?
 FALA_ADEMAR_RADIO,"Treze, tô no rádio. Tem alguém falando contigo aí?","Thirteen, I'm on the radio. Is someone there talking to you?"
 FALA_ADEMAR_OLHA,"Treze, escuta. Quando o sol nascer você vai ter vontade de olhar. Olha. É só isso que a gente pede.","Thirteen, listen. When the sun comes up, you'll want to look. So look. That's all we're asking."
@@ -310,17 +310,17 @@ MANUAL_DICA,não precisa saber o que é. aponta e sai de perto.,you don't need t
 MANUAL_JANELA,"olha a janela. quanto mais perto ela está, mais coisa errada tem na casa. regra quebrada também chama ela.","watch the window. the closer she is, the more is wrong in the house. breaking a rule calls her too."
 MANUAL_PORTAO,"tocou o interfone? olha a CAM 0: quem chamou tá na porta, atrás de você. gente viva por perto segura ela. se não tem ninguém, ou não parece gente, não abre.","intercom ringing? look at CAM 0: whoever called is at the door, right behind you. living people nearby hold her back. if there's no one, or it doesn't look like a person, don't open."
 COMO_PONTO,Aponte o que mudou,Point at what changed
-COMO_EXP_PONTO,"mudou de lugar, sumiu, apareceu, abriu ou acendeu: toque em Reportar e depois em cima. vale qualquer parte.","moved, missing, new, open or lit: tap Report, then tap right on it. any part will do."
+COMO_EXP_PONTO,"mudou de lugar, sumiu, apareceu, abriu ou acendeu: toque em Reportar e solte a bolinha em cima. vale qualquer parte.","moved, missing, new, open or lit: tap Report and drop the circle on it. any part will do."
 COMO_ENCARA,Não encare,Don't stare
 COMO_EXP_ENCARA,"fantasma, corpo ou vulto: reporte e troque de câmera. quem fica olhando vê a coisa se mexer, chegar perto e entrar.","ghost, body or figure: report it and change cameras. keep looking and it moves, comes closer and gets in."
 COMO_GENTE,Gente viva,Living people
 COMO_EXP_GENTE,"reporte o ladrão do mesmo jeito: a viatura vai sozinha. ele também percebe quem olha demais, e quebra a câmera.","report the burglar the same way: the patrol car goes on its own. he notices being watched too, and he breaks the camera."
 COMO_FANT,Câmera fantasma,Ghost camera
-COMO_EXP_FANT,"imagem engasgando: ligue a câmera fantasma. quem é da casa não olha para você. reporte quem olha, e móvel que só existe nela.","picture stuttering: turn on the ghost camera. the ones who live here don't look at you. report whoever does, and furniture that only exists there."
+COMO_EXP_FANT,"imagem engasgando: ligue a câmera fantasma. quem olha para você é perigo, e móvel que só existe nela também. quem é da casa não olha, mas sai por um tempo se você reportar.","picture stuttering: turn on the ghost camera. whoever looks at you is a threat, and so is furniture that only exists there. the ones who live here don't look, but leave for a while if reported."
 COMO_FORA,Câmera fora do ar,Camera off the air
 COMO_EXP_FORA,não volta sozinha. toque na tela dela e a equipe vai religar.,it won't come back on its own. tap its screen and the crew will reconnect it.
 COMO_NADA,Não chame à toa,Don't call for nothing
-COMO_EXP_NADA,"três chamados à toa seguidos travam a linha por meio minuto. e a equipe conta: chegando no limite da noite, ela vem buscar você.",three wasted calls in a row lock the line for half a minute. and the crew keeps count: hit the night's limit and they come for you.
+COMO_EXP_NADA,"errar não tem limite. mas a equipe perde tempo indo até lá, e cada chamado à toa tira um pouco da sua nota.","there's no limit to mistakes. but the crew wastes time going there, and every needless call lowers your grade a little."
 REGRA_1,Reporte tudo que não estava lá quando o seu turno começou.,Report everything that wasn't there when your shift began.
 REGRA_2,Os Lavadores entram em quatro e saem em quatro. Sempre.,The Washers go in as four and come out as four. Always.
 REGRA_2_MAO,ELES NUNCA FORAM QUATRO.,THEY WERE NEVER FOUR.
@@ -722,13 +722,13 @@ V_jair_ADEMAR,Ele falou que eu fui transferido. Eu fui.,He said I was transferre
 V_jair_QUER,Terminar o meu turno. Faltam dez minutos desde o dia dezessete.,To finish my shift. There have been ten minutes left since the seventeenth.
 V_jair_ABRIU,(o portão abre. A sua cadeira range com o peso de mais alguém),(the gate opens. Your chair creaks under someone else's weight)
 V_jair_NAO,Eu espero. Eu sou bom de esperar.,I'll wait. I'm good at waiting.
-V_voce,Abre. Sou eu.,Open up. It's me.
-V_voce_QUEM,Eu. Escuta a voz. Sou eu.,Me. Listen to the voice. It's me.
-V_voce_CRACHA,(crachá 13. O seu está preso na sua camisa),(badge 13. Yours is pinned to your shirt)
-V_voce_QUER,Entrar. Eu saí para olhar o portão e você trancou.,To come in. I stepped out to check the gate and you locked it.
-V_voce_DENTRO,É isso que eu queria saber.,That's what I'd like to know.
-V_voce_ABRIU,"(o portão abre. No monitor, agora, são dois de costas)","(the gate opens. On the monitor, there are now two of you with your backs turned)"
-V_voce_NAO,"Tá. Mas quando clarear, só um de nós vai embora.","Fine. But when it gets light, only one of us goes home."
+V_voce,Abre. Sou eu. Faz frio aqui fora.,Open up. It's me. It's cold out here.
+V_voce_QUEM,Treze. Não olha para o corpo. Escuta a voz.,Thirteen. Don't look at the body. Listen to the voice.
+V_voce_CRACHA,"(crachá 13, sujo de terra. O seu está preso na sua camisa)","(badge 13, caked in dirt. Yours is pinned to your shirt)"
+V_voce_QUER,Sentar na minha cadeira. Só até clarear.,To sit in my chair. Just until sunrise.
+V_voce_DENTRO,Você. Faz tempo que eu saí.,You. I left a long time ago.
+V_voce_ABRIU,"(o corpo não anda. Mesmo assim, agora ele está do lado de dentro)","(the body doesn't walk. Even so, now it's inside)"
+V_voce_NAO,Tá. Eu espero aqui no chão. Igual da outra vez.,Fine. I'll wait here on the ground. Same as last time.
 V_olavo,Boa noite. Vim consertar o alçapão.,Good evening. I came to fix the trapdoor.
 V_olavo_QUEM,Olavo. Marceneiro. Eu moro aí.,Olavo. Carpenter. I live there.
 V_olavo_QUER,Pregar. Ela pediu onze tábuas. Falta uma.,To nail it down. She asked for eleven boards. One is missing.
@@ -1159,7 +1159,7 @@ W_nervo_2_D,"Quando a luz cai, um disjuntor já está no lugar.","When the power
 W_nervo_3,Comprimido,Pills
 W_nervo_3_D,Você vê menos coisa que não existe.,You see fewer things that aren't there.
 W_nervo_4,Amigo na Central,Friend at Central
-W_nervo_4_D,"Depois de muitos erros, a Central fica muda só metade do tempo.","After too many mistakes, Central stays silent only half as long."
+W_nervo_4_D,"Num chamado à toa, a equipe percebe logo e sai na metade do tempo.","On a needless call, the crew notices right away and leaves in half the time."
 W_nervo_5,Fôlego,Held breath
 W_nervo_5_D,"Um botão que faz a casa inteira parar por 20 segundos: nada muda, nada anda. Recarrega em 7 minutos.","A button that makes the whole house stop for 20 seconds: nothing changes, nothing moves. Recharges in 7 minutes."
 W_escuta_1,Interfone limpo,Clean intercom
@@ -1489,29 +1489,33 @@ LAUDO_por_capa,Capa recolhida. Nunca foi usada. É do seu tamanho.,Robe collecte
 LAUDO_int_data,Relógio da câmera acertado. Não existe fita desse dia.,Camera clock set. There is no tape for that date.
 LAUDO_int_hora,"Relógio da câmera acertado. Ela estava adiantada, esperando.","Camera clock set. It was running ahead, waiting."
 LAUDO_int_gemeo,Câmera religada no cômodo certo. O outro continuou lá.,Camera rewired to the right room. The other one is still there.
+LAUDO_gua_calor_parede,"Duas mãos e uma testa, quentes, na parede de fora. Alguém ficou escutando você.","Two hands and a forehead, still warm, on the outside wall. Someone stood there listening to you."
+LAUDO_fre_calor_pneu,O balanço está quente. Há pegadas descalças dele até a porta.,The swing is warm. Bare footprints lead from it to the door.
+LAUDO_sala_calor_sofa,Três lugares quentes no sofá. Ninguém se levantou.,Three warm seats on the couch. Nobody got up.
+LAUDO_coz_calor_mesa,"Cadeira quente, e a mesa também, no lugar dos cotovelos. O prato estava limpo.","Warm chair, warm table where the elbows rest. The plate was clean."
+LAUDO_jar_calor_terra,"Terra quente, no comprimento de uma pessoa. Ninguém cavou aqui.","Warm soil, the length of a person. No one has dug here."
+LAUDO_cor_calor_pes,"Pegadas quentes, de quem anda descalço. A última estava embaixo da câmera, virada para ela.","Warm footprints, bare feet. The last one was right under the camera, facing it."
+LAUDO_ban_calor_banheira,"Banheira seca. No fundo, trinta e seis graus.","Dry bathtub. At the bottom, ninety-seven degrees."
+LAUDO_davi_calor_embaixo,"Embaixo da cama, trinta e seis graus. A poeira não foi mexida.","Under the bed, ninety-seven degrees. The dust is undisturbed."
+LAUDO_vo_calor_cama,"Cama feita, quente dos dois lados. Ela dorme sozinha desde 1975.","Bed made, warm on both sides. She has slept alone since 1975."
+LAUDO_por_calor_tijolo,"Atrás do tijolo, alguém em pé. A parede é de 1920 e nunca teve porta.","Behind the bricks, someone standing. The wall is from 1920 and never had a door."
+LAUDO_sot_calor_bau,"Baú trancado por fora. Por dentro, estava quente.","Trunk locked from the outside. Inside, it was warm."
 J_REPORTAR,Reportar,Report
 J_DESISTIR,Desistir,Cancel
 J_CAIXA,Escuta,Listen
 J_GUARDA,Sair guarda este turno. Morrer apaga.,Quitting saves this shift. Dying erases it.
 J_VOLTOU,De volta ao posto. São %s.,Back at your post. It's %s.
 J_VOLTOU_FILA,A equipe continua de onde estava.,The crew carries on where it was.
-J_MARCA,Chamado à toa: %d de %d.,Wasted call: %d of %d.
-J_MARCA_SAIU,A Central esqueceu um chamado à toa.,Dispatch forgot one wasted call.
-J_BUSCA,OS LAVADORES SAÍRAM DA VAN,THE WASHERS LEFT THE VAN
 F_CAIXA,Escuta,Listener
-T_ONDE_TOCA,Toque em cima do que mudou.,Tap right on what changed.
-T_ONDE_CLICA,Clique em cima do que mudou.,Click right on what changed.
+T_ONDE_TOCA,Arraste a bolinha até o que mudou e solte.,Drag the circle onto what changed and let go.
+T_ONDE_CLICA,Ponha a bolinha no que mudou e clique.,Place the circle on what changed and click.
 T_CAIXA,Ligue a Escuta num cômodo com alguém de casa. Não escute demais.,Turn on the Listener in a room where one of the family is. Don't listen too long.
 T_TELINHA,Desconfiou? Sente e olhe a telinha: o que é da sua cabeça não aparece nela.,Not sure? Sit back and check the small screen: what's only in your head doesn't show there.
 FALA_ADEMAR_CAIXA,"Treze, na gaveta tem uma caixa que era do Doze. Liga ela e escuta. Quem morreu nessa casa ainda conversa. Só não fica ouvindo muito. Quem escuta, também é escutado.","Thirteen, there's a box in the drawer that used to be Twelve's. Turn it on and listen. The ones who died in that house still talk. Just don't listen too long. When you listen, something listens back."
 FALA_ADEMAR_TELINHA,"Outra coisa. Se a tela grande mostrar e a telinha não, não tá lá, Treze. É a tua cabeça. Não reporta.","One more thing. If the big screen shows it and the small one doesn't, it isn't there, Thirteen. It's your head. Don't report it."
-FALA_ADEMAR_MARCAS,"Treze, chega de chamado à toa. Mais um, e eles vêm ver o que é que você tem. Eu não consigo segurar.","Thirteen, no more wasted calls. One more, and they'll come and see what's wrong with you. I can't hold them back."
-FALA_ADEMAR_BUSCA,Treze. ...Eles saíram da van. E não é pra casa que eles tão indo.,Thirteen. ...They're out of the van. And it's not the house they're heading for.
 M_VOLTAR,Voltar ao posto,Back to your post
 M_VOLTAR_NOTA,Começar outro turno apaga este.,Starting another shift erases this one.
 M_DO_COMECO,Do começo,From the start
-FIM_CHAM_TIT,Levado pela equipe,Taken by the crew
-FIM_CHAM,Você chamou à toa vezes demais. Eles vieram buscar quem chama.,You called for nothing too many times. They came for the one who calls.
 LAUDO_VULTO,Quem correu por aqui não fica para esperar.,Whoever ran through here doesn't stay and wait.
 J_CASA_MEXE,Entrou. A casa inteira se mexeu.,It got in. The whole house stirred.
 S_CORRE_CASA,[alguém corre dentro da casa],[someone runs through the house]
@@ -1577,6 +1581,27 @@ SONHO_7,"Na noite seguinte, eu me sentei. Ele subiu com o rosto da minha mãe. O
 SONHO_8,Até eu fechar os meus. Quem anda pela casa agora está com o meu rosto. Não sou eu.,Until I closed mine. What walks through the house now is wearing my face. It isn't me.
 SONHO_9,Não senta na minha cadeira.,Don't sit in my chair.
 FALA_ADEMAR_SONHO,Treze? ... Treze! Faz um tempão que eu te chamo. Você dormiu aí?,Thirteen? ... Thirteen! I've been calling you for ages. Did you fall asleep in there?
+J_LAV_SO,só %d na equipe,only %d in the crew
+J_CAIU,Um Lavador caiu: %s. Reporte o que o derrubou.,A Washer went down: %s. Report what did it.
+J_LEVANTOU,Ele levantou. Voltou para a equipe.,He got up. He's back with the crew.
+J_DESISTIU,Um Lavador largou a equipe e foi embora.,A Washer quit and walked away.
+FALA_ADEMAR_CAIU,"Treze, um dos homens caiu aí dentro. Tem coisa nesse cômodo. Aponta o que é, que ele levanta.","Thirteen, one of the men went down in there. There's something in that room. Point it out and he'll get up."
+FALA_ADEMAR_DESISTE,Tem um voltando sozinho. Diz que não vale o que pagam. Eu não vou chamar de volta.,One of them is walking back alone. Says it's not worth the pay. I won't call him back.
+LAUDO_CAIDO,"É um dos nossos, no chão. Respira. O que fez isso ainda está neste cômodo.","It's one of ours, on the floor. He's breathing. Whatever did it is still in this room."
+LAUDO_LEVANTOU,"Ele levantou sozinho. Não lembra o próprio nome, mas lembra o caminho.","He got up on his own. He doesn't remember his name, but he remembers the way."
+LAUDO_SO_ELE,Limpo. Os três homens estão fora. Ninguém sabe quem assinou este laudo.,Clean. All three men are out. Nobody knows who signed this report.
+LAUDO_MORA_avo,A cadeira parou. Quem estava nela pediu só mais um minuto.,The chair stopped. Whoever was in it asked for one more minute.
+LAUDO_MORA_olavo,"Homem nenhum. Só um par de botas molhadas, de 1975.","No man here. Just a pair of wet boots, from 1975."
+LAUDO_MORA_rosa,Não havia ninguém. O cheiro de café saiu junto com a gente.,There was no one. The smell of coffee left with us.
+LAUDO_MORA_doze,Seu colega já foi. Deixou o crachá no chão: Vigia 12.,Your colleague is gone. He left his badge on the floor: Watchman 12.
+LAUDO_MORA_menina,Criança nenhuma. Alguém riu quando apagamos a lanterna.,No child. Someone laughed when we turned off the flashlight.
+LAUDO_MORA_luto,Ninguém de preto por aqui. O chão estava varrido.,No one in black here. The floor had been swept.
+LAUDO_MORA_joaquim,Ninguém cavando. O cabo da pá ainda estava quente.,No one digging. The shovel's handle was still warm.
+T_TERM,"Agora cada câmera mostra a temperatura do cômodo. Se ela mudar, ligue a térmica: azul está morto, laranja está vivo.","Every camera now shows the room's temperature. If it changes, turn on the thermal: blue is dead, orange is alive."
+T_FRIO,A temperatura deste cômodo caiu. Ligue a câmera térmica para achar quem está nele.,The temperature in this room dropped. Turn on the thermal camera to find who is in it.
+COMO_FRIO,Leia a temperatura,Read the temperature
+COMO_EXP_FRIO,"o cômodo esfriou, ou esquentou sem motivo: ligue a térmica. azul está morto, laranja está vivo. quem é da casa não esfria nada. vale também na porta da guarita.","the room got colder, or warmer for no reason: turn on the thermal. blue is dead, orange is alive. those who belong to the house change nothing. it works at the booth's door too."
+FALA_ADEMAR_TERM,"A térmica está no ar, Treze. O que é gente aparece quente. O que já morreu aparece frio. Se alguém tocar na sua porta, confere antes de abrir.","Thermal's on, Thirteen. People show up warm. The dead show up cold. If anyone rings at your door, check before you open."
 LAUDO_ban_torneira,Torneiras fechadas e chão enxugado. O registro da rua está fechado há um mês.,"Taps closed, floor mopped. The street valve has been shut for a month."
 LAUDO_ban_janela,Janela fechada. O trinco só abre por dentro.,Window shut. The latch only opens from the inside.
 LAUDO_ban_porta_some,Porta no lugar. A equipe ficou quarenta minutos sem achar por onde sair.,Door back in place. The team spent forty minutes looking for a way out.
@@ -2218,6 +2243,7 @@ LAUDO_sot_berco_janela,Berço devolvido. Ficou balançando mais um pouco.,Crib p
 LAUDO_sot_espelho_parede,Espelho desvirado. A avó fazia isso quando havia morto em casa.,Mirror turned around. Grandma did that when there was a dead person in the house.
 LAUDO_sot_boneca_falta,Boneca devolvida. As outras estavam viradas para o vão.,Doll returned. The others were facing the gap.
 LAUDO_sot_bau_some,"Baú devolvido. Estava no porão, com a mesma poeira em cima.","Trunk returned. It was in the basement, with the same dust still on top."
-LAUDO_gua_vaso_some,"Vasinho devolvido. Estava do lado de dentro, na sua mesa.","Little pot put back. It was inside, on your desk."
+LAUDO_gua_vaso_some,"Vaso devolvido. Estava do lado de dentro, na sua mesa.","Plant pot put back. It was inside, on your desk."
 LAUDO_gua_sino_some,"Sino pendurado de volta. Enquanto esteve sumido, ele tocou duas vezes.","Bell hung back. While it was missing, it rang twice."
-LAUDO_gua_mural_some,Quadro de avisos no lugar. Você não ouviu ninguém entrar.,Notice board back in place. You didn't hear anyone come in.
+LAUDO_gua_placa_some,"Placa pregada de volta. Enquanto ela esteve sumida, ninguém respondia por você.","Number plate nailed back. While it was missing, nobody answered for you."
+LAUDO_gua_leite_some,"Garrafa devolvida, cheia. Ninguém entrega leite aqui desde 1991.","Milk bottle returned, full. Nobody has delivered milk here since 1991."

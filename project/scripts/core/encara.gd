@@ -125,6 +125,11 @@ func dela() -> Dictionary:
 	return _dela
 
 
+## Quem percebeu você e vem andando para nesta distância da câmera (l = onde estava, em metros): perto o bastante para dar medo, sem ficar um gigante na imagem.
+static func para_em(l: float) -> float:
+	return minf(l, maxf(l / 1.35, 2.4))
+
+
 ## De 0 a 1, quanto falta para a próxima fase deste que percebeu.
 func quanto(q: Dictionary) -> float:
 	var i := clampi(int(q.get("fase", 0)), 0, 3)

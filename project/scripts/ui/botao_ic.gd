@@ -9,7 +9,6 @@ var cresce := false                        # o ícone acompanha a altura do bot�
 var baixo := false                         # botão baixo: letra menor, e a barra da carga embaixo dela
 var _carga := -1.0
 var _minimo := 0.0
-var _riscos := Vector2i.ZERO               # riscos no pé do botão: quantos de quantos
 var claro := false                         # tecla clara, para o botão que mais se usa
 var borracha := Color.TRANSPARENT          # tecla do painel do monitor: a cor dela
 var aceso := false:
@@ -110,21 +109,7 @@ func carga(v: float, minimo: float) -> void:
 	queue_redraw()
 
 
-## Uma conta dos dois lados do desenho: "tem" riscos cheios de "de".
-func conta(tem: int, de: int) -> void:
-	if _riscos != Vector2i(tem, de):
-		_riscos = Vector2i(tem, de)
-		queue_redraw()
-
-
 func _draw() -> void:
-	if _riscos.x > 0:
-		var meio := ceili(_riscos.y / 2.0)
-		var passo := minf((size.x * 0.5 - 30.0) / (meio + 0.5), 11.0)
-		var tinta := Tema.PRETO if aceso or claro else Tema.CLARO
-		for i in _riscos.y:
-			var x := size.x / 2.0 - 26.0 - (meio - i) * passo + passo * 0.5 if i < meio else size.x / 2.0 + 26.0 + (i - meio + 0.5) * passo
-			draw_line(Vector2(x, size.y * 0.22), Vector2(x, size.y * 0.22 + 15.0), Color(tinta, 1.0 if i < _riscos.x else 0.25), 3.5)
 	if _carga < 0.0:
 		return
 	var r := Rect2(size.x * 0.16, size.y - 11.0, size.x * 0.68, 5.0)

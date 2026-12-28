@@ -166,6 +166,6 @@ func _draw() -> void:
 		var on := sim.lavadores.onde if sim.lavadores.estado == "limpando" else sim.lavadores._aqui(sim)
 		if P.salas.has(on):
 			var r2 := _sala(on)
-			for i in sim.lavadores.quantos:
+			for i in sim.lavadores.quem().size():
 				var o := Vector2(r2.position.x + (18 + i * 19) * k, r2.end.y - 18 * k)
 				draw_colored_polygon(PackedVector2Array([o + Vector2(0, -13) * k, o + Vector2(7, -2) * k, o + Vector2(8, 10) * k, o + Vector2(-8, 10) * k, o + Vector2(-7, -2) * k]), Color(0.9, 0.9, 0.88))

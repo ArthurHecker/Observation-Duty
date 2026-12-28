@@ -101,7 +101,8 @@ func _acerto_dia() -> Array:
 	return [0.34 * pow(0.947 / (0.34 * float(_placa.cab.expo)), 1.613) / maxf(e, 0.01), rebate]
 
 
-func mostra(lista: Array, pesos: Vector4, dia: bool) -> void:
+## tampas: quem está parado no cômodo e pode cobrir quem anda (MonitorCam._tampas); vai: a pose de quem percebeu você (Chega.pose), que é a primeira delas.
+func mostra(lista: Array, pesos: Vector4, dia: bool, tampas := [], vai := {}) -> void:
 	var l: Dictionary = _placa.cab.luz
 	var fundo := Vector4(l.amb.base, l.lamp.base, l.out.base, 0)
 	var fora: bool = _placa.cab.get("fora", false)
@@ -150,9 +151,14 @@ func mostra(lista: Array, pesos: Vector4, dia: bool) -> void:
 		var n: Node3D = _nos[k]
 		n.visible = true
 		n.position = Placas.gd([a.x, a.y, a.get("z", 0.0)])
-		n.rotation.y = deg_to_rad(a.get("rz", 0.0))
+		var rz := deg_to_rad(a.get("rz", 0.0))
+		var cai := float(a.get("cai", 0.0))                              # de pé (0) ou de bruços no chão (1), meio de lado
+		n.basis = Basis(Vector3.UP, rz) * Basis(Vector3.RIGHT, cai * PI * 0.5) * Basis(Vector3.UP, cai * 0.55)
 		n.scale = a.get("esc", Vector3.ONE)
+		n.position.y += 0.17 * cai
 		var mm: ShaderMaterial = n.get_meta("m")
+		mm.set_shader_parameter("cai", cai)
+		_tampa(mm, tampas, vai)
 		mm.set_shader_parameter("pesos", pesos)
 		if fora:
 			for j in 3:
@@ -163,7 +169,13 @@ func mostra(lista: Array, pesos: Vector4, dia: bool) -> void:
 		mm.set_shader_parameter("claro", a.get("claro", 1.0))
 		mm.set_shader_parameter("alma", a.get("alma", 0.0))
 		mm.set_shader_parameter("cabeca", _cabeca(n, float(a.get("olha", 0.0))))
-		n.get_node("sombra").visible = a.get("sombra", true)
+		var so: MeshInstance3D = n.get_node("sombra")
+		so.visible = a.get("sombra", true)
+		so.top_level = cai > 0.0
+		if cai > 0.0:                                                    # a sombra fica no chão, embaixo do corpo deitado
+			so.global_transform = Transform3D(Basis(Vector3.UP, rz) * Basis.from_scale(Vector3(0.75, 1.0, 1.0 + 0.9 * cai)), Placas.gd([a.x, a.y, a.get("z", 0.0)]) + Basis(Vector3.UP, rz) * Vector3(0.0, 0.02, 0.85 * cai))
+		else:
+			so.transform = Transform3D(Basis.IDENTITY, Vector3(0.0, 0.02, 0.0))
 		if a.has("vel"):
 			var meio := n.position + Vector3(0.0, 0.95, 0.0)
 			var anda := Placas.gd([a.vel.x, a.vel.y, 0.0]) * OBTURA * 0.5
@@ -183,6 +195,22 @@ func mostra(lista: Array, pesos: Vector4, dia: bool) -> void:
 	_acende(fachos)
 	if not lista.is_empty():
 		_vp.render_target_update_mode = SubViewport.UPDATE_ONCE
+
+
+## Os recortes de quem está parado: o shader de quem anda compara as distâncias, ponto a ponto.
+static func _tampa(m: ShaderMaterial, l: Array, vai: Dictionary) -> void:
+	for i in 3:
+		if i >= l.size():
+			m.set_shader_parameter("ocr%d" % i, Vector4.ZERO)
+			continue
+		m.set_shader_parameter("oc%d" % i, l[i].tex)
+		m.set_shader_parameter("ocr%d" % i, l[i].ret)
+		m.set_shader_parameter("ocl%d" % i, l[i].lim)
+		m.set_shader_parameter("ocz%d" % i, l[i].z)
+	m.set_shader_parameter("vai_s", Vector4.ZERO)
+	if not l.is_empty() and l[0].vai:
+		for k in vai:
+			m.set_shader_parameter(k, vai[k])
 
 
 ## Cada lanterna acesa é um quadro do tamanho da imagem, na frente da câmera, desenhado depois das figuras: só soma luz.
