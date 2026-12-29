@@ -189,6 +189,10 @@ func _tamanho() -> void:
 					var z := Chega.pose(p, g, q[0], q[1], 1.0, 3, true, id)
 					if z.is_empty():
 						continue
+					if id in Chega.PARADAS and not (z.vai_s.x >= 2.0 and z.vai_h.x == z.vai_h.z and z.vai_h.y == z.vai_h.w and z.vai_f.x == z.vai_f.z and z.vai_f.y == z.vai_f.w and z.vai_p.w == 0.0):
+						ok(false, "%s está presa ao lugar e saiu dele" % id)
+					if id in Chega.SO_PESCOCO and not (z.vai_s.x == 1.25 and z.vai_s.y == 1.0 and is_equal_approx(z.vai_h.x, z.vai_h.z) and is_equal_approx(z.vai_h.y, z.vai_h.w) and z.vai_f.x == z.vai_f.z and z.vai_f.y == z.vai_f.w):
+						ok(false, "%s só devia virar a cabeça, e o corpo saiu do lugar" % id)
 					conta += 1
 					maior = maxf(maior, maxf(z.vai_s.y, z.vai_s.z))
 					var antes := Vector2(z.vai_h.x - z.vai_f.x, z.vai_h.y - z.vai_f.y).length()
@@ -197,6 +201,14 @@ func _tamanho() -> void:
 						ok(false, "%s noite %d fase %d: o corpo esticou %.2f vezes" % [id, n, q[0], agora / maxf(antes, 0.001)])
 		Placas.solta_tudo()
 	ok(conta > 100 and maior <= 1.31, "%d poses de quem percebeu: a maior cresce %.2f vezes" % [conta, maior])
+	var sombra := Chega.pose(null, {}, 2, 0.5, 1.0, 3, true, "cor_sombra")
+	ok(sombra.get("vai_s", Vector4.ZERO).x == 4.0, "sombra, reflexo e cabelo não têm corpo para mexer: ficam nítidos onde estão, e é o resto que perde o foco")
+	var lugar := Mira.caixa(D, "corredor", "cor_sombra", 1)
+	ok(lugar.x > 0.05 and lugar.x < lugar.z and lugar.z < 0.7 and lugar.y < lugar.w, "e só o lugar dela fica nítido (%.2f a %.2f da largura)" % [lugar.x, lugar.z])
+	var jeitos: Array = Chega.PARADAS + Chega.INTEIRAS + Chega.SO_PESCOCO
+	for id in jeitos:
+		if not D.por_id.has(id) or jeitos.count(id) > 1:
+			ok(false, "%s está nas listas de como reage ao olhar e não existe, ou está em mais de uma" % id)
 	for l in [1.2, 2.0, 3.0, 5.0, 8.0]:
 		var ate := Encara.para_em(l)
 		ok(ate <= l and l / ate <= 1.36 and (ate >= 2.39 or ate == l), "quem está a %.1f m chega no máximo a %.1f m" % [l, ate])
@@ -326,6 +338,13 @@ func _termica() -> void:
 		if D.visuais[d.id].has("calor"):
 			var p := Mira.centro(D, d.comodo, d.id, 3)
 			ok(Mira.toca(D, d.comodo, d.id, 3, p) and not Mira.toca(D, d.comodo, d.id, 3, Vector2(fposmod(p.x + 0.5, 1.0), fposmod(p.y + 0.5, 1.0))), "%s se reporta em cima do calor, e só ali" % d.id)
+	for c in D.comodos:                                                # cada cômodo tem a sua régua: um corpo gelado (0,06 dela) nunca some na cor da parede, nem no porão
+		var soma := 0.0
+		for i in 576:
+			soma += Termico.graus(c, Vector2((i % 32 + 0.5) / 32.0, (floorf(i / 32.0) + 0.5) / 18.0), 0.0)
+		var r := Termico.regua(c)
+		var cor := (soma / 576.0 - r.x) / (r.y - r.x)
+		ok(cor > 0.40 and cor < 0.52, "%s na térmica: %.2f da régua, de %d° a %d°" % [c, cor, int(r.x), int(r.y)])
 	var s := calma(2)
 	ok(not s.tem_com_que_ver(D.por_id.sala_calor_sofa), "sem a térmica, elas não entram no sorteio")
 	s.ferramentas = ["registrar", "fant", "term"]

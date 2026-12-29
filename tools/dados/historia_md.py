@@ -13,5 +13,6 @@ L = [T, "", "**A casa ganhou três câmeras.** O banheiro (CAM 6) aparece desde 
 for c in cs:
     L += [f"### {NOME.get(c, c)} (CAM {CAM.get(c, '?')})", "", "| O que aparece | De quando é | O que conta |", "|---|---|---|"] + ["| %s | %s | %s |" % (b["titulo"], *[x.strip() for x in b["historia"].split(" | ", 1)]) for b in fs if b["comodo"] == c] + [""]
 L += ["", open(os.path.join(R, "tools", "dados", "historia_r8.md"), encoding="utf-8").read().rstrip("\n")]      # a seção 14, escrita à mão
-L += ["", open(os.path.join(R, "tools", "dados", "historia_r9.md"), encoding="utf-8").read().rstrip("\n")]      # e a 15
+L += ["", open(os.path.join(R, "tools", "dados", "historia_r9.md"), encoding="utf-8").read().rstrip("\n")]      # a 15
+L += ["", open(os.path.join(R, "tools", "dados", "historia_r10.md"), encoding="utf-8").read().rstrip("\n")]     # e a 16
 s = open(D, encoding="utf-8").read().replace(VELHO, T); s = s[:s.index(T)].rstrip("\n") if T in s else s.rstrip("\n"); open(D, "w", encoding="utf-8").write(s + "\n\n" + "\n".join(L).rstrip("\n") + "\n"); print(len(fs), "cenas em", len(cs), "cômodos")

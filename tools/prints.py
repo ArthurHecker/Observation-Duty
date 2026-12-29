@@ -58,7 +58,7 @@ GRUPOS = {
         jogo("lavadores_no_jardim", 1, ["!hora:00:50", "vai:frente", "sim.nasce_id:sala_poltrona_camera", "!aponta:sala_poltrona_camera", "!lav:frente:0.9", HUD]),
         jogo("lavadores_na_sala", 1, ["!hora:00:50", "vai:sala", "sim.nasce_id:cor_crucifixo", "!aponta:cor_crucifixo", "!lav:sala:0.75", HUD]),
         jogo("interfone_chamando", 1, ["!hora:01:38", "vai:sala", "!ev:nelson_1", "!espera:1.5"], opcoes={"sem_piscar": True}), jogo("nelson_no_interfone", 1, ["!hora:01:40", "vira:mesa", "!ev:nelson_1", "gua.toca:interfone", "!espera:4", HUD]),
-        jogo("infravermelho", 1, ["!hora:02:00", "!ev:ir", "vai:vo", "_liga:ir:true", HUD]), jogo("riscos_no_corredor", 1, ["!hora:03:10", "vai:corredor", "sim.nasce_id:cor_riscos", HUD]),
+        jogo("infravermelho", 1, ["!hora:02:00", "vai:vo", HUD]), jogo("riscos_no_corredor", 1, ["!hora:03:10", "vai:corredor", "sim.nasce_id:cor_riscos", HUD]),
         jogo("cadeira_as_0333", 1, ["!hora:03:33", "vai:vo", "sim.nasce_id:vo_cadeira_balanca", HUD]), jogo("retrato_da_rosa", 1, ["!hora:05:02", "!calma", "vai:vo", "sim.nasce_id:vo_pano_luto", "!espera:2.5", HUD]),
         jogo("bilhete_na_cadeira", 1, ["!hora:02:20", "vai:guarita", "_zoom:2.6:Vector2(0.44, 0.52)", HUD]), jogo("manual", 1, ["!hora:00:30", "vira:mesa", "gua.toca:manual", HUD], entre=1.0),
         tela("derrota_caindo", "gameover", {"noite": 1, "hora": "04:26"}, espera=0.5, chama="pula:30.05+!espera:0.5"), tela("derrota_foto", "gameover", {"noite": 1, "hora": "04:26"}, espera=0.5, chama="pula:43+!espera:0.6")],
@@ -115,7 +115,7 @@ GRUPOS = {
         jogo("1_ela_no_quarto", 2, ["!hora:04:41", "vai:vo", "sim.nasce_id:vo_ela_em_pe", HUD]), jogo("2_lavadores", 1, ["!hora:01:32", "vai:sala", "sim.nasce_id:cor_crucifixo", "!aponta:cor_crucifixo", "!lav:sala:0.75", HUD]),
         jogo("3_alfinete", 2, ["!hora:02:20", "vai:cozinha", "sim.nasce_id:coz_geladeira", HUD, "!mira:coz_geladeira:0.7"]), jogo("4_guarita", 1, ["!hora:00:30", "vira:mesa", HUD], entre=1.2),
         jogo("5_interfone", 2, ["!hora:01:30", "vira:mesa", "!ev:cracha", "gua.toca:interfone", "!espera:4", HUD]), jogo("6_corredor", 3, ["!hora:03:20", "vai:corredor", "sim.nasce_id:cor_teto", HUD]),
-        jogo("7_porao", 3, ["!hora:02:30", "vai:porao", "sim.nasce_id:por_inquilino", "!anda:26", "!espera:1.5", HUD]), jogo("8_janela", 2, ["!hora:02:20", "vira:janela", HUD, "cerco:4:0.3", "!espera:3"])]}
+        jogo("7_porao", 3, ["!hora:02:30", "vai:porao", "sim.nasce_id:por_inquilino", "!anda:22", "!espera:1.5", HUD]), jogo("8_janela", 2, ["!hora:02:20", "vira:janela", HUD, "cerco:4:0.3", "!espera:3"])]}
 GRUPOS["loja_en"] = [dict(x, lingua="en") for x in GRUPOS["loja"]]
 
 

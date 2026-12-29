@@ -1126,6 +1126,7 @@ func _desenha(dt: float) -> void:
 	_let.extra = tr("J_FORA") if e.get("fora", false) else (tr("F_TERM").to_upper() if cena.term else ("%s  %d%%" % [tr("F_FANT").to_upper(), int(ceilf(sim.bateria * 100.0))] if cena.fant else "IR"))
 	if sim.ferramentas.has("term") and not e.get("fora", false) and not e.get("sinal", false) and not e.get("dia", false):      # veio junto com a térmica: a câmera mede o cômodo
 		_let.extra += "  %d °C" % roundi(Termico.ambiente(sim, c))
+	_let.regua = Termico.regua(c)
 	_let.rec = not sim.guarita.queda
 	_graus_em -= get_process_delta_time()
 	if not cena.term or e.get("fora", false) or e.get("sinal", false) or sim.guarita.queda:

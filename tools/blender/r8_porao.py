@@ -41,7 +41,7 @@ def _rostos(N, m, q=0):
     l = area(2.6, 0.6, 1.5, 5, (1, 0.05, -0.1), 0.6, "out", (0.9, 0.9, 1.0)); m.novo(l)
 
 
-def _barril(N, m, q=0): C.g(m, "velha_agua", 3.70, 3.20, z=0.80, v=1, luz=0.045, alto=0.5)
+def _barril(N, m, q=0): C.g(m, "velha_agua", 3.60, 3.32, z=0.80, v=1, luz=0.045, alto=0.5)      # um palmo para o lado: no meio do barril, o lampião pendurado tapava o rosto dela
 
 
 def _maos(N, m, q=0):

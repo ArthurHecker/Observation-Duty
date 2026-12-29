@@ -68,13 +68,18 @@ def de_onde(uv, h0, h1, f0, f1, sh, sf):
     la = l1 * m0 * x * v * v + l0 * x * x * (3 - 2 * x) - l1 * m1 * x * x * v + np.minimum(r, 0) * m0 + np.maximum(r - l1, 0) * m1; sp = m0 + (m1 - m0) * x * x * (3 - 2 * x); p = h0 * k - n0 * la[..., None] + np.array([-n0[1], n0[0]]) * (lado * sp)[..., None]; return p / k
 
 
+Y4, X4 = np.mgrid[:72, :128]; PONTOS = np.stack([(X4 + 0.5) / 128, (Y4 + 0.5) / 72], -1)
+
+
+def cobre(i, sil, p=PONTOS):
+    """A grade do que a silhueta desta imagem cobre; p = de onde, na silhueta, vem cada ponto da tela."""
+    r = np.array(i["r"], float) / np.array([1280, 720, 1280, 720]); k = (p - r[:2]) / np.maximum(r[2:] - r[:2], 1e-6); d = ((k >= 0) & (k < 1)).all(-1); m = np.zeros(d.shape, np.float32)
+    m[d] = sil[np.minimum((k[d][:, 1] * sil.shape[0]).astype(int), sil.shape[0] - 1), np.minimum((k[d][:, 0] * sil.shape[1]).astype(int), sil.shape[1] - 1)]; return m.reshape(LIN, 4, COL, 4).mean((1, 3)) > 0.14
+
+
 def perto(cam, i, sil):
     """A grade de quem já veio: a união de três momentos entre "chegou perto" e "está na lente"."""
-    g = i["g"]; r = np.array(i["r"], float) / np.array([1280, 720, 1280, 720]); Y, X = np.mgrid[:72, :128]; uv = np.stack([(X + 0.5) / 128, (Y + 0.5) / 72], -1); out = np.zeros((LIN, COL), bool)
-    for vem in (0.30, 0.54, 0.78):
-        p = de_onde(uv, *lugar(cam, g, vem)); k = (p - r[:2]) / np.maximum(r[2:] - r[:2], 1e-6); d = ((k >= 0) & (k < 1)).all(-1); m = np.zeros(d.shape, np.float32); m[d] = sil[np.minimum((k[d][:, 1] * sil.shape[0]).astype(int), sil.shape[0] - 1), np.minimum((k[d][:, 0] * sil.shape[1]).astype(int), sil.shape[1] - 1)]
-        out |= m.reshape(LIN, 4, COL, 4).mean((1, 3)) > 0.14
-    return out
+    return np.any([cobre(i, sil, de_onde(PONTOS, *lugar(cam, i["g"], vem))) for vem in (0.30, 0.54, 0.78)], 0)
 
 
 def paira(r, vem):
@@ -93,12 +98,12 @@ def pessoa(cam, x, y, z, alto=1.80, meia=0.27):
 
 
 def silhueta(c, h):
-    """As silhuetas guardadas na transparência de cada recorte: {nº da imagem: matriz 0 a 1}."""
+    """As silhuetas guardadas na transparência de cada recorte: {nº da imagem: (a de quem reage, a de todos os que estão na cena), de 0 a 1}."""
     import io, struct
     from PIL import Image
     b = open(os.path.join(PL, c + ".vg"), "rb").read(); d0 = 8 + struct.unpack("<I", b[4:8])[0]; out = {}
     for k, i in enumerate(h["imgs"]):
-        if "g" in i: a = np.asarray(Image.open(io.BytesIO(b[d0 + i["o"]:d0 + i["o"] + i["t"]])).convert("RGBA"))[..., 3]; out[k] = a[:a.shape[0] // 2, :a.shape[1] // 2].astype(np.float32) / 255
+        if "g" in i: a = np.asarray(Image.open(io.BytesIO(b[d0 + i["o"]:d0 + i["o"] + i["t"]])).convert("RGBA"))[..., 3].astype(np.float32) / 255; l, c2 = a.shape[0] // 2, a.shape[1] // 2; out[k] = (a[:l, :c2], a[:l, c2:] if i["al"] == 2 else a[:l, :c2])
     return out
 
 
@@ -111,7 +116,7 @@ def mede(c):
         base[n] = base[n - 1].copy()
         for i, im in I:
             if i["id"] == "estado" and i["noite"] == n: r = ret(i); base[n][:, r[1]:r[1] + im.shape[1], r[0]:r[0] + im.shape[2]] = im
-    soma, inteiro, viz = {}, {}, {}
+    soma, inteiro, viz, ali = {}, {}, {}, {}
     for k, (i, im) in enumerate(I):
         a, m = i["id"], i.get("noite")
         if im is None or a in ("base", "estado", "ganho", "prof"): continue
@@ -120,12 +125,13 @@ def mede(c):
         d = np.zeros(q.shape[1:], np.float32)
         for w in ps: d = np.maximum(d, np.abs(cruza.media(nivel(q, w)) - cruza.media(nivel(base[m], w))))
         soma[(a, m)] = np.maximum(soma.get((a, m), 0), d)
-        if k in sil: viz[(a, m)] = viz.get((a, m), False) | perto(cam, i, sil[k])
+        if k in sil: viz[(a, m)] = viz.get((a, m), False) | perto(cam, i, sil[k][0]); ali[(a, m)] = ali.get((a, m), False) | cobre(i, sil[k][1])
     out = {}
     for (a, m), d in soma.items():
         g = limpa(celas(d))
         if g.mean() > TUDO or not g.any(): continue                                      # a luz do cômodo, ou nada que se veja: vale a imagem inteira
-        x, y = centro(d, g); out.setdefault(a, {})[str(m)] = [round(x, 4), round(y, 4), texto(g)] + ([texto(g | viz[(a, m)])] if (a, m) in viz else [])
+        x, y = centro(d, g); g = g | ali.get((a, m), False)                              # de roupa escura num canto escuro, a pessoa quase não muda a imagem, mas na térmica está ali, inteira
+        out.setdefault(a, {})[str(m)] = [round(x, 4), round(y, 4), texto(g)] + ([texto(g | viz[(a, m)])] if (a, m) in viz else [])
     for a, q in ig.items():
         for n, m in q.items():
             if a in out and str(m) in out[a]: out[a][str(n)] = int(m)
@@ -148,6 +154,40 @@ def mede(c):
         if a["id"] in ("lav_quarto", "cor_frio"):
             p = [0.74, 3.2, 0.0] if a["id"] == "cor_frio" else (P.get(c, {}).get("canto") or [1.0, 1.0]); p = list(p) + [0.0] * (3 - len(p)); C = cam["pos"]; L = math.hypot(C[0] - p[0], C[1] - p[1]); vai = lambda t: (max(0.0, L - 1.15) * suave(0, 0.78, t)) / max(L, 0.01)
             poe(a["id"], "*", caixa(pessoa(cam, *p)), np.any([caixa(pessoa(cam, p[0] + (C[0] - p[0]) * vai(t), p[1] + (C[1] - p[1]) * vai(t), p[2])) for t in (0.30, 0.54, 0.78)], 0))
+    return out
+
+
+ESPELHO = {"corredor": (21, 11, 30, 18), "sotao": (19, 4, 22, 8)}                        # em quadradinhos: o espelho muda com razão, porque mostra quem está na frente dele (o mesmo de tests/regras_test.gd)
+
+
+def partes(t):
+    """Os pedaços separados de uma grade."""
+    g = {(x, y) for y in range(LIN) for x in range(COL) if int(t[y * 8:y * 8 + 8], 16) >> (31 - x) & 1}; out = []
+    while g:
+        f = [g.pop()]; p = set(f)
+        while f:
+            x, y = f.pop()
+            for q in ((x + i, y + j) for i in (-1, 0, 1) for j in (-1, 0, 1)):
+                if q in g: g.remove(q); p.add(q); f.append(q)
+        out.append(p)
+    return out
+
+
+def tira_repetidos(c, out, vezes=8):
+    """O mesmo pedacinho solto, longe da aparição, "mudando" em muitas cenas é a compressão da imagem num metal cheio de brilhos (o lampião do sótão), e não mudança: sai de todas."""
+    e = ESPELHO.get(c); S = []
+    for a, q in out.items():
+        for n, v in q.items():
+            if not isinstance(v, list): continue
+            for p in partes(v[2]):
+                if (min(COL - 1, int(v[0] * COL)), min(LIN - 1, int(v[1] * LIN))) in p or (e and all(e[0] <= x < e[2] and e[1] <= y < e[3] for x, y in p)): continue
+                S.append((a, n, p))
+    fora = [(a, n, p) for a, n, p in S if len({b for b, _, r in S if len(p & r) > 0.5 * len(p | r)}) >= vezes]
+    for a, n, p in fora:
+        v = out[a][n]; g = np.zeros((LIN, COL), bool)
+        for x, y in set().union(*partes(v[2])) - p: g[y, x] = True
+        v[2] = texto(g)
+    if fora: print(c, "pedaço que se repetia sem motivo, tirado de", len({a for a, _, _ in fora}), "cenas:", sorted({q for _, _, p in fora for q in p})[:12])
     return out
 
 
@@ -180,6 +220,6 @@ if __name__ == "__main__":
             if "calor" in V.get(d["id"], {}): g = np.any([caixa([x - w, y - al, x + w, y + al]) for x, y, w, al, _ in V[d["id"]]["calor"]], 0); x, y = centro(None, g); tudo.setdefault(d["comodo"], {})[d["id"]] = {"*": [round(x, 4), round(y, 4), texto(g)]}
         json.dump(tudo, open(SAI, "w"), separators=(",", ":")); print("calor gravado"); sys.exit()
     for c in [] if a == ["letras"] else a or sorted(json.load(open(os.path.join(PL, "indice.json")))):
-        tudo[c] = mede(c); print(c, len(tudo[c]), "aparições com lugar certo")
+        tudo[c] = tira_repetidos(c, mede(c)); print(c, len(tudo[c]), "aparições com lugar certo")
     letras(tudo)
     open(SAI + ".novo", "w", encoding="utf-8").write("{\n" + ",\n".join(' "%s": {\n%s}' % (c, ",\n".join("  %s: %s" % (json.dumps(k), json.dumps(v, separators=(",", ":"))) for k, v in sorted(q.items()))) for c, q in sorted(tudo.items())) + "\n}\n"); os.replace(SAI + ".novo", SAI)

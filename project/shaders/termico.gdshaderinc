@@ -1,4 +1,4 @@
-// As cores da câmera térmica: do azul-preto (frio) ao branco (quente), passando por roxo, laranja e amarelo. v de 0 (8 graus) a 1 (36 graus).
+// As cores da câmera térmica: do azul-preto (frio) ao branco (quente), passando por roxo, laranja e amarelo. v de 0 (8 graus) a 1 (36 graus; num cômodo frio a régua desce).
 vec3 ferro(float v) {
 	vec3 c = mix(vec3(0.015, 0.015, 0.07), vec3(0.12, 0.03, 0.33), smoothstep(0.0, 0.18, v));
 	c = mix(c, vec3(0.43, 0.06, 0.50), smoothstep(0.14, 0.38, v));

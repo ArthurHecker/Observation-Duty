@@ -249,7 +249,7 @@ def _jornal(N, m, q=0):
         mt = foto_mat("jornal_s%d" % s, img, None, "UV", "FLAT", 1.15, 0.95)
         def f(u, v, s=s): x = (u if s > 0 else 1 - u); return (s * x * W / 2 * 0.985, 0.085 * x + 0.012 * math.sin(v * 5 + s) * x + 0.03 * k * math.sin(v * math.pi) * x, (v - 0.5) * H_ - 0.03 * k * x)
         grade("folha_j", 14, 14, f, mt, j, 0.002)
-    h = copia(N["cab"]["chapeu"], 0, 0, 0, 0, 1.10, g); [o.data.materials.__setitem__(0, mt) for o, mt in zip([o for o in filhos(h) if o.type == "MESH"], (o_ for o_ in FELTRO()))]; h.location = (0, -0.060, 1.245); h.rotation_euler = (rad(-6 + 8 * k), 0, rad(180)); m.novo(g)
+    h = copia(N["cab"]["chapeu"], 0, 0, 0, 0, 1.10, g); [(setattr(o, "data", o.data.copy()), o.data.materials.__setitem__(0, mt)) for o, mt in zip([o for o in filhos(h) if o.type == "MESH"], FELTRO())]; h.location = (0, -0.060, 1.245); h.rotation_euler = (rad(-6 + 8 * k), 0, rad(180)); m.novo(g)
 
 
 def coruja(x, y, z, rz, e, vira=0.0, sobe=0.0):

@@ -79,7 +79,7 @@ func _ready() -> void:
 		if x.begins_with("so="):
 			so = Array(x.trim_prefix("so=").split(","))
 	for f in [_chamados, _noite_leve, _ritmo, _radio_telefone, _alucinacoes, _bandidos, _queda, _ela, _interfone, _cadeira_e_alcapao, _conta, _provas, _diretor, _nem_vazio_nem_junto, _comeco_justo, _ultimo_minuto,
-			_chaves, _revisao, _porta_da_guarita, _mistura, _a_vista, _espera_a_equipe, _alivio, _historia, _legendas, _duas_faixas]:
+			_chaves, _revisao, _porta_da_guarita, _mistura, _a_vista, _espera_a_equipe, _alivio, _historia, _pedacos_a_toa, _recorte_em_toda_noite, _grupo_inteiro, _legendas, _duas_faixas]:
 		if so.is_empty() or so.has(f.get_method().trim_prefix("_")):
 			var ini := Time.get_ticks_msec()
 			await f.call()
@@ -928,6 +928,207 @@ func _chaves() -> void:
 		ok(DB.dados.jogo.has(k), "game.json tem a chave " + k)
 
 
+## Um pedaço da câmera longe da aparição que muda igual em muitas cenas é defeito de imagem: o chapéu do corredor clareava sozinho em 22 delas, e os pratos da Vó em 19.
+## Vira pista falsa, e o jogo aceitaria a bolinha nele. Aqui se olha onde o jogo aceita a bolinha (data/regioes.json), pedaço por pedaço. O espelho não conta: ele muda com
+## razão, porque mostra quem está na frente dele. Em quadradinhos: [x, y, largura, altura].
+const ESPELHOS := {"corredor": Rect2i(21, 11, 9, 7), "sotao": Rect2i(19, 4, 3, 4)}
+
+
+func _pedacos_a_toa() -> void:
+	for c in DB.dados.regioes:
+		var soltos := []                                                # [id, 18 linhas de bits, quantos quadradinhos]
+		for d in DB.dados.anomalias:
+			if d.comodo != c or not DB.dados.regioes[c].has(d.id):
+				continue
+			var r := Mira.onde(DB.dados, c, d.id, int(d.noites[-1]))
+			if r.size() < 3:
+				continue
+			for p in _partes(Mira._linhas(r[2])):
+				if p[1] >= 2 and not _so_no_espelho(c, p[0]) and not (p[0][mini(17, int(r[1] * 18.0))] >> (31 - mini(31, int(r[0] * 32.0))) & 1):
+					soltos.append([d.id, p[0], p[1]])
+		var pior := []
+		for i in soltos.size():
+			var junto := [soltos[i][0]]
+			for j in soltos.size():
+				var em_comum := 0
+				for l in 18:
+					em_comum += _bits(soltos[i][1][l] & soltos[j][1][l])
+				if em_comum > 0.5 * (soltos[i][2] + soltos[j][2] - em_comum) and not junto.has(soltos[j][0]):
+					junto.append(soltos[j][0])
+			if junto.size() > pior.size():
+				pior = junto
+		ok(pior.size() < 8, "%s: nenhum pedaço da câmera muda sozinho junto com muitas cenas (o que mais se repete: %d) %s" % [c, pior.size(), pior.slice(0, 4) if pior.size() >= 8 else ""])
+
+
+## Quem percebe o olhar só se mexe onde há o recorte da figura, e ele tem de existir em todas as noites em que ela aparece: faltar é foto refeita sem o recorte.
+## Estas não têm figura para recortar: rosto no espelho, na tela, no abajur ou no papel, cabelo sozinho, pano com alguém atrás. Nelas (e nas sombras) só o resto da imagem se fecha.
+const SEM_FIGURA := ["frente_janela_acesa", "sala_tv_rosto", "sala_cortina_alguem", "sala_sofa_senta", "sala_retratos_gritam", "sala_cabelo_teto", "cor_espelho", "cor_cacos", "ban_olho", "ban_espelho", "vo_mancha_rosto", "vo_1979",
+	"vo_cabelo", "vo_cabelo_cadeira", "vo_abajur_rosto", "vo_papel_olhos", "jar_cabelo_arvore", "por_olhos_potes", "sot_manequim"]
+
+
+func _recorte_em_toda_noite() -> void:
+	for c in DB.dados.comodos:
+		var f := FileAccess.open("res://assets/placas/%s.vg" % c, FileAccess.READ)
+		if f == null:
+			continue
+		f.get_32()
+		var h: Dictionary = JSON.parse_string(f.get_buffer(f.get_32()).get_string_from_utf8())
+		var tem_r := {}                                                 # "id/noite" → há recorte em algum quadro
+		for m in h.imgs:
+			if m.has("noite"):
+				var k := "%s/%d" % [m.id, int(m.noite)]
+				tem_r[k] = tem_r.get(k, false) or m.has("g")
+		var falta := []
+		var vistas := 0
+		for a in DB.dados.anomalias:
+			if a.comodo != c or int(a.get("encara", 0)) != 1:
+				continue
+			var iguais: Dictionary = h.iguais.get(a.id, {})
+			var t: Array = a.noites.map(func(n): return tem_r.get("%s/%d" % [a.id, int(iguais.get(str(int(n)), n))]))
+			if t.has(null) or a.tipo == "sombra" or a.id in SEM_FIGURA:      # sem foto: quem desenha é o jogo
+				continue
+			vistas += 1
+			if t.has(false):
+				falta.append(a.id)
+		ok(falta.is_empty(), "%s: quem percebe o olhar tem o recorte em todas as noites (%d figuras) %s" % [c, vistas, falta if not falta.is_empty() else ""])
+		var p := Placas.abre(c)
+		var cortadas := {}
+		vistas = 0
+		for i in h.imgs.size():                                         # quadro guardado como pedaço de outro: a silhueta vai colada junto, e a figura inteira tem de caber nele
+			var m: Dictionary = h.imgs[i]
+			if not m.has("g") or not m.has("pai") or (i + 1 < h.imgs.size() and h.imgs[i + 1].id == m.id and h.imgs[i + 1].has("g") and h.imgs[i + 1].noite == m.noite):
+				continue                                                    # basta o último: é nele que ela fica quando percebe você
+			vistas += 1
+			if _silhueta_cortada(p, i):
+				cortadas[m.id] = true
+		ok(cortadas.is_empty(), "%s: a figura que percebe o olhar está inteira no pedaço guardado (%d) %s" % [c, vistas, cortadas.keys() if not cortadas.is_empty() else ""])
+
+
+## Num grupo, a imagem traz a silhueta de todos e a distância de cada um. Sem isto, a térmica esfriava uma pessoa só, e os Lavadores passavam por cima das outras.
+func _grupo_inteiro() -> void:
+	var grupos := {}
+	for c in DB.dados.comodos:
+		var p := Placas.abre(c)
+		if p == null:
+			continue
+		var ruins := []
+		for i in p.cab.imgs.size():
+			var m: Dictionary = p.cab.imgs[i]
+			if not m.has("g") or not m.g.has("t") or (i + 1 < p.cab.imgs.size() and p.cab.imgs[i + 1].id == m.id and p.cab.imgs[i + 1].has("g") and p.cab.imgs[i + 1].noite == m.noite):
+				continue
+			var img := p._quadro(i)
+			var w := img.get_width() / 2
+			var h := img.get_height() / 2
+			var ela := 0
+			var todos := 0
+			var fora := 0
+			var longe := []
+			for y in range(0, h, 4):
+				for x in range(0, w, 4):
+					var a := img.get_pixel(x, y).g > 0.5
+					var b := img.get_pixel(w + x, y).g > 0.5
+					ela += int(a)
+					todos += int(b)
+					fora += int(a and not b)
+					if a:
+						longe.append(img.get_pixel(x, h + y).g * Placas.LONGE)
+			longe.sort()
+			var d: float = longe[longe.size() / 2] if not longe.is_empty() else -1.0
+			var z := [p.longe(m.g.c3), p.longe(m.g.pe)]
+			grupos[m.id] = maxf(grupos.get(m.id, 0.0), float(todos) / maxf(ela, 1.0))
+			if fora > ela * 0.04 or d < z.min() - 0.6 or d > z.max() + 0.6:
+				ruins.append("%s noite %d: %d de %d pontos dela fora do grupo, a %.1f m (é entre %.1f e %.1f)" % [m.id, m.noite, fora, ela, d, z.min(), z.max()])
+		ok(ruins.is_empty(), "%s: nos grupos, a imagem traz todos, cada um na sua distância %s" % [c, ruins if not ruins.is_empty() else ""])
+		Placas.solta_tudo()
+	var sos := grupos.keys().filter(func(k): return grupos[k] < 1.05)
+	ok(grupos.size() >= 70 and sos.size() <= 4, "há %d cenas com mais de uma pessoa; em %d só se vê uma delas %s" % [grupos.size(), sos.size(), sos if sos.size() > 4 else ""])
+
+
+## A silhueta acaba reta na beira do pedaço, sem continuar no quadro de origem? Ou não há silhueta nenhuma?
+func _silhueta_cortada(p: Placas, i: int) -> bool:
+	var m: Dictionary = p.cab.imgs[i]
+	var o: Dictionary = p.cab.imgs[int(m.pai)]
+	var fi := p._imagem(i)
+	var fo := p._imagem(int(m.pai))
+	var w := fi.get_width() / 2
+	var h := fi.get_height() / 2
+	var lo := fo.get_width() / 2
+	var ao := fo.get_height() / 2
+	var x0 := roundi((m.r[0] - o.r[0]) * lo / (o.r[2] - o.r[0]))
+	var y0 := roundi((m.r[1] - o.r[1]) * ao / (o.r[3] - o.r[1]))
+	var corte := 0
+	for k in w:                                                       # (o segundo canal, g, é a silhueta)
+		if y0 > 0 and fi.get_pixel(k, 0).g > 0.5 and fo.get_pixel(x0 + k, y0 - 1).g < 0.3:
+			corte += 1
+		if y0 + h < ao and fi.get_pixel(k, h - 1).g > 0.5 and fo.get_pixel(x0 + k, y0 + h).g < 0.3:
+			corte += 1
+	for k in h:
+		if x0 > 0 and fi.get_pixel(0, k).g > 0.5 and fo.get_pixel(x0 - 1, y0 + k).g < 0.3:
+			corte += 1
+		if x0 + w < lo and fi.get_pixel(w - 1, k).g > 0.5 and fo.get_pixel(x0 + w, y0 + k).g < 0.3:
+			corte += 1
+	if corte > 16:                                                    # até aí é a beira natural da figura, que coincide com a do pedaço
+		return true
+	for y in range(0, h, 2):
+		for x in range(0, w, 2):
+			if fi.get_pixel(x, y).g > 0.5:
+				return false
+	for y in range(0, ao, 3):
+		for x in range(0, lo, 3):
+			if fo.get_pixel(x, y).g > 0.5:
+				return false
+	return true
+
+
+func _so_no_espelho(c: String, linhas: Array) -> bool:
+	if not ESPELHOS.has(c):
+		return false
+	var e: Rect2i = ESPELHOS[c]
+	for y in 18:
+		var fora: int = linhas[y]
+		if y >= e.position.y and y < e.end.y:
+			for x in range(e.position.x, e.end.x):
+				fora &= ~(1 << (31 - x))
+		if fora != 0:
+			return false
+	return true
+
+
+## Os pedaços separados de uma grade de 32 × 18: [as 18 linhas de bits, quantos quadradinhos].
+func _partes(linhas: Array) -> Array:
+	var resta := linhas.duplicate()
+	var out := []
+	for y in 18:
+		while resta[y] != 0:
+			var p := []
+			p.resize(18)
+			p.fill(0)
+			p[y] = resta[y] & -resta[y]
+			var cresce := true
+			while cresce:                                               # espalha um quadradinho para cada lado, só por onde a grade continua
+				cresce = false
+				for l in 18:
+					var v: int = p[l] | (p[l - 1] if l > 0 else 0) | (p[l + 1] if l < 17 else 0)
+					v = (v | v << 1 | v >> 1) & resta[l]
+					if v != p[l] and v | p[l] != p[l]:
+						p[l] |= v
+						cresce = true
+			var n := 0
+			for l in 18:
+				resta[l] &= ~p[l]
+				n += _bits(p[l])
+			out.append([p, n])
+	return out
+
+
+func _bits(v: int) -> int:
+	var n := 0
+	while v != 0:
+		v &= v - 1
+		n += 1
+	return n
+
+
 ## Fala longa: em partes curtas, sem perder nem repetir palavra, e o tempo todo somado continua o mesmo.
 func _legendas() -> void:
 	var antes := TranslationServer.get_locale()
@@ -963,6 +1164,29 @@ func _legendas() -> void:
 		leg.queue_free()
 	Settings.poe("tam_legenda", tam)
 	ok(pior < 1.0, "a caixa da legenda não pisca grande quando a frase troca (sobra %.0f px)" % pior)
+	var casa := Control.new()                                      # a tela que aparece com alguém já falando (o começo da noite): escondida, a caixa mede a frase letra por letra
+	casa.visible = false
+	add_child(casa)
+	Legenda.faixa = Rect2(400, 940, 1120, 50)
+	var nova := Legenda.new()
+	casa.add_child(nova)
+	nova.set_process(false)
+	nova._mostra("Viu? Igualzinho.", 4.0, "ADEMAR")
+	await get_tree().process_frame
+	nova._process(0.016)
+	casa.visible = true
+	await get_tree().process_frame                                  # o que foi desenhado neste quadro
+	var cx: Control = nova._f[0].p
+	var viu := cx.size.y if cx.modulate.a > 0.01 else 0.0
+	nova._process(0.016)
+	ok(viu < 80.0 and cx.size.y < 80.0 and cx.modulate.a > 0.9, "nem quando a tela aparece no meio de uma fala (%.0f px no primeiro quadro, %.0f no seguinte)" % [viu, cx.size.y])
+	var fresca := Legenda.new()                                     # a primeira frase da noite, com a tela já aberta: a caixa deixa de quebrar linhas e passa a uma só
+	casa.add_child(fresca)
+	await get_tree().process_frame
+	fresca._mostra("Viu? Igualzinho.", 4.0, "ADEMAR")
+	ok(fresca._f[0].p.size.y < 80.0, "nem na primeira frase da noite (%.0f px)" % fresca._f[0].p.size.y)
+	Legenda.solta()
+	casa.queue_free()
 
 
 ## Som nenhum corta uma fala: enquanto alguém fala, o que se ouve em volta sai na outra faixa, e cada uma acaba na sua hora.

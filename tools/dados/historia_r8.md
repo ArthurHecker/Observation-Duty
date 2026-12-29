@@ -20,7 +20,7 @@ São 22 visitas possíveis, sorteadas a cada noite. Quem é gente ajuda se entra
 | A moça do carro | não | o carro quebrou em 1974 | três batidas, e ela fica no caminho |
 | Quem parece a Célia | não | a Célia está a caminho, em outra cidade | portas da casa se abrem |
 | Jair, o Doze | não | quer terminar o turno; faltam dez minutos desde o dia 17 | senta com você, e você passa a se enganar |
-| Você | não | "eu saí para olhar o portão e você trancou" | alguém chama do seu lado |
+| Você, morto | não | "não olha para o corpo, escuta a voz" (seção 16) | alguém chama do seu lado, e aparece um corpo na casa |
 | Olavo | não | prega as onze tábuas do alçapão; falta uma | câmeras saem do ar, uma por uma |
 | As crianças | não | são desta rua, "a rua era outra" | cantam por três minutos, e ela ouve |
 | O recenseador | não | na ficha, ninguém; pelas janelas, nove | a casa muda mais depressa |

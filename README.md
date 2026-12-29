@@ -5,7 +5,7 @@
 Jogo de terror para celular, da Acker Interactive. Você é o vigia noturno de uma empresa de limpeza espiritual: por três noites, olha as câmeras de um casarão velho, percebe o que
 mudou e manda uma equipe encapuzada limpar. Cada coisa que passa despercebida traz alguém um passo mais perto da janela da sua guarita.
 
-São três noites de 30 minutos, 11 câmeras e 799 aparições, sorteadas a cada partida. Para avisar a equipe, você toca no lugar que mudou.
+São três noites de 30 minutos, 11 câmeras infravermelhas e 940 aparições e mudanças, sorteadas a cada partida. Para avisar a equipe, você liga o Reportar e leva a bolinha até o que mudou.
 
 A cada noite o Manual ganha regras que só valem naquele plantão, sorteadas entre 48, e até 22 pessoas diferentes podem tocar o interfone. Algumas não são pessoas: a CAM 0 mostra quem está no portão. Para uma partida mais rápida
 há o plantão curto, de 15 minutos. Os vales que cada turno paga viram material no Almoxarifado.

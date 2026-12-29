@@ -5,9 +5,9 @@ extends Node
 ## portas=1: só as portas que o cômodo vizinho mexe, sem gravar folha.
 
 ## A medida é só de claro e escuro, no infravermelho da rodada 10. O S são as mudanças pequenas de objeto, as mais difíceis do jogo de propósito.
-const META := {"S": 0.10, "M": 0.30, "O": 0.45}
+const META := {"S": 0.10, "M": 0.17, "O": 0.45}
 ## Olhos que brilham no escuro: ponto pequeno e muito claro, que se vê de longe.
-const PONTOS := {"por_olhos_potes": 0.04, "cor_olhos_fundo": 0.05, "jar_olhos_mata": 0.10}
+const PONTOS := {"por_olhos_potes": 0.04, "cor_olhos_fundo": 0.05, "jar_olhos_mata": 0.10, "davi_olhos_cama": 0.03}
 var ruins := 0
 var so := ""
 var so_portas := false
@@ -68,7 +68,7 @@ func _ready() -> void:
 			print("%s %s %s %.2f%% (pede %.2f%%)" % ["ok" if passou else "FALHA", a.id, a.grav, melhor, pede])
 			pares.append([a.id, base, img])
 			if int(a.get("encara", 0)) > 0 and not na_termica:
-				await _percebe(f, a, quando, img, pares)
+				await _percebe(f, a, quando, img, pares, melhor)
 		if so_ids.is_empty():
 			await _portas(f, d, c, pares)
 		if not pares.is_empty() and not so_portas and so_ids.is_empty():
@@ -79,14 +79,18 @@ func _ready() -> void:
 
 
 ## Entorta o pescoço, chega perto, cobre a lente: cada fase muda mais a imagem do que a anterior. O foco que se fecha em volta não conta aqui.
-func _percebe(f: MonitorCam, a: Dictionary, t: float, parado: Image, pares: Array) -> void:
+func _percebe(f: MonitorCam, a: Dictionary, t: float, parado: Image, pares: Array, dela := 1.0) -> void:
 	var v := Visual.de(a.id, t, 0, f.placa, f.noite, {"id": a.id, "t": t, "passo": 1})
+	if a.id not in Chega.PARADAS and (v.recs.is_empty() or f.placa.gente(v.recs[0].id, f.noite, v.recs[0].q).is_empty()):      # uma cena que acontece: só no fim dela há quem perceba
+		t = 60.0
+		v = Visual.de(a.id, t, 0, f.placa, f.noite, {"id": a.id, "t": t, "passo": 1})
+		parado = await _tira(f, {"anoms": [{"id": a.id, "t": t, "sem": 0, "passo": 1}]})
 	if a.id in Chega.PARADAS or v.recs.is_empty() or f.placa.gente(v.recs[0].id, f.noite, v.recs[0].q).is_empty():
-		print("ok %s percebe o olhar: espera o recorte de quem se mexe" % a.id)
+		print("ok %s percebe o olhar: %s" % [a.id, "presa ao lugar, só os olhos acendem" if a.id in Chega.PARADAS else "espera o recorte de quem se mexe"])
 		return
 	var l := []
 	var passou := true
-	var pouco: float = 0.5 * PONTOS.get(a.id, 0.16)                # ninguém mais cresce na imagem: o que avisa é o pescoço e o corpo que se vira
+	var pouco: float = 0.5 * PONTOS.get(a.id, clampf(0.1 * dela, 0.06, 0.08))                # ninguém mais cresce na imagem: o que avisa é o pescoço e o corpo que se vira
 	for q in [[Encara.MEXE, 0.95, pouco * 0.6], [Encara.PERTO, 0.95, pouco], [Encara.LENTE, 0.04, pouco]]:      # na lente a imagem inteira já se fechou em volta: isto é só o corpo
 		var com := await _tira(f, {"anoms": [{"id": a.id, "t": t, "sem": 0, "passo": 1, "encara": [q[0], q[1]], "eu": true}]})
 		l.append(_muda(parado, com))

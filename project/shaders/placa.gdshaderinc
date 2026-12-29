@@ -17,7 +17,7 @@ uniform vec4 esc = vec4(1.0);
 uniform vec4 pesos = vec4(1.0, 1.0, 1.0, 0.0);
 uniform vec4 vista = vec4(0.5, 0.5, 1.0, 0.0);             // centro, zoom, há figuras andando (0 ou 1)
 uniform vec2 rastro = vec2(0.0);                           // quem passa correndo sai borrado nesta direção
-uniform vec4 modos = vec4(0.0, 1.0, 0.0, 0.0);             // térmica, calor das figuras, lâmpada acesa
+uniform vec4 modos = vec4(0.0, 1.0, 0.0, 0.0);             // térmica, calor das figuras, lâmpada acesa, quantos graus a régua desce neste cômodo
 uniform vec4 bulbo = vec4(0.0);                            // a lâmpada que balança: centro e raios (raio 0 = nenhuma)
 // cada recorte: retângulo na tela, escala das luzes, limites de leitura e [quanto, junto com o anterior?, prioridade, frio/quente]
 uniform vec4 ret0 = vec4(0.0); uniform vec4 esc0 = vec4(1.0); uniform vec4 lim0 = vec4(0.0, 0.0, 0.5, 0.5); uniform vec4 inf0 = vec4(0.0);
@@ -55,8 +55,11 @@ float gela(float t, vec4 q, float frio, float base_l) {
 	return frio == 0.0 ? t : mix(t, 0.5 + 0.44 * clamp(frio, -1.0, 1.0), smoothstep(0.35 * k, 1.1 * k, dot(abs(q), vec4(0.25)) / base_l));
 }
 
-// De quem a imagem traz a silhueta, vale a silhueta inteira (frio com 2 a mais, para um lado ou para o outro, avisa que ela existe).
-float vulto(float t, float sil, float frio) { return mix(t, 0.5 + 0.44 * (frio - 2.0 * sign(frio)), smoothstep(0.15, 0.75, sil)); }
+// De quem a imagem traz a silhueta, vale a silhueta inteira (frio com 2 a mais, para um lado ou para o outro, avisa que ela existe;
+// com 4, que o segundo quarto da imagem traz a de todos os que vieram com ela: num velório, estão todos gelados, e não só quem olha para você).
+float vulto(float t, float sil, float frio) { return mix(t, 0.5 + 0.44 * (frio - (abs(frio) > 3.5 ? 4.0 : 2.0) * sign(frio)), smoothstep(0.15, 0.75, sil)); }
+
+vec2 todos(float frio) { return vec2(abs(frio) > 3.5 ? 0.5 : 0.0, 0.0); }
 
 float esquenta(float t, vec2 uv, vec4 m, float g) {
 	vec2 d = (uv - m.xy) / max(m.zw, vec2(0.001));
@@ -78,7 +81,17 @@ float cena(vec2 onde, out float gente) {
 	vec4 b = LE4(base, clamp(uv * 0.5, limb.xy, limb.zw));
 	b = b * b * esc;
 	vec4 q0 = vec4(0.0), q1 = vec4(0.0), q2 = vec4(0.0), q3 = vec4(0.0), q4 = vec4(0.0);
-	if (inf0.x > 0.001) { vec2 c = no_recorte(uv, ret0, lim0); q0 = muda(LE4(r0, c), esc0, b, inf0, dentro(uv, ret0)); if (vai_s.x > 0.5) q0 *= 1.0 - texture(r0, c).g; }      // ela saiu dali: fica só o que ela mexeu
+	if (inf0.x > 0.001) {
+		vec2 c = no_recorte(uv, ret0, lim0);
+		q0 = muda(LE4(r0, c), esc0, b, inf0, dentro(uv, ret0));
+		if (vai_s.x > 0.5 && vai_s.x < 1.5) {                  // ela saiu dali: fica só o que ela mexeu. Uns pontos além da silhueta, ou o contorno dela sobrava no lugar antigo
+			vec2 d = vec2(0.0016, 0.0028) / max(ret0.zw - ret0.xy, vec2(0.0001));
+			float s = max(texture(r0, clamp(c + d, lim0.xy, lim0.zw)).g, texture(r0, clamp(c - d, lim0.xy, lim0.zw)).g);
+			d.y = -d.y;
+			s = max(s, max(texture(r0, clamp(c + d, lim0.xy, lim0.zw)).g, texture(r0, clamp(c - d, lim0.xy, lim0.zw)).g));
+			q0 *= 1.0 - smoothstep(0.0, 0.5, max(s, texture(r0, c).g));
+		}
+	}
 	if (inf1.x > 0.001) { vec2 c = no_recorte(uv, ret1, lim1); q1 = muda(LE4(r1, c), esc1, b, inf1, dentro(uv, ret1)); }
 	if (inf2.x > 0.001) { vec2 c = no_recorte(uv, ret2, lim2); q2 = muda(LE4(r2, c), esc2, b, inf2, dentro(uv, ret2)); }
 	if (inf3.x > 0.001) { vec2 c = no_recorte(uv, ret3, lim3); q3 = muda(LE4(r3, c), esc3, b, inf3, dentro(uv, ret3)); }
@@ -95,16 +108,20 @@ float cena(vec2 onde, out float gente) {
 	vec4 dela = vec4(0.0);
 	float olhar = 0.0;
 	gente = 0.0;
-	if (vai_s.x > 0.5) {                                       // quem percebeu você, por cima de tudo, no lugar aonde já chegou
+	if (vai_s.x > 3.5) {                                       // sem silhueta (sombra, reflexo, cabelo no teto): fica nítido o que a cena mudou no lugar dela (vai_b)
+		vec2 beira = smoothstep(vai_b.xy - 0.05, vai_b.xy - 0.01, uv) * (1.0 - smoothstep(vai_b.zw + 0.01, vai_b.zw + 0.05, uv));
+		gente = smoothstep(0.18, 0.45, dot(abs(q0), pesos + 0.1) / (dot(b, pesos + 0.1) + 0.03)) * beira.x * beira.y;
+	}
+	else if (vai_s.x > 0.5) {                                  // quem percebeu você, por cima de tudo, no lugar aonde já chegou
 		vec2 p = de_onde(uv);
 		vec2 c = no_recorte(p, ret0, lim0);
-		float m = texture(r0, c).g * dentro(p, ret0) * beirada(p) * vai_s.w;
+		float m = texture(r0, c).g * dentro(p, ret0) * (vai_s.x > 1.1 ? 1.0 : beirada(p)) * vai_s.w;
 		vec4 f = LE4(r0, c);
 		f = f * f * esc0 * vai_b.w;
 		luz = mix(luz * sombra_no_chao(uv), f, m);
 		dela = (f - b) * m;
 		olhar = olhos_acesos(p) * m;
-		gente = m;
+		gente = vai_s.x > 2.5 ? texture(r0, c + vec2(0.5, 0.0)).g * dentro(p, ret0) : m;      // oito mãos no vidro: ficam as oito nítidas
 	}
 	if (vai_s.x < 0.5 && vai_b.x > 0.0) olhar = olhos_acesos(uv);      // parado, mas de olho na câmera: o infravermelho volta
 	float l = max(dot(max(luz, vec4(0.0)), pesos), 0.0) + olhar / max(tom.x, 0.01);
@@ -133,20 +150,23 @@ float cena(vec2 onde, out float gente) {
 	}
 	l *= 1.0 - fora;
 	float s = revela(l);
-	if (modos.x > 0.0) {                                       // térmica: o mapa de calor do cômodo, com o contorno do que está nele agora. 0 = 8 graus, 1 = 36
+	if (modos.x > 0.0) {                                       // térmica: o mapa de calor do cômodo, com o contorno do que está nele agora. 0 = 8 graus, 1 = 36 (num cômodo frio a régua inteira desce: Termico.DESCE)
 		vec4 m = texture(r4, uv);                                // na térmica, o quinto recorte dá lugar ao mapa (tools/arte/termico.py: r = a temperatura do que não sai do lugar, g = o que a lâmpada esquenta, 4 a 40 graus): celular simples só aceita oito imagens por desenho
 		float t = 4.0 + 36.0 * (m.r + m.g * modos.z) + 9.0 * (0.30 * sqrt(clamp(luz.x * 6.0, 0.0, 1.0)) + 0.70 * s - 0.36);
-		t = (t - 8.0) / 28.0;
+		t = (t - 8.0 + modos.w) / 28.0;
 		float base_l = dot(abs(b), vec4(0.25)) + 0.010;
 		if (abs(inf0.w) < 1.5) t = gela(t, q0 + dela, inf0.w, base_l);
-		else if (vai_s.x > 0.5) t = vulto(t, gente, inf0.w);
-		else t = vulto(t, texture(r0, no_recorte(uv, ret0, lim0)).g * dentro(uv, ret0) * inf0.x, inf0.w);
+		else {
+			vec2 c = no_recorte(uv, ret0, lim0);
+			float juntos = texture(r0, c + todos(inf0.w)).g;
+			t = vulto(t, vai_s.x > 0.5 ? max(gente, (juntos - texture(r0, c).g) * dentro(uv, ret0)) : juntos * dentro(uv, ret0) * inf0.x, inf0.w);      // uma saiu do lugar; as outras, não
+		}
 		if (abs(inf1.w) < 1.5) t = gela(t, q1, inf1.w, base_l);
-		else t = vulto(t, texture(r1, no_recorte(uv, ret1, lim1)).g * dentro(uv, ret1) * inf1.x, inf1.w);
+		else t = vulto(t, texture(r1, no_recorte(uv, ret1, lim1) + todos(inf1.w)).g * dentro(uv, ret1) * inf1.x, inf1.w);
 		if (abs(inf2.w) < 1.5) t = gela(t, q2, inf2.w, base_l);
-		else t = vulto(t, texture(r2, no_recorte(uv, ret2, lim2)).g * dentro(uv, ret2) * inf2.x, inf2.w);
+		else t = vulto(t, texture(r2, no_recorte(uv, ret2, lim2) + todos(inf2.w)).g * dentro(uv, ret2) * inf2.x, inf2.w);
 		if (abs(inf3.w) < 1.5) t = gela(t, q3, inf3.w, base_l);
-		else t = vulto(t, texture(r3, no_recorte(uv, ret3, lim3)).g * dentro(uv, ret3) * inf3.x, inf3.w);
+		else t = vulto(t, texture(r3, no_recorte(uv, ret3, lim3) + todos(inf3.w)).g * dentro(uv, ret3) * inf3.x, inf3.w);
 		t = esquenta(t, uv, quente0, graus.x); t = esquenta(t, uv, quente1, graus.y); t = esquenta(t, uv, quente2, graus.z); t = esquenta(t, uv, quente3, graus.w);
 		t = mix(t, 0.98, aceso);
 		if (modos.y < 0.0) t = 0.07 + 0.95 * t;                  // tem um corpo gelado em cena: a câmera se ajusta, o resto clareia e ele fica um buraco escuro

@@ -283,3 +283,19 @@ por_olavo | Um homem morto encostado no poço, de olhos abertos | 0.320,0.420,0.
 por_panela | Uma panela descendo numa corda, e duas mãos esperando | 0.525,0.000,0.670,0.610
 por_caixao | O caixão dela saindo do poço, aberto e vazio | 0.355,0.105,0.730,0.900
 por_capa | Uma capa de Lavador num manequim, com o número 13 | 0.352,0.095,0.512,0.805
+gua_calor_parede | Duas mãos e uma testa quentes na parede da guarita
+fre_calor_pneu | O balanço de pneu está quente
+sala_calor_sofa | Três lugares quentes no sofá vazio
+coz_calor_mesa | A cadeira vazia está quente
+jar_calor_terra | Um corpo quente embaixo da terra
+cor_calor_pes | Pegadas quentes no corredor
+ban_calor_banheira | Alguém quente na banheira vazia
+davi_calor_embaixo | Alguém quente embaixo da cama do Davi
+vo_calor_cama | A cama feita está quente dos dois lados
+por_calor_tijolo | Alguém em pé atrás dos tijolos
+sot_calor_bau | Uma coisa quente dentro do baú trancado
+int_data | A data da câmera está errada
+int_hora | A hora da câmera está errada
+int_gemeo | Uma câmera mostra outro cômodo
+cam_fora | A câmera saiu do ar e não volta
+por_olhos_potes | Olhos no escuro da prateleira, entre os potes, piscando | 0.636,0.245,0.752,0.430

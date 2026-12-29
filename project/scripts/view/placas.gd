@@ -3,6 +3,7 @@ extends RefCounted
 ## Lê o arquivo de imagens de um cômodo (.vg, feito por tools/empacota.py) e entrega texturas prontas para o shader.
 
 const PASTA := "res://assets/placas/"
+const LONGE := 16.0                        # metros que o tom mais claro vale na distância de quem está na cena, onde são vários (o mesmo de tools/empacota.py)
 const FIXAS := ["base", "estado", "prof", "ganho"]               # a câmera precisa delas a noite inteira
 static var _abertas := {}
 
@@ -205,6 +206,11 @@ func recorte(id: String, noite: int, q := 0) -> Dictionary:
 func gente(id: String, noite: int, q := 0) -> Dictionary:
 	var l := _lista(id, noite)
 	return {} if l.is_empty() else cab.imgs[l[clampi(q, 0, l.size() - 1)]].get("g", {})
+
+
+## Tem corpo em algum quadro? Quem só atravessa o cômodo some entre uma passagem e outra; uma sombra ou um reflexo nunca têm.
+func tem_corpo(id: String, noite: int) -> bool:
+	return _lista(id, noite).any(func(i): return not cab.imgs[i].get("g", {}).is_empty())
 
 
 ## Esta imagem já está aberta? (as telinhas só mostram o que não custa nada)

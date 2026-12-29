@@ -187,6 +187,7 @@ func _quebra(f: Dictionary) -> void:
 			f.t.add_theme_font_size_override("font_size", maxi(15, int(t * w / ln)))
 		f.t.autowrap_mode = TextServer.AUTOWRAP_OFF
 		f.t.custom_minimum_size.x = 0.0
+		f.t.update_minimum_size()                                  # sem isto vale a altura guardada, a da frase quebrada letra por letra: a caixa piscava enorme por um quadro
 		f.p.reset_size()
 		return
 	f.t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

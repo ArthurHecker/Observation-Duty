@@ -274,9 +274,13 @@ func _desenha() -> void:
 		p *= v.pesos
 		if i == 0 and vai >= 0 and not v.recs.is_empty():
 			var r: Dictionary = _maior(v.recs)
-			pose = Chega.pose(placa, placa.gente(r.id, noite, r.q), int(a.encara[0]), float(a.encara[1]), _q, int(a.get("sem", hash(a.id) % 97)), not e.get("dia", false) and not e.get("fant", false), a.id)
+			var corpo := placa.gente(r.id, noite, r.q)
+			if not corpo.is_empty() or not placa.tem_corpo(r.id, noite) or a.id in Chega.PARADAS:      # olhos que piscam embaixo da cama: no quadro sem silhueta, fica nítido o que mudou
+				pose = Chega.pose(placa, corpo, int(a.encara[0]), float(a.encara[1]), _q, int(a.get("sem", hash(a.id) % 97)), not e.get("dia", false) and not e.get("fant", false), a.id)
 			if not pose.is_empty():
 				v.recs = [{"id": r.id, "q": r.q, "m": 1.0}]
+				if pose.vai_s.x > 3.5:                              # sem corpo: só o lugar dela fica nítido, e não um brilho que mudou no outro lado do cômodo
+					pose.vai_b = Mira.caixa(DB.dados, comodo, r.id, noite)
 		if not v.recs.is_empty():
 			var td: String = DB.dados.por_id.get(a.id, {}).get("tipo", "presenca")
 			grupos.append({"recs": v.recs, "pri": 3.0 if td in GENTE and DB.dados.visuais.get(a.id, {}).get("tipo", "") != "aberta" else 1.0})      # porta não é gente
@@ -321,7 +325,8 @@ func _desenha() -> void:
 	if _s != null:
 		var ord := range(imgs.size())
 		ord.sort_custom(func(x, y): return pri[gr[x]] < pri[gr[y]] or (pri[gr[x]] == pri[gr[y]] and x < y))      # gente na frente de coisa
-		_s.pinta({"base": placa.base(noite), "ganho": placa.ganho(), "recs": resto.map(func(x): return [_imagem_de(x), x.m]) + ord.map(func(i): return [imgs[i], recs[i].m, 1.0 if i == 0 and not pose.is_empty() else 0.0]), "pesos": p, "tom": tom, "centro": ce, "zoom": zo,
+		_s.pinta({"base": placa.base(noite), "ganho": placa.ganho(), "recs": (resto.map(func(x): return [_imagem_de(x), x.m]) if not e.get("term", false) else []) + ord.map(func(i): return [imgs[i], recs[i].m, pose.vai_s.x if i == 0 and not pose.is_empty() and pose.vai_s.x < 3.5 else 0.0, _calor(recs[i]) if e.get("term", false) else 0.0]), "pesos": p,
+			"mapa": Termico.textura(comodo) if e.get("term", false) else null, "manchas": calor, "lampada": lampada, "desce": Termico.desce(comodo), "tom": tom, "centro": ce, "zoom": zo,
 			"gente": _atores.textura() if not ats.is_empty() else null, "calor": float(e.get("fig_quente", 1.0)), "term": e.get("term", false), "fant": e.get("fant", false), "vai": pose, "rosto": float(e.get("rosto_lente", 0.0)) if not mini else 0.0, "rosto_qual": e.get("rosto_qual", "lente")})
 		_s.modulate = Color.WHITE if de_dia or e.get("fant", false) or e.get("term", false) else Color(0.84, 1.0, 0.90)      # o tom do infravermelho
 		_passo_simples()                                           # a força de cada recorte chega no mesmo quadro que a imagem dele
@@ -352,7 +357,7 @@ func _desenha() -> void:
 		_mat.set_shader_parameter("quente%d" % i, Vector4(calor[i][0], calor[i][1], calor[i][2], calor[i][3]))
 		graus[i] = float(calor[i][4])
 	_mat.set_shader_parameter("graus", graus)
-	_mat.set_shader_parameter("modos", Vector4(1.0 if e.get("term", false) else 0.0, float(e.get("fig_quente", 1.0)), lampada, 0.0))
+	_mat.set_shader_parameter("modos", Vector4(1.0 if e.get("term", false) else 0.0, float(e.get("fig_quente", 1.0)), lampada, Termico.desce(comodo)))
 	_mat.set_shader_parameter("vista", Vector4(ce.x, ce.y, zo, 0.0 if ats.is_empty() else 1.0))
 	_mat.set_shader_parameter("fig", _atores.textura() if not ats.is_empty() else _preto)
 	_mat.set_shader_parameter("rastro", _atores.rastro if not ats.is_empty() else Vector2.ZERO)
@@ -380,6 +385,7 @@ func _desenha() -> void:
 
 
 ## Quem está parado no cômodo e pode tampar quem anda: o recorte da pessoa, e a que distância ela está, da cabeça aos pés.
+## Onde são vários, a própria imagem diz a distância de cada um; se um deles saiu do lugar, vai à parte.
 func _tampas(recs: Array, imgs: Array, pose: Dictionary) -> Array:
 	var l := []
 	for i in recs.size():
@@ -390,8 +396,14 @@ func _tampas(recs: Array, imgs: Array, pose: Dictionary) -> Array:
 		var k: float = pose.vai_s.y if vai else 1.0
 		var a := Vector2(pose.vai_h.w / Chega.ASP if vai else float(g.cab[1]), placa.longe(g.c3) / k)
 		var b := Vector2(pose.vai_f.w / Chega.ASP if vai else float(g.fim[1]), placa.longe(g.pe) / k if g.has("pe") else a.y)
-		l.append({"tex": imgs[i].tex, "ret": imgs[i].ret, "lim": imgs[i].lim, "z": Vector4(a.x, a.y, b.x, b.y) if b.x >= a.x else Vector4(b.x, b.y, a.x, a.y), "vai": vai})
-	l.sort_custom(func(x, y): return x.vai or (not y.vai and x.z.y < y.z.y))      # a que saiu do lugar vai na primeira: é a única que o shader sabe seguir
+		var x := {"tex": imgs[i].tex, "ret": imgs[i].ret, "lim": imgs[i].lim, "longe": a.y}
+		if g.has("t"):
+			var saiu: bool = vai and pose.vai_s.x < 1.5
+			l.append(x.merged({"z": Vector4(-1.0, Placas.LONGE, 0.0, 1.0 if saiu else 0.0), "vai": false}))
+			if not saiu:
+				continue
+		l.append(x.merged({"z": Vector4(a.x, a.y, b.x, b.y) if b.x >= a.x else Vector4(b.x, b.y, a.x, a.y), "vai": vai}))
+	l.sort_custom(func(x, y): return x.vai or (not y.vai and x.longe < y.longe))      # a que saiu do lugar vai na primeira: é a única que o shader sabe seguir
 	return l.slice(0, 3)
 
 
@@ -502,12 +514,13 @@ func _fantasmas(lista: Array, ce: Vector2, zo: float) -> void:
 			_fants.erase(k)
 
 
-## O calor de um recorte na térmica: gelado, quente ou nada; com 2 a mais se a imagem traz a silhueta de quem está nele.
+## O calor de um recorte na térmica: gelado, quente ou nada; com 2 a mais se a imagem traz a silhueta de quem está nele, com 4 se traz também a de todos os outros.
 func _calor(r: Dictionary) -> float:
 	var id := String(r.id)
 	var v := -1.0 if FRIOS.any(func(k): return id.begins_with(k)) else 0.85 * Termico.vida(DB.dados, id)
-	if v != 0.0 and not placa.gente(id, noite, r.q).is_empty():
-		return v + 2.0 * signf(v)
+	var g: Dictionary = placa.gente(id, noite, r.q)
+	if v != 0.0 and not g.is_empty():
+		return v + (4.0 if g.has("t") else 2.0) * signf(v)
 	if id.begins_with("gua_visita_"):
 		return v * 1.3
 	return 0.0 if v > 0.0 else v      # a porta que o ladrão arrombou não está quente

@@ -35,7 +35,3 @@ Na noite 2 o Ademar avisa que há uma caixa na gaveta. Era do Jair. Ligada, ela 
 ### Quem corre
 
 Às vezes alguém atravessa a casa correndo, de câmera em câmera, em menos de um segundo cada uma. Não dá para reportar, e ninguém sabe quem é. O Ademar só diz para olhar o que mudou no cômodo onde a pessoa sumiu.
-
-### Chamados à toa
-
-A equipe conta os chamados errados. No fim da conta, eles saem da van, e não é para a casa que estão indo.

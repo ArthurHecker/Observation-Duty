@@ -1,5 +1,5 @@
 extends Control
-## A pasta Aparicoes: uma página por aparição que vale reporte. De um lado a foto da câmera, com a mudança marcada e o alfinete no melhor lugar;
+## A pasta Aparicoes: uma página por aparição que vale reporte. De um lado a foto da câmera, com a mudança marcada e a bolinha no melhor lugar;
 ## do outro, como reportar.
 ##   tools/aparicoes.sh [comodo=sala] [so=id,id]        (as frases vêm de tools/aparicoes/nomes.txt e das fichas em tools/dados/novas: ver tools/aparicoes/junta.py)
 ##   cego=1: só a foto com a marca, sem nome nem resposta, e o cômodo normal de cada noite, para alguém dizer o que vê sem saber o que é
@@ -65,14 +65,14 @@ func _ready() -> void:
 		await _pagina(d, c)
 		await RenderingServer.frame_post_draw
 		if a.has("cego"):
-			var nm := pasta.path_join("normal_noite_%d.jpg" % int(d.noites[0]))
+			var nm := pasta.path_join("normal_noite_%d.jpg" % int(_noites(d, c)[0]))
 			if not FileAccess.file_exists(nm):
 				var tela := get_viewport().get_texture().get_image()      # guarda a foto da aparição antes de limpar a tela
 				await _limpa(d, c)
 				get_viewport().get_texture().get_image().get_region(Rect2i(FOTO)).save_jpg(nm, 0.9)
-				tela.get_region(Rect2i(FOTO)).save_jpg(pasta.path_join("%02d_noite_%d.jpg" % [int(conta[c]), int(d.noites[0])]), 0.9)
+				tela.get_region(Rect2i(FOTO)).save_jpg(pasta.path_join("%02d_noite_%d.jpg" % [int(conta[c]), int(_noites(d, c)[0])]), 0.9)
 			else:
-				get_viewport().get_texture().get_image().get_region(Rect2i(FOTO)).save_jpg(pasta.path_join("%02d_noite_%d.jpg" % [int(conta[c]), int(d.noites[0])]), 0.9)
+				get_viewport().get_texture().get_image().get_region(Rect2i(FOTO)).save_jpg(pasta.path_join("%02d_noite_%d.jpg" % [int(conta[c]), int(_noites(d, c)[0])]), 0.9)
 			print("PAGINA ", c, " ", "%02d" % int(conta[c]), " | ", d.id)
 			continue
 		get_viewport().get_texture().get_image().save_jpg(arq, 0.86)
@@ -85,11 +85,16 @@ func _limpa(d: Dictionary, c: String) -> void:
 	for x in pag.get_children():
 		x.visible = false
 	_para_fita(false)
-	await _retrata(d, c, int(d.noites[0]), "", -1.0)
+	await _retrata(d, c, int(_noites(d, c)[0]), "", -1.0)
 	let.extra = ""
 	_para_fita(true)
 	for i in 3:
 		await RenderingServer.frame_post_draw
+
+
+## As noites em que dá para ver isto: a câmera do cômodo precisa já existir (o sótão só entra na terceira).
+func _noites(d: Dictionary, c: String) -> Array:
+	return d.noites.filter(func(k): return DB.dados.noites[str(int(k))].cameras.has(c))
 
 
 ## As que aparecem em qualquer câmera ficam na pasta do cômodo onde se veem melhor.
@@ -106,7 +111,7 @@ func _pagina(d: Dictionary, c: String) -> void:
 	pag.size = PAG
 	add_child(pag)
 	_para_fita(false)
-	var n := int(d.noites[0])
+	var n := int(_noites(d, c)[0])
 	var fer: String = d.get("ferramenta", "")
 	var vis: Dictionary = DB.dados.visuais.get(d.id, {})
 	mon.noite = n
@@ -117,12 +122,15 @@ func _pagina(d: Dictionary, c: String) -> void:
 	var tempos: Array = TEMPOS if roubo.is_empty() else range(4, int(roubo.dura) - 2, 3)
 	var t_bom := float(tempos[0])
 	if fer != "mic":
+		var m := 0.0
 		for t in tempos:
 			var com := await _retrata(d, c, n, fer, t)
-			var m := _muda(base, com) * (1.0 + 2.0 * _homens(c, float(t)))          # no roubo, o instante em que todos aparecem bem
+			m = _muda(base, com) * (1.0 + 2.0 * _homens(c, float(t)))               # no roubo, o instante em que todos aparecem bem
 			if m > melhor * 1.08:
 				melhor = m
 				t_bom = t
+		if vis.get("tipo", "") == "sequencia" and m > melhor * 0.7:          # quem sobe devagar de trás da poltrona só mostra o rosto no fim
+			t_bom = float(tempos[-1])
 	var normal := await _filtrada(d, c, n, "", -1.0)
 	var quem: ImageTexture = null
 	if vis.has("fantasma") and vis.get("tipo", "") != "fantasma":
@@ -134,10 +142,12 @@ func _pagina(d: Dictionary, c: String) -> void:
 	let.extra = {"ir": "IR", "term": tr("F_TERM").to_upper(), "fant": tr("F_FANT").to_upper(), "mic": tr("F_MIC").to_upper()}.get(fer, "")
 	let.rec = true
 	let.play = d.id == "int_repete"                                    # gravação passando de novo: PLAY no lugar de REC
+	var rs: Array[Rect2] = []
 	if fer == "mic":
 		_so_som()
 	else:
-		var rs := _onde_mudou(base, com)
+		var img := _imagem(d, c)
+		rs = _onde_mudou(base, com, (func(p: Vector2): return Mira.toca(DB.dados, c, img, n, p, true, 0.0)) if roubo.is_empty() else Callable())
 		if marcas.has(d.id) and roubo.is_empty():
 			rs.clear()
 			for k in range(0, marcas[d.id].size(), 4):
@@ -146,12 +156,14 @@ func _pagina(d: Dictionary, c: String) -> void:
 			_marca(Rect2(FOTO.position + r.position * FOTO.size, r.size * FOTO.size))
 	var lugar := Mira.onde(DB.dados, c, _imagem(d, c), n)
 	var ponta := Vector2(0.5, 0.5) if lugar.is_empty() else Vector2(lugar[0], lugar[1])
+	if not lugar.is_empty() and roubo.is_empty():
+		ponta = _no_que_se_ve(rs, ponta, func(p: Vector2): return Mira.toca(DB.dados, c, _imagem(d, c), n, p, true, 0.0))
 	if not roubo.is_empty():
 		var p := Ladroes.alvo_de(DB.dados, c, Ladroes.do_ensaio(DB.dados, roubo, d.id, t_bom).atores)
 		if p.x >= 0.0:
 			ponta = p
 	if not a.has("cego"):
-		_alfinete(d, c, n, ponta)
+		_alfinete(c, n, ponta)
 	_coluna(d, c, fer, not vis.get("fantasma", {}).is_empty() and vis.get("tipo", "") != "fantasma", lugar.is_empty())
 	_pe(d, normal, quem)
 	_para_fita(true)
@@ -215,6 +227,7 @@ func _janela(sim: bool) -> void:
 func _retrata(d: Dictionary, c: String, n: int, fer: String, t: float) -> Image:
 	_janela(false)
 	mon.atualiza(_estado(d, c, n, fer, t))
+	mon.redesenha()                                                # em máquina cansada o monitor desenha mais devagar, e a foto sairia do estado de antes
 	for i in 2:
 		await RenderingServer.frame_post_draw
 	var i := mon.retrato()
@@ -247,7 +260,8 @@ func _muda(x: Image, y: Image) -> float:
 
 
 ## Os retângulos (0 a 1) do que mudou de verdade, no máximo três: a claridade espalhada e a sombra fraca ficam de fora. Mudou a imagem quase toda: não marca nada.
-func _onde_mudou(x: Image, y: Image) -> Array[Rect2]:
+## vale(ponto) = o jogo aceita a bolinha ali? O brilho que mudou num objeto do outro lado do cômodo não leva marca.
+func _onde_mudou(x: Image, y: Image, vale := Callable()) -> Array[Rect2]:
 	const C := 10                                                   # quadradinhos de 10 × 10 pontos (na foto reduzida à metade)
 	var p := _metade(x)
 	var q := _metade(y)
@@ -267,7 +281,7 @@ func _onde_mudou(x: Image, y: Image) -> Array[Rect2]:
 		return []
 	var lim := maxf(topo * 0.16, 250.0)
 	var visto := {}
-	var grupos := []                                                # [força, retângulo em quadradinhos]
+	var grupos := []                                                # [força, retângulo em quadradinhos, o jogo aceita?]
 	for k in g.size():
 		if g[k] < lim or visto.has(k):
 			continue
@@ -275,11 +289,13 @@ func _onde_mudou(x: Image, y: Image) -> Array[Rect2]:
 		visto[k] = true
 		var r := Rect2i(k % gw, k / gw, 1, 1)
 		var soma := 0.0
+		var aceita := false
 		while not fila.is_empty():
 			var o: int = fila.pop_back()
 			soma += g[o]
 			var cx := o % gw
 			var cy := o / gw
+			aceita = aceita or (vale.is_valid() and vale.call(Vector2((cx + 0.5) / gw, (cy + 0.5) / gh)))
 			r = r.merge(Rect2i(cx, cy, 1, 1))
 			for dy in [-1, 0, 1]:
 				for dx in [-1, 0, 1]:
@@ -289,7 +305,9 @@ func _onde_mudou(x: Image, y: Image) -> Array[Rect2]:
 					if nx >= 0 and ny >= 0 and nx < gw and ny < gh and not visto.has(no) and g[no] >= lim:
 						visto[no] = true
 						fila.append(no)
-		grupos.append([soma, r])
+		grupos.append([soma, r, aceita])
+	if grupos.any(func(k): return k[2]):
+		grupos = grupos.filter(func(k): return k[2])
 	grupos.sort_custom(func(m, n): return m[0] > n[0])
 	var bons: Array[Rect2i] = []
 	for k in grupos:
@@ -318,6 +336,22 @@ func _onde_mudou(x: Image, y: Image) -> Array[Rect2]:
 	return saida
 
 
+## Quem anda ou chega mais perto tem na grade todos os lugares por onde passa, e o centro deles pode estar vazio neste instante: a bolinha vai no que a foto mostra.
+func _no_que_se_ve(rs: Array[Rect2], ponta: Vector2, vale: Callable) -> Vector2:
+	if rs.is_empty() or rs.any(func(r): return r.has_point(ponta)):
+		return ponta
+	var bom := ponta
+	var menos := INF
+	for j in 13:
+		for i in 13:
+			var p := rs[0].position + rs[0].size * Vector2(i + 0.5, j + 0.5) / 13.0
+			var longe := p.distance_to(rs[0].get_center())
+			if longe < menos and vale.call(p):
+				menos = longe
+				bom = p
+	return bom
+
+
 ## Metade do tamanho: o chuvisco das coisas finas (grade, fios, galhos) se anula, e o que mudou de verdade fica.
 func _metade(x: Image) -> PackedByteArray:
 	var i: Image = x.duplicate()
@@ -330,13 +364,14 @@ func _imagem(d: Dictionary, c: String) -> String:
 	return "ela_" + c if d.id == "ela_anda" else d.id
 
 
-## O alfinete do jogo, do tamanho de verdade: o anel mostra até onde ele alcança.
-func _alfinete(d: Dictionary, c: String, n: int, p: Vector2) -> void:
+## A bolinha do Reportar, do tamanho que tem no jogo.
+func _alfinete(c: String, n: int, p: Vector2) -> void:
 	var x := Alfinete.new()
 	x.sim = NightSim.new().inicia(DB.dados, n, 77, {})
 	x.sim.camera = c
 	x.mon = mon
-	x.feitos = [{"c": c, "p": p, "gente": d.tipo == "invasor", "est": "vai", "t": 0.0}]
+	x.armado = true
+	x.passa = p
 	x.position = FOTO.position
 	x.size = FOTO.size
 	x.set_process(false)
@@ -383,20 +418,23 @@ func _coluna(d: Dictionary, c: String, fer: String, tem_quem: bool, inteira: boo
 		b.aceso = true
 		b._arruma()
 		l.add_child(b)
-	diz.call("Toque aqui" if not inteira else "Toque em qualquer lugar da imagem")
-	var ic := Icone.novo("alfinete", 96, Tema.CLARO)
-	ic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	l.add_child(ic)
+	diz.call("Toque em")
+	var rep := BotaoIc.novo("alfinete", tr("J_REPORTAR"), Vector2(COL.size.x, 86))
+	rep.deitado = true
+	rep.aceso = true
+	rep._arruma()
+	l.add_child(rep)
+	diz.call("Leve a bolinha até o que mudou e solte" if not inteira else "Solte a bolinha em qualquer lugar da imagem")
 	if not inteira:
-		l.add_child(Tema.texto("O alfinete na foto está no melhor lugar. O anel mostra até onde ele alcança.", COL.size.x, 24, Tema.CINZA, "ui"))
-	diz.call("Espere o anel se fechar: a polícia é chamada sozinha" if gente else "Espere o anel se fechar: a equipe sai sozinha")
+		l.add_child(Tema.texto("Na foto, ela está no melhor lugar.", COL.size.x, 24, Tema.CINZA, "ui"))
+	diz.call("Em um segundo a polícia é chamada sozinha" if gente else "Em um segundo a equipe sai sozinha")
 	var avisos := []
 	match int(d.get("encara", 0)):
-		1: avisos.append("Percebe quem olha. Aponte logo e troque de câmera: quem fica olhando não volta.")
+		1: avisos.append("Percebe quem olha. Reporte logo e troque de câmera: quem fica olhando não volta.")
 		2: avisos.append("É gente viva. Se você ficar olhando, quebra a câmera.")
 	if d.has("viz"):                                                # a porta é a mesma dos dois lados
 		var la: Array = d.viz.map(func(v): return "CAM\u00a0%d (%s)" % [int(DB.dados.comodos[v[0]].cam), tr("COMODO_" + v[0])])
-		avisos.append(("A porta aberta também aparece na %s. Apontar a porta de lá também chama a polícia." if gente else "A porta também aparece na %s. Apontar de lá vale o mesmo.") % " e na ".join(la))
+		avisos.append(("A porta aberta também aparece na %s. Reportar de lá também chama a polícia." if gente else "A porta também aparece na %s. Reportar de lá vale o mesmo.") % " e na ".join(la))
 	for x in avisos:
 		l.add_child(Tema.texto(x, COL.size.x, 24, Color(0.95, 0.45, 0.42) if x == avisos[0] and int(d.get("encara", 0)) > 0 else Tema.CINZA, "uib" if x == avisos[0] and int(d.get("encara", 0)) > 0 else "ui"))
 	pag.add_child(l)
@@ -426,9 +464,10 @@ func _pe(d: Dictionary, normal: ImageTexture, quem: ImageTexture) -> void:
 	var ln := tr("LAUDO_" + d.id)
 	if not ln.begins_with("LAUDO_"):
 		tx.append(["Laudo: " + ln, 25, Tema.CINZA, "maq"])
-	tx.append(["Noite" + ("s " if d.noites.size() > 1 else " ") + ", ".join(d.noites.map(func(k): return str(int(k)))) + ("" if not epoca.has(d.id) else ".  Cena da história: " + epoca[d.id]), 24, Tema.CINZA, "ui"])
+	var ns := _noites(d, _onde(d))
+	tx.append(["Noite" + ("s " if ns.size() > 1 else " ") + ", ".join(ns.map(func(k): return str(int(k)))) + ("" if not epoca.has(d.id) else ".  Cena da história: " + epoca[d.id]), 24, Tema.CINZA, "ui"])
 	if d.get("evidencia", "") != "":
-		tx.append(["É evidência: dê zoom e segure para registrar antes de apontar.", 24, Color(0.95, 0.45, 0.42), "uib"])
+		tx.append(["É evidência: dê zoom e segure para registrar antes de reportar.", 24, Color(0.95, 0.45, 0.42), "uib"])
 	var cabe := 900.0 - 14.0 - c.position.y                                    # título e laudo de duas linhas empurravam o aviso para fora da página: a letra diminui até caber tudo
 	var k_ := 1.0
 	while k_ > 0.6:

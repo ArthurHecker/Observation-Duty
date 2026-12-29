@@ -469,8 +469,8 @@ report: Mattress turned and stitched. The cloth was whole before we opened it.
 [vo_fant_velas]
 titulo: Sete velas acesas em volta do tapete
 tipo: fantasma
-grav: M
-forca: 2
+grav: S
+forca: 1
 noites: 2 3
 lugar: fant_vo tapete
 ferramenta: fant

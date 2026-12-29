@@ -59,7 +59,7 @@ def _peito(H, v, osso="spine01", nome="peito", costas=False):
 def estampa(m, g, img, larg, alt, dx=0.0, dz=0.0, pecas=("traje_cima",), marca="peito", folga=0.0022, n=30, ganho=1.0):
     """Pinta uma imagem na roupa de uma figura já posta na cena: projeta a folha de frente no pano, prega por prega."""
     from mathutils.bvhtree import BVHTree
-    bpy.context.view_layer.update(); E = [o for o in filhos(g) if o.name.split(".")[0] == marca and not o.hide_render][0].matrix_world; dep = bpy.context.evaluated_depsgraph_get(); V, F = [], []
+    bpy.context.view_layer.update(); dono = [o for o in filhos(g) if o.name.split(".")[0] == marca and not o.hide_render][0]; E = dono.matrix_world; dep = bpy.context.evaluated_depsgraph_get(); V, F = [], []
     for o in filhos(g):
         if o.type != "MESH" or o.hide_render or not o.name.startswith(pecas): continue
         e = o.evaluated_get(dep); k = len(V); V += [e.matrix_world @ q.co for q in e.data.vertices]; F += [[k + i for i in p.vertices] for p in e.data.polygons]
@@ -69,7 +69,7 @@ def estampa(m, g, img, larg, alt, dx=0.0, dz=0.0, pecas=("traje_cima",), marca="
         a = E.translation + R3 @ Vector((dx + (u - 0.5) * larg, -0.60, dz + (v - 0.5) * alt)); h, no, _i, _d = bv.ray_cast(a, d)
         if h is None: h, no = (ult[0] or a + d * 0.45), -d
         ult[0] = h; return tuple(h - d * folga + (no if no.dot(d) < 0 else -no) * folga * 0.5)
-    o = grade("estampa", n, n, p, foto_mat("tx_" + img, os.path.join(RAIZ, "build", "tex", img), None, "UV", "FLAT", ganho, 0.85, alfa="canal")); o.visible_shadow = False; m.novo(o); return o
+    o = grade("estampa", n, n, p, foto_mat("tx_" + img, os.path.join(RAIZ, "build", "tex", img), None, "UV", "FLAT", ganho, 0.85, alfa="canal")); o.visible_shadow = False; o["de"] = dono.name; m.novo(o); return o
 
 
 def _bone(H, v, cor=(0.045, 0.047, 0.052)):

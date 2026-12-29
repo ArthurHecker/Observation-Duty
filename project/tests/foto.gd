@@ -120,6 +120,8 @@ func _camera() -> void:
 			var l := String(a.encara).split(",")
 			var q := l[mini(k, l.size() - 1)].split(":")
 			e.anoms[0]["encara"] = [int(q[0]), float(q[1])]
+			if q.size() > 2:
+				e.anoms[0]["sem"] = int(q[2])                     # fase:quanto:sorteio: 57 e 158 viram o pescoço ao máximo, para um lado e para o outro
 			e.anoms[0]["eu"] = true
 			CenaCam.olhada({"fase": int(q[0]), "u": float(q[1]), "quebra": false}, e)
 		if a.has("fora"):

@@ -260,8 +260,8 @@ report: Ceiling washed. Above the sink it has a forehead mark, and the cloth cam
 [coz_lad_forno]
 titulo: Um ladrão enfiado no forno, só com as pernas para fora
 tipo: corpo
-grav: O
-forca: 3
+grav: M
+forca: 2
 noites: 2 3
 lugar: fogao
 olhar: 1

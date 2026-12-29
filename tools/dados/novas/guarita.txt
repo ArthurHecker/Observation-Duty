@@ -438,7 +438,7 @@ report: You were measured and are your usual height. It is the collar of the uni
 [gua_vazio]
 titulo: A sua farda está sentada na cadeira, sem ninguém dentro
 tipo: presenca
-grav: O
+grav: M
 forca: 3
 noites: 1 2 3
 lugar: dentro_gua

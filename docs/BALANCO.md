@@ -1,66 +1,69 @@
 # Equilíbrio das noites
 
-Medido em 27-12-2026 com robôs que jogam a simulação de verdade do jogo, com todos os eventos do roteiro ligados: **200 noites por combinação**, cada uma com um sorteio diferente. Todo número de equilíbrio está em `project/data/nights.json`.
+Medido em 29-12-2026 com robôs que jogam a simulação de verdade do jogo, com todos os eventos do roteiro ligados: **120 noites por combinação**, cada uma com um sorteio diferente. Todo número de equilíbrio está em `project/data/nights.json`.
 
 ## Vitórias na primeira tentativa
 
 | | Noite 1 | Noite 2 | Noite 3 |
 |---|---|---|---|
 | **Meta (jogador médio)** | **88%** | **58%** | **42%** |
-| Quem não joga | 0% | 0% | 0% |
-| Novato | 48% | 9% | 5% |
-| Jogador médio | 90% | 58% | 46% |
-| Jogador bom | 100% | 96% | 88% |
+| Quem não joga | 1% | 0% | 0% |
+| Novato | 65% | 8% | 3% |
+| Jogador médio | 94% | 63% | 45% |
+| Jogador bom | 99% | 94% | 88% |
 
-O jogador médio fica a até 10 pontos da meta nas três noites. Quem não joga perde sempre.
+O jogador médio fica a até 10 pontos da meta nas três noites. **Quem não joga ainda vence** na Noite 1.
 
 ## Como é uma noite
 
 | Noite | Jogador | Anomalias | Resolve | Erros | Noites em que ela chega ao vidro | Perde por encarar | Hora em que perde (mediana) |
 |---|---|---|---|---|---|---|---|
-| 1 | Quem não joga | 7,2 | 0% | 0,0 | 100% | 0% | 03:06 |
-| 1 | Novato | 30,0 | 84% | 19,4 | 71% | 0% | 04:36 |
-| 1 | Jogador médio | 34,9 | 95% | 13,0 | 26% | 0% | 04:45 |
-| 1 | Jogador bom | 36,5 | 99% | 5,8 | 3% | 0% | 04:03 |
-| 2 | Quem não joga | 5,6 | 0% | 0,0 | 92% | 9% | 01:08 |
-| 2 | Novato | 20,5 | 73% | 11,2 | 98% | 0% | 01:59 |
-| 2 | Jogador médio | 42,4 | 91% | 12,5 | 80% | 0% | 02:27 |
-| 2 | Jogador bom | 56,6 | 98% | 7,0 | 24% | 0% | 01:51 |
-| 3 | Quem não joga | 6,5 | 0% | 0,0 | 93% | 13% | 01:12 |
-| 3 | Novato | 30,2 | 76% | 12,5 | 100% | 0% | 02:19 |
-| 3 | Jogador médio | 63,4 | 89% | 12,9 | 94% | 0% | 05:24 |
-| 3 | Jogador bom | 79,0 | 94% | 6,8 | 52% | 0% | 05:34 |
+| 1 | Quem não joga | 7,8 | 0% | 0,0 | 98% | 2% | 03:16 |
+| 1 | Novato | 32,7 | 84% | 20,1 | 50% | 0% | 04:54 |
+| 1 | Jogador médio | 36,2 | 93% | 12,8 | 17% | 0% | 04:20 |
+| 1 | Jogador bom | 37,3 | 97% | 5,9 | 4% | 0% | 05:00 |
+| 2 | Quem não joga | 6,3 | 0% | 0,0 | 89% | 12% | 01:21 |
+| 2 | Novato | 21,3 | 66% | 12,8 | 98% | 0% | 01:57 |
+| 2 | Jogador médio | 45,7 | 89% | 13,5 | 67% | 0% | 02:23 |
+| 2 | Jogador bom | 56,7 | 97% | 7,0 | 20% | 0% | 04:22 |
+| 3 | Quem não joga | 7,3 | 0% | 0,0 | 90% | 15% | 01:19 |
+| 3 | Novato | 22,9 | 64% | 10,8 | 100% | 0% | 01:39 |
+| 3 | Jogador médio | 52,2 | 85% | 12,2 | 88% | 0% | 02:45 |
+| 3 | Jogador bom | 72,0 | 93% | 7,0 | 34% | 0% | 02:17 |
 
 ## Notas de quem vence
 
-Em 100 noites por combinação. A nota é a parte resolvida; cada chamado à toa tira meia aparição, cada passo que ela deu além do primeiro tira 4 pontos, e cada evidência nova dá 3 (que aqui não entra na conta).
+Em 120 noites por combinação. A nota é a parte resolvida; cada chamado à toa tira meia aparição, cada passo que ela deu além do primeiro tira 4 pontos, e cada evidência nova dá 3 (que aqui não entra na conta).
 
 | Noite | Jogador | S | A | B | C | D |
 |---|---|---|---|---|---|---|
-| 1 | Novato | 0 | 0 | 0 | 11 | 33 |
-| 1 | Jogador médio | 0 | 0 | 25 | 61 | 0 |
-| 1 | Jogador bom | 0 | 30 | 69 | 0 | 0 |
-| 2 | Novato | 0 | 0 | 0 | 7 | 1 |
-| 2 | Jogador médio | 0 | 0 | 19 | 37 | 0 |
-| 2 | Jogador bom | 0 | 5 | 91 | 1 | 0 |
-| 3 | Novato | 0 | 0 | 0 | 6 | 0 |
-| 3 | Jogador médio | 0 | 0 | 19 | 25 | 0 |
-| 3 | Jogador bom | 0 | 2 | 85 | 1 | 0 |
+| 1 | Novato | 0 | 0 | 0 | 34 | 44 |
+| 1 | Jogador médio | 0 | 0 | 40 | 69 | 4 |
+| 1 | Jogador bom | 0 | 40 | 77 | 2 | 0 |
+| 2 | Novato | 0 | 0 | 0 | 6 | 4 |
+| 2 | Jogador médio | 0 | 0 | 16 | 58 | 2 |
+| 2 | Jogador bom | 0 | 12 | 96 | 5 | 0 |
+| 3 | Novato | 0 | 0 | 0 | 3 | 1 |
+| 3 | Jogador médio | 0 | 0 | 5 | 48 | 1 |
+| 3 | Jogador bom | 0 | 2 | 92 | 11 | 0 |
 
 ## Os números de cada noite
 
 | | Noite 1 | Noite 2 | Noite 3 |
 |---|---|---|---|
 | Duração | 30,0 min | 30,0 min | 30,0 min |
-| Intervalo entre anomalias, antes das 3 | 92 a 124 s | 70 a 92 s | 70 a 94 s |
-| Intervalo depois das 3 | 48 a 66 s | 36 a 50 s | 32 a 45 s |
-| Leves / médias / fortes, à meia-noite | 100% / 0% / 0% | 45% / 40% / 15% | 30% / 40% / 30% |
-| Leves / médias / fortes, no fim da noite | 10% / 30% / 60% | 15% / 35% / 50% | 10% / 30% / 60% |
-| Sutil / média / óbvia | 10% / 50% / 40% | 30% / 45% / 25% | 20% / 45% / 35% |
-| Anomalias para cada passo dela | desde 00:00: 1, 2, 3, 4, 5; desde 03:00: 2, 3, 4, 5, 6; desde 05:00: 2, 3, 4, 6, 7 | desde 00:00: 1, 2, 3, 4, 5; desde 03:00: 2, 3, 4, 5, 7; desde 05:00: 2, 3, 5, 6, 9 | desde 00:00: 2, 3, 4, 5, 6; desde 03:00: 3, 4, 6, 8, 9; desde 05:00: 3, 5, 7, 9, 11 |
-| Tempo com ela no vidro | 30 s | 26 s | 40 s |
+| Intervalo entre anomalias, antes das 3 | 92 a 124 s | 75 a 99 s | 75 a 101 s |
+| Intervalo depois das 3 | 48 a 66 s | 39 a 54 s | 35 a 49 s |
+| Leves / médias / fortes, à meia-noite | 100% / 0% / 0% | 65% / 25% / 10% | 58% / 26% / 16% |
+| Leves / médias / fortes, no fim da noite | 35% / 28% / 37% | 42% / 26% / 32% | 40% / 25% / 35% |
+| Sutil / média / óbvia | 35% / 40% / 25% | 50% / 33% / 17% | 50% / 33% / 17% |
+| Anomalias para cada passo dela | desde 00:00: 1, 2, 3, 4, 5; desde 03:00: 2, 3, 4, 5, 6; desde 05:00: 2, 3, 4, 6, 7 | desde 00:00: 1, 2, 3, 4, 5; desde 03:00: 2, 3, 4, 6, 7; desde 05:00: 2, 3, 5, 7, 9 | desde 00:00: 2, 3, 4, 5, 6; desde 03:00: 2, 3, 5, 7, 8; desde 05:00: 3, 4, 6, 9, 11 |
+| Tempo com ela no vidro | 30 s | 30 s | 38 s |
 | Anomalias ao mesmo tempo, no máximo | desde 00:00: 4; desde 03:00: 6; desde 05:00: 8 | desde 00:00: 7; desde 03:00: 9; desde 05:00: 12 | desde 00:00: 8; desde 03:00: 12; desde 05:00: 15 |
 | Olhar seguido: ela se mexe, chega perto, encosta na lente, mata | 11 s / 19 s / 27 s / 35 s | 9 s / 16 s / 23 s / 30 s | 8 s / 14 s / 20 s / 26 s |
+| Coisas que mudam na casa quando entra a visita errada | 3 | 4 | 5 |
+
+Para os passos dela, um objeto fora do lugar conta metade do que conta uma aparição: a casa tem muitas mudanças pequenas, e elas são as mais difíceis de achar. Os chamados à toa são esquecidos aos poucos, um de cada vez, se você parar de errar.
 
 ## Os robôs
 

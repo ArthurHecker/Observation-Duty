@@ -1,11 +1,33 @@
 class_name Termico
 ## A câmera térmica: o mapa de calor de cada cômodo (assets/termico, feito por tools/arte/termico.py) e quantos graus há no meio da imagem.
 
-const FRIO := 4.0                          # o mapa vai de 4 a 40 graus; a régua da tela, de 8 a 36
+const FRIO := 4.0                          # o mapa vai de 4 a 40 graus; a régua da tela, de 8 a 36 (num cômodo frio, menos)
 const VAO := 36.0
 const REGUA := Vector2(8.0, 36.0)
+## Quantos graus a régua desce nos cômodos frios por natureza: toda térmica de verdade se ajusta ao lugar que está vendo. Sem isso, um corpo gelado some na parede
+## gelada do porão. Com isso, todo cômodo fica na mesma cor morna, e o que está frio ou quente demais salta aos olhos.
+const DESCE := {"porao": 6.0, "sotao": 4.0, "jardim": 4.0, "frente": 3.0, "guarita": 2.0}
 static var _im := {}
 static var _tx := {}
+
+
+static func desce(c: String) -> float:
+	return float(DESCE.get(c, 0.0))
+
+
+## Os graus escritos embaixo e em cima da régua de cor deste cômodo.
+static func regua(c: String) -> Vector2:
+	return REGUA - Vector2.ONE * desce(c)
+
+
+## A cor da régua num ponto (0 a 1): a mesma conta de shaders/termico.gdshaderinc, para quem desenha a régua fora do filtro da câmera.
+const CORES := [Color(0.015, 0.015, 0.07), Color(0.12, 0.03, 0.33), Color(0.43, 0.06, 0.50), Color(0.76, 0.22, 0.36), Color(0.93, 0.48, 0.12), Color(0.99, 0.80, 0.24), Color(1.0, 0.99, 0.90)]
+const PASSOS := [[0.0, 0.18], [0.14, 0.38], [0.34, 0.56], [0.54, 0.72], [0.70, 0.86], [0.85, 1.0]]
+static func cor(v: float) -> Color:
+	var c: Color = CORES[0]
+	for i in PASSOS.size():
+		c = c.lerp(CORES[i + 1], smoothstep(PASSOS[i][0], PASSOS[i][1], v))
+	return c
 
 
 static func textura(c: String) -> Texture2D:
@@ -80,8 +102,8 @@ static func mira(c: String, m: MonitorCam, e: Dictionary, gelado: bool) -> float
 	var g := graus(c, p, m.lampada)
 	for q in m.calor_agora:
 		var d := Vector2((p.x - q[0]) / maxf(q[2], 0.001), (p.y - q[1]) / maxf(q[3], 0.001))
-		g = lerpf(g, 22.0 + 14.0 * float(q[4]), absf(q[4]) * exp(-d.length_squared() * 1.6))
-	if gelado:
+		g = lerpf(g, 22.0 - desce(c) + 14.0 * float(q[4]), absf(q[4]) * exp(-d.length_squared() * 1.6))
+	if gelado or float(e.get("rosto_lente", 0.0)) > 0.3:             # ou é o rosto dela que está encostado na lente
 		return 3.6 + fposmod(g, 1.0)
 	if m.placa != null:
 		for a in e.get("atores", []):

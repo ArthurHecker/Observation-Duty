@@ -26,6 +26,20 @@ P = [
     ("moca", "Marta, a moça do carro", "Diz que o carro quebrou. Não tem carro nenhum atrás dela.", "1, 2, 3", ["Pergunte do carro", "Não abra: se abrir, ela dá um passo e batem no vidro"], 2, INTER % "moca"),
     ("celia_porta", "Célia no portão", "Diz que é a filha, mas não sabe quem é o Davi, que é filho da Célia.", "2, 3", ["Pergunte do Davi", "Não abra: se abrir, a porta da Sala se escancara e ela dá um passo"], 2, INTER % "celia_porta"),
     ("onze", "A Onze", "Agente da Véu, como você. Largou o posto. O crachá é o 11 e a foto está de costas.", "3", ["Pode abrir: ela é viva e avisa como terminar a última noite", "Guarde o que ela diz sobre o nascer do sol"], 3, INTER % "onze"),
+    ("coveiro", "Anselmo, o coveiro", "Enterrou a Dona Albertina três vezes: a terra abria por dentro. Veio devolver a pá do Olavo. É gente de verdade.", "1, 2", ["Pode abrir: três chamados à toa não vão contar contra você", "Pergunte do enterro"], 2, INTER % "vis_coveiro"),
+    ("medico", "Doutor Amadeu", "Assinou os três óbitos desta casa, os três às 03:33. É gente de verdade.", "2, 3", ["Pode abrir: por 3 minutos dá para olhar os mortos por bem mais tempo"], 2, INTER % "vis_medico"),
+    ("eletricista", "Valdir, da companhia de luz", "O relógio de luz desta casa anda para trás desde 1975. É gente de verdade.", "2, 3", ["Pode abrir: a luz não cai mais nesta noite, e as baterias rendem"], 2, INTER % "vis_eletricista"),
+    ("padre", "Padre Olímpio", "Mostrou ao Véu a primeira casa, em 1961, e nunca entrou nesta. É gente de verdade.", "2, 3", ["Pode abrir: as vozes do rádio deixam de fazer mal nesta noite"], 2, INTER % "vis_padre"),
+    ("motorista", "Lourival, motorista da van", "Leva quatro Lavadores, e a van pesa por cinco. É gente de verdade.", "1, 2, 3", ["Pode abrir: por 5 minutos as equipes chegam mais depressa"], 2, INTER % "vis_motorista"),
+    ("carteiro", "Geraldo, o carteiro", "Traz as 22 cartas da Célia para a mãe. Voltaram todas. É gente de verdade.", "1, 2, 3", ["Pode abrir: ele avisa três vezes onde tem coisa parada"], 2, INTER % "vis_carteiro"),
+    ("jair", "Jair, o Doze, no portão", "Quer terminar o turno: faltam dez minutos desde o dia 17. Já não é gente.", "2, 3", ["Peça o crachá: a foto é da sua cadeira, vazia", "Não abra: ele senta com você, e por 4 minutos você passa a se enganar"], 2, INTER % "vis_jair"),
+    ("voce", "Você, morto, no portão", "É o corpo do Treze, com o seu crachá sujo de terra. A voz pede para sentar na sua cadeira, só até clarear.", "2, 3", ["Não abra", "Se abrir, ela dá um passo, alguém chama do seu lado e aparece um corpo na casa"], 2, INTER % "vis_voce"),
+    ("olavo", "Olavo, o marceneiro", "Veio pregar a tábua que falta no alçapão. Morreu em 1975.", "2, 3", ["Não abra: ele começa a pregar pelas câmeras, e três saem do ar, uma por uma"], 2, INTER % "vis_olavo"),
+    ("cantores", "As crianças que cantam", "São desta rua, mas a rua era outra. Cantam a música da caixinha.", "1, 2, 3", ["Não abra: elas cantam por 3 minutos, e ela ouve"], 2, INTER % "vis_cantores"),
+    ("censo", "O recenseador", "Quer saber quantas pessoas moram na casa. Pela ficha, nenhuma. Pelas janelas, nove.", "1, 2, 3", ["Pergunte do rosto", "Não abra: por 3 minutos a casa muda mais depressa"], 2, INTER % "vis_censo"),
+    ("flores", "A coroa de flores", "Não tem ninguém segurando. O seu número está escrito na fita.", "1, 2, 3", ["Não abra: a luz cai"], 2, INTER % "vis_flores"),
+    ("trouxa", "A mulher da trouxa", "É a Rosa, com o que ela entregou em 1927. Pede que você segure a criança.", "2, 3", ["Não abra: por 3 minutos os olhares pesam mais, e aparece um corpo na casa"], 2, INTER % "vis_trouxa"),
+    ("auditor", "A auditoria", "Diz que é do Véu. O crachá está em branco, e aquilo não é um capuz.", "2, 3", ["Não abra: por 4 minutos as equipes ficam lentas"], 2, INTER % "vis_auditor"),
     ("visita", "Quem tocou, visto pela CAM 0", "Quem chamou está na porta da guarita, atrás de você, e a câmera mostra se é gente.", "1, 2, 3", ["Tocou? Olhe a CAM 0 antes de responder", "Não tem ninguém, ou não parece gente? Não abra"], 1, "vai:guarita+!legenda+!ev:padeiro+!espera:1.5"),
     ("telefone", "O telefone toca três vezes e para", "Regra 5 do Manual: a próxima ligação não é de ninguém vivo.", "1, 2, 3", ["Não atenda a ligação seguinte", "Se atender, ela dá um passo"], 2, "vira:mesa+!ev:tel+!legenda+!espera:1"),
     ("recado", "Recado da Célia", "A filha liga e deixa um recado na secretária.", "1, 2, 3", ["Só escutar: é parte da história"], 1, "vira:mesa+!legenda+!ev:celia_1+!espera:1.6"),
@@ -38,9 +52,11 @@ P = [
     ("morta", "A hora morta", "As câmeras apagam por alguns segundos, às vezes às 03:33.", "1, 2, 3", ["Espere voltar", "Passe por todos os cômodos: uma ou duas coisas mudaram"], 2, "vai:vo+!legenda+!ev:cochilo+!espera:1.5"),
     ("trava", "O relógio para às 03:33", "O tempo não anda por 15 segundos. É a hora em que ela morreu.", "1, 2, 3", ["Espere: o relógio volta sozinho"], 2, "vai:vo+!hora:03:33+!legenda+!ev:333_trava+!espera:1.2"),
     ("lampada", "A luminária da mesa pisca", "Só para assustar.", "1, 2, 3", ["Não precisa fazer nada"], 2, "vira:mesa+!legenda+!ev:lampada+!espera:0.7"),
+    ("caido", "Um Lavador no chão", "Ele passou por uma assombração na Frente, na Sala ou no Corredor, e caiu. A equipe segue com um a menos.", "1, 2, 3", ["Procure nesse cômodo o que derrubou o Lavador", "Reporte: quando a coisa sai, ele levanta e volta para a equipe"], 2, "!legenda+!calma+!hora:02:30+vai:sala+!nasce:sala_corpo_mesa:sala+!cai:sala:2+!espera:3"),
+    ("desiste", "Um Lavador que vai embora", "Ele para no meio do caminho, pensa e volta sozinho. Diz que não vale o que pagam.", "1, 2, 3", ["Não dá para impedir", "A equipe trabalha mais devagar até de manhã, então escolha bem os chamados"], 3, "!hora:02:30+!legenda+!calma+vai:frente+sim.reportar:cozinha+!larga:x:1.6+!espera:7"),
     ("cinco", "Saem cinco Lavadores", "Entraram quatro. O quinto fica sentado na van: é o Doze, com o crachá 12 no peito. É uma das 12 evidências.", "3", ["Abra a CAM 1 e dê zoom na van", "Segure o crachá até registrar"], 3, "vai:frente+!legenda+!ev:E11+!anda:60+!espera:1.2+_zoom:3.2:Vector2(0.80, 0.42)+!espera:1.2"),
 ]
-APONTA = {"cracha": "cracha_azul", "moca": "moca", "celia_porta": "celia_porta"}         # quem não é gente e aparece na CAM 0 pode ser apontado lá
+APONTA = {"cracha": "cracha_azul", **{v: v for v in "moca celia_porta jair voce olavo cantores censo flores trouxa auditor".split()}}; NELE = {"moca": "nela", "celia_porta": "nela", "flores": "nela", "trouxa": "nela", "cantores": "nelas"}         # quem não é gente e aparece na CAM 0 pode ser apontado lá
 SONS = ["passos no mato", "crianças correndo em volta da guarita", "unhas na madeira", "alguém assobiando a música da caixinha", "passos molhados", "algo arrastado na calçada", "respiração no ouvido", "a madeira estalando", "o portão rangendo", "uma criança chorando na porta", "um sino, longe", "a porta da casa se abrindo", "alguém correndo na rua", "o rádio que se desliga sozinho"]
 
 
@@ -81,7 +97,7 @@ def aponta(i):
 
 
 def pagina(k, i, tit, que, noites, faz):
-    if aponta(i): faz = faz + ["Ou aponte nele, na CAM 0: a equipe vem buscar" if i == "cracha" else "Ou aponte nela, na CAM 0: a equipe vem buscar"]
+    if aponta(i): faz = faz + [f"Ou aponte {NELE.get(i, 'nele')}, na CAM 0: a equipe vem buscar"]
     im = Image.new("RGB", (1600, 900), "#0b0b0c"); d = ImageDraw.Draw(im); claro, cinza, x0 = "#efede8", "#9a9892", 1176
     if i == "janela":                                                                 # os cinco passos lado a lado
         for q in range(5):

@@ -8,6 +8,7 @@ const COL := 32
 const LIN := 18
 const ASP := 9.0 / 16.0
 static var _lidas := {}                    # a grade já lida: texto → [18 linhas de 32 bits]
+static var _caixas := {}                   # e o retângulo de cada imagem, já medido
 
 
 ## Onde a imagem aparece naquela câmera, nesta noite: [x, y, grade, grade de quando ela já chegou perto da lente]. Vazio: vale a imagem inteira (luz do cômodo, som, a própria câmera).
@@ -52,6 +53,24 @@ static func toca(db: Dados, c: String, img: String, noite: int, p: Vector2, pert
 	if r.is_empty():
 		return true
 	return _pega(_linhas(r[2]), p, raio) or (perto and r.size() > 3 and _pega(_linhas(r[3]), p, raio))      # quem já saiu do lugar vale nos dois: onde estava e onde está
+
+
+## O retângulo que isto toma na imagem (x0, y0, x1, y1). A luz do cômodo e um som tomam a imagem inteira.
+static func caixa(db: Dados, c: String, img: String, noite: int) -> Vector4:
+	var k := "%s %s %d" % [c, img, noite]
+	if _caixas.has(k):                                              # a câmera pergunta a cada quadro, enquanto alguém encara
+		return _caixas[k]
+	var r := onde(db, c, img, noite)
+	if r.is_empty():
+		return Vector4(0.0, 0.0, 1.0, 1.0)
+	var v := Vector4(1.0, 1.0, 0.0, 0.0)
+	var l := _linhas(r[2])
+	for y in LIN:
+		for x in COL:
+			if l[y] >> (COL - 1 - x) & 1:
+				v = Vector4(minf(v.x, float(x) / COL), minf(v.y, float(y) / LIN), maxf(v.z, (x + 1.0) / COL), maxf(v.w, (y + 1.0) / LIN))
+	_caixas[k] = v
+	return v
 
 
 ## O alfinete em p pega este retângulo da imagem [x0, y0, x1, y1]?

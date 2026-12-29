@@ -63,7 +63,7 @@ func _ready() -> void:
 
 ## Um quadradinho com cada shader, atrás da imagem da câmera: o motor compila tudo agora, e não no meio da noite.
 func prova(pai: Control, lugar: int) -> void:
-	for s in (["simples", "simples_gente"] if Video.simples() else ["placa", "cctv", "mini"]) + ["fantasma", "guarita", "tela_viva", "chuva_vidro", "interfone", "turvo", "palpebra"]:
+	for s in (["simples", "simples_gente", "simples_perto", "simples_rosto", "simples_termo"] if Video.simples() else ["placa", "cctv", "mini"]) + ["fantasma", "guarita", "tela_viva", "chuva_vidro", "interfone", "turvo", "palpebra"]:
 		var q := ColorRect.new()
 		q.size = Vector2(4, 4)
 		q.position = Vector2(960, 540)

@@ -8,6 +8,7 @@ uniform vec4 tom = vec4(0.0987, 0.7568, 0.82, 0.0);        // piso, contraste, b
 uniform vec4 jeito = vec4(1.0, 1.0, 0.0, 0.0);             // exposição, calor da figura
 uniform vec4 cor = vec4(1.0);
 varying vec4 tinta;
+#include "res://shaders/termico.gdshaderinc"
 
 void vertex() { tinta = COLOR; }
 
@@ -22,8 +23,9 @@ void fragment() {
 	vec4 f = texture(TEXTURE, UV);
 	float g = jeito.x * texture(gmapa, mix(lado.xy, lado.zw, UV)).r * 3.2;
 	float s = tom.x + tom.y * mostra(crua(f.r / max(f.a, 0.02)) * g);
-	s = mix(s, 0.5 + (jeito.y < 0.0 ? 0.48 : 0.42) * jeito.y, tom.w);
+	float pele = sqrt(clamp(crua(f.r / max(f.a, 0.02)) * 5.0, 0.0, 1.0));      // rosto e mão são mais quentes que roupa
+	s = mix(s, mix(mix(0.45, 0.60 + 0.35 * pele, max(jeito.y, 0.0)), 0.02 + 0.09 * pele, step(jeito.y, -0.001)), tom.w);
 	float m = f.a * tinta.a;
 	float facho = tom.y * 0.8 * mostra((crua(max(f.g - f.r, 0.0)) * (1.0 - f.a) + crua(max(f.b - f.r, 0.0))) * g) * (1.0 - tom.w) * tinta.a;      // a lanterna só soma luz
-	COLOR = vec4(cor.rgb * tinta.rgb * (s * m + facho) * tom.z, m * cor.a);
+	COLOR = vec4(cor.rgb * tinta.rgb * (mix(vec3(s), ferro(s), tom.w) * m + facho) * tom.z, m * cor.a);
 }

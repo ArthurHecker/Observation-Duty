@@ -17,6 +17,10 @@ O servidor de desenvolvimento não tem as ferramentas do Android. O build é fei
 A cada versão enviada, aumente `version/code` (1, 2, 3…) e `version/name` nos **dois** presets Android de `project/export_presets.cfg`, e
 `config/version` em `project/project.godot` (é o número que aparece em Opções).
 
+**Tamanho:** o jogo tem perto de 260 MB, quase tudo imagem e som. No AAB, o Godot põe isso num pacote à parte, instalado junto com o jogo, que não conta no
+[limite de 200 MB do módulo principal](https://support.google.com/googleplay/android-developer/answer/9859372); o [limite desse pacote é 1 GB](https://developer.android.com/guide/playcore/asset-delivery).
+Acima de 200 MB, a loja avisa quem está na internet do celular antes de baixar. O APK de teste sai com o tamanho todo num arquivo só.
+
 **Nome do pacote:** `com.ackerinteractive.vigia13`. Depois do primeiro envio ele não muda mais. Se o nome do jogo ainda for mudar, mude antes.
 
 ### Chave de upload
@@ -60,15 +64,16 @@ O ícone (512 × 512), a imagem de destaque (1024 × 500) e os prints saem em `b
 > deixa passar traz ela um passo mais perto da janela da sua guarita.
 >
 > • Trinta minutos por noite, e um relógio que só mostra a hora
-> • Onze câmeras de segurança e mais de 570 aparições, sorteadas a cada noite: nenhuma partida é igual à outra
-> • Para reportar, toque no lugar que mudou. Alarme falso custa caro
+> • Onze câmeras infravermelhas e mais de 900 aparições, sorteadas a cada noite: nenhuma partida é igual à outra
+> • Para reportar, leve a bolinha até o que mudou. Chamado à toa faz a equipe perder tempo
 > • Nada pula na tela, mas não encare: o que é olhado por muito tempo percebe você e chega mais perto
 > • Ladrões que escolheram a casa errada. Nem todos saem
-> • Uma equipe encapuzada que obedece aos seus chamados
-> • Câmera fantasma, infravermelho, térmica e microfone. O resto é a sua memória
+> • Uma equipe encapuzada que obedece aos seus chamados. Nem sempre voltam todos
+> • Câmera fantasma, câmera térmica, microfone e uma caixa que escuta os mortos. O resto é a sua memória
 > • Rádio, telefone e interfone: nem todo mundo que bate no portão é gente
-> • Um Manual em que nem toda regra é verdade
+> • Um Manual que ganha regras novas a cada noite, e em que nem toda regra é verdade
 > • Doze evidências, quatro finais
+> • Plantão curto, de quinze minutos, para quem tem pressa
 >
 > Quem vigia, é vigiado.
 >
@@ -85,15 +90,16 @@ O ícone (512 × 512), a imagem de destaque (1024 × 500) e os prints saem em `b
 > you miss brings her one step closer to your booth window.
 >
 > • Thirty minutes a night, and a clock that only shows the hour
-> • Eleven security cameras and more than 570 apparitions, reshuffled every night: no two runs are alike
-> • To report, tap the spot that changed. False alarms cost you
+> • Eleven infrared cameras and more than 900 apparitions, reshuffled every night: no two runs are alike
+> • To report, drag the marker onto what changed. False alarms waste the crew's time
 > • Nothing leaps at the screen, but don't stare: what you watch for too long notices you and comes closer
 > • Burglars who picked the wrong house. Not all of them leave
-> • A hooded crew that answers your calls
-> • Ghost camera, infrared, thermal and microphone. The rest is up to your memory
+> • A hooded crew that answers your calls. Not all of them always come back
+> • Ghost camera, thermal camera, microphone and a box that listens to the dead. The rest is up to your memory
 > • Radio, phone and intercom: not everyone at the gate is a person
-> • A Manual where not every rule is true
+> • A Manual that gains new rules every night, and where not every rule is true
 > • Twelve pieces of evidence, four endings
+> • Short shifts of fifteen minutes, for when you are in a hurry
 >
 > Whoever watches is watched.
 >
@@ -109,7 +115,7 @@ As vozes são em português; em inglês o jogo tem legendas. Diga isso na págin
 | Segurança dos dados | Não coleta nem compartilha dados. O jogo salva só no aparelho e não usa a internet. |
 | Permissões | Só vibração. |
 | Público-alvo | 16 anos ou mais. Não marque faixas infantis. |
-| Classificação (IARC) | Terror e medo: sim, frequente. Violência: nenhum ataque em cena, mas aparecem ladrões adultos já mortos, sem ferimento à vista. Sangue: algumas cenas, em preto e branco. Crime: invasão e roubo de casa. Sexo, drogas, apostas, palavrão: não. Uma criança aparece, sempre sem ferimento. |
+| Classificação (IARC) | Terror e medo: sim, frequente. Violência: nenhum ataque em cena, mas aparecem corpos de adultos e partes de corpo (mãos, cabeças), sem ferimento aberto. Sangue: algumas cenas, em preto e branco. Crime: invasão e roubo de casa. Sexo, drogas, apostas, palavrão: não. Uma criança aparece, sempre sem ferimento. |
 | Política de privacidade | Exige um endereço público, mesmo sem coletar nada. |
 | Conteúdo gerado por IA | Os rostos e as vozes foram gerados por IA na produção; o jogo não gera nada na hora. |
 

@@ -10,9 +10,11 @@ uniform vec4 tom = vec4(0.0987, 0.7568, 0.82, 0.0);        // piso, contraste, b
 uniform vec4 jeito = vec4(1.0, 0.0, 0.0, 0.0);
 uniform vec4 cor = vec4(1.0);
 uniform float t = 0.0;
+uniform vec4 termo = vec4(0.0);                            // na térmica: z = frio (−1) ou quente (1)
 varying vec4 tinta;
 
 #include "res://shaders/chega.gdshaderinc"
+#include "res://shaders/termico.gdshaderinc"
 
 void vertex() { tinta = COLOR; }
 
@@ -25,12 +27,12 @@ void fragment() {
 	float l = dot(v * v, luz) * vai_b.w + olhos_acesos(o);
 	float r = l / (l + 1.85);
 	float s = tom.x + tom.y * clamp(2.259 * sqrt(r) - 0.902 * r - 0.533 * r * r, 0.0, 1.0);
-	s = mix(s, 0.16 + 0.42 * s, tom.w);
+	s = mix(s, 0.5 + 0.44 * termo.z, tom.w);
 	float n = fract(sin(dot(floor(UV * vec2(960.0, 540.0)) + mod(floor(t * 12.0), 89.0) * vec2(1.7, 3.1), vec2(12.9898, 78.233))) * 43758.5453);
 	s = mix(s + (n - 0.5) * 0.054, 0.10 + 0.40 * n, jeito.z);
 	vec2 c = UV * 2.0 - 1.0;
 	c *= c;
 	s *= 1.0 - 0.18 * smoothstep(0.45, 1.9, c.x + c.y);
-	float m = texture(img, p).g * ali * beirada(o) * vai_s.w * tinta.a;
-	COLOR = vec4(cor.rgb * tinta.rgb * s * tom.z * m, m * cor.a);
+	float m = texture(img, p).g * ali * mix(beirada(o), 1.0, step(1.1, vai_s.x)) * vai_s.w * tinta.a;
+	COLOR = vec4(cor.rgb * tinta.rgb * mix(vec3(s), ferro(s), tom.w) * tom.z * m, m * cor.a);
 }

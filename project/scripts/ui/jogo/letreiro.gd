@@ -16,6 +16,7 @@ var rec := true
 var play := false                          # a câmera está passando uma gravação: PLAY no lugar de REC
 var extra := ""                            # IR, TÉRMICA
 var graus := ""                            # na térmica: a temperatura no meio da imagem, com a mira
+var regua := Termico.REGUA                 # e os graus de baixo e de cima da régua de cor: cada cômodo tem a sua
 var pe := 0.0                              # quanto a linha de baixo sobe, em partes da altura, para não ficar atrás da legenda
 var mon: MonitorCam                        # a câmera em que ele está escrito
 var _vp: SubViewport
@@ -119,8 +120,11 @@ func _pinta(c: CanvasItem, q: Vector2) -> void:
 			c.draw_line(o2 + d * t * 0.35, o2 + d * t * 1.0, Color(0, 0, 0, 0.55), 4.0)
 			c.draw_line(o2 + d * t * 0.35, o2 + d * t * 1.0, COR, 2.0)
 		_txt(c, o2 + Vector2(t * 1.0, t * 1.5), graus, int(t * 0.9))
-		_txt(c, Vector2(q.x * 0.897, q.y * 0.30 + t * 0.62), "%d°" % int(Termico.REGUA.y), int(t * 0.75), true)
-		_txt(c, Vector2(q.x * 0.897, q.y * 0.72), "%d°" % int(Termico.REGUA.x), int(t * 0.75), true)
+		if c == self:                                              # no jeito simples não há filtro para desenhar a régua
+			for i in 32:
+				c.draw_rect(Rect2(q.x * 0.906, q.y * (0.30 + 0.42 * i / 32.0), q.x * 0.011, q.y * 0.42 / 32.0 + 1.0), Termico.cor(1.0 - (i + 0.5) / 32.0))
+		_txt(c, Vector2(q.x * 0.897, q.y * 0.30 + t * 0.62), "%d°" % int(regua.y), int(t * 0.75), true)
+		_txt(c, Vector2(q.x * 0.897, q.y * 0.72), "%d°" % int(regua.x), int(t * 0.75), true)
 	_txt(c, Vector2(m.x, y), data, t)
 	_txt(c, Vector2(q.x * (1.0 - float(HORA_X.get(titulo.left(5), 0.0))) - m.x, m.y + t * 1.18), so_hora(hora), int(t * 1.6), true)
 	if rec or play:

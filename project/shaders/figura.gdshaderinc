@@ -3,13 +3,17 @@
 // Nunca escreva ALPHA aqui: a figura viraria transparente, deixaria de gravar profundidade e o pano de trás apareceria na frente.
 uniform sampler2D prof : filter_nearest, repeat_disable;
 uniform float zmax = 10.0;
-// quem está parado no cômodo (o recorte da pessoa, no canal verde) cobre quem passa atrás. ocz: altura da cabeça na imagem e a distância dela; altura dos pés e a deles
+// quem está parado no cômodo (o recorte da pessoa, no canal verde) cobre quem passa atrás. ocz: altura da cabeça na imagem e a distância dela; altura dos pés e a deles.
+// Se são vários, ocz.x é −1: o segundo quarto da imagem traz a silhueta de todos, e o terceiro, a distância de cada ponto deles (1 = ocz.y metros). ocz.w = 1: quem reagiu saiu dali, e o lugar dela está vazio
 #include "res://shaders/chega.gdshaderinc"
 uniform sampler2D oc0 : filter_linear, repeat_disable; uniform sampler2D oc1 : filter_linear, repeat_disable; uniform sampler2D oc2 : filter_linear, repeat_disable;
 uniform vec4 ocr0 = vec4(0.0); uniform vec4 ocl0 = vec4(0.0, 0.0, 0.5, 0.5); uniform vec4 ocz0 = vec4(0.0);
 uniform vec4 ocr1 = vec4(0.0); uniform vec4 ocl1 = vec4(0.0, 0.0, 0.5, 0.5); uniform vec4 ocz1 = vec4(0.0);
 uniform vec4 ocr2 = vec4(0.0); uniform vec4 ocl2 = vec4(0.0, 0.0, 0.5, 0.5); uniform vec4 ocz2 = vec4(0.0);
-#define TAMPA(T, RR, LL, ZZ, QQ) (RR.z > RR.x && QQ.x > RR.x && QQ.y > RR.y && QQ.x < RR.z && QQ.y < RR.w && z > mix(ZZ.y, ZZ.w, clamp((SCREEN_UV.y - ZZ.x) / max(ZZ.z - ZZ.x, 0.001), 0.0, 1.0)) + 0.05 && texture(T, clamp((QQ - RR.xy) / max(RR.zw - RR.xy, vec2(0.0001)) * 0.5, LL.xy, LL.zw)).g > 0.5)
+#define NELE(RR, LL, QQ) clamp((QQ - RR.xy) / max(RR.zw - RR.xy, vec2(0.0001)) * 0.5, LL.xy, LL.zw)
+#define UM(T, RR, LL, ZZ, QQ) (z > mix(ZZ.y, ZZ.w, clamp((SCREEN_UV.y - ZZ.x) / max(ZZ.z - ZZ.x, 0.001), 0.0, 1.0)) + 0.05 && texture(T, NELE(RR, LL, QQ)).g > 0.5)
+#define VARIOS(T, RR, LL, ZZ, QQ) (texture(T, NELE(RR, LL, QQ) + vec2(0.5, 0.0)).g > 0.5 && z > texture(T, NELE(RR, LL, QQ) + vec2(0.0, 0.5)).g * ZZ.y + 0.08 && (ZZ.w < 0.5 || texture(T, NELE(RR, LL, QQ)).g < 0.5))
+#define TAMPA(T, RR, LL, ZZ, QQ) (RR.z > RR.x && QQ.x > RR.x && QQ.y > RR.y && QQ.x < RR.z && QQ.y < RR.w && (ZZ.x < -0.5 ? VARIOS(T, RR, LL, ZZ, QQ) : UM(T, RR, LL, ZZ, QQ)))
 uniform vec4 lam0 = vec4(0.0); uniform vec4 lam1 = vec4(0.0); uniform vec4 lam2 = vec4(0.0); uniform vec4 lam3 = vec4(0.0);   // xyz posição, w força (grupo da lâmpada principal)
 uniform vec4 out0 = vec4(0.0); uniform vec4 out1 = vec4(0.0); uniform vec4 out2 = vec4(0.0);                                  // as outras
 uniform vec4 fundo = vec4(0.05, 0.05, 0.02, 0.0);   // luz de ambiente por grupo (amb, lamp, out)

@@ -42,6 +42,9 @@ void fragment() {
 	c *= c;
 	c *= c;
 	float m = jeito.x * mix(1.0, muda, jeito.y) * (1.0 - jeito.w * smoothstep(0.86, 1.0, c.x + c.y));
-	m *= tinta.a * (1.0 - fura * texture(img, p).g);
+	vec2 d = vec2(0.0016, 0.0028) / max(ret.zw - ret.xy, vec2(0.0001));
+	vec4 k = vec4(texture(img, clamp(p + d, lim.xy, lim.zw)).g, texture(img, clamp(p - d, lim.xy, lim.zw)).g, texture(img, clamp(p + vec2(d.x, -d.y), lim.xy, lim.zw)).g, texture(img, clamp(p - vec2(d.x, -d.y), lim.xy, lim.zw)).g);
+	k.x = max(max(max(k.x, k.y), max(k.z, k.w)), texture(img, p).g);      // uns pontos além da silhueta, ou o contorno dela sobrava no lugar antigo
+	m *= tinta.a * (1.0 - fura * smoothstep(0.0, 0.5, k.x));
 	COLOR = vec4(cor.rgb * tinta.rgb * mix(vec3(s), ferro(s), tom.w) * tom.z * m, m * cor.a);
 }

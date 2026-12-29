@@ -282,7 +282,7 @@ no vidro. Quanto mais coisa errada nos cômodos, mais perto. No vidro corre o te
 cara na mesa, e a última coisa que vê é a foto de 1979, com **duas pessoas a mais** sentadas ao lado da Vó: Rosa e Olavo.
 A câmera fantasma mostra os mesmos dois quando a Vó aparece sentada na cadeira de balanço do quarto.
 
-**A câmera fantasma** mostra quem ficou. Para reportar, ponha o alfinete em cima dela.
+**A câmera fantasma** mostra quem ficou. Para reportar, ligue o **Reportar** e ponha a bolinha em cima dela.
 
 | Quem | Onde |
 |---|---|
@@ -320,7 +320,7 @@ equipe limpar. Mas fantasma, corpo e entidade não gostam de ser encarados. Quem
 virar o pescoço, vir para perto da lente e, se insistir, não chega ao fim da noite. Tirar os olhos acalma.
 
 **Casa vazia chama ladrão.** Eles são gente viva e entram pela Frente. Passam de cômodo em cômodo, parados em cada um, e
-a polícia leva quem for reportado (basta pôr o alfinete em cima dele). Quem ninguém denuncia, a casa pega. São sete roubos:
+a polícia leva quem for reportado (basta pôr a bolinha em cima dele). Quem ninguém denuncia, a casa pega. São sete roubos:
 
 | Por onde ele passa | Onde o corpo aparece | O que a equipe escreve |
 |---|---|---|
@@ -425,10 +425,10 @@ dentro do círculo de sal e a porta em pé no gramado.
 
 ## 13. Mudanças de 25 a 27-12-2026
 
-**A casa ganhou três câmeras.** O banheiro (CAM 8) aparece desde a noite 1, o jardim dos fundos (CAM 9) desde a noite 2 e o sótão (CAM 10) na noite 3. A CAM 0,
+**A casa ganhou três câmeras.** O banheiro (CAM 6) aparece desde a noite 1, o jardim dos fundos (CAM 4) desde a noite 2 e o sótão (CAM 10) na noite 3. A CAM 0,
 que mostra a sua guarita por fora, deixou de ser enfeite: é por ela que se confere se quem tocou o interfone é gente.
 
-**Mais 84 cenas contam a história.** Como as de antes, cada uma fica parada (ou se mexe devagar) na frente da câmera até alguém reportar, e o laudo do dia seguinte dá a pista.
+**Mais 90 cenas contam a história.** Como as de antes, cada uma fica parada (ou se mexe devagar) na frente da câmera até alguém reportar, e o laudo do dia seguinte dá a pista.
 
 ### Guarita (CAM 0)
 
@@ -464,6 +464,7 @@ que mostra a sua guarita por fora, deixou de ser enfeite: é por ela que se conf
 | Uma coruja branca na poltrona vira a cabeça toda para trás | 10-11-1998 | É a rasga-mortalha. Dizem que ela só pousa em casa onde alguém vai morrer. Uma passou a noite no telhado na véspera da morte da Albertina. |
 | O chão coberto de sal, com pegadas que param no meio da sala | 1998 | Foi a Dona Zefa quem espalhou o sal, de dia. O bilhete dela avisava: o sal não segura ele, segura você. |
 | Um casal antigo dança de rosto colado, sem música, sem encostar os pés no chão | 1975 | Olavo e Albertina. Ele está com o terno em que foi enterrado, e ela com o vestido de moça. |
+| Um caixão no meio da sala, com quatro velas | 1951 | A Rosa foi velada nesta sala, em 1951. |
 
 ### Cozinha (CAM 3)
 
@@ -474,70 +475,7 @@ que mostra a sua guarita por fora, deixou de ser enfeite: é por ela que se conf
 | Um Lavador de costas lava a louça, e a pilha de pratos já chegou no teto | 1998 | "Entram quatro, saem quatro" é a regra da Véu. Ninguém da equipe sabe dizer quem ficou lavando a louça. |
 | Uma moça embala um embrulho, e dele pende um braço comprido demais | 1921 | A Rosa embalava a filha na cozinha, de costas para a porta do porão, para não ouvir o poço. |
 
-### Corredor (CAM 4)
-
-| O que aparece | De quando é | O que conta |
-|---|---|---|
-| A chave do Porão não está no quadro | 1975 | Olavo desceu ao porão neste ano e pregou o alçapão por dentro. A chave ficou no quadro, e ninguém mais tirou do gancho. |
-| A bengala da Albertina em pé, sozinha, e cada vez mais perto | 1998 | Albertina vigiou a casa por quarenta e sete anos. Nos últimos, quem estava no corredor ouvia a bengala antes de ver a Vó. |
-| A mulher do quadro está saindo da moldura | 1951 | Rosa vigiou a casa por vinte e quatro anos e morreu sentada na cadeira, às 3h33. Este retrato já estava na parede. |
-| Um homem de suspensório com um martelo, mais perto a cada olhada | 1975 | O Olavo passou por aqui com o martelo e três pregos na boca. Foi a última vez que alguém o viu em pé. |
-| Uma mulher de preto anda para o fundo com uma vela, e entra no escuro | 1927 | Toda noite, à mesma hora, a Rosa ia até a cadeira com uma vela na mão. Foi assim por vinte e quatro anos. |
-| Uma fila de gente doente no corredor, esperando a vez | 1938 | Vinha gente de três cidades para a Rosa benzer. A fila começava na porta do quarto e acabava na rua. |
-
-### Quarto do Davi (CAM 5)
-
-| O que aparece | De quando é | O que conta |
-|---|---|---|
-| Lençóis amarrados um no outro, da cama até o lado de fora da janela | 1998 | Na noite depois do velório da avó, o Davi amarrou os lençóis e tentou sair de casa pela janela. |
-| A régua de altura subiu até o teto, com uma marca nova lá no alto: "vó" | 1998 | Nas noites depois do velório, o Davi mediu a avó na régua dele. Ela já não cabia no quarto. |
-| Um telefone de latinha na cama, com o barbante esticado por baixo da porta | 1997 | O Davi e a avó conversavam por um telefone de lata, de um quarto para o outro, depois da hora de dormir. |
-| Uma mulher comprida demais reza de joelhos ao lado da cama, com a cabeça quase no teto | 1929 | A Rosa ensinou a Albertina, aos oito anos, a rezar assim ao lado da cama, sem fechar os olhos. |
-| Um homem grande demais balança no cavalinho | 1962 | O Olavo fez o cavalinho para a Célia, e montou nele primeiro, para ver se aguentava. |
-| Uma mulher alta demais, dobrada debaixo do teto, olhando a cama vazia | 1998 | O Davi contou para a mãe que a vó vinha cobrir ele de noite, e que ela precisava se dobrar para caber no quarto. |
-| Um homem de terno sentado no banquinho do menino, olhando por baixo das sobrancelhas | 1975 | O Olavo foi enterrado com o terno do casamento. A Albertina guardou o alfinete da gravata, e ele sumiu da gaveta. |
-
-### Quarto da Vó (CAM 6)
-
-| O que aparece | De quando é | O que conta |
-|---|---|---|
-| O mesmo par de sapatos de homem, seis vezes, da porta até os chinelos dela | 1975 | O Olavo calçou os sapatos bons para descer ao porão. Tiraram o corpo de lá descalço, e ninguém achou o par. |
-| Uma máquina fotográfica num tripé, apontada para a cadeira | 1979 | No Natal, a Célia fotografou a mãe nessa cadeira. Foi a última foto que ela tirou na casa. |
-| A cadeira de balanço criou raízes no assoalho | 1927 | Desde este ano tem sempre alguém sentado nessa cadeira à noite. Quem senta ali não levanta mais. |
-| Duas cadeiras balançam, uma de frente para a outra | 1951 | Nos últimos meses da Rosa, a Albertina trazia outra cadeira e vigiava junto com a mãe. |
-| Cinco vigias deitados na cama dela, de olhos abertos | 1998 | Doze vigias passaram por esta casa antes de você. A firma diz que todos pediram transferência. |
-| Um homem de terno deitado na cama dela, com duas velas acesas no chão | 1998 | O velório da Dona Albertina passou da hora, porque o dono da funerária não conseguia fechar os olhos dela. |
-| Um homem alto de terno velho parado ao lado da cama, com uma maleta no chão | 1951 | O doutor Amadeu assinou os atestados da Rosa, do Olavo e da Albertina. Nos três, a hora é a mesma: 03:33. |
-
-### Porão (CAM 7)
-
-| O que aparece | De quando é | O que conta |
-|---|---|---|
-| Desenhos do Davi pregados na parede de pedra | 11-1998 | Davi desenhou o poço muitas vezes, com alguém dentro. Ele nunca tinha descido ao porão. |
-| Dezenas de fotos de gente de costas nas vigas | 1961 a 1998 | Um retrato para cada vigia das outras casas da Véu, sempre de costas. Na viga ainda sobra um lugar vazio. |
-| Raízes furam o teto e descem para dentro do poço | 1927 a 1998 | A cadeira de balanço de onde a Rosa e a Albertina vigiavam fica bem em cima do poço. |
-| A sua mesa da guarita, com a cadeira virada para o poço | 24-12-1998 | É aqui que senta o próximo vigia: de frente para o poço, e não para as câmeras. |
-| Cinco Lavadores encostados na parede do fundo | 1961 a 1998 | Os Lavadores que sobram ficam guardados em pé, no escuro, até a próxima casa. |
-| Um velho sentado na beira, pescando no poço | 1920 | Joaquim Faria ergueu a casa em cima do poço. Diziam que de noite ele descia para pescar. |
-| Um homem de suspensório prega tábuas na boca do poço | 1975 | O Olavo pregou onze tábuas naquela tarde. Quando foram buscar o corpo, havia doze. |
-| Um homem de camisa clara cava o chão do porão sem parar | 1920 | Para erguer a casa, o Joaquim mandou cavar em volta do poço em vez de tapar. Três homens pediram a conta na mesma semana. |
-| Uma mulher de preto reza de costas, na frente do altar com velas acesas | 1927 | Antes de fazer o acordo, a Rosa montou o altar em frente ao poço, e não de costas para ele. |
-
-### Banheiro (CAM 8)
-
-| O que aparece | De quando é | O que conta |
-|---|---|---|
-| Três capas cinza penduradas no lugar das toalhas | 1998 | Os Lavadores são vigias que não aguentaram. A quarta capa está sendo costurada. |
-| Uma trouxa amarrada se mexe em cima da balança | 11-11-1998 | A Dona Albertina morreu às 03:33. No atestado, pesava cinquenta e dois quilos. |
-| O Vigia 12 sentado no chão, de olhos enfaixados | 16-12-1998 | Jair, o Vigia 12, entrou na casa e enfaixou os olhos para não olhar no nascer do sol. |
-| Um homem faz a barba, e o espelho não mostra ninguém | 1975 | Olavo fez a barba, vestiu a camisa limpa e desceu para fechar o poço. Não subiu. |
-| A tampa do cesto sobe e um menino espia | 11-1998 | Davi, de oito anos, se escondia da vó comprida no cesto do banheiro, de olhos fechados. |
-| Na banheira cheia de sal afunda a forma de um corpo | 12-1998 | A Rezadeira encheu a banheira de sal grosso e deitou ali para ver se segurava. Saiu sem dizer nada. |
-| A Dona Albertina coberta, na tábua em cima da banheira | 11-11-1998 | Lavaram a Dona Albertina no banheiro, antes do velório. Os olhos não fecharam. |
-| Uma moça de cabelo molhado, com a cabeça deitada no ombro | 1974 | Uma moça bateu no portão de madrugada, com o carro quebrado na estrada. A Albertina abriu, e o quarto da casa que ela usou foi o banheiro. |
-| Dois Lavadores lavam um corpo na banheira | 1961 | A Véu começou lavando defuntos. Foi o padre Olímpio quem indicou a primeira casa. |
-
-### Jardim dos fundos (CAM 9)
+### Jardim dos fundos (CAM 4)
 
 | O que aparece | De quando é | O que conta |
 |---|---|---|
@@ -551,6 +489,74 @@ que mostra a sua guarita por fora, deixou de ser enfeite: é por ela que se conf
 | Escreveram no chão que ela está no telhado | 1998 | Depois que a bisavó morreu, o Davi, de oito anos, dizia que ela andava em cima da casa. |
 | Uma moça vai embora com uma mala | 1980 | A Célia foi embora de madrugada, pelo portão dos fundos, para a casa não ver. |
 | Três pessoas de outro tempo sentadas no banco da árvore, posando | 1949 | Todo domingo a Rosa, a Albertina e o noivo sentavam no banco da árvore, de costas para a mata. A Rosa não deixava ninguém sentar de frente. |
+| Um homem parou de cavar e olha para a câmera | 1920 | O Joaquim, dono da chácara, cavou sozinho o poço que ficou embaixo da casa. |
+
+### Corredor (CAM 5)
+
+| O que aparece | De quando é | O que conta |
+|---|---|---|
+| A chave do Porão não está no quadro | 1975 | Olavo desceu ao porão neste ano e pregou o alçapão por dentro. A chave ficou no quadro, e ninguém mais tirou do gancho. |
+| A bengala da Albertina em pé, sozinha, e cada vez mais perto | 1998 | Albertina vigiou a casa por quarenta e sete anos. Nos últimos, quem estava no corredor ouvia a bengala antes de ver a Vó. |
+| A mulher do quadro está saindo da moldura | 1951 | Rosa vigiou a casa por vinte e quatro anos e morreu sentada na cadeira, às 3h33. Este retrato já estava na parede. |
+| Um homem de suspensório com um martelo, mais perto a cada olhada | 1975 | O Olavo passou por aqui com o martelo e três pregos na boca. Foi a última vez que alguém o viu em pé. |
+| Uma mulher de preto anda para o fundo com uma vela, e entra no escuro | 1927 | Toda noite, à mesma hora, a Rosa ia até a cadeira com uma vela na mão. Foi assim por vinte e quatro anos. |
+| Uma fila de gente doente no corredor, esperando a vez | 1938 | Vinha gente de três cidades para a Rosa benzer. A fila começava na porta do quarto e acabava na rua. |
+| Um relógio de pé parado no meio do corredor | 1951 | O relógio parou às 3h33 na noite em que a Rosa morreu, e foi vendido na mesma semana. |
+
+### Banheiro (CAM 6)
+
+| O que aparece | De quando é | O que conta |
+|---|---|---|
+| Três capas cinza penduradas no lugar das toalhas | 1998 | Os Lavadores são vigias que não aguentaram. A quarta capa está sendo costurada. |
+| Uma trouxa amarrada se mexe em cima da balança | 11-11-1998 | A Dona Albertina morreu às 03:33. No atestado, pesava cinquenta e dois quilos. |
+| O Vigia 12 sentado no chão, de olhos enfaixados | 16-12-1998 | Jair, o Vigia 12, entrou na casa e enfaixou os olhos para não olhar no nascer do sol. |
+| Um homem faz a barba, e o espelho não mostra ninguém | 1975 | Olavo fez a barba, vestiu a camisa limpa e desceu para fechar o poço. Não subiu. |
+| A tampa do cesto sobe e um menino espia | 11-1998 | Davi, de oito anos, se escondia da vó comprida no cesto do banheiro, de olhos fechados. |
+| Na banheira cheia de sal afunda a forma de um corpo | 12-1998 | A Rezadeira encheu a banheira de sal grosso e deitou ali para ver se segurava. Saiu sem dizer nada. |
+| A Dona Albertina coberta, na tábua em cima da banheira | 11-11-1998 | Lavaram a Dona Albertina no banheiro, antes do velório. Os olhos não fecharam. |
+| Uma moça de cabelo molhado, com a cabeça deitada no ombro | 1974 | Uma moça bateu no portão de madrugada, com o carro quebrado na estrada. A Albertina abriu, e o quarto da casa que ela usou foi o banheiro. |
+| Dois Lavadores lavam um corpo na banheira | 1961 | A Véu começou lavando defuntos. Foi o padre Olímpio quem indicou a primeira casa. |
+| Uma mulher se lava na pia e vira o rosto para você | 1927 | A Rosa lavava as mãos e o rosto toda noite, antes de sentar para vigiar. |
+
+### Quarto do Davi (CAM 7)
+
+| O que aparece | De quando é | O que conta |
+|---|---|---|
+| Lençóis amarrados um no outro, da cama até o lado de fora da janela | 1998 | Na noite depois do velório da avó, o Davi amarrou os lençóis e tentou sair de casa pela janela. |
+| A régua de altura subiu até o teto, com uma marca nova lá no alto: "vó" | 1998 | Nas noites depois do velório, o Davi mediu a avó na régua dele. Ela já não cabia no quarto. |
+| Um telefone de latinha na cama, com o barbante esticado por baixo da porta | 1997 | O Davi e a avó conversavam por um telefone de lata, de um quarto para o outro, depois da hora de dormir. |
+| Uma mulher comprida demais reza de joelhos ao lado da cama, com a cabeça quase no teto | 1929 | A Rosa ensinou a Albertina, aos oito anos, a rezar assim ao lado da cama, sem fechar os olhos. |
+| Um homem grande demais balança no cavalinho | 1962 | O Olavo fez o cavalinho para a Célia, e montou nele primeiro, para ver se aguentava. |
+| Uma mulher alta demais, dobrada debaixo do teto, olhando a cama vazia | 1998 | O Davi contou para a mãe que a vó vinha cobrir ele de noite, e que ela precisava se dobrar para caber no quarto. |
+| Um homem de terno sentado no banquinho do menino, olhando por baixo das sobrancelhas | 1975 | O Olavo foi enterrado com o terno do casamento. A Albertina guardou o alfinete da gravata, e ele sumiu da gaveta. |
+
+### Quarto da Vó (CAM 8)
+
+| O que aparece | De quando é | O que conta |
+|---|---|---|
+| O mesmo par de sapatos de homem, seis vezes, da porta até os chinelos dela | 1975 | O Olavo calçou os sapatos bons para descer ao porão. Tiraram o corpo de lá descalço, e ninguém achou o par. |
+| Uma máquina fotográfica num tripé, apontada para a cadeira | 1979 | No Natal, a Célia fotografou a mãe nessa cadeira. Foi a última foto que ela tirou na casa. |
+| A cadeira de balanço criou raízes no assoalho | 1927 | Desde este ano tem sempre alguém sentado nessa cadeira à noite. Quem senta ali não levanta mais. |
+| Duas cadeiras balançam, uma de frente para a outra | 1951 | Nos últimos meses da Rosa, a Albertina trazia outra cadeira e vigiava junto com a mãe. |
+| Cinco vigias deitados na cama dela, de olhos abertos | 1998 | Doze vigias passaram por esta casa antes de você. A firma diz que todos pediram transferência. |
+| Um homem de terno deitado na cama dela, com duas velas acesas no chão | 1998 | O velório da Dona Albertina passou da hora, porque o dono da funerária não conseguia fechar os olhos dela. |
+| Um homem alto de terno velho parado ao lado da cama, com uma maleta no chão | 1951 | O doutor Amadeu assinou os atestados da Rosa, do Olavo e da Albertina. Nos três, a hora é a mesma: 03:33. |
+| Sete velas acesas em volta do tapete | 1927 | A Rosa acendia sete velas em volta do tapete antes de sentar na cadeira. |
+
+### Porão (CAM 9)
+
+| O que aparece | De quando é | O que conta |
+|---|---|---|
+| Desenhos do Davi pregados na parede de pedra | 11-1998 | Davi desenhou o poço muitas vezes, com alguém dentro. Ele nunca tinha descido ao porão. |
+| Dezenas de fotos de gente de costas nas vigas | 1961 a 1998 | Um retrato para cada vigia das outras casas da Véu, sempre de costas. Na viga ainda sobra um lugar vazio. |
+| Raízes furam o teto e descem para dentro do poço | 1927 a 1998 | A cadeira de balanço de onde a Rosa e a Albertina vigiavam fica bem em cima do poço. |
+| A sua mesa da guarita, com a cadeira virada para o poço | 24-12-1998 | É aqui que senta o próximo vigia: de frente para o poço, e não para as câmeras. |
+| Cinco Lavadores encostados na parede do fundo | 1961 a 1998 | Os Lavadores que sobram ficam guardados em pé, no escuro, até a próxima casa. |
+| Um velho sentado na beira, pescando no poço | 1920 | Joaquim Faria ergueu a casa em cima do poço. Diziam que de noite ele descia para pescar. |
+| Um homem de suspensório prega tábuas na boca do poço | 1975 | O Olavo pregou onze tábuas naquela tarde. Quando foram buscar o corpo, havia doze. |
+| Um homem de camisa clara cava o chão do porão sem parar | 1920 | Para erguer a casa, o Joaquim mandou cavar em volta do poço em vez de tapar. Três homens pediram a conta na mesma semana. |
+| Uma mulher de preto reza de costas, na frente do altar com velas acesas | 1927 | Antes de fazer o acordo, a Rosa montou o altar em frente ao poço, e não de costas para ele. |
+| Pá, picareta e um lampião aceso ao lado do poço | 1920 | Quem cavou o poço largou tudo aqui embaixo e subiu correndo. |
 
 ### Sótão (CAM 10)
 
@@ -592,7 +598,7 @@ São 22 visitas possíveis, sorteadas a cada noite. Quem é gente ajuda se entra
 | A moça do carro | não | o carro quebrou em 1974 | três batidas, e ela fica no caminho |
 | Quem parece a Célia | não | a Célia está a caminho, em outra cidade | portas da casa se abrem |
 | Jair, o Doze | não | quer terminar o turno; faltam dez minutos desde o dia 17 | senta com você, e você passa a se enganar |
-| Você | não | "eu saí para olhar o portão e você trancou" | alguém chama do seu lado |
+| Você, morto | não | "não olha para o corpo, escuta a voz" (seção 16) | alguém chama do seu lado, e aparece um corpo na casa |
 | Olavo | não | prega as onze tábuas do alçapão; falta uma | câmeras saem do ar, uma por uma |
 | As crianças | não | são desta rua, "a rua era outra" | cantam por três minutos, e ela ouve |
 | O recenseador | não | na ficha, ninguém; pelas janelas, nove | a casa muda mais depressa |
@@ -620,3 +626,65 @@ a **tranca de sal** devolve ela para a rua uma vez por noite, o **fôlego** para
 - A derrota diz em que câmeras ainda havia coisa errada, sem dizer o quê.
 - O laudo conta quanto tempo cada coisa ficou ali e quantas vezes você passou por ela sem ver.
 - Cada cômodo ganhou mais 20 aparições: 799 no total.
+
+## 15. O que a rodada 9 acrescentou
+
+### São três na folha de pagamento
+
+O Manual diz quatro. O motorista diz que leva quatro e que a van pesa por cinco. Na noite 3, perto das 04:45, o Ademar conta o resto: **na folha de pagamento da equipe sempre foram três**. O Manual só fala em quatro porque todo vigia que se senta ali vê quatro.
+
+O último da fila é o Olavo. Em 1975 ele desceu para tampar o poço, morreu lá embaixo de olhos abertos e ainda não terminou o serviço: quando a equipe entra na casa, ele entra junto. O jogo mostra isso desde a primeira noite, para quem repara:
+
+- ele não faz sombra;
+- a câmera térmica não o encontra;
+- a câmera fantasma o mostra riscado, como os outros mortos da casa;
+- o Lourival, da van, só conta três pelo retrovisor;
+- pela caixa de escuta, o próprio Olavo diz: "Quando eles entram, eu entro junto. Ninguém conta."
+
+Depois da conversa com o Ademar, a câmera comum também mostra: ele olha para você e se desfaz no meio do caminho. No Arquivo, a ficha dos Lavadores ganha um parágrafo, e no laudo a linha das diárias passa a dizer "3. Você via 4".
+
+### O sonho
+
+É um segredo. Nas noites 2 e 3, raramente, a Albertina está parada na frente da lente do quarto dela, em silêncio. Quem fica um segundo olhando dorme, e ela conta por que se sentava naquela cadeira:
+
+- em 1927 ela tinha seis anos, e a mãe a levou lá embaixo uma vez só, para ver;
+- no fundo do poço havia um homem em pé, que olhava para cima e não piscava;
+- enquanto alguém olha, ele fica parado; a mãe piscou, e ele já estava um degrau mais alto;
+- a cadeira fica em cima dele, e por isso a Rosa se sentava ali toda noite, até o dia nascer;
+- quando a vista da mãe falhou, ela trouxe a segunda cadeira;
+- em 1951 a mãe fechou os olhos, às 03:33. Na noite seguinte ela se sentou, e olhou para ele por quarenta e sete anos;
+- quem anda pela casa agora está com o rosto dela, e não é ela.
+
+A menina sem nome das outras aparições é a própria Albertina, aos seis anos. Quando você acorda, a câmera está vazia e o Ademar está chamando faz tempo.
+
+### A caixa do Doze
+
+Na noite 2 o Ademar avisa que há uma caixa na gaveta. Era do Jair. Ligada, ela varre as ondas do rádio e pesca pedaços do que os mortos da casa dizem: a Albertina, a Rosa, o Olavo, o Joaquim Faria (que lacrou o poço três vezes), a menina, o Doze e os que passaram pela mala do luto. São 27 frases, três de cada voz por noite no máximo, e as que você já ouviu ficam no Arquivo, na aba Vozes. Escutar tem preço: quem escuta também é escutado.
+
+### Quem corre
+
+Às vezes alguém atravessa a casa correndo, de câmera em câmera, em menos de um segundo cada uma. Não dá para reportar, e ninguém sabe quem é. O Ademar só diz para olhar o que mudou no cômodo onde a pessoa sumiu.
+
+## 16. O que a rodada 10 acrescentou
+
+### O Treze no portão
+
+Nas noites 2 e 3, um dos que tocam o interfone é você. É só o corpo, com o crachá 13 sujo de terra, e a voz pede para não olhar para ele. Quer sentar na cadeira "só até clarear" e diz que faz tempo que você saiu. O seu crachá continua preso na sua camisa. Se você abre, o corpo não anda, e mesmo assim passa para o lado de dentro.
+
+### Os que caem e os que desistem
+
+Os Lavadores deixaram de passar pelas coisas da casa como se não vissem. Quem passa por uma assombração que você ainda não reportou, na Frente, na Sala ou no Corredor, cai e fica no chão, respirando. Quando ela sai, ele levanta: "não lembra o próprio nome, mas lembra o caminho". Em algumas noites, um deles para no meio do caminho, pensa e vai embora. "Diz que não vale o que pagam", conta o Ademar, que não chama de volta.
+
+Só os três vivos caem ou desistem. O quarto da fila é o Olavo, e ele já não tem o que perder. Quando os três estão fora, o serviço é feito do mesmo jeito, e o laudo diz que ninguém sabe quem assinou.
+
+### O frio
+
+Cada câmera passa a mostrar a temperatura do cômodo. Na térmica, o que está vivo aparece laranja e o que já morreu aparece azul. Quem é da casa não esfria nada. O porão e o sótão são os mais frios. Para o porão existe explicação, que é o poço; o Ademar avisa que o sótão não era para ser.
+
+### Tudo em infravermelho
+
+As câmeras filmam em infravermelho a noite inteira, desde a primeira noite. O infravermelho que se liberava às 02:00, descrito na seção 5.2, não existe mais.
+
+### Chamados à toa
+
+Não há mais limite de erros. Cada chamado à toa custa o tempo da equipe e um pouco da nota. A cena em que os Lavadores vinham buscar você, da rodada 9, saiu do jogo.
