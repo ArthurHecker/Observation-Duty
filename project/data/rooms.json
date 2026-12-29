@@ -337,7 +337,9 @@
 			"pai": "corredor",
 			"ela_nao": [
 				"sot_berco_mao",
+				"sot_cadeirao",
 				"sot_janela",
+				"sot_manequim_anda",
 				"sot_tv"
 			]
 		}
