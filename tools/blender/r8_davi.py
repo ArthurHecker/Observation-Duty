@@ -27,7 +27,7 @@ def _aula(N, m, q=0):
     for v, x, y in ((0, 1.30, 1.55), (2, 2.36, 1.62), (3, 1.92, 2.30)): C.g(m, "encapuzado", x, y, v=v, rz=math.degrees(math.atan2(1.68 - x, y - 2.84)), luz=0.05, alto=1.3)
 
 
-def _janela(N, m, q=0): C.g(m, "pendente", -0.34, 1.70, rz=82, z=2.62, luz=0.95, alto=-0.9)
+def _janela(N, m, q=0): g = C.g(m, "espia", -0.20, 1.85, rz=86, ry=180, z=1.38, luz=0.55, alto=0.0); g.scale = (1.12, 0.45, 1.12); m.novo(caixa(0.01, 1.9, 2.3, -0.62, 1.70, 0.55, M("breu"), 0))      # o velho de cara no vidro, de ponta-cabeça. O escuro tapa a paisagem atrás dele: contra o claro, a pele sumia
 
 
 def _coelho(N, m, q=0): m.esconder(N["coelho"], *N["cubos"]); m.novo(coelho(1.86, 1.55, 0.012, olha_camera(CAM, 1.86, 1.55), None, 2.7, "reto"))
